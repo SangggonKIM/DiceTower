@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    dotnet format 전용 린트 프로젝트. 게임 빌드(Unity)와 무관하다.
+    Assets/02.Scripts 아래 모든 .cs를 포함해서 .editorconfig 규칙으로 검사한다.
+    UnityEngine 등 참조가 없어서 의미 분석(컴파일) 오류는 무시되고, 서식/스타일 규칙만 의미가 있다.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\Assets\02.Scripts\**\*.cs" />
+  </ItemGroup>
+
+</Project>

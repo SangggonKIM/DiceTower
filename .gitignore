@@ -74,3 +74,8 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# 린트 전용 프로젝트: csproj는 추적하고 빌드 산출물은 제외한다
+!/Tools/Lint/Lint.csproj
+/Tools/Lint/bin/
+/Tools/Lint/obj/
