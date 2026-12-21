@@ -1,0 +1,17 @@
+{
+   "$schema": "https://alirezanet.github.io/Husky.Net/schema.json",
+   "tasks": [
+      {
+         "name": "dotnet-format-lint",
+         "group": "pre-commit",
+         "command": "dotnet",
+         "args": [ "format", "Tools/Lint/Lint.csproj", "--verify-no-changes", "--severity", "warn" ]
+      },
+      {
+         "name": "staged-architecture-check",
+         "group": "pre-commit",
+         "command": "sh",
+         "args": [ "scripts/check-staged.sh" ]
+      }
+   ]
+}

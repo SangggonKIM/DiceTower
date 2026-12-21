@@ -1,0 +1,96 @@
+# DICE TOWER : 운명의 주사위
+
+Unity 2D 인크리멘탈 게임 (3일 게임잼, 마감 12/24 15:00, WebGL 빌드 → itch.io).
+주사위를 사서 쌓고, 전체를 굴려 골드를 얻고, 업그레이드로 성장한다.
+직접 플레이(차지 슬램, 공중 탭, 스태미나) + 방치(자동 굴리기) 이중 구조.
+
+## 기술 스택
+- Unity (2D), C#, DOTween, TextMeshPro
+- 서버: **PlayFab (Unity SDK 직접 연동, 중간 서버 없음)**
+  - 인증: RegisterPlayFabUser / LoginWithPlayFab
+  - 유저 데이터: Player Data 키 `SaveData` (JSON 한 덩어리)
+  - 기획 데이터: Title Data 키 `DiceTable`, `UpgradeTable`
+- 타깃: **WebGL** (스레드/소켓 사용 금지, 비동기는 async/await 또는 UniTask)
+
+## 폴더 구조와 의존 방향
+```
+Assets/02.Scripts/
+  Core/      순수 C# (GameState, RollService, UpgradeService, EconomyCalculator, NumberFormatter)
+  Data/      DTO, SaveData, TableRepository (읽기 전용 기획 데이터)
+  Network/   IApiClient, PlayFabApiClient, MockApiClient, PlayFabAsync (콜백→async 래퍼)
+  Outgame/   BootFlow, 로그인/로비/업그레이드 UI, SaveScheduler, 공용 팝업
+  Ingame/    타워, 주사위 굴리기, 입력(슬램/공중 탭), 스태미나
+  Effects/   ObjectPool, CoinFx, FloatingText, 히트스톱, 카메라 셰이크
+```
+의존 방향: `Outgame / Ingame / Effects → Core ← Data`, `Network → Data`.
+**Core는 Network, UnityEngine을 모른다.** (Core.asmdef: noEngineReferences)
+
+## 핵심 규칙 (어기지 말 것)
+1. **로직과 화면 분리**: 계산과 상태는 Core(순수 C#). View는 이벤트(`OnDieLanded(value, isCrit)` 등)를 구독해 그리기만 한다. View에서 GameState를 직접 수정하지 않고 Service를 호출한다.
+2. **서버 접근은 `IApiClient`로만**. UI/Ingame/Core에서 `PlayFab` 네임스페이스를 직접 쓰지 않는다. 개발 중에는 `MockApiClient`로 오프라인 동작이 가능해야 한다.
+3. **수치 하드코딩 금지**: 주사위 능력치, 업그레이드 비용(`base × growth^level`)은 반드시 Title Data 테이블에서 읽는다.
+4. **풀링 필수**: 코인, 플로팅 숫자, 파티클, 주사위 이펙트에 `Instantiate/Destroy` 금지. `ObjectPool`을 사용한다.
+5. **숫자는 `double`**, 표시는 `NumberFormatter` 한 곳에서만 (만/억 등 단위 축약).
+6. **시크릿 금지**: PlayFab `DeveloperSecretKey` 등 서버 시크릿은 코드/저장소/로그에 절대 넣지 않는다. TitleId만 허용.
+7. 물리(Rigidbody) 대신 **DOTween 포물선(DOJump) + 스프라이트 교체**로 굴러가는 느낌을 만든다.
+
+## Outgame 상세 규칙
+@.claude/rules/outgame.md
+
+## 작업 방식
+- 큰 변경 전에는 접근 방식을 3~5줄로 먼저 설명하고 시작한다.
+- 한 번에 한 기능. 파일 여러 개를 건드리면 어떤 파일을 왜 바꾸는지 먼저 말한다.
+- 새 패키지/플러그인 추가는 먼저 물어본다.
+- 씬/프리팹/`.meta` YAML 파일은 직접 편집하지 않는다. 필요하면 에디터에서 해야 할 작업을 단계별로 안내한다.
+- Claude는 Unity 컴파일을 직접 확인할 수 없다. 코드를 쓴 뒤 컴파일 에러가 날 만한 지점(using, 네임스페이스, asmdef 참조)을 짚어 준다.
+- 주석은 "왜"만 쓴다. 한국어로 작성 가능.
+- 문제를 해결했을 때는 `DEVLOG.md`에 **문제 → 원인 → 해결 → 결과** 순으로 짧게 추가할 것을 제안한다. (포트폴리오/면접용)
+
+## 커밋 / 린트 (Husky.Net 훅이 강제함)
+- **커밋 메시지**: `type(scope): 설명` 형식. type은 `asset | build | chore | ci | docs | feat | fix | perf | refactor | revert | style | test` 중 하나. scope는 선택, 파괴적 변경은 `type!:`. 설명은 한국어 가능.
+  - 예: `feat(ingame): 공중 탭으로 눈금 보너스 추가`, `fix(outgame): 저장 중 중복 호출 방지`, `asset: 주사위 스프라이트 추가`
+- **pre-commit**에서 `dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn`이 실행된다. 경고 이상이 남아 있으면 커밋이 막힌다.
+  - 코드를 쓸 때 `Tools/Lint`의 규칙(.editorconfig/분석기)을 위반하지 않게 작성한다.
+  - 자동 수정: `dotnet format Tools/Lint/Lint.csproj --severity warn`
+- pre-commit은 `scripts/check-staged.sh`도 실행한다: 시크릿, `.meta` 짝, Core 레이어 의존, Network 밖 PlayFab 사용을 차단하고 `Instantiate/Destroy`는 경고한다. 의도한 경우 줄 끝에 `// allow-instantiate`.
+- 커밋은 사용자가 요청할 때만 한다. 훅을 `--no-verify`로 우회하지 않는다.
+
+## 코딩 컨벤션
+`.editorconfig` + `dotnet format`이 **`Assets/02.Scripts/**/*.cs`** 에 대해 강제한다. (Unity 생성 코드/서드파티는 대상 아님)
+- **들여쓰기**: 공백 4칸. 여는 중괄호는 항상 새 줄(Allman).
+- **접근 제한자 명시** (IDE0040, warning): 인터페이스 멤버를 제외한 모든 타입/멤버에 `public`/`private` 등을 생략하지 않는다. Unity 메시지도 `private void Awake()`로 쓴다.
+- **이름 규칙** (IDE1006, warning):
+  - private 필드 → `_camelCase` (`[SerializeField] private` 포함)
+  - private const → `PascalCase`
+  - private static readonly → `PascalCase`
+- 위 규칙에 없는 것은 프로젝트 관례: 네임스페이스 `Game.*`, public 멤버 PascalCase, 인터페이스 `I` 접두사, 비동기 메서드 `Async` 접미사, `async void` 금지, MonoBehaviour는 얇게(로직은 Core 서비스).
+- 에디터가 새로 만드는 스크립트 템플릿은 `void Start()`처럼 접근 제한자가 없으므로 항상 `private`을 붙인다.
+- **검증**: 코드를 쓰거나 고친 뒤 `dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn`을 실행한다. 실패하면 `dotnet format Tools/Lint/Lint.csproj --severity warn`으로 자동 수정하고, 이름 규칙처럼 자동 수정이 안 되는 항목은 직접 고친다.
+
+```csharp
+namespace Game.Core
+{
+    public class GoldService
+    {
+        private const int MaxDiceCount = 100;
+        private static readonly string SaveKey = "SaveData";
+
+        private readonly GameState _state;
+
+        public GoldService(GameState state)
+        {
+            _state = state;
+        }
+
+        public double Gold
+        {
+            get { return _state.Gold; }
+        }
+    }
+}
+```
+
+## 개발 우선순위 (3일)
+1일: 구조 세팅 + 로그인 → 테이블 로드 → 굴려서 골드 저장까지 세로로 얇게 관통 + WebGL 빌드 확인
+2일: 공중 탭, 차지 슬램, 스태미나, 업그레이드 확장, 저장 주기 정리
+3일(15시 마감): 연출 마무리, 프로파일링/풀링 개선, 웹 빌드 최종 확인, itch.io 업로드, 문서화

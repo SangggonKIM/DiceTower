@@ -1,0 +1,8 @@
+is_global = true
+build_property.RootNamespace = Lint
+build_property.ProjectDir = C:\Users\skku\unity project\DiceTower\Tools\Lint\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 
+build_property.EnableCodeStyleSeverity = 
