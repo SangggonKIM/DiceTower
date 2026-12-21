@@ -1,5 +1,9 @@
 {
   "permissions": {
+    "allow": [
+      "mcp__claude_ai_Notion__notion-fetch",
+      "mcp__claude_ai_Notion__notion-update-page"
+    ],
     "deny": [
       "Read(./Library/**)",
       "Read(./Temp/**)",
@@ -7,6 +11,31 @@
       "Read(./obj/**)",
       "Read(./**/*.unity)",
       "Read(./**/*.prefab)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/hooks/notion-session-start.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/hooks/notion-sync-reminder.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

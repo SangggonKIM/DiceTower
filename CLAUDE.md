@@ -2,15 +2,18 @@
 
 Unity 2D 인크리멘탈 게임 (3일 게임잼, 마감 12/24 15:00, WebGL 빌드 → itch.io).
 주사위를 사서 쌓고, 전체를 굴려 골드를 얻고, 업그레이드로 성장한다.
-직접 플레이(차지 슬램, 공중 탭, 스태미나) + 방치(자동 굴리기) 이중 구조.
+직접 플레이(ROLL 길게 눌러 흔들기 충전, 착지 순간 PERFECT 클릭) + 방치(자동 굴리기) 이중 구조.
+족보(요트다이스), 주사위 희귀도, 강화, 증강, 마일스톤으로 성장하고 한 번의 굴림으로 1e18 골드를 벌면 클리어.
 
 ## 기술 스택
-- Unity (2D), C#, DOTween, TextMeshPro
+- Unity 6.3 (2D), C#, DOTween, TextMeshPro
+- 주사위 물리: LowLevelPhysics2D (Box2D v3, GameObject 없는 저수준 API)
 - 서버: **PlayFab (Unity SDK 직접 연동, 중간 서버 없음)**
   - 인증: RegisterPlayFabUser / LoginWithPlayFab
   - 유저 데이터: Player Data 키 `SaveData` (JSON 한 덩어리)
   - 기획 데이터: Title Data 키 `DiceTable`, `UpgradeTable`
-- 타깃: **WebGL** (스레드/소켓 사용 금지, 비동기는 async/await 또는 UniTask)
+- 타깃: **WebGL** (스레드/소켓 사용 금지, 비동기는 async/await 또는 UniTask) → itch.io 배포
+- 해상도: **1920×1080 (16:9)**. UI는 Canvas Scaler 기준 해상도 1920×1080, 프로토타입 px 수치는 x1.2로 환산
 
 ## 폴더 구조와 의존 방향
 ```
@@ -19,11 +22,11 @@ Assets/02.Scripts/
   Data/      DTO, SaveData, TableRepository (읽기 전용 기획 데이터)
   Network/   IApiClient, PlayFabApiClient, MockApiClient, PlayFabAsync (콜백→async 래퍼)
   Outgame/   BootFlow, 로그인/로비/업그레이드 UI, SaveScheduler, 공용 팝업
-  Ingame/    타워, 주사위 굴리기, 입력(슬램/공중 탭), 스태미나
+  Ingame/    주사위 통/슈트, 굴리기 상태 머신, 물리(LowLevelPhysics2D), 입력(흔들기 충전/PERFECT 클릭)
   Effects/   ObjectPool, CoinFx, FloatingText, 히트스톱, 카메라 셰이크
 ```
 의존 방향: `Outgame / Ingame / Effects → Core ← Data`, `Network → Data`.
-**Core는 Network, UnityEngine을 모른다.** (Core.asmdef: noEngineReferences)
+**Core는 Network, UnityEngine을 모른다.** asmdef는 쓰지 않으므로(전부 Assembly-CSharp) 컴파일러가 막아 주지 않는다. pre-commit의 `scripts/check-staged.sh`가 Core의 UnityEngine/DOTween/PlayFab 참조를 텍스트로 검사하니, 코드를 쓸 때 직접 지킨다.
 
 ## 핵심 규칙 (어기지 말 것)
 1. **로직과 화면 분리**: 계산과 상태는 Core(순수 C#). View는 이벤트(`OnDieLanded(value, isCrit)` 등)를 구독해 그리기만 한다. View에서 GameState를 직접 수정하지 않고 Service를 호출한다.
@@ -32,7 +35,15 @@ Assets/02.Scripts/
 4. **풀링 필수**: 코인, 플로팅 숫자, 파티클, 주사위 이펙트에 `Instantiate/Destroy` 금지. `ObjectPool`을 사용한다.
 5. **숫자는 `double`**, 표시는 `NumberFormatter` 한 곳에서만 (만/억 등 단위 축약).
 6. **시크릿 금지**: PlayFab `DeveloperSecretKey` 등 서버 시크릿은 코드/저장소/로그에 절대 넣지 않는다. TitleId만 허용.
-7. 물리(Rigidbody) 대신 **DOTween 포물선(DOJump) + 스프라이트 교체**로 굴러가는 느낌을 만든다.
+7. **주사위 물리는 `UnityEngine.LowLevelPhysics2D`(Box2D v3)** 로 처리한다. 주사위마다 GameObject/Rigidbody2D/Collider2D를 만들지 않는다.
+   - 물리 월드/바디는 Ingame에서만 다룬다. 물리는 움직임만 담당하고, 눈금·점수는 착지(바디 sleep) 이벤트를 받은 Core `RollService`가 결정한다.
+   - 렌더링은 풀링된 SpriteRenderer를 바디 위치에 동기화하거나 인스턴싱으로 그린다.
+   - 코인, 플로팅 숫자, UI 같은 연출은 **DOTween**(DOJump/DOMove)으로 처리한다. 물리를 쓰지 않는다.
+   - 최대 주사위 수(약 700개) 기준으로 WebGL(싱글 스레드) 성능을 확인한다.
+
+## 기획 원본 (Notion) — 반드시 따를 것
+게임 기획은 노션 **DiceTower 기획서**가 원본이다. 작업 전에 읽고, 기획이 확정 변경되면 노션을 갱신한다.
+@.claude/rules/notion-spec.md
 
 ## Outgame 상세 규칙
 @.claude/rules/outgame.md
@@ -92,5 +103,5 @@ namespace Game.Core
 
 ## 개발 우선순위 (3일)
 1일: 구조 세팅 + 로그인 → 테이블 로드 → 굴려서 골드 저장까지 세로로 얇게 관통 + WebGL 빌드 확인
-2일: 공중 탭, 차지 슬램, 스태미나, 업그레이드 확장, 저장 주기 정리
+2일: 흔들기 충전, 착지 PERFECT, 족보/희귀도/증강, 업그레이드 확장, 저장 주기 정리
 3일(15시 마감): 연출 마무리, 프로파일링/풀링 개선, 웹 빌드 최종 확인, itch.io 업로드, 문서화
