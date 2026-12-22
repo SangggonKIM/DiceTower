@@ -11,7 +11,7 @@ public abstract class SingletonBehaviour<T> : MonoBehaviour where T : SingletonB
         // 이미 다른 인스턴스가 있으면 자신을 지운다
         if (_instance != null && _instance != this)
         {
-            Destroy(gameObject);
+            Destroy(gameObject); // allow-instantiate
             return;
         }
 
