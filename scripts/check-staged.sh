@@ -22,7 +22,9 @@ if [ -n "$SECRETS" ]; then
 fi
 
 # 2) Assets 아래 파일은 .meta 짝이 있어야 한다 (.meta 없는 에셋, 에셋 없는 .meta 방지)
+# echo ""는 빈 줄 하나를 내보내므로, 대상 파일이 없을 때 빈 경로로 검사하지 않도록 각 루프에서 건너뛴다.
 echo "$STAGED" | grep '^Assets/' | while IFS= read -r f; do
+  [ -z "$f" ] && continue
   case "$f" in
     *.meta)
       base="${f%.meta}"
@@ -46,6 +48,7 @@ CS_FILES=$(echo "$STAGED" | grep '^Assets/02.Scripts/' | grep '\.cs$')
 
 # 3) Core는 UnityEngine을 참조하지 않는다
 CORE_VIOLATIONS=$(echo "$CS_FILES" | grep '^Assets/02.Scripts/Core/' | while IFS= read -r f; do
+  [ -z "$f" ] && continue
   grep -nE 'using UnityEngine|using DG\.Tweening|using PlayFab' "$f" | sed "s|^|$f:|"
 done)
 if [ -n "$CORE_VIOLATIONS" ]; then
@@ -56,6 +59,7 @@ fi
 
 # 4) PlayFab은 Network 폴더에서만 사용한다
 PF_VIOLATIONS=$(echo "$CS_FILES" | grep -v '^Assets/02.Scripts/Network/' | while IFS= read -r f; do
+  [ -z "$f" ] && continue
   grep -nE 'using PlayFab|PlayFabClientAPI' "$f" | sed "s|^|$f:|"
 done)
 if [ -n "$PF_VIOLATIONS" ]; then
@@ -89,6 +93,7 @@ fi
 
 # 5) Instantiate/Destroy 경고 (풀링 규칙). 의도한 경우 줄 끝에 // allow-instantiate
 POOL_WARN=$(echo "$CS_FILES" | grep -v '/Pool/' | while IFS= read -r f; do
+  [ -z "$f" ] && continue
   grep -nE '\b(Instantiate|Destroy)\(' "$f" | grep -v 'allow-instantiate' | sed "s|^|$f:|"
 done)
 if [ -n "$POOL_WARN" ]; then
