@@ -6,7 +6,7 @@ using PlayFab.ClientModels;
 
 namespace Game.Network
 {
-    // IApiClient의 PlayFab 구현. TitleId는 PlayFabSharedSettings 에셋에서 읽는다(시크릿 키는 쓰지 않는다).
+    // TitleId는 PlayFabSharedSettings 에셋에서 읽는다(시크릿 키는 쓰지 않는다).
     // 재시도는 읽기(GetTables, LoadUserData)에만 한다. 로그인/가입/저장은 중복 처리나 오래된 데이터 덮어쓰기를 피하려고 1회만 보낸다.
     public sealed class PlayFabApiClient : IApiClient
     {
@@ -99,12 +99,12 @@ namespace Game.Network
             }
 
             // 키가 하나라도 없으면 기본값으로 대체하지 않고 실패로 돌려 부팅 에러로 처리하게 한다.
-            Dictionary<string, string> data = result.Value.Data ?? new Dictionary<string, string>();
+            Dictionary<string, string> titleData = result.Value.Data ?? new Dictionary<string, string>();
             var tables = new Dictionary<string, string>(keys.Count);
             var missing = new List<string>();
             foreach (string key in keys)
             {
-                if (data.TryGetValue(key, out string json) && !string.IsNullOrEmpty(json))
+                if (titleData.TryGetValue(key, out string json) && !string.IsNullOrEmpty(json))
                 {
                     tables[key] = json;
                 }
@@ -142,7 +142,6 @@ namespace Game.Network
                 return ApiResult<string>.Fail(result.ErrorCode, result.Message);
             }
 
-            // 신규 유저는 저장 기록이 없으므로 성공 + null (IApiClient 약속)
             if (result.Value.Data == null || !result.Value.Data.TryGetValue(SaveDataKey, out UserDataRecord record) || string.IsNullOrEmpty(record.Value))
             {
                 return ApiResult<string>.Ok(null);

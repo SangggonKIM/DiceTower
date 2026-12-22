@@ -3,18 +3,15 @@ using System.Collections.Generic;
 
 namespace Game.Data
 {
-    // 한 행으로 표현되지 않는 전역 수치 (기획서 5, 8, 9, 12, 14절)
     [Serializable]
     public sealed class BalanceTable
     {
         public double StartGold;
         public string StartDiceId;
         public int StartDiceCount;
-
-        // 통에 담을 수 있는 최대 주사위 수
         public int MaxDiceCount;
 
-        // 한 번의 굴림으로 이 골드 이상을 벌면 클리어
+        // 누적이 아니라 한 번의 굴림으로 번 골드 기준이다.
         public double ClearGold;
 
         public DicePriceSettings DicePrice;
@@ -22,14 +19,10 @@ namespace Game.Data
         public GaugeSettings Gauge;
         public PerfectSettings Perfect;
         public GenesisSettings Genesis;
-
-        // 배속 선택지 (x1, x2, ...)
         public double[] SpeedOptions;
-
-        // 빠른 굴림/자동 굴림 때 통이 자동으로 흔들리는 시간(초)
         public double QuickShakeSeconds;
 
-        // 이 시간 안에 정착하지 못한 주사위는 강제 정지(초)
+        // 넘기면 남은 주사위를 강제로 정지시킨다.
         public double SettleTimeoutSeconds;
 
         public IReadOnlyList<string> Validate()
@@ -122,7 +115,7 @@ namespace Game.Data
         }
     }
 
-    // n개째(현재 보유 n개) 주사위 가격 = Base × 10^(ExponentScale × n^CountPower)
+    // 현재 보유 n개일 때 다음 주사위 가격 = Base × 10^(ExponentScale × n^CountPower)
     [Serializable]
     public sealed class DicePriceSettings
     {
@@ -131,7 +124,7 @@ namespace Game.Data
         public double CountPower;
     }
 
-    // 보유 Interval개마다 배율이 곱해진다. k번째 배율 = FirstMult + MultStep × (k - 1)
+    // 보유 Interval개마다 곱해지는 k번째 배율 = FirstMult + MultStep × (k - 1)
     [Serializable]
     public sealed class MilestoneSettings
     {
@@ -140,7 +133,7 @@ namespace Game.Data
         public double MultStep;
     }
 
-    // 게이지 값은 1.0 = 100%. 토스 세기 배율 = TossPowerBase + TossPowerScale × 게이지
+    // 게이지 1.0 = 100%. 토스 세기 배율 = TossPowerBase + TossPowerScale × 게이지, CancelBelow 미만은 굴림 취소.
     [Serializable]
     public sealed class GaugeSettings
     {
@@ -153,28 +146,31 @@ namespace Game.Data
         public GaugeGrade[] Grades;
     }
 
-    // Min 이상 Max 미만이면 이 등급(마지막 등급은 Max 포함). CancelBelow 미만은 굴림 취소. GoldMult는 이번 굴림 전체 배율
+    // Min 이상 Max 미만이 이 등급이고, 마지막 등급만 Max를 포함한다.
     [Serializable]
     public sealed class GaugeGrade
     {
         public string Id;
         public double Min;
         public double Max;
+
+        // 이번 굴림 전체 골드에 곱한다.
         public double GoldMult;
     }
 
-    // 착지 후 WindowSeconds 안에 클릭하면 그 주사위 골드 × GoldMult
     [Serializable]
     public sealed class PerfectSettings
     {
         public double WindowSeconds;
+
+        // 착지 순간 클릭한 그 주사위 골드에만 곱한다.
         public double GoldMult;
     }
 
-    // 0이면 상한 없음 (기획서 18절: 재시뮬레이션 후 확정)
     [Serializable]
     public sealed class GenesisSettings
     {
+        // 0이면 상한 없음. 기획서 18절 재시뮬레이션 후 확정한다.
         public int MaxGainPerRoll;
     }
 }

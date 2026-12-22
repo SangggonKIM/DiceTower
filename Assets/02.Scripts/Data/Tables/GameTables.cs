@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace Game.Data
 {
-    // 부팅 때 받은 테이블 5종 묶음. 파싱과 검증을 통과해야만 만들어진다(기본값 대체 없음).
     public sealed class GameTables
     {
         private GameTables(DiceTable dice, UpgradeTable upgrade, ComboTable combo, AugmentTable augment, BalanceTable balance)
@@ -26,41 +25,40 @@ namespace Game.Data
 
         public BalanceTable Balance { get; }
 
-        // jsonByKey: TableKeys.All의 키별 JSON 원문 (IApiClient.GetTablesAsync 결과). 실패하면 errors에 이유를 모두 담는다.
         public static bool TryCreate(IReadOnlyDictionary<string, string> jsonByKey, out GameTables tables, out IReadOnlyList<string> errors)
         {
-            var list = new List<string>();
+            var collectedErrors = new List<string>();
             tables = null;
-            errors = list;
+            errors = collectedErrors;
 
             if (jsonByKey == null)
             {
-                list.Add("테이블 데이터가 없다.");
+                collectedErrors.Add("테이블 데이터가 없다.");
                 return false;
             }
 
-            DiceTable dice = Parse<DiceTable>(jsonByKey, TableKeys.Dice, list);
-            UpgradeTable upgrade = Parse<UpgradeTable>(jsonByKey, TableKeys.Upgrade, list);
-            ComboTable combo = Parse<ComboTable>(jsonByKey, TableKeys.Combo, list);
-            AugmentTable augment = Parse<AugmentTable>(jsonByKey, TableKeys.Augment, list);
-            BalanceTable balance = Parse<BalanceTable>(jsonByKey, TableKeys.Balance, list);
-            if (list.Count > 0)
+            DiceTable dice = Parse<DiceTable>(jsonByKey, TableKeys.Dice, collectedErrors);
+            UpgradeTable upgrade = Parse<UpgradeTable>(jsonByKey, TableKeys.Upgrade, collectedErrors);
+            ComboTable combo = Parse<ComboTable>(jsonByKey, TableKeys.Combo, collectedErrors);
+            AugmentTable augment = Parse<AugmentTable>(jsonByKey, TableKeys.Augment, collectedErrors);
+            BalanceTable balance = Parse<BalanceTable>(jsonByKey, TableKeys.Balance, collectedErrors);
+            if (collectedErrors.Count > 0)
             {
                 return false;
             }
 
-            list.AddRange(dice.Validate());
-            list.AddRange(upgrade.Validate());
-            list.AddRange(combo.Validate());
-            list.AddRange(augment.Validate());
-            list.AddRange(balance.Validate());
-            if (list.Count > 0)
+            collectedErrors.AddRange(dice.Validate());
+            collectedErrors.AddRange(upgrade.Validate());
+            collectedErrors.AddRange(combo.Validate());
+            collectedErrors.AddRange(augment.Validate());
+            collectedErrors.AddRange(balance.Validate());
+            if (collectedErrors.Count > 0)
             {
                 return false;
             }
 
-            ValidateReferences(dice, combo, augment, balance, list);
-            if (list.Count > 0)
+            ValidateReferences(dice, combo, augment, balance, collectedErrors);
+            if (collectedErrors.Count > 0)
             {
                 return false;
             }
@@ -89,14 +87,13 @@ namespace Game.Data
 
                 return table;
             }
-            catch (ArgumentException e)
+            catch (ArgumentException exception)
             {
-                errors.Add($"{key}: JSON 형식 오류 - {e.Message}");
+                errors.Add($"{key}: JSON 형식 오류 - {exception.Message}");
                 return null;
             }
         }
 
-        // 테이블 사이의 Id 참조가 실제로 있는지 확인한다.
         private static void ValidateReferences(DiceTable dice, ComboTable combo, AugmentTable augment, BalanceTable balance, List<string> errors)
         {
             var diceIds = new HashSet<string>();
@@ -123,13 +120,13 @@ namespace Game.Data
                     continue;
                 }
 
-                HashSet<string> pool = row.Effect == AugmentEffects.DiceGoldMult ? diceIds : comboIds;
-                string poolName = row.Effect == AugmentEffects.DiceGoldMult ? "DiceTable" : "ComboTable";
+                HashSet<string> targetIds = row.Effect == AugmentEffects.DiceGoldMult ? diceIds : comboIds;
+                string targetTableName = row.Effect == AugmentEffects.DiceGoldMult ? "DiceTable" : "ComboTable";
                 foreach (string target in row.Targets)
                 {
-                    if (!pool.Contains(target))
+                    if (!targetIds.Contains(target))
                     {
-                        errors.Add($"AugmentTable '{row.Id}': Target '{target}'가 {poolName}에 없다.");
+                        errors.Add($"AugmentTable '{row.Id}': Target '{target}'가 {targetTableName}에 없다.");
                     }
                 }
             }

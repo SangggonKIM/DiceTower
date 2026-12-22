@@ -85,11 +85,11 @@ namespace Game.Network
                     result => completion.TrySetResult(ApiResult<TResult>.Ok(result)),
                     error => completion.TrySetResult(ApiResult<TResult>.Fail(ToErrorCode(error), error == null ? string.Empty : error.ErrorMessage)));
             }
-            catch (PlayFabException e)
+            catch (PlayFabException exception)
             {
                 // 로그인 전 호출, TitleId 미설정처럼 요청을 보내기도 전에 SDK가 거절한 경우
-                ApiErrorCode code = e.Code == PlayFabExceptionCode.NotLoggedIn ? ApiErrorCode.NotLoggedIn : ApiErrorCode.Unknown;
-                return ApiResult<TResult>.Fail(code, e.Message);
+                ApiErrorCode code = exception.Code == PlayFabExceptionCode.NotLoggedIn ? ApiErrorCode.NotLoggedIn : ApiErrorCode.Unknown;
+                return ApiResult<TResult>.Fail(code, exception.Message);
             }
 
             using (var timeoutCancel = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))

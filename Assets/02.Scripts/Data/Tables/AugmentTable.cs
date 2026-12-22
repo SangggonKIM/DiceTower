@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace Game.Data
 {
-    // 증강 (기획서 11절). 누적 획득 골드(EARNED)가 FirstThreshold, ×ThresholdGrowth, ... 를 넘을 때마다 ChoiceCount개 중 1개를 고른다.
     [Serializable]
     public sealed class AugmentTable
     {
+        // 보유 골드가 아니라 누적 획득 골드 기준이다. k번째 기준 = FirstThreshold × ThresholdGrowth^(k - 1)
         public double FirstThreshold;
         public double ThresholdGrowth;
         public int ChoiceCount;
@@ -76,9 +76,6 @@ namespace Game.Data
         }
     }
 
-    // 효과별 해석: OddFaceGoldMult/EvenFaceGoldMult = 홀/짝 실제 눈 주사위 골드 × Value,
-    // ComboMult = Targets(ComboTable Id) 보너스 × Value, DiceGoldMult = Targets(DiceTable Id) 골드 × Value,
-    // LuckySix = 실제 눈 6이면 Value점 적립 후 그 주사위만 1회 재굴림. Stackable이면 같은 증강을 여러 번 골라 곱으로 쌓인다.
     [Serializable]
     public sealed class AugmentRow
     {
@@ -88,15 +85,24 @@ namespace Game.Data
         public string Effect;
         public string[] Targets;
         public double Value;
+
+        // true면 같은 증강을 여러 번 골라 곱으로 쌓을 수 있다.
         public bool Stackable;
     }
 
     public static class AugmentEffects
     {
+        // 강화로 올린 눈이 아니라 실제 눈이 홀/짝인 주사위의 골드 × Value
         public const string OddFaceGoldMult = "OddFaceGoldMult";
         public const string EvenFaceGoldMult = "EvenFaceGoldMult";
+
+        // Targets = ComboTable Id
         public const string ComboMult = "ComboMult";
+
+        // Targets = DiceTable Id
         public const string DiceGoldMult = "DiceGoldMult";
+
+        // 실제 눈 6이면 Value점을 적립하고 그 주사위만 1회 다시 굴린다.
         public const string LuckySix = "LuckySix";
 
         public static readonly string[] All = { OddFaceGoldMult, EvenFaceGoldMult, ComboMult, DiceGoldMult, LuckySix };

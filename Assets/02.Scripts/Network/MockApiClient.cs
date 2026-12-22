@@ -5,10 +5,8 @@ using UnityEngine;
 
 namespace Game.Network
 {
-    // 서버 없이 개발하기 위한 IApiClient 구현. 실패 형태(에러 코드, 신규 유저 null 등)는 PlayFabApiClient와 같게 맞춘다.
-    // - 테이블: Resources/MockTables/<키>.json (실제 Title Data와 같은 스키마)
-    // - SaveData: 새로고침 후 이어하기를 오프라인으로 확인하려고 계정별 PlayerPrefs에 둔다(개발용).
-    // - 계정: 메모리에만 둔다. 비밀번호는 비교만 하고 어디에도 저장하지 않는다(로그인은 아무 비밀번호나 통과).
+    // 실패 형태(에러 코드, 신규 유저 null)를 PlayFabApiClient와 같게 맞춰야 전환해도 호출부가 그대로 동작한다.
+    // SaveData는 새로고침 후 이어하기를 오프라인으로 확인하려고 PlayerPrefs에 둔다. 로그인은 아무 비밀번호나 통과하고 비밀번호는 저장하지 않는다.
     public sealed class MockApiClient : IApiClient
     {
         private const string TablesFolder = "MockTables/";

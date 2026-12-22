@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Game.Data
 {
-    // 족보 (기획서 6절). 주사위가 수백 개여도 동작하도록 "눈 값별 개수" 기준으로 판정한다. 족보는 중복 달성된다.
+    // 주사위가 수백 개라 족보는 "눈 값별 개수"로 판정하고, 여러 족보가 동시에 달성된다.
     [Serializable]
     public sealed class ComboTable
     {
@@ -12,7 +12,7 @@ namespace Game.Data
         // false면 스트레이트는 가장 높은 것 하나만 인정한다.
         public bool StraightStack;
 
-        // 이번 굴림 패널 연출 강도. MaxBonus 오름차순, 마지막 단계는 그 이상 전부.
+        // MaxBonus 오름차순이고, 마지막 단계가 그 이상 전부를 맡는다.
         public ComboTier[] Tiers;
 
         public IReadOnlyList<string> Validate()
@@ -79,8 +79,6 @@ namespace Game.Data
         }
     }
 
-    // 종류별 Size 해석: Group = 같은 눈이 정확히 Size개, Yacht = Size개 이상(초과 1개당 ExtraBonusPerDie),
-    // Straight = 연속 Size개, AllSame = 주사위 Size개 이상이 전부 같은 눈, FullHouse = 3개 이상 그룹 + 다른 눈 2개 이상 그룹
     [Serializable]
     public sealed class ComboRow
     {
@@ -105,10 +103,19 @@ namespace Game.Data
 
     public static class ComboKinds
     {
+        // 같은 눈이 정확히 Size개
         public const string Group = "Group";
+
+        // 같은 눈이 Size개 이상, 초과 1개당 ExtraBonusPerDie
         public const string Yacht = "Yacht";
+
+        // 같은 눈 3개 이상 그룹 + 다른 눈 2개 이상 그룹 (Size 미사용)
         public const string FullHouse = "FullHouse";
+
+        // 연속된 눈 Size개
         public const string Straight = "Straight";
+
+        // 주사위가 Size개 이상이고 전부 같은 눈
         public const string AllSame = "AllSame";
 
         public static readonly string[] All = { Group, Yacht, FullHouse, Straight, AllSame };

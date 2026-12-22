@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace Game.Effects
 {
-    /// <summary>스프라이트 시트를 일정한 속도로 반복 재생한다.</summary>
     [RequireComponent(typeof(SpriteRenderer))]
     public class SpriteFlipbook : MonoBehaviour
     {

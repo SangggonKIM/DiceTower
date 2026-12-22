@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Game.Data
 {
-    // 강화 (기획서 10절). 비용 = ceil(BaseCost × Growth^현재레벨)
+    // 비용 = ceil(BaseCost × Growth^현재레벨)
     [Serializable]
     public sealed class UpgradeTable
     {
@@ -57,7 +57,6 @@ namespace Game.Data
         }
     }
 
-    // 효과별 값 해석 (UpgradeEffects 참고)
     [Serializable]
     public sealed class UpgradeRow
     {

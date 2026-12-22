@@ -4,7 +4,6 @@ using System.Threading.Tasks;
 
 namespace Game.Network
 {
-    // 서버 접근의 유일한 경계. PlayFabApiClient / MockApiClient가 구현하고, 전환은 USE_MOCK_API 한 곳에서 한다.
     // 저장 데이터와 테이블을 JSON 문자열로 주고받는 이유: Network가 게임 데이터 구조를 몰라도 되고,
     // 저장 재시도 시 호출부가 그 시점의 최신 상태로 다시 직렬화할 수 있다.
     public interface IApiClient

@@ -1,6 +1,5 @@
 namespace Game.Network
 {
-    // IApiClient 구현체를 고르는 유일한 곳. 다른 코드는 구현 클래스 이름을 쓰지 않고 여기서 받은 IApiClient만 쓴다.
     // 전환: Project Settings > Player > Scripting Define Symbols에 USE_MOCK_API를 넣으면 Mock, 빼면 PlayFab.
     public static class ApiClientFactory
     {
