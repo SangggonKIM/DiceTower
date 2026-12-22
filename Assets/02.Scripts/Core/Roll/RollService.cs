@@ -4,6 +4,7 @@ using Game.Data;
 
 namespace Game.Core
 {
+    // 눈은 토스할 때 정하고(BeginRoll), 점수는 주사위가 전부 정착한 뒤 반영한다(CompleteRoll).
     public sealed class RollService
     {
         private readonly GameState _state;
@@ -11,6 +12,8 @@ namespace Game.Core
         private readonly RollScoreCalculator _scoreCalculator;
         private readonly Dictionary<string, DiceRow> _diceById = new Dictionary<string, DiceRow>();
         private readonly double _clearGold;
+
+        private List<RolledDie> _pendingRolledDice;
 
         public RollService(
             GameState state,
@@ -31,32 +34,68 @@ namespace Game.Core
 
         public event Action<RollResult> OnRollCompleted;
 
-        public RollResult RollAllDice()
+        public bool IsRollInProgress
         {
-            List<RolledDie> rolledDice = RollOwnedDice();
-            RollResult result = _scoreCalculator.CalculateRollResult(rolledDice, _state.TotalDiceCount);
+            get { return _pendingRolledDice != null; }
+        }
+
+        // BeginRoll이 돌려주는 눈 목록과 같은 순서다.
+        public List<DiceRow> ListOwnedDice()
+        {
+            var ownedDice = new List<DiceRow>(_state.TotalDiceCount);
+            foreach (KeyValuePair<string, int> owned in _state.DiceCountsById)
+            {
+                DiceRow dice = FindDice(owned.Key);
+                for (int copy = 0; copy < owned.Value; copy++)
+                {
+                    ownedDice.Add(dice);
+                }
+            }
+
+            return ownedDice;
+        }
+
+        public IReadOnlyList<RolledDie> BeginRoll()
+        {
+            if (IsRollInProgress)
+            {
+                throw new InvalidOperationException("이전 굴림이 끝나기 전에 새 굴림을 시작했다.");
+            }
+
+            List<DiceRow> ownedDice = ListOwnedDice();
+            _pendingRolledDice = new List<RolledDie>(ownedDice.Count);
+            foreach (DiceRow dice in ownedDice)
+            {
+                _pendingRolledDice.Add(new RolledDie(dice, _faceRoller.RollFace(dice)));
+            }
+
+            return _pendingRolledDice;
+        }
+
+        public RollResult CompleteRoll()
+        {
+            if (!IsRollInProgress)
+            {
+                throw new InvalidOperationException("시작하지 않은 굴림을 끝내려고 했다.");
+            }
+
+            List<RolledDie> rolledDice = _pendingRolledDice;
+            _pendingRolledDice = null;
+
+            RollResult result = _scoreCalculator.CalculateRollResult(rolledDice, rolledDice.Count);
             _state.ApplyRollGold(result.Gold, isClearReached: result.Gold >= _clearGold);
             OnRollCompleted?.Invoke(result);
             return result;
         }
 
-        private List<RolledDie> RollOwnedDice()
+        private DiceRow FindDice(string diceId)
         {
-            var rolledDice = new List<RolledDie>(_state.TotalDiceCount);
-            foreach (KeyValuePair<string, int> owned in _state.DiceCountsById)
+            if (!_diceById.TryGetValue(diceId, out DiceRow dice))
             {
-                if (!_diceById.TryGetValue(owned.Key, out DiceRow dice))
-                {
-                    throw new InvalidOperationException($"DiceTable에 없는 보유 주사위: {owned.Key}");
-                }
-
-                for (int copy = 0; copy < owned.Value; copy++)
-                {
-                    rolledDice.Add(new RolledDie(dice, _faceRoller.RollFace(dice)));
-                }
+                throw new InvalidOperationException($"DiceTable에 없는 보유 주사위: {diceId}");
             }
 
-            return rolledDice;
+            return dice;
         }
     }
 }

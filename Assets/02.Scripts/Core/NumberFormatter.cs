@@ -42,6 +42,17 @@ namespace Game.Core
                 + SuffixesByThousandPower[thousandPower];
         }
 
+        // 배율(x2.5, +0.25 등)은 1,000 미만에서 소수 둘째 자리까지 보여야 해서 정수로 버리지 않는다.
+        public static string FormatMultiplier(double multiplier)
+        {
+            if (Math.Abs(multiplier) < ThousandStep)
+            {
+                return multiplier.ToString(TrimmedDecimalPattern, CultureInfo.InvariantCulture);
+            }
+
+            return Format(multiplier);
+        }
+
         // 반올림하면 999.9K가 1000K로 보이므로 버림으로 자른다.
         // 큰 수를 나누면 100이 99.99999…로 나오므로, 버리기 전에 부동소수 오차만큼 보정한다.
         private static double TruncateToThreeSignificantDigits(double scaled)

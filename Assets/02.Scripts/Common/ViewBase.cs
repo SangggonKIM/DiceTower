@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Game.UI
+namespace Game.Common
 {
     // 의존성 주입(Construct)과 OnEnable 순서가 씬마다 달라도, 둘 다 갖춰졌을 때 한 번만 구독하게 한다.
     public abstract class ViewBase : MonoBehaviour

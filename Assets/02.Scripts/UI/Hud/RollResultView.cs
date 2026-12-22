@@ -1,4 +1,4 @@
-using System.Globalization;
+using Game.Common;
 using System.Text;
 using Game.Core;
 using TMPro;
@@ -9,8 +9,6 @@ namespace Game.UI
     // 기획서 6절 내역 순서: SUM → 족보들 → COMBO → MILESTONE → TOTAL
     public sealed class RollResultView : ViewBase
     {
-        private const string MultiplierPattern = "0.##";
-
         [SerializeField] private TMP_Text _rollGoldText;
         [SerializeField] private TMP_Text _breakdownText;
 
@@ -42,17 +40,12 @@ namespace Game.UI
             foreach (ComboHit combo in result.Combos)
             {
                 string hitCountSuffix = combo.HitCount > 1 ? " x" + combo.HitCount : "";
-                _breakdownBuilder.AppendLine(combo.Combo.Name + hitCountSuffix + " +" + FormatMultiplier(combo.Bonus));
+                _breakdownBuilder.AppendLine(combo.Combo.Name + hitCountSuffix + " +" + NumberFormatter.FormatMultiplier(combo.Bonus));
             }
 
-            _breakdownBuilder.AppendLine("COMBO x" + FormatMultiplier(result.ComboMultiplier));
-            _breakdownBuilder.AppendLine("MILESTONE x" + FormatMultiplier(result.MilestoneMultiplier));
+            _breakdownBuilder.AppendLine("COMBO x" + NumberFormatter.FormatMultiplier(result.ComboMultiplier));
+            _breakdownBuilder.AppendLine("MILESTONE x" + NumberFormatter.FormatMultiplier(result.MilestoneMultiplier));
             _breakdownText.text = _breakdownBuilder.ToString();
-        }
-
-        private static string FormatMultiplier(double multiplier)
-        {
-            return multiplier.ToString(MultiplierPattern, CultureInfo.InvariantCulture);
         }
     }
 }

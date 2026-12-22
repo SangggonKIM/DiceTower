@@ -1,3 +1,4 @@
+using Game.Common;
 using Game.Core;
 using TMPro;
 using UnityEngine;
@@ -20,13 +21,20 @@ namespace Game.UI
         protected override void Subscribe()
         {
             _state.OnGoldChanged += RenderGold;
+            _state.OnDiceCountChanged += RenderDiceCount;
             RenderGold(_state.Gold);
-            _diceCountText.text = NumberFormatter.Format(_state.TotalDiceCount);
+            RenderDiceCount(_state.TotalDiceCount);
         }
 
         protected override void Unsubscribe()
         {
             _state.OnGoldChanged -= RenderGold;
+            _state.OnDiceCountChanged -= RenderDiceCount;
+        }
+
+        private void RenderDiceCount(int totalDiceCount)
+        {
+            _diceCountText.text = NumberFormatter.Format(totalDiceCount);
         }
 
         private void RenderGold(double gold)

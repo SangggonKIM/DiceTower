@@ -1,4 +1,5 @@
-using Game.Core;
+using Game.Common;
+using Game.Ingame;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,27 +9,35 @@ namespace Game.UI
     {
         [SerializeField] private Button _rollButton;
 
-        private RollService _rollService;
+        private IQuickRollInput _quickRollInput;
 
-        public void Construct(RollService rollService)
+        public void Construct(IQuickRollInput quickRollInput)
         {
-            _rollService = rollService;
+            _quickRollInput = quickRollInput;
             CompleteBinding();
         }
 
         protected override void Subscribe()
         {
-            _rollButton.onClick.AddListener(RollAllDice);
+            _rollButton.onClick.AddListener(StartQuickRoll);
+            _quickRollInput.OnPhaseChanged += RenderInteractable;
+            RenderInteractable(_quickRollInput.Phase);
         }
 
         protected override void Unsubscribe()
         {
-            _rollButton.onClick.RemoveListener(RollAllDice);
+            _rollButton.onClick.RemoveListener(StartQuickRoll);
+            _quickRollInput.OnPhaseChanged -= RenderInteractable;
         }
 
-        private void RollAllDice()
+        private void StartQuickRoll()
         {
-            _rollService.RollAllDice();
+            _quickRollInput.TryStartQuickRoll();
+        }
+
+        private void RenderInteractable(RollPhase phase)
+        {
+            _rollButton.interactable = phase == RollPhase.Idle;
         }
     }
 }

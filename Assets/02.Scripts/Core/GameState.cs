@@ -46,6 +46,8 @@ namespace Game.Core
 
         public event Action<double> OnGoldChanged;
 
+        public event Action<int> OnDiceCountChanged;
+
         // 저장할 변경이 생겼다는 신호. 값별 이벤트(OnGoldChanged 등)를 낸 뒤 마지막에 한 번 낸다.
         public event Action OnStateChanged;
 
@@ -123,6 +125,19 @@ namespace Game.Core
             IsCleared |= isClearReached;
 
             OnGoldChanged?.Invoke(Gold);
+            OnStateChanged?.Invoke();
+        }
+
+        public void AddDice(string diceId, int count)
+        {
+            if (count <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(count), count, "추가할 주사위 수는 1 이상이어야 한다.");
+            }
+
+            _diceCountsById[diceId] = GetDiceCount(diceId) + count;
+
+            OnDiceCountChanged?.Invoke(TotalDiceCount);
             OnStateChanged?.Invoke();
         }
 

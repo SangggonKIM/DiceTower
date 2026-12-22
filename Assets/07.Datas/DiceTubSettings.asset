@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2a96ff4d021ff240a1841199b025a12, type: 3}
+  m_Name: DiceTubSettings
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.DiceTubSettings
+  _tubBounds:
+    serializedVersion: 2
+    x: -4.9
+    y: -5
+    width: 9.8
+    height: 10.2
+  _dieMaxSize: 0.44
+  _dieMinSize: 0.22
+  _colliderRadiusPerSize: 0.55
+  _gravity: 25
+  _fixedTimeStep: 0.016666668
+  _maxStepsPerFrame: 4
+  _solverSubSteps: 4
+  _friction: 0.4
+  _bounciness: 0.25
+  _linearDamping: 0.1
+  _angularDamping: 0.5
+  _shakeKickInterval: 0.08
+  _shakeKickUpSpeed: 3
+  _shakeKickSideSpeed: 2
+  _tossUpSpeedMin: 10
+  _tossUpSpeedMax: 15
+  _tossSideSpeed: 3
+  _tossSpinDegrees: 720
+  _settleSpeed: 0.22
+  _settleHoldSeconds: 0.25
