@@ -1,3 +1,4 @@
+using System;
 using Game.Data;
 
 namespace Game.Core
@@ -15,6 +16,43 @@ namespace Game.Core
             }
 
             return multiplier;
+        }
+
+        // 기획서 8절 표(보유 1개 → 22, 10개 → 365)가 소수점 아래를 버린 값이라 버림으로 맞춘다.
+        public static double CalculateDicePrice(int ownedDiceCount, DicePriceSettings price)
+        {
+            double exponent = price.ExponentScale * Math.Pow(ownedDiceCount, price.CountPower);
+            return Math.Floor(price.Base * Math.Pow(10, exponent));
+        }
+
+        public static double CalculateDiceBatchPrice(int ownedDiceCount, int quantity, DicePriceSettings price)
+        {
+            double totalPrice = 0;
+            for (int offset = 0; offset < quantity; offset++)
+            {
+                totalPrice += CalculateDicePrice(ownedDiceCount + offset, price);
+            }
+
+            return totalPrice;
+        }
+
+        public static int CalculateAffordableDiceCount(int ownedDiceCount, double gold, int maxQuantity, DicePriceSettings price)
+        {
+            double totalPrice = 0;
+            int quantity = 0;
+            while (quantity < maxQuantity)
+            {
+                double nextPrice = CalculateDicePrice(ownedDiceCount + quantity, price);
+                if (totalPrice + nextPrice > gold)
+                {
+                    break;
+                }
+
+                totalPrice += nextPrice;
+                quantity++;
+            }
+
+            return quantity;
         }
     }
 }

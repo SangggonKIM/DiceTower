@@ -109,7 +109,7 @@ namespace Game.App
                 return;
             }
 
-            composer.Compose(new GameSession(TableManager.Tables, UserDataManager.State));
+            composer.Compose(new GameSession(TableManager.Tables, UserDataManager.State, _saveGameUseCase));
         }
 
         private static bool TryFindSceneComposer(Scene scene, out GameSceneComposer composer)

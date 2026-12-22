@@ -141,6 +141,24 @@ namespace Game.Core
             OnStateChanged?.Invoke();
         }
 
+        public void ApplyDicePurchase(double totalPrice, IReadOnlyList<string> purchasedDiceIds)
+        {
+            if (totalPrice > Gold)
+            {
+                throw new InvalidOperationException($"골드({Gold})가 구매 가격({totalPrice})보다 적다.");
+            }
+
+            Gold -= totalPrice;
+            foreach (string diceId in purchasedDiceIds)
+            {
+                _diceCountsById[diceId] = GetDiceCount(diceId) + 1;
+            }
+
+            OnGoldChanged?.Invoke(Gold);
+            OnDiceCountChanged?.Invoke(TotalDiceCount);
+            OnStateChanged?.Invoke();
+        }
+
         public int GetDiceCount(string diceId)
         {
             return _diceCountsById.TryGetValue(diceId, out int count) ? count : 0;
