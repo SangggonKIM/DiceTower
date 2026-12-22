@@ -8,8 +8,9 @@ namespace Game.Outgame.Auth
     public sealed class AuthManager
     {
         private readonly IAuthRepository _authRepository;
-        private readonly TaskCompletionSource<AuthSession> _loginCompletion =
-            new TaskCompletionSource<AuthSession>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        // RunContinuationsAsynchronously는 WebGL(스레드 없음)에서 이어지는 코드가 실행되지 않아 쓰지 않는다(PlayFabAsync 참고).
+        private readonly TaskCompletionSource<AuthSession> _loginCompletion = new TaskCompletionSource<AuthSession>();
 
         public AuthManager(IAuthRepository authRepository)
         {
@@ -44,7 +45,7 @@ namespace Game.Outgame.Auth
                 return;
             }
 
-            var cancellation = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var cancellation = new TaskCompletionSource<bool>();
             using (cancellationToken.Register(() => cancellation.TrySetCanceled()))
             {
                 await Task.WhenAny(_loginCompletion.Task, cancellation.Task);

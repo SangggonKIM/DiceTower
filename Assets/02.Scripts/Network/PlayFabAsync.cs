@@ -75,8 +75,9 @@ namespace Game.Network
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            // 콜백 안에서 이어지는 코드가 바로 실행되면 PlayFab 콜백 처리 도중에 재진입하므로 다음 프레임으로 미룬다.
-            var completion = new TaskCompletionSource<ApiResult<TResult>>(TaskCreationOptions.RunContinuationsAsynchronously);
+            // RunContinuationsAsynchronously를 쓰지 않는다: 이어지는 코드를 스레드풀로 넘기는데 WebGL에는 스레드가 없어 영영 실행되지 않는다.
+            // 콜백 도중 재진입은 아래 await가 잡은 UnitySynchronizationContext가 다음 프레임으로 미뤄서 막는다.
+            var completion = new TaskCompletionSource<ApiResult<TResult>>();
 
             try
             {
