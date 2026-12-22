@@ -12,6 +12,7 @@ namespace Game.Network
         EmailTaken,
         InvalidInput,
         NotLoggedIn,
+        DataNotFound,
         Unknown,
     }
 }
