@@ -1,0 +1,35 @@
+using System.Collections.Generic;
+
+namespace Game.Core
+{
+    public sealed class RollResult
+    {
+        public RollResult(
+            IReadOnlyList<RolledDie> rolledDice,
+            double diceScoreSum,
+            IReadOnlyList<ComboHit> combos,
+            double comboMultiplier,
+            double milestoneMultiplier,
+            double gold)
+        {
+            RolledDice = rolledDice;
+            DiceScoreSum = diceScoreSum;
+            Combos = combos;
+            ComboMultiplier = comboMultiplier;
+            MilestoneMultiplier = milestoneMultiplier;
+            Gold = gold;
+        }
+
+        public IReadOnlyList<RolledDie> RolledDice { get; }
+
+        public double DiceScoreSum { get; }
+
+        public IReadOnlyList<ComboHit> Combos { get; }
+
+        public double ComboMultiplier { get; }
+
+        public double MilestoneMultiplier { get; }
+
+        public double Gold { get; }
+    }
+}

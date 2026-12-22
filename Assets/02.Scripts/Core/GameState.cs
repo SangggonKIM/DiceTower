@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Game.Data;
 
@@ -31,21 +32,31 @@ namespace Game.Core
             _augmentIds = augmentIds;
         }
 
-        public double Gold { get; }
+        public double Gold { get; private set; }
 
-        public double TotalEarnedGold { get; }
+        public double TotalEarnedGold { get; private set; }
 
-        public double BestRollGold { get; }
+        public double BestRollGold { get; private set; }
 
-        public int RollCount { get; }
+        public int RollCount { get; private set; }
 
         public double PlayTimeSeconds { get; }
 
-        public bool IsCleared { get; }
+        public bool IsCleared { get; private set; }
+
+        public event Action<double> OnGoldChanged;
+
+        // 저장할 변경이 생겼다는 신호. 값별 이벤트(OnGoldChanged 등)를 낸 뒤 마지막에 한 번 낸다.
+        public event Action OnStateChanged;
 
         public IReadOnlyList<string> AugmentIds
         {
             get { return _augmentIds; }
+        }
+
+        public IReadOnlyDictionary<string, int> DiceCountsById
+        {
+            get { return _diceCountsById; }
         }
 
         public int TotalDiceCount
@@ -101,6 +112,18 @@ namespace Game.Core
                 diceCountsById,
                 upgradeLevelsById,
                 new List<string>(saveData.AugmentIds ?? new string[0]));
+        }
+
+        public void ApplyRollGold(double rollGold, bool isClearReached)
+        {
+            Gold += rollGold;
+            TotalEarnedGold += rollGold;
+            BestRollGold = Math.Max(BestRollGold, rollGold);
+            RollCount++;
+            IsCleared |= isClearReached;
+
+            OnGoldChanged?.Invoke(Gold);
+            OnStateChanged?.Invoke();
         }
 
         public int GetDiceCount(string diceId)

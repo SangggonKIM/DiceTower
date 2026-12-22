@@ -19,17 +19,19 @@ namespace Game.UI
 
         protected override void Subscribe()
         {
-            RenderState();
+            _state.OnGoldChanged += RenderGold;
+            RenderGold(_state.Gold);
+            _diceCountText.text = NumberFormatter.Format(_state.TotalDiceCount);
         }
 
         protected override void Unsubscribe()
         {
+            _state.OnGoldChanged -= RenderGold;
         }
 
-        private void RenderState()
+        private void RenderGold(double gold)
         {
-            _goldText.text = NumberFormatter.Format(_state.Gold);
-            _diceCountText.text = NumberFormatter.Format(_state.TotalDiceCount);
+            _goldText.text = NumberFormatter.Format(gold);
         }
     }
 }

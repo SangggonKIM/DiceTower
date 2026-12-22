@@ -68,6 +68,7 @@ namespace Game.Outgame.UserData
 
             IsNewPlayer = result.Value == null;
             State = IsNewPlayer ? GameState.CreateNew(balance) : GameState.FromSaveData(result.Value);
+            State.OnStateChanged += MarkDirty;
             return ApiResult.Ok();
         }
 
