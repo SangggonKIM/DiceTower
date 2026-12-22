@@ -38,6 +38,7 @@ namespace Game.App
 
             DontDestroyOnLoad(gameObject);
             ComposeBoot();
+            SceneManager.sceneLoaded += ComposeLoadedMainScene;
         }
 
         protected override void OnDestroy()
@@ -46,6 +47,7 @@ namespace Game.App
             if (_bootFlow != null)
             {
                 _bootFlow.OnStepEntered -= LoadMainSceneWhenBooted;
+                SceneManager.sceneLoaded -= ComposeLoadedMainScene;
             }
         }
 
@@ -86,6 +88,37 @@ namespace Game.App
             {
                 SceneManager.LoadScene(MainSceneName);
             }
+        }
+
+        // sceneLoaded는 새 씬 오브젝트의 Awake 뒤, Start 전에 오므로 화면들이 첫 프레임 전에 주입을 받는다.
+        private void ComposeLoadedMainScene(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.name != MainSceneName)
+            {
+                return;
+            }
+
+            if (!TryFindSceneComposer(scene, out GameSceneComposer composer))
+            {
+                Debug.LogError($"{MainSceneName} 루트에 {nameof(GameSceneComposer)}가 없어 게임 화면을 조립하지 못했습니다.");
+                return;
+            }
+
+            composer.Compose(new GameSession(TableManager.Tables, UserDataManager.State));
+        }
+
+        private static bool TryFindSceneComposer(Scene scene, out GameSceneComposer composer)
+        {
+            foreach (GameObject rootObject in scene.GetRootGameObjects())
+            {
+                if (rootObject.TryGetComponent(out composer))
+                {
+                    return true;
+                }
+            }
+
+            composer = null;
+            return false;
         }
     }
 }

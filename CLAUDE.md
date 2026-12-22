@@ -43,7 +43,7 @@ Assets/02.Scripts/
 2. **서버 접근은 `IApiClient`로만**. UI/Ingame/Core에서 `PlayFab` 네임스페이스를 직접 쓰지 않는다. 개발 중에는 `MockApiClient`로 오프라인 동작이 가능해야 한다.
 3. **수치 하드코딩 금지**: 주사위 능력치, 업그레이드 비용(`base × growth^level`)은 반드시 Title Data 테이블에서 읽는다.
 4. **풀링 필수**: 코인, 플로팅 숫자, 파티클, 주사위 이펙트에 `Instantiate/Destroy` 금지. `ObjectPool`을 사용한다.
-5. **숫자는 `double`**, 표시는 `NumberFormatter` 한 곳에서만 (만/억 등 단위 축약).
+5. **숫자는 `double`**, 표시는 `NumberFormatter` 한 곳에서만 (K/M/B/T/Qa/Qi 영문 단위로 3자리마다 축약, 유효숫자 3개).
 6. **시크릿 금지**: PlayFab `DeveloperSecretKey` 등 서버 시크릿은 코드/저장소/로그에 절대 넣지 않는다. TitleId만 허용.
 7. **주사위 물리는 `UnityEngine.LowLevelPhysics2D`(Box2D v3)** 로 처리한다. 주사위마다 GameObject/Rigidbody2D/Collider2D를 만들지 않는다.
    - 물리 월드/바디는 Ingame에서만 다룬다. 물리는 움직임만 담당하고, 눈금·점수는 착지(바디 sleep) 이벤트를 받은 Core `RollService`가 결정한다.
