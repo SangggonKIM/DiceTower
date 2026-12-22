@@ -8,9 +8,7 @@
       "Read(./Library/**)",
       "Read(./Temp/**)",
       "Read(./Logs/**)",
-      "Read(./obj/**)",
-      "Read(./**/*.unity)",
-      "Read(./**/*.prefab)"
+      "Read(./obj/**)"
     ]
   },
   "hooks": {
