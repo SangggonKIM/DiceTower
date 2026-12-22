@@ -1,0 +1,15 @@
+{
+  "FirstThreshold": 300,
+  "ThresholdGrowth": 20,
+  "ChoiceCount": 3,
+  "Augments": [
+    { "Id": "odd_rush",        "Name": "ODD RUSH",    "Description": "홀수 눈 골드 x2",                          "Effect": "OddFaceGoldMult",  "Targets": [],                                                   "Value": 2, "Stackable": true },
+    { "Id": "even_flow",       "Name": "EVEN FLOW",   "Description": "짝수 눈 골드 x2",                          "Effect": "EvenFaceGoldMult", "Targets": [],                                                   "Value": 2, "Stackable": true },
+    { "Id": "yacht_club",      "Name": "YACHT CLUB",  "Description": "Yacht 보너스 x2",                          "Effect": "ComboMult",        "Targets": ["yacht"],                                            "Value": 2, "Stackable": true },
+    { "Id": "full_house_plus", "Name": "FULL HOUSE+", "Description": "Full House 보너스 x3",                     "Effect": "ComboMult",        "Targets": ["full_house"],                                       "Value": 3, "Stackable": true },
+    { "Id": "straight_plus",   "Name": "STRAIGHT+",   "Description": "Straight 보너스 x2",                       "Effect": "ComboMult",        "Targets": ["small_straight", "large_straight", "full_straight"], "Value": 2, "Stackable": true },
+    { "Id": "group_up",        "Name": "GROUP UP",    "Description": "Pair / Triple / Four 보너스 x2",           "Effect": "ComboMult",        "Targets": ["pair", "triple", "four"],                           "Value": 2, "Stackable": true },
+    { "Id": "midas",           "Name": "MIDAS",       "Description": "Golden 주사위 골드 x2",                    "Effect": "DiceGoldMult",     "Targets": ["golden"],                                           "Value": 2, "Stackable": true },
+    { "Id": "lucky_six",       "Name": "LUCKY SIX",   "Description": "6이 나오면 6점 적립 후 그 주사위만 1회 재굴림", "Effect": "LuckySix",       "Targets": [],                                                   "Value": 6, "Stackable": false }
+  ]
+}

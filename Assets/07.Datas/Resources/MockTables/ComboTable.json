@@ -1,0 +1,20 @@
+{
+  "StraightStack": false,
+  "Combos": [
+    { "Id": "pair",           "Name": "Pair",           "Kind": "Group",     "Size": 2, "Bonus": 0.2,  "ExtraBonusPerDie": 0 },
+    { "Id": "triple",         "Name": "Triple",         "Kind": "Group",     "Size": 3, "Bonus": 0.5,  "ExtraBonusPerDie": 0 },
+    { "Id": "four",           "Name": "Four of a Kind", "Kind": "Group",     "Size": 4, "Bonus": 1.0,  "ExtraBonusPerDie": 0 },
+    { "Id": "yacht",          "Name": "Yacht",          "Kind": "Yacht",     "Size": 5, "Bonus": 3.0,  "ExtraBonusPerDie": 0.25 },
+    { "Id": "full_house",     "Name": "Full House",     "Kind": "FullHouse", "Size": 0, "Bonus": 1.0,  "ExtraBonusPerDie": 0 },
+    { "Id": "small_straight", "Name": "Small Straight", "Kind": "Straight",  "Size": 4, "Bonus": 1.0,  "ExtraBonusPerDie": 0 },
+    { "Id": "large_straight", "Name": "Large Straight", "Kind": "Straight",  "Size": 5, "Bonus": 2.0,  "ExtraBonusPerDie": 0 },
+    { "Id": "full_straight",  "Name": "Full Straight",  "Kind": "Straight",  "Size": 6, "Bonus": 4.0,  "ExtraBonusPerDie": 0 },
+    { "Id": "all_same",       "Name": "All Same",       "Kind": "AllSame",   "Size": 3, "Bonus": 10.0, "ExtraBonusPerDie": 0 }
+  ],
+  "Tiers": [
+    { "MaxBonus": 0.5,  "Color": "#00F0FF", "Shake": 0, "Flash": false },
+    { "MaxBonus": 1.5,  "Color": "#39FF14", "Shake": 0, "Flash": false },
+    { "MaxBonus": 5.0,  "Color": "#FF2BD6", "Shake": 1, "Flash": false },
+    { "MaxBonus": 1e9,  "Color": "#FFE600", "Shake": 2, "Flash": true }
+  ]
+}

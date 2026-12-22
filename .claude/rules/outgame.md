@@ -47,9 +47,13 @@ Boot → Login(또는 Register) → LoadTables → LoadUserData → Main
 - 재화(골드)는 PlayFab Virtual Currency가 아니라 `SaveData` 안의 숫자로 관리한다.
 
 ## 4. 기획 데이터 (Title Data)
-- 키: `DiceTable`, `UpgradeTable` (JSON 문자열). 부팅 때 한 번 받아 `TableRepository`에 보관한다. 이후 읽기 전용.
-- 업그레이드 비용 공식 파라미터(`baseCost`, `growth`)와 효과 수치는 테이블 컬럼이다. 코드에 상수로 두지 않는다.
-- Mock 모드에서는 `Resources/MockTables/*.json`을 읽는다. 스키마는 실제 Title Data와 동일하게 유지한다.
+- 키 5개 (목록은 `Data/Tables/TableKeys.All` 한 곳):
+  - `DiceTable` 주사위·희귀도 / `UpgradeTable` 강화 / `ComboTable` 족보·연출 단계 / `AugmentTable` 증강·획득 조건
+  - `BalanceTable` 시작값, 주사위 가격 공식, 마일스톤, 게이지 등급, PERFECT, Genesis 상한, 배속 등 전역 수치
+- 부팅 때 한 번 받아 `GameTables.TryCreate`로 파싱·검증(테이블별 `Validate` + 테이블 간 Id 참조)한 뒤 보관한다. 이후 읽기 전용.
+- JSON은 `JsonUtility`로 읽는다: 키 = C# public 필드 이름(PascalCase), 루트는 객체, 열거값은 문자열(`Rarities`, `DiceEffects` 등 상수와 비교).
+- 업그레이드 비용 공식 파라미터(`BaseCost`, `Growth`)와 효과 수치는 테이블 컬럼이다. 코드에 상수로 두지 않는다.
+- Mock 모드에서는 `Assets/07.Datas/Resources/MockTables/<키>.json`을 읽는다. 이 파일이 원본이고, PlayFab Title Data에는 같은 내용을 그대로 붙여 넣는다.
 - 테이블 파싱 실패 시 기본값으로 대체하지 말고 부팅 에러로 처리한다.
 
 ## 5. UI

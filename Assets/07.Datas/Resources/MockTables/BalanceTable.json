@@ -1,0 +1,28 @@
+{
+  "StartGold": 20,
+  "StartDiceId": "normal",
+  "StartDiceCount": 1,
+  "MaxDiceCount": 694,
+  "ClearGold": 1e18,
+  "DicePrice": { "Base": 10, "ExponentScale": 0.35, "CountPower": 0.65 },
+  "Milestone": { "Interval": 25, "FirstMult": 2, "MultStep": 0.5 },
+  "Gauge": {
+    "FillSeconds": 1.0,
+    "TapSeconds": 0.18,
+    "MaxValue": 1.25,
+    "CancelBelow": 0.12,
+    "TossPowerBase": 0.55,
+    "TossPowerScale": 0.65,
+    "Grades": [
+      { "Id": "weak",     "Min": 0.12, "Max": 0.65, "GoldMult": 1 },
+      { "Id": "good",     "Min": 0.65, "Max": 0.90, "GoldMult": 1.3 },
+      { "Id": "perfect",  "Min": 0.90, "Max": 1.05, "GoldMult": 2 },
+      { "Id": "too_hard", "Min": 1.05, "Max": 1.25, "GoldMult": 1 }
+    ]
+  },
+  "Perfect": { "WindowSeconds": 0.4, "GoldMult": 2 },
+  "Genesis": { "MaxGainPerRoll": 0 },
+  "SpeedOptions": [1, 2, 3, 5],
+  "QuickShakeSeconds": 0.6,
+  "SettleTimeoutSeconds": 5
+}

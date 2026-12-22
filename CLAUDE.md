@@ -11,7 +11,7 @@ Unity 2D 인크리멘탈 게임 (3일 게임잼, 마감 12/24 15:00, WebGL 빌�
 - 서버: **PlayFab (Unity SDK 직접 연동, 중간 서버 없음)**
   - 인증: RegisterPlayFabUser / LoginWithPlayFab
   - 유저 데이터: Player Data 키 `SaveData` (JSON 한 덩어리)
-  - 기획 데이터: Title Data 키 `DiceTable`, `UpgradeTable`
+  - 기획 데이터: Title Data 키 `DiceTable`, `UpgradeTable`, `ComboTable`, `AugmentTable`, `BalanceTable` (outgame.md 4절)
 - 타깃: **WebGL** (스레드/소켓 사용 금지, 비동기는 async/await 또는 UniTask) → itch.io 배포
 - 해상도: **1920×1080 (16:9)**. UI는 Canvas Scaler 기준 해상도 1920×1080, 프로토타입 px 수치는 x1.2로 환산
 
@@ -20,7 +20,7 @@ Unity 2D 인크리멘탈 게임 (3일 게임잼, 마감 12/24 15:00, WebGL 빌�
 Assets/02.Scripts/
   Common/    Unity 공용 베이스 클래스 (SingletonBehaviour 등). UnityEngine 사용 가능, 게임 로직은 두지 않는다
   Core/      순수 C#. 게임 전체가 쓰는 계산 (GameState, RollService, EconomyCalculator, NumberFormatter)
-  Data/      DTO, SaveData, TableRepository (읽기 전용 기획 데이터)
+  Data/      DTO, SaveData, 테이블 스키마·검증 (`Tables/`, `GameTables`, 읽기 전용 기획 데이터)
   Network/   IApiClient, PlayFabApiClient, MockApiClient, PlayFabAsync (콜백→async 래퍼)
   Outgame/   기능별 폴더/<02.UseCase|03.Manager|04.Domain|05.Repository> (outgame.md 0절, 훅이 강제)
   UI/        화면(View). 이벤트를 구독해 그리고, 입력은 UseCase/Service 호출로 넘긴다

@@ -1,0 +1,9 @@
+{
+  "Upgrades": [
+    { "Id": "pip_plus",   "Name": "PIP+",       "Description": "모든 주사위 눈 점수 +1 / 레벨 (실제 눈은 그대로)", "Effect": "PipBonus",   "BaseCost": 50, "Growth": 6,   "MaxLevel": 5,  "BaseValue": 0, "ValuePerLevel": 1,    "MinValue": 0 },
+    { "Id": "gold_mult",  "Name": "GOLD MULT",  "Description": "골드 x1.15 / 레벨 (복리)",                         "Effect": "GoldMult",   "BaseCost": 40, "Growth": 3,   "MaxLevel": 99, "BaseValue": 1, "ValuePerLevel": 1.15, "MinValue": 0 },
+    { "Id": "luck",       "Name": "LUCK",       "Description": "Uncommon 이상 등장 가중치 +25% / 레벨",             "Effect": "Luck",       "BaseCost": 40, "Growth": 2,   "MaxLevel": 20, "BaseValue": 0, "ValuePerLevel": 0.25, "MinValue": 0 },
+    { "Id": "combo_plus", "Name": "COMBO+",     "Description": "모든 족보 보너스 +10% / 레벨",                     "Effect": "ComboBonus", "BaseCost": 60, "Growth": 2.6, "MaxLevel": 99, "BaseValue": 0, "ValuePerLevel": 0.1,  "MinValue": 0 },
+    { "Id": "auto_roll",  "Name": "AUTO ROLL",  "Description": "자동 굴리기 해금. Lv1 8초, 레벨당 -0.85초",         "Effect": "AutoRoll",   "BaseCost": 60, "Growth": 1.9, "MaxLevel": 8,  "BaseValue": 8, "ValuePerLevel": 0.85, "MinValue": 1.5 }
+  ]
+}

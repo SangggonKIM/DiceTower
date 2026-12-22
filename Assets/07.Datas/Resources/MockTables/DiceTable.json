@@ -1,0 +1,9 @@
+{
+  "Dice": [
+    { "Id": "normal",    "Name": "Normal",    "Rarity": "Common",    "Weight": 70,  "GoldMult": 1, "FaceWeights": [1, 1, 1, 1, 1, 1], "Effect": "None",      "EffectTargetCount": 0, "EffectValue": 0, "RankUpTo": "lucky",     "Color": "#FFFFFF" },
+    { "Id": "lucky",     "Name": "Lucky",     "Rarity": "Uncommon",  "Weight": 20,  "GoldMult": 1, "FaceWeights": [1, 1, 1, 2, 2, 3], "Effect": "None",      "EffectTargetCount": 0, "EffectValue": 0, "RankUpTo": "golden",    "Color": "#39FF14" },
+    { "Id": "golden",    "Name": "Golden",    "Rarity": "Rare",      "Weight": 8,   "GoldMult": 2, "FaceWeights": [1, 1, 1, 1, 1, 1], "Effect": "None",      "EffectTargetCount": 0, "EffectValue": 0, "RankUpTo": "explosive", "Color": "#FFD700" },
+    { "Id": "explosive", "Name": "Explosive", "Rarity": "Epic",      "Weight": 1.8, "GoldMult": 1, "FaceWeights": [1, 1, 1, 1, 1, 1], "Effect": "Explosive", "EffectTargetCount": 2, "EffectValue": 1, "RankUpTo": "",          "Color": "#FF2BD6" },
+    { "Id": "genesis",   "Name": "Genesis",   "Rarity": "Legendary", "Weight": 0.2, "GoldMult": 1, "FaceWeights": [1, 1, 1, 1, 1, 1], "Effect": "Genesis",   "EffectTargetCount": 0, "EffectValue": 0, "RankUpTo": "",          "Color": "#FFC400" }
+  ]
+}
