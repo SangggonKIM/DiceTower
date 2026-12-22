@@ -55,6 +55,10 @@ Boot → Login(또는 Register) → LoadTables → LoadUserData → Main
 - 업그레이드 비용 공식 파라미터(`BaseCost`, `Growth`)와 효과 수치는 테이블 컬럼이다. 코드에 상수로 두지 않는다.
 - Mock 모드에서는 `Assets/07.Datas/Resources/MockTables/<키>.json`을 읽는다. 이 파일이 원본이고, PlayFab Title Data에는 같은 내용을 그대로 붙여 넣는다.
 - 테이블 파싱 실패 시 기본값으로 대체하지 말고 부팅 에러로 처리한다.
+- **한 번 배포한 행(Id)은 지우거나 Id를 바꾸지 않는다.** 대상: `DiceTable`, `UpgradeTable`, `AugmentTable`의 Id(SaveData가 Id로 참조하는 행).
+  - 이유: 저장 기록에 테이블에 없는 Id가 남으면 기본값으로 넘어가지 않고 에러로 처리하므로(예: `RollService`), 그 유저는 굴리거나 불러올 수 없게 된다.
+  - 더 쓰지 않는 행은 남겨 둔 채 등장 가중치(`Weight`)를 0으로 하거나 선택지에서 빠지게 한다. Id 이름 변경은 삭제와 같으므로, 필요하면 새 Id를 추가하고 `SaveMigrator`로 옛 Id를 새 Id로 옮긴다.
+  - 테이블 JSON을 고치는 커밋에서는 기존 Id가 빠지지 않았는지 diff로 확인한다.
 
 ## 5. UI
 - Outgame UI는 상태를 직접 바꾸지 않고 Service를 호출한다. 화면 갱신은 이벤트(`OnGoldChanged`, `OnUpgradePurchased`)로 한다.
