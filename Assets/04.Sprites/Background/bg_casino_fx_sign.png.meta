@@ -1,0 +1,819 @@
+fileFormatVersion: 2
+guid: 461ee6316cfc4b87b27cbf639a7e4c26
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+  isReadable: 0
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 33.333332
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 480
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19a6978670094ff3aee18cebef793937
+      internalID: 1554167873000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_1
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 480
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8135ce689f764b75b9453d220533af81
+      internalID: 1305022183001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_2
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 480
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7274ae5072742829f342f6e129939f5
+      internalID: 1389729139002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_3
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 480
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf8e339b2ff149bba43cdca6f264e68c
+      internalID: 1159266840003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_4
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 480
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 169ebe4571a44c03952720ee479c2f50
+      internalID: 1267744949004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_5
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 480
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 999518aeeb5a4fe0b68fdfce837041e4
+      internalID: 1890660106005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_6
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 480
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79955ca1162c4f29970ff83e65c9d6a9
+      internalID: 1248231771006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_7
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 480
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de473a9785fd42b192dc53eddeafef3e
+      internalID: 1930832432007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01019c17ea504f0eb63745a6b178b014
+      internalID: 1857462227008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_9
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 320
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56a4bf97160c41c69739e04a3e2dc910
+      internalID: 1543643529009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_10
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 320
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23270efd278e4f46a7f408f1c655f70d
+      internalID: 1031428826010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_11
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 320
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e4b4e54d0ff41ab85bd3ce3f591fa02
+      internalID: 1085044873011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_12
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 320
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5cd62e62dba4554bef58aa4c41b882e
+      internalID: 1748920773012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_13
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 320
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49759a2cf3d7402fad42a25595a2a7a6
+      internalID: 1200115989013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_14
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 320
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c501980009d4540b232b4dca5cbcec2
+      internalID: 1400512535014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_15
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 320
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60d978d5905043bcb7d3ef499f57eab3
+      internalID: 1776470229015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ccc46f41221428e910b41bc81dc2648
+      internalID: 1273220754016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_17
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 160
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96f10095c1e04880a195aae23111a613
+      internalID: 1998320622017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_18
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 160
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4aced1957f024e85bfb443dbbf313e86
+      internalID: 1841692439018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_19
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 160
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b55efa9c028e4392b9b67b68fa76bdda
+      internalID: 1756331627019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_20
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 160
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98f58147a8274b7ea653f617be1b006b
+      internalID: 1283570099020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_21
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 160
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dc1c90ee0174e2493755685b639e34e
+      internalID: 1727606193021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_22
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 160
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0902a432b52d43eca4a367cd6608e4cf
+      internalID: 1132727981022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_23
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 160
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4332e31c97ae4564b5148536d8cbb12a
+      internalID: 1090990222023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef694857c29b4fad974cf48be1d918e8
+      internalID: 1779372451024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_25
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 0
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de2893e03ee64821a376848cf845a169
+      internalID: 1340079164025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_26
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 0
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 801941611652415cbb4bbb90b3e26a7f
+      internalID: 1730402499026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_27
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 0
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c6d07c5ff3546778bcc8c0f827b8f5c
+      internalID: 1266325375027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_28
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 0
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa1cce48b02a468791c7148a44f14f37
+      internalID: 1553630056028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_29
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 0
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54d7d966b8df49aca8a484553d54a1ae
+      internalID: 1160578904029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_30
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 0
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dea1954f51174e03b7791ebbdb79d8b8
+      internalID: 1003970240030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_sign_31
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 0
+        width: 244
+        height: 160
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f4ef0acb28d48409db2973e4cbec109
+      internalID: 1252997325031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bg_casino_fx_sign_0: 1554167873000
+      bg_casino_fx_sign_1: 1305022183001
+      bg_casino_fx_sign_2: 1389729139002
+      bg_casino_fx_sign_3: 1159266840003
+      bg_casino_fx_sign_4: 1267744949004
+      bg_casino_fx_sign_5: 1890660106005
+      bg_casino_fx_sign_6: 1248231771006
+      bg_casino_fx_sign_7: 1930832432007
+      bg_casino_fx_sign_8: 1857462227008
+      bg_casino_fx_sign_9: 1543643529009
+      bg_casino_fx_sign_10: 1031428826010
+      bg_casino_fx_sign_11: 1085044873011
+      bg_casino_fx_sign_12: 1748920773012
+      bg_casino_fx_sign_13: 1200115989013
+      bg_casino_fx_sign_14: 1400512535014
+      bg_casino_fx_sign_15: 1776470229015
+      bg_casino_fx_sign_16: 1273220754016
+      bg_casino_fx_sign_17: 1998320622017
+      bg_casino_fx_sign_18: 1841692439018
+      bg_casino_fx_sign_19: 1756331627019
+      bg_casino_fx_sign_20: 1283570099020
+      bg_casino_fx_sign_21: 1727606193021
+      bg_casino_fx_sign_22: 1132727981022
+      bg_casino_fx_sign_23: 1090990222023
+      bg_casino_fx_sign_24: 1779372451024
+      bg_casino_fx_sign_25: 1340079164025
+      bg_casino_fx_sign_26: 1730402499026
+      bg_casino_fx_sign_27: 1266325375027
+      bg_casino_fx_sign_28: 1553630056028
+      bg_casino_fx_sign_29: 1160578904029
+      bg_casino_fx_sign_30: 1003970240030
+      bg_casino_fx_sign_31: 1252997325031
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,10 +1,16 @@
 // 카지노 배경 생성기: node Tools/Art/casino-bg.mjs <출력.png> [--dark]
+// 인게임 조명 시트: node Tools/Art/casino-bg.mjs --anim <출력 폴더> (어두운 버전 위에 겹치는 프레임, 배치 정보는 표준 출력)
 // 640x360으로 그린 뒤 정수 3배 확대해야 1920x1080에서 픽셀 크기가 균일하다.
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 
-const W = 640, H = 360, SCALE = 3, COLORS = 112, DARK = process.argv.includes('--dark');
+const W = 640, H = 360, SCALE = 3, COLORS = 112, ANIM = process.argv[2] === '--anim', DARK = ANIM || process.argv.includes('--dark');
 const col = new Float32Array(W * H * 3), glow = new Float32Array(W * H * 3);
+// 조명 종류(tag)와 순번(aux)을 픽셀에 남긴다. 앞 물체가 덮으면 같이 지워져 가림이 저절로 맞는다.
+const tag = new Uint8Array(W * H), aux = new Int16Array(W * H);
+const LT = { BULB: 1, RIM: 2, PANEL: 3, ARC: 4, LETTER: 5, SUIT: 6, WHEEL: 7, EDGE: 8, DIGIT: 9, NAME: 10, LAMP: 11, NEON: 12 };
+let curTag = 0, curAux = 0, turn = null; // turn: 휠 회전 위상(0~1). null이면 정지 그림
+function lit(t, a, f) { const p = [curTag, curAux]; curTag = t; curAux = a; f(); [curTag, curAux] = p; }
 const cache = {};
 const C = h => cache[h] ??= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const mix = (a, b, t) => { a = Array.isArray(a) ? a : C(a); b = Array.isArray(b) ? b : C(b); return a.map((v, i) => v + (b[i] - v) * t); };
@@ -18,6 +24,7 @@ function px(x, y, c, e = 0) {
   if (x < 0 || y < 0 || x >= W || y >= H) return;
   const a = Array.isArray(c) ? c : C(c), i = (y * W + x) * 3;
   for (let k = 0; k < 3; k++) { col[i + k] = a[k]; glow[i + k] = a[k] * e; }
+  tag[i / 3] = curTag; aux[i / 3] = curAux;
 }
 function dark(x, y, f) {
   x = Math.round(x); y = Math.round(y);
@@ -68,11 +75,11 @@ function scale2(g) { // EPX: 큰 글자의 계단을 정리한다
   }
   return o;
 }
-function big(s, cx, y, times, face) {
+function big(s, cx, y, times, face, first) {
   const k = 2 ** times, adv = 6 * k, x0 = Math.round(cx - (s.length * adv - k) / 2);
   const gs = [...s].map(ch => { let g = Array.from({ length: 7 }, (_, r) => [...F5[ch].slice(r * 5, r * 5 + 5)].map(Number)); for (let i = 0; i < times; i++) g = scale2(g); return g; });
-  const each = f => gs.forEach((g, n) => g.forEach((r, j) => r.forEach((v, i) => v && f(x0 + n * adv + i, y + j, j / g.length))));
-  each((x, yy) => { for (let a = -2; a <= 2; a++) for (let b = -2; b <= 4; b++) px(x + a, yy + b, '#2a0830'); });
+  const each = f => gs.forEach((g, n) => g.forEach((r, j) => r.forEach((v, i) => v && lit(LT.LETTER, first + n, () => f(x0 + n * adv + i, y + j, j / g.length)))));
+  each((x, yy) => { for (let a = -2; a <= 2; a++) for (let b = -2; b <= 4; b++) lit(0, 0, () => px(x + a, yy + b, '#2a0830')); });
   each((x, yy) => { px(x, yy + 2, '#a8380c'); px(x, yy + 1, '#d8661a'); });
   each((x, yy, t) => px(x, yy, face(t), .55));
 }
@@ -143,26 +150,28 @@ function balcony(x, w) {
   for (let i = x; i < x + w; i++) px(i, 97 + Math.round(Math.sin(i / 3.8) * 3), '#35dcf6', .5);
 }
 
-function lantern(x, y, top, s = 1) {
+function lantern(x, y, top, s, n) {
   rect(x, top, 1, y - top, '#e8b070');
   const w = Math.round(9 * s), h = Math.round(20 * s), l = x - (w >> 1);
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) px(l + i, y + j, mix('#fff29a', '#f08a1c', Math.abs(i / (w - 1) - .4) * 1.5 + (j % 4 === 3 ? .25 : 0)), .75);
-  rect(l - 1, y - 1, w + 2, 2, '#8a3c24'); rect(l - 1, y + h, w + 2, 2, '#8a3c24'); rect(l + 1, y + h + 2, w - 2, 1, '#fffbe0', 1);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) lit(LT.LAMP, n, () => px(l + i, y + j, mix('#fff29a', '#f08a1c', Math.abs(i / (w - 1) - .4) * 1.5 + (j % 4 === 3 ? .25 : 0)), .75));
+  rect(l - 1, y - 1, w + 2, 2, '#8a3c24'); rect(l - 1, y + h, w + 2, 2, '#8a3c24'); lit(LT.LAMP, n, () => rect(l + 1, y + h + 2, w - 2, 1, '#fffbe0', 1));
 }
 
 const WHEEL = ['#e8283c', '#ffd23c', '#28b84c', '#2a80f0', '#c038d8', '#ff7c24'];
-function slot(x, y, th) {
-  const w = 34, m = x + 17;
+function slot(x, y, th, n) {
+  const w = 34, m = x + 17, spin = turn === null ? 0 : n % 2 ? 24 - turn * 12 : turn * 18;
   rect(x - 2, y + 86, w + 4, 12, '#5a2420'); rect(x - 2, y + 86, w + 4, 1, '#a04a30');
   rect(x, y + 20, w, 66, '#2c2240'); rect(x, y + 20, 2, 66, '#54446c'); rect(x + w - 2, y + 20, 2, 66, '#181028');
-  ell(m, y + 22, 16, 17, '#2c2240'); ell(m, y + 22, 15, 16, (dx, dy, a, b) => (a + b) % 4 < 1 ? '#ffffff' : th.edge, .5); ell(m, y + 22, 14, 15, th.dark);
+  ell(m, y + 22, 16, 17, '#2c2240'); lit(LT.EDGE, n, () => ell(m, y + 22, 15, 16, (dx, dy, a, b) => (a + b) % 4 < 1 ? '#ffffff' : th.edge, .5)); ell(m, y + 22, 14, 15, th.dark);
   rect(x + 2, y + 24, 30, 22, th.dark);
-  for (let j = 24; j < 46; j += 2) { px(x + 2, y + j, '#ffffff', .8); px(x + 31, y + j, '#ffffff', .8); }
+  for (let j = 24; j < 46; j += 2) lit(LT.EDGE, n, () => { px(x + 2, y + j, '#ffffff', .8); px(x + 31, y + j, '#ffffff', .8); });
+  lit(LT.WHEEL, n, () => {
   ell(m, y + 22, 12, 12, '#fff2b0', .3);
-  ell(m, y + 22, 11, 11, (dx, dy) => WHEEL[Math.floor((Math.atan2(dy, dx) / Math.PI + 1) * 6) % 6], .35);
+  ell(m, y + 22, 11, 11, (dx, dy) => WHEEL[Math.floor((Math.atan2(dy, dx) / Math.PI + 1) * 6 + spin) % 6], .35);
   ell(m, y + 22, 4, 4, '#ffe88a', .4); ell(m, y + 22, 2, 2, th.face, .5);
   poly([[m - 3, y + 6], [m + 3, y + 6], [m, y + 12]], '#ffe03c', .8);
-  rect(m - 13, y + 37, 26, 7, '#200610'); small('77,777', m - 11, y + 38, '#ff4038', .9);
+  });
+  rect(m - 13, y + 37, 26, 7, '#200610'); lit(LT.DIGIT, n, () => small('77,777', m - 11, y + 38, '#ff4038', .9));
   rect(x + 1, y + 47, w - 2, 17, '#141024'); // 릴
   for (let r = 0; r < 3; r++) {
     const rx = x + 3 + r * 10; rect(rx, y + 49, 8, 13, '#fff8e4', .28); rect(rx, y + 49, 8, 2, '#b8a8c0'); rect(rx, y + 60, 8, 2, '#b8a8c0');
@@ -172,7 +181,7 @@ function slot(x, y, th) {
   }
   rect(x - 2, y + 65, w + 4, 5, '#4c3c60'); rect(x - 2, y + 65, w + 4, 1, '#8c78a4');
   ['#ff4048', '#ffe03c', '#40e860', '#35dcf6'].forEach((c, i) => rect(x + 3 + i * 7, y + 66, 4, 2, c, .7));
-  rect(x + 3, y + 72, w - 6, 12, th.dark); frame(x + 3, y + 72, w - 6, 12, th.edge, .5); small(th.name, m - th.name.length * 2 + 1, y + 76, '#fff6c0', .5);
+  rect(x + 3, y + 72, w - 6, 12, th.dark); lit(LT.NAME, n, () => { frame(x + 3, y + 72, w - 6, 12, th.edge, .5); small(th.name, m - th.name.length * 2 + 1, y + 76, '#fff6c0', .5); });
   rect(x + w + 1, y + 50, 2, 14, '#9a8cac'); ell(x + w + 1.5, y + 48, 2, 2, '#ff3448', .3);
 }
 
@@ -204,17 +213,19 @@ function stairs() {
 function sign() {
   const L = 240, T = 86, w = 160, h = 58;
   for (const s of [-1, 1]) for (let r = 0; r < 5; r++) for (let d = 0; d < 15; d += 4) { // 퍼지는 전구 줄
-    const a = -.75 + r * .3; ell(320 + s * (80 + d * Math.cos(a)), 104 + d * Math.sin(a) * 1.1 + r * 4 - 8, .8, .8, d % 8 ? '#ffb02c' : '#fff6b0', 1);
+    const a = -.75 + r * .3; lit(LT.BULB, 400 - d / 4, () => ell(320 + s * (80 + d * Math.cos(a)), 104 + d * Math.sin(a) * 1.1 + r * 4 - 8, .8, .8, d % 8 ? '#ffb02c' : '#fff6b0', 1));
   }
-  ell(320, 88, 38, 26, '#ffc83c', .3); ell(320, 88, 36, 24, '#4a0c30');
-  ell(320, 88, 34, 22, (dx, dy) => { const s = Math.floor((Math.atan2(dy, dx) / Math.PI + 1) * 10); const r = Math.hypot(dx, dy); return r < .48 ? '#fff0c8' : WHEEL[s % 6]; }, .3);
+  lit(LT.RIM, 0, () => ell(320, 88, 38, 26, '#ffc83c', .3)); ell(320, 88, 36, 24, '#4a0c30');
+  // 20칸은 6색이 이어지지 않아 회전 이음매가 보인다. 돌릴 때만 24칸을 쓴다.
+  const n = turn === null ? 10 : 12, spin = turn === null ? 0 : 24 - turn * 12;
+  lit(LT.ARC, 0, () => ell(320, 88, 34, 22, (dx, dy) => { const s = Math.floor((Math.atan2(dy, dx) / Math.PI + 1) * n + spin); const r = Math.hypot(dx, dy); return r < .48 ? '#fff0c8' : WHEEL[s % 6]; }, .3));
   small('JACKPOT', 307, 79, '#b0142c', .1, n => Math.round((n - 3) ** 2 / 4));
-  rect(L - 3, T - 2 + 4, w + 6, h + 2, '#2a0830'); rect(L - 2, T + 3, w + 4, h, '#ffc83c', .3);
-  for (let j = 0; j < h - 4; j++) for (let i = 0; i < w; i++) px(L + i, T + 5 + j, (i + j) % 4 === 0 && (i - j) % 4 === 0 ? '#ff5a4c' : mix('#a01030', '#5c0838', j / h), .12);
-  for (let i = 0; i <= w; i += 5) { px(L + i, T + 4, '#ffffff', 1); px(L + i, T + h + 1, '#ffffff', 1); }
-  for (let j = 0; j < h; j += 5) { px(L - 1, T + 4 + j, '#ffffff', 1); px(L + w, T + 4 + j, '#ffffff', 1); }
+  rect(L - 3, T - 2 + 4, w + 6, h + 2, '#2a0830'); lit(LT.RIM, 0, () => rect(L - 2, T + 3, w + 4, h, '#ffc83c', .3));
+  for (let j = 0; j < h - 4; j++) for (let i = 0; i < w; i++) lit(LT.PANEL, 0, () => px(L + i, T + 5 + j, (i + j) % 4 === 0 && (i - j) % 4 === 0 ? '#ff5a4c' : mix('#a01030', '#5c0838', j / h), .12));
+  for (let i = 0; i <= w; i += 5) { lit(LT.BULB, i / 5, () => px(L + i, T + 4, '#ffffff', 1)); lit(LT.BULB, 77 - i / 5, () => px(L + i, T + h + 1, '#ffffff', 1)); }
+  for (let j = 0; j < h; j += 5) { lit(LT.BULB, 89 - j / 5, () => px(L - 1, T + 4 + j, '#ffffff', 1)); lit(LT.BULB, 33 + j / 5, () => px(L + w, T + 4 + j, '#ffffff', 1)); }
   const face = t => mix(mix('#fffbd0', '#ffd838', Math.min(1, t * 2)), '#ff9420', Math.max(0, t * 2 - 1));
-  big('DICE', 320, 93, 1, face); big('TOWER', 320, 111, 2, face);
+  big('DICE', 320, 93, 1, face, 0); big('TOWER', 320, 111, 2, face, 4);
 }
 
 const SUITS = {
@@ -223,9 +234,9 @@ const SUITS = {
   spade: ['....X....', '...XXX...', '..XXXXX..', '.XXXXXXX.', 'XXXXXXXXX', 'XXX.X.XXX', '....X....', '...XXX...'],
   club: ['...XXX...', '...XXX...', '.XX.X.XX.', 'XXXXXXXXX', 'XXXXXXXXX', '.XX.X.XX.', '....X....', '...XXX...'],
 };
-function neonSuit(k, x, y, c) {
+function neonSuit(k, x, y, c, n) {
   const g = SUITS[k], S = 2, on = (i, j) => g[Math.floor(j / S)]?.[Math.floor(i / S)] === 'X';
-  for (let j = -1; j <= g.length * S; j++) for (let i = -1; i <= 9 * S; i++) if (!on(i, j) && (on(i - 1, j) || on(i + 1, j) || on(i, j - 1) || on(i, j + 1))) px(x + i, y + j, c, 1);
+  for (let j = -1; j <= g.length * S; j++) for (let i = -1; i <= 9 * S; i++) if (!on(i, j) && (on(i - 1, j) || on(i + 1, j) || on(i, j - 1) || on(i, j + 1))) lit(LT.SUIT, n, () => px(x + i, y + j, c, 1));
 }
 
 const SUIT4 = { h: ['X.X', 'XXX', '.X.'], d: ['.X.', 'XXX', '.X.'], s: ['.X.', 'XXX', 'X.X'], c: ['.X.', 'X.X', '.X.'] };
@@ -252,16 +263,17 @@ function die(x, y, s, front, top) {
 function shadow(cx, cy, rx, ry) {
   for (let y = cy - ry; y <= cy + ry; y++) for (let x = cx - rx; x <= cx + rx; x++) { const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2; if (d < 1) dark(x, y, d < .6 ? .38 : .62); }
 }
+const LANTERNS = [[250, 30, 1], [285, 18, 1], [320, 34, 1], [355, 18, 1], [390, 30, 1], [108, 22, 1.2], [532, 22, 1.2]];
 function pedestal(cx, y, w, c) {
   poly([[cx - w, y], [cx + w, y], [cx + w * .7, y + 18], [cx - w * .7, y + 18]], (x) => mix('#7c3424', '#34121c', Math.abs((x - cx) / w + .25)));
   rect(cx - w * .8 | 0, y + 18, w * 1.6 | 0, 5, '#4c1c20'); rect(cx - w * .8 | 0, y + 18, w * 1.6 | 0, 1, '#d87840');
-  rect(cx - w * .6 | 0, y + 9, w * 1.2 | 0, 1, c, .7);
+  lit(LT.NEON, 1, () => rect(cx - w * .6 | 0, y + 9, w * 1.2 | 0, 1, c, .7));
 }
 
 function blackjack(cx) {
   const y = 262; shadow(cx, 342, 92, 11); pedestal(cx, 312, 44, '#39ff7c');
   const half = (o, rx, ry, c, e) => { for (let j = 0; j <= ry; j++) { const w = rx * Math.sqrt(1 - (j / (ry + .5)) ** 2); for (let x = Math.round(cx - w); x <= cx + w; x++) px(x, y + o + j, typeof c === 'function' ? c(x, j) : c, e); } };
-  half(13, 97, 46, x => mix('#8c3c28', '#3c1420', Math.abs((x - cx) / 97 + .2))); half(11, 97, 46, '#39ff7c', .55); half(9, 98, 46, '#4a1a20');
+  half(13, 97, 46, x => mix('#8c3c28', '#3c1420', Math.abs((x - cx) / 97 + .2))); lit(LT.NEON, 0, () => half(11, 97, 46, '#39ff7c', .55)); half(9, 98, 46, '#4a1a20');
   half(5, 98, 46, '#50181c'); half(0, 98, 46, x => mix('#c8683c', '#7c3028', Math.abs((x - cx) / 98 + .2))); half(0, 95, 43, '#ffb468'); half(1, 94, 41, '#5c1c24');
   half(1, 91, 39, (x, j) => mix('#0c7c4c', '#14a05c', hash(x >> 1, j >> 1) * .5 + .4 - Math.abs(x - cx) / 260));
   rect(cx - 98, y - 3, 197, 4, '#b0563a'); rect(cx - 98, y - 3, 197, 1, '#ffb878');
@@ -279,7 +291,7 @@ function tableTop(cx, y, back, front, d, rim, felt, neon) {
   shadow(cx, 342, front - 4, 11); pedestal(cx - front * .5, y + d + 14, 22, neon); pedestal(cx + front * .5, y + d + 14, 22, neon);
   poly([[cx - front, y + d], [cx + front, y + d], [cx + front - 5, y + d + 17], [cx - front + 5, y + d + 17]], (x, j) => mix(rim[0], rim[2], Math.abs((x - cx) / front + .2)));
   for (let i = -3; i <= 3; i++) { const x = cx + i * (front * .27) - 11 | 0; frame(x, y + d + 5, 23, 8, rim[1]); }
-  rect(cx - front + 5, y + d + 16, front * 2 - 10, 2, neon, .8);
+  lit(LT.NEON, 0, () => rect(cx - front + 5, y + d + 16, front * 2 - 10, 2, neon, .8));
   poly([[cx - back, y - 3], [cx + back, y - 3], [cx + front, y + d], [cx - front, y + d]], rim[1]);
   rect(cx - front, y + d - 1, front * 2, 4, rim[0]); rect(cx - front, y + d - 1, front * 2, 1, rim[3]); rect(cx - back, y - 4, back * 2, 1, rim[3]);
   poly([[cx - back + 5, y], [cx + back - 5, y], [cx + front - 6, y + d - 4], [cx - front + 6, y + d - 4]], (x, j) => mix(felt[0], felt[1], hash(x >> 1, j >> 1) * .5 + .4 - Math.abs(x - cx) / 300));
@@ -325,20 +337,21 @@ function plant(x, y) {
   poly([[x - 7, y], [x + 8, y], [x + 5, y + 12], [x - 4, y + 12]], '#c8743c'); rect(x - 8, y - 1, 17, 3, '#ffb468');
 }
 
-function bloom() {
-  const blur = (src, r) => {
-    let a = src; const t = 2 * r + 1;
-    for (let pass = 0; pass < 2; pass++) for (const [st, len, lines, ls] of [[3, W, H, W * 3], [W * 3, H, W, 3]]) {
-      const o = new Float32Array(a.length);
-      for (let l = 0; l < lines; l++) for (let k = 0; k < 3; k++) {
-        const b = l * ls + k; let s = 0;
-        for (let i = -r; i <= r; i++) if (i >= 0 && i < len) s += a[b + i * st];
-        for (let i = 0; i < len; i++) { o[b + i * st] = s / t; if (i - r >= 0) s -= a[b + (i - r) * st]; if (i + r + 1 < len) s += a[b + (i + r + 1) * st]; }
-      }
-      a = o;
+function blur(src, r) {
+  let a = src; const t = 2 * r + 1;
+  for (let pass = 0; pass < 2; pass++) for (const [st, len, lines, ls] of [[3, W, H, W * 3], [W * 3, H, W, 3]]) {
+    const o = new Float32Array(a.length);
+    for (let l = 0; l < lines; l++) for (let k = 0; k < 3; k++) {
+      const b = l * ls + k; let s = 0;
+      for (let i = -r; i <= r; i++) if (i >= 0 && i < len) s += a[b + i * st];
+      for (let i = 0; i < len; i++) { o[b + i * st] = s / t; if (i - r >= 0) s -= a[b + (i - r) * st]; if (i + r + 1 < len) s += a[b + (i + r + 1) * st]; }
     }
-    return a;
-  };
+    a = o;
+  }
+  return a;
+}
+
+function bloom() {
   const n = blur(glow, 2), f = blur(glow, 12);
   for (let i = 0; i < col.length; i++) {
     const y = (i / 3 / W | 0) / H, x = (i / 3 | 0) % W / W, vig = 1 - .28 * Math.min(1, ((x - .5) * 1.7) ** 4 + ((y - .5) * 1.5) ** 4);
@@ -361,15 +374,19 @@ function darken() {
   }
 }
 
-function quantize() {
-  const s = []; for (let i = 0; i < W * H; i += 3) s.push([col[i * 3], col[i * 3 + 1], col[i * 3 + 2]]);
+function palette(s, COLORS) {
   let boxes = [s];
   const span = b => { let best = [0, 0]; for (let k = 0; k < 3; k++) { let lo = 1e9, hi = -1; for (const p of b) { if (p[k] < lo) lo = p[k]; if (p[k] > hi) hi = p[k]; } if (hi - lo > best[0]) best = [hi - lo, k]; } return best; };
   while (boxes.length < COLORS) {
     let bi = 0, bs = -1, bk = 0; boxes.forEach((b, i) => { const [r, k] = span(b), v = r * Math.pow(b.length, .35); if (v > bs && b.length > 1) { bs = v; bi = i; bk = k; } });
     const b = boxes[bi].sort((p, q) => p[bk] - q[bk]), m = b.length >> 1; boxes.splice(bi, 1, b.slice(0, m), b.slice(m));
   }
-  const pal = boxes.map(b => [0, 1, 2].map(k => Math.round(b.reduce((a, p) => a + p[k], 0) / b.length)));
+  return boxes.map(b => [0, 1, 2].map(k => Math.round(b.reduce((a, p) => a + p[k], 0) / b.length)));
+}
+
+function quantize() {
+  const s = []; for (let i = 0; i < W * H; i += 3) s.push([col[i * 3], col[i * 3 + 1], col[i * 3 + 2]]);
+  const pal = palette(s, COLORS);
   const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], idx = new Uint8Array(W * H);
   for (let i = 0; i < W * H; i++) {
     const t = (B[(i / W & 3) * 4 + (i % W & 3)] / 15 - .5) * (DARK ? 3 : 9); let bd = 1e9;
@@ -378,26 +395,122 @@ function quantize() {
   return { pal, idx };
 }
 
+function writeIndexed(file, w, h, raw, pal, clear) {
+  const chunk = (t, d) => { const b = Buffer.concat([Buffer.from(t), d]), o = Buffer.alloc(8 + b.length); o.writeUInt32BE(d.length); b.copy(o, 4); o.writeUInt32BE(zlib.crc32(b), 4 + b.length); return o; };
+  const ih = Buffer.alloc(13); ih.writeUInt32BE(w); ih.writeUInt32BE(h, 4); ih[8] = 8; ih[9] = 3;
+  fs.writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ih), chunk('PLTE', Buffer.from(pal.flat())), ...(clear ? [chunk('tRNS', Buffer.from([0]))] : []), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]));
+}
+
 function writePng(file, { pal, idx }) {
   const w = W * SCALE, h = H * SCALE, raw = Buffer.alloc((w + 1) * h);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) raw[y * (w + 1) + 1 + x] = idx[(y / SCALE | 0) * W + (x / SCALE | 0)];
-  const chunk = (t, d) => { const b = Buffer.concat([Buffer.from(t), d]), o = Buffer.alloc(8 + b.length); o.writeUInt32BE(d.length); b.copy(o, 4); o.writeUInt32BE(zlib.crc32(b), 4 + b.length); return o; };
-  const ih = Buffer.alloc(13); ih.writeUInt32BE(w); ih.writeUInt32BE(h, 4); ih[8] = 8; ih[9] = 3;
-  fs.writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ih), chunk('PLTE', Buffer.from(pal.flat())), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]));
+  writeIndexed(file, w, h, raw, pal, false);
 }
 
 const ICE = { edge: '#35dcf6', dark: '#103c90', face: '#35dcf6', name: 'DICE', n: 0 }, RED = { edge: '#ffc83c', dark: '#8c1030', face: '#ff4048', name: 'LUCKY', n: 1 }, PINK = { edge: '#ff5ce0', dark: '#581078', face: '#ff2bd6', name: 'BONUS', n: 2 };
-ceiling(); wall(); floor();
-balcony(0, 190); balcony(450, 190);
-sign(); stairs();
-neonSuit('spade', 205, 92, '#35dcf6'); neonSuit('heart', 205, 126, '#ff3c8c'); neonSuit('diamond', 417, 92, '#ff3c8c'); neonSuit('club', 417, 126, '#39ff7c');
-[14, 172, 442, 600].forEach(x => column(x, 26));
-[[48, ICE], [90, RED], [132, PINK], [474, PINK], [516, RED], [558, ICE]].forEach(([x, t]) => slot(x, 140, t));
-[[212, 222], [428, 222]].forEach(([x, y]) => plant(x, y));
-[[250, 30], [285, 18], [320, 34], [355, 18], [390, 30]].forEach(([x, y]) => lantern(x, y, 0, 1));
-[[108, 22], [532, 22]].forEach(([x, y]) => lantern(x, y, 0, 1.2));
-blackjack(107); roulette(320); craps(533);
-[[52, 322], [162, 322], [264, 324], [376, 324], [478, 324], [588, 324]].forEach(([x, y]) => stool(x, y));
-bloom();
-if (DARK) darken();
-writePng(process.argv[2], quantize());
+function draw(phase) {
+  turn = phase; seed = 7; col.fill(0); glow.fill(0); tag.fill(0); aux.fill(0);
+  ceiling(); wall(); floor();
+  balcony(0, 190); balcony(450, 190);
+  sign(); stairs();
+  neonSuit('spade', 205, 92, '#35dcf6', 0); neonSuit('heart', 205, 126, '#ff3c8c', 3); neonSuit('diamond', 417, 92, '#ff3c8c', 1); neonSuit('club', 417, 126, '#39ff7c', 2);
+  [14, 172, 442, 600].forEach(x => column(x, 26));
+  [[48, ICE], [90, RED], [132, PINK], [474, PINK], [516, RED], [558, ICE]].forEach(([x, t], n) => slot(x, 140, t, n));
+  [[212, 222], [428, 222]].forEach(([x, y]) => plant(x, y));
+  LANTERNS.forEach(([x, y, k], n) => lantern(x, y, 0, k, n));
+  blackjack(107); roulette(320); craps(533);
+  [[52, 322], [162, 322], [264, 324], [376, 324], [478, 324], [588, 324]].forEach(([x, y]) => stool(x, y));
+}
+
+// 이하 --anim: 조명이 켜진 프레임에서 정지 배경과 달라진 픽셀만 남겨 시트로 묶는다.
+const FRAMES = 32, FPS = 10;
+const SHEETS = [
+  { name: 'sign', x: 198, y: 0, w: 244, h: 160, n: 32, cols: 8, tags: [1, 2, 3, 4, 5, 6, 11], lamps: [0, 1, 2, 3, 4] },
+  { name: 'slots_left', x: 38, y: 128, w: 140, h: 108, n: 32, cols: 8, tags: [7, 8, 9, 10], lamps: [] },
+  { name: 'slots_right', x: 462, y: 128, w: 140, h: 108, n: 32, cols: 8, tags: [7, 8, 9, 10], lamps: [] },
+  { name: 'lantern_left', x: 50, y: 0, w: 116, h: 128, n: 16, cols: 8, tags: [11], lamps: [5] },
+  { name: 'lantern_right', x: 474, y: 0, w: 116, h: 128, n: 16, cols: 8, tags: [11], lamps: [6] },
+  { name: 'tables', x: 0, y: 290, w: 640, h: 70, n: 16, cols: 2, tags: [12], lamps: [] },
+];
+const chase = (k, f) => [1, .7, .3, .3][(((f - k) % 4) + 4) % 4];
+const wave = t => .5 + .5 * Math.cos(t * Math.PI * 2);
+
+// 픽셀 하나의 밝기(0~1). 모든 주기는 32프레임(테이블·천장은 16)의 약수라 끊김 없이 반복된다.
+function level(t, a, x, y, f, white) {
+  switch (t) {
+    case LT.BULB: return chase(a, f);
+    case LT.RIM: return .3 + .7 * wave(Math.atan2((y - 112) * 2, x - 320) / Math.PI / 2 * 4 - f / 16) ** 2;
+    case LT.PANEL: return .5;
+    case LT.ARC: return .9;
+    case LT.LETTER: // 한 글자씩 점등 → 유지 → 두 번 깜박임 → 유지
+      if (f < 10) return f > a ? 1 : f === a ? .75 : .25;
+      return f === 22 || f === 23 || f === 26 || f === 27 ? .4 : 1;
+    case LT.SUIT: return .55 + .45 * wave(f / 16 - a / 4);
+    case LT.WHEEL: return .92;
+    case LT.EDGE: return white ? chase((x + y) >> 2, f) : .7;
+    case LT.DIGIT: return (f + a * 5) % 16 < 2 ? .4 : 1;
+    case LT.NAME: return .65 + .35 * wave(f / 16 - a / 3);
+    case LT.LAMP: return .92 + .08 * wave(f / 8 - a / 3);
+    case LT.NEON: return a ? .75 : .72 + .28 * wave(x / 107 - f / 16) ** 2;
+  }
+  return 0;
+}
+
+function animate(dir) {
+  const still = () => { bloom(); darken(); return col.slice(); };
+  draw(null); const base = still();
+  const seen = SHEETS.map(() => []);
+  for (let f = 0; f < FRAMES; f++) {
+    draw(f / FRAMES);
+    const raw = col.slice(), under = still();
+    SHEETS.forEach((s, si) => {
+      if (f >= s.n) return;
+      const lamp = new Float32Array(W * H * 3), a = new Float32Array(W * H);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const i = y * W + x, t = tag[i];
+        if (!s.tags.includes(t) || (t === LT.LAMP && !s.lamps.includes(aux[i])) || x < s.x || x >= s.x + s.w || y < s.y || y >= s.y + s.h) continue;
+        const v = level(t, aux[i], x, y, f, raw[i * 3] > 250 && raw[i * 3 + 1] > 250 && raw[i * 3 + 2] > 250);
+        a[i] = v; const e = t === LT.PANEL ? .12 : t === LT.WHEEL || t === LT.ARC ? .4 : t === LT.LAMP ? .8 : t === LT.NEON ? 1.7 : 1;
+        for (let k = 0; k < 3; k++) lamp[i * 3 + k] = raw[i * 3 + k] * v * e;
+      }
+      const near = blur(lamp, 2), far = blur(lamp, 8), out = new Float32Array(s.w * s.h * 3), on = new Uint8Array(s.w * s.h);
+      for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) {
+        const X = s.x + x, Y = s.y + y, i = Y * W + X, o = y * s.w + x;
+        // 빛이 시트 경계에서 네모나게 잘리지 않도록 가장자리에서 0으로 줄인다 (화면 끝은 제외)
+        const d = Math.min(s.x > 0 ? x : 99, s.x + s.w < W ? s.w - 1 - x : 99, s.y > 0 ? y : 99, s.y + s.h < H ? s.h - 1 - y : 99), fade = Math.min(1, d / 14);
+        let cone = 0;
+        for (const n of s.lamps) { const [lx, ly, k] = LANTERNS[n], dy = Y - (ly + 23 * k); if (dy > 0) { const spread = 5 + dy * .55, q = Math.abs(X - lx) / spread; if (q < 1) cone += (1 - q * q) * Math.max(0, 1 - dy / 85) ** 1.5 * .2 * k * level(LT.LAMP, n, 0, 0, f); } }
+        let diff = 0;
+        for (let k = 0; k < 3; k++) {
+          const j = i * 3 + k, g = (near[j] * .55 + far[j] * .75 + [255, 196, 96][k] * cone) * fade;
+          let v = under[j] + (raw[j] - under[j]) * a[i] * .95; v = Math.min(255, v + g * (1 - v / 300));
+          out[o * 3 + k] = v; diff = Math.max(diff, Math.abs(v - base[j]));
+        }
+        on[o] = diff > 3.5 ? 1 : 0;
+      }
+      seen[si].push({ out, on });
+    });
+  }
+  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const layout = SHEETS.map((s, si) => {
+    const sample = []; let c = 0;
+    seen[si].forEach(({ out, on }) => on.forEach((v, o) => { if (v && c++ % 23 === 0) sample.push([out[o * 3], out[o * 3 + 1], out[o * 3 + 2]]); }));
+    const pal = [[0, 0, 0], ...palette(sample, 200)], rows = s.n / s.cols, w = s.w * s.cols, h = s.h * rows, raw = Buffer.alloc((w + 1) * h), memo = new Map();
+    seen[si].forEach(({ out, on }, f) => on.forEach((v, o) => {
+      if (!v) return;
+      const x = o % s.w, y = o / s.w | 0, t = (B[(y & 3) * 4 + (x & 3)] / 15 - .5) * 5, p = [0, 1, 2].map(k => Math.max(0, Math.min(255, Math.round(out[o * 3 + k] + t)))), key = (p[0] >> 1) << 14 | (p[1] >> 1) << 7 | p[2] >> 1;
+      let q = memo.get(key);
+      if (!q) { let bd = 1e9; for (let j = 1; j < pal.length; j++) { const d = (p[0] - pal[j][0]) ** 2 * .9 + (p[1] - pal[j][1]) ** 2 * 1.3 + (p[2] - pal[j][2]) ** 2 * .8; if (d < bd) { bd = d; q = j; } } memo.set(key, q); }
+      raw[((f / s.cols | 0) * s.h + y) * (w + 1) + 1 + (f % s.cols) * s.w + x] = q;
+    }));
+    writeIndexed(`${dir}/bg_casino_fx_${s.name}.png`, w, h, raw, pal, true);
+    return { name: s.name, x: s.x, y: s.y, w: s.w, h: s.h, frames: s.n, cols: s.cols, sheetW: w, sheetH: h };
+  });
+  console.log(JSON.stringify({ fps: FPS, sheets: layout }));
+}
+
+if (ANIM) animate(process.argv[3]);
+else {
+  draw(null); bloom(); if (DARK) darken();
+  writePng(process.argv[2], quantize());
+}
