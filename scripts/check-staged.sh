@@ -64,6 +64,29 @@ if [ -n "$PF_VIOLATIONS" ]; then
   FAIL=1
 fi
 
+# 4-1) Outgame 기능 폴더 구조와 계층 의존 (.claude/rules/outgame.md 0절)
+OUTGAME_FILES=$(echo "$CS_FILES" | grep '^Assets/02.Scripts/Outgame/')
+if [ -n "$OUTGAME_FILES" ]; then
+  # shellcheck disable=SC2086
+  OUTGAME_VIOLATIONS=$(sh scripts/check-outgame-layers.sh $OUTGAME_FILES)
+  if [ -n "$OUTGAME_VIOLATIONS" ]; then
+    red "[FAIL] Outgame 폴더/계층 규칙 위반:"
+    echo "$OUTGAME_VIOLATIONS"
+    FAIL=1
+  fi
+fi
+
+# 4-2) 싱글톤은 SingletonBehaviour<T> 상속 (CLAUDE.md 싱글톤 규칙)
+if [ -n "$CS_FILES" ]; then
+  # shellcheck disable=SC2086
+  SINGLETON_VIOLATIONS=$(sh scripts/check-singleton.sh $CS_FILES)
+  if [ -n "$SINGLETON_VIOLATIONS" ]; then
+    red "[FAIL] 싱글톤 규칙 위반:"
+    echo "$SINGLETON_VIOLATIONS"
+    FAIL=1
+  fi
+fi
+
 # 5) Instantiate/Destroy 경고 (풀링 규칙). 의도한 경우 줄 끝에 // allow-instantiate
 POOL_WARN=$(echo "$CS_FILES" | grep -v '/Pool/' | while IFS= read -r f; do
   grep -nE '\b(Instantiate|Destroy)\(' "$f" | grep -v 'allow-instantiate' | sed "s|^|$f:|"

@@ -3,6 +3,26 @@
 Outgame = 로그인/회원가입, 테이블 로드, 유저 데이터 로드/저장, 로비/업그레이드 UI, 설정, 공용 팝업.
 Ingame = 주사위를 굴리는 플레이 루프. Ingame은 Outgame이 만든 `GameState`를 받아서 쓴다.
 
+## 0. 폴더 구조와 계층 (훅이 강제함)
+Outgame 코드는 **기능별 폴더**를 만들고, 그 안에 4개 계층 폴더를 둔다. 다른 위치에는 `.cs`를 두지 않는다.
+```
+Assets/02.Scripts/Outgame/<기능>/      예: Auth, Upgrade, Shop, Save
+  02.UseCase/    기능 처리. 확인 → 계산 요청 → 기록 → 지급 같은 흐름을 순서대로 조립한다. 파일명 *UseCase.cs
+  03.Manager/    계산 담당. 상태를 들고 규칙에 따라 값을 계산하고, 바뀌면 이벤트로 알린다. 파일명 *Manager.cs
+  04.Domain/     값 타입, 테이블/기획 값, 저장소 인터페이스(I*Repository). Repository에서 값을 읽어 오는 약속을 정의한다
+  05.Repository/ 저장소 구현(I*Repository 구현체). 실제로 읽고 쓰는 곳. 파일명 *Repository.cs
+```
+- 의존 방향: `UseCase → Manager → Domain ← Repository`
+  - Manager는 UseCase를 모른다. Domain은 UseCase, Manager, 저장소 구현을 모른다(인터페이스만 둔다). Repository는 Domain만 안다.
+  - UseCase는 저장소 구현을 직접 쓰지 않고 Manager를 거친다.
+- 서버 저장소 구현(05.Repository)은 PlayFab을 직접 쓰지 않고 `IApiClient`를 받아서 쓴다. (PlayFab은 Network 폴더에서만)
+- 네임스페이스: `Game.Outgame.<기능>`.
+- 화면(View) 스크립트는 Outgame이 아니라 `Assets/02.Scripts/UI/`에 둔다. UI는 UseCase를 호출하고 Manager 이벤트를 구독한다.
+- Manager 계산 중 게임 전체가 쓰는 것(경제, 굴림, 숫자 표기)은 Core에 두고 Manager가 호출한다.
+- Manager를 싱글톤으로 만들면 `SingletonBehaviour<T>`를 상속한다 (CLAUDE.md 싱글톤 규칙).
+- 참고 구현: CapybaraClicker `Outgame/Roulette` (SpinRouletteUseCase / RouletteManager / RouletteRecord·IRouletteRepository / PlayerPrefsRouletteRepository)
+- 검사: PreToolUse 훅(위치·파일명, 차단), PostToolUse 훅(계층 의존, 되돌림), pre-commit(`scripts/check-outgame-layers.sh`).
+
 ## 1. 부팅 흐름 (명시적 상태 머신)
 ```
 Boot → Login(또는 Register) → LoadTables → LoadUserData → Main

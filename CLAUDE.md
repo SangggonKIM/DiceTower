@@ -18,15 +18,24 @@ Unity 2D 인크리멘탈 게임 (3일 게임잼, 마감 12/24 15:00, WebGL 빌�
 ## 폴더 구조와 의존 방향
 ```
 Assets/02.Scripts/
-  Core/      순수 C# (GameState, RollService, UpgradeService, EconomyCalculator, NumberFormatter)
+  Common/    Unity 공용 베이스 클래스 (SingletonBehaviour 등). UnityEngine 사용 가능, 게임 로직은 두지 않는다
+  Core/      순수 C#. 게임 전체가 쓰는 계산 (GameState, RollService, EconomyCalculator, NumberFormatter)
   Data/      DTO, SaveData, TableRepository (읽기 전용 기획 데이터)
   Network/   IApiClient, PlayFabApiClient, MockApiClient, PlayFabAsync (콜백→async 래퍼)
-  Outgame/   BootFlow, 로그인/로비/업그레이드 UI, SaveScheduler, 공용 팝업
+  Outgame/   기능별 폴더/<02.UseCase|03.Manager|04.Domain|05.Repository> (outgame.md 0절, 훅이 강제)
+  UI/        화면(View). 이벤트를 구독해 그리고, 입력은 UseCase/Service 호출로 넘긴다
   Ingame/    주사위 통/슈트, 굴리기 상태 머신, 물리(LowLevelPhysics2D), 입력(흔들기 충전/PERFECT 클릭)
   Effects/   ObjectPool, CoinFx, FloatingText, 히트스톱, 카메라 셰이크
 ```
-의존 방향: `Outgame / Ingame / Effects → Core ← Data`, `Network → Data`.
+의존 방향: `UI → Outgame / Ingame / Effects → Core ← Data`, `Network → Data`, 모두 `Common`을 쓸 수 있다.
 **Core는 Network, UnityEngine을 모른다.** asmdef는 쓰지 않으므로(전부 Assembly-CSharp) 컴파일러가 막아 주지 않는다. pre-commit의 `scripts/check-staged.sh`가 Core의 UnityEngine/DOTween/PlayFab 참조를 텍스트로 검사하니, 코드를 쓸 때 직접 지킨다.
+**Core와 Outgame Manager의 경계**: 게임 전체가 쓰는 계산(경제, 굴림, 숫자 표기)은 Core, 기능 하나에만 쓰는 계산은 그 기능의 Manager에 둔다. Manager는 Core를 호출할 수 있다.
+
+## 싱글톤 규칙 (훅이 강제함)
+- 싱글톤 MonoBehaviour는 **반드시 `Common/SingletonBehaviour<T>`를 상속**한다. `static Instance`/`_instance`를 직접 만들지 않는다.
+- `T`는 자기 자신이다: `public class AuthManager : SingletonBehaviour<AuthManager>`.
+- `Awake`/`OnDestroy`가 필요하면 `protected override`로 쓰고 맨 앞에서 `base.Awake()`/`base.OnDestroy()`를 부른다. `private void Awake()`로 쓰면 부모 Awake가 실행되지 않아 인스턴스가 등록되지 않는다. (Unity 메시지를 private으로 쓰는 컨벤션의 예외)
+- 검사: PostToolUse 훅과 pre-commit의 `scripts/check-singleton.sh`.
 
 ## 핵심 규칙 (어기지 말 것)
 1. **로직과 화면 분리**: 계산과 상태는 Core(순수 C#). View는 이벤트(`OnDieLanded(value, isCrit)` 등)를 구독해 그리기만 한다. View에서 GameState를 직접 수정하지 않고 Service를 호출한다.
