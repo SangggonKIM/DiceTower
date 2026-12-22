@@ -13,6 +13,7 @@ namespace Game.Network
         InvalidInput,
         NotLoggedIn,
         DataNotFound,
+        InvalidData,
         Unknown,
     }
 }

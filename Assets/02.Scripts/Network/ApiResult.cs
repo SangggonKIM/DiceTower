@@ -72,5 +72,15 @@ namespace Game.Network
 
             return new ApiResult<T>(default, errorCode, message ?? string.Empty);
         }
+
+        public ApiResult<TOther> ToFailureOf<TOther>()
+        {
+            return ApiResult<TOther>.Fail(ErrorCode, Message);
+        }
+
+        public ApiResult WithoutValue()
+        {
+            return IsSuccess ? ApiResult.Ok() : ApiResult.Fail(ErrorCode, Message);
+        }
     }
 }

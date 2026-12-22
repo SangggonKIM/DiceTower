@@ -26,8 +26,9 @@ Assets/02.Scripts/
   UI/        화면(View). 이벤트를 구독해 그리고, 입력은 UseCase/Service 호출로 넘긴다
   Ingame/    주사위 통/슈트, 굴리기 상태 머신, 물리(LowLevelPhysics2D), 입력(흔들기 충전/PERFECT 클릭)
   Effects/   ObjectPool, CoinFx, FloatingText, 히트스톱, 카메라 셰이크
+  App/       조립 지점(GameBootstrapper). 구현체를 만들어 생성자/Construct로 주입하는 유일한 곳
 ```
-의존 방향: `UI → Outgame / Ingame / Effects → Core ← Data`, `Network → Data`, 모두 `Common`을 쓸 수 있다.
+의존 방향: `App → (전부)`, `UI → Outgame / Ingame / Effects → Core ← Data`, `Network → Data`, 모두 `Common`을 쓸 수 있다. App 외에는 아무도 App을 참조하지 않는다.
 **Core는 Network, UnityEngine을 모른다.** asmdef는 쓰지 않으므로(전부 Assembly-CSharp) 컴파일러가 막아 주지 않는다. pre-commit의 `scripts/check-staged.sh`가 Core의 UnityEngine/DOTween/PlayFab 참조를 텍스트로 검사하니, 코드를 쓸 때 직접 지킨다.
 **Core와 Outgame Manager의 경계**: 게임 전체가 쓰는 계산(경제, 굴림, 숫자 표기)은 Core, 기능 하나에만 쓰는 계산은 그 기능의 Manager에 둔다. Manager는 Core를 호출할 수 있다.
 
