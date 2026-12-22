@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
@@ -39,8 +39,28 @@ TagManager:
   - 
   m_SortingLayers:
   - name: Background
-    uniqueID: 748980869
+    uniqueID: 4042021973
     locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: TowerBack
+    uniqueID: 826615541
+    locked: 0
+  - name: Dice
+    uniqueID: 59776561
+    locked: 0
+  - name: TowerFront
+    uniqueID: 2370779479
+    locked: 0
+  - name: UI
+    uniqueID: 960984147
+    locked: 0
+  - name: FX
+    uniqueID: 2755011049
+    locked: 0
+  - name: Popup
+    uniqueID: 698676127
+    locked: 0
+  m_RenderingLayers:
+  - Default
