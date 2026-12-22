@@ -45,6 +45,11 @@ namespace Game.Outgame.UserData
             return ApiResult<SaveData>.Ok(migratedSaveData);
         }
 
+        public Task<ApiResult> SaveSaveDataAsync(SaveData saveData, CancellationToken cancellationToken)
+        {
+            return _apiClient.SaveUserDataAsync(JsonUtility.ToJson(saveData), cancellationToken);
+        }
+
         private static bool TryParseSaveData(string saveJson, out SaveData saveData, out string error)
         {
             try

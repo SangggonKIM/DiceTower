@@ -20,9 +20,11 @@ namespace Game.App
         [SerializeField] private LoginView _loginView;
         [SerializeField] private ErrorPopupView _errorPopupView;
         [SerializeField] private LoadingPopupView _loadingPopupView;
+        [SerializeField] private AutoSaveDriver _autoSaveDriver;
 
         private BootFlowManager _bootFlow;
         private RunBootUseCase _runBootUseCase;
+        private SaveGameUseCase _saveGameUseCase;
 
         public TableManager TableManager { get; private set; }
 
@@ -68,6 +70,8 @@ namespace Game.App
             TableManager = new TableManager(new ServerTableRepository(apiClient));
             UserDataManager = new UserDataManager(new ServerUserDataRepository(apiClient, new SaveMigrator(new ISaveMigrationStep[0])));
 
+            _saveGameUseCase = new SaveGameUseCase(UserDataManager);
+
             _bootFlow = new BootFlowManager();
             _runBootUseCase = new RunBootUseCase(_bootFlow, new IBootStep[]
             {
@@ -86,6 +90,7 @@ namespace Game.App
         {
             if (step == BootStep.Main)
             {
+                _autoSaveDriver.Construct(_saveGameUseCase);
                 SceneManager.LoadScene(MainSceneName);
             }
         }
