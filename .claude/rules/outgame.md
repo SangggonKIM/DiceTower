@@ -62,7 +62,10 @@ Boot → Login(또는 Register) → LoadTables → LoadUserData → Main
 - 버튼 연타 방지: 서버 호출 중에는 해당 버튼을 비활성화한다.
 
 ## 6. 인증과 보안
-- 회원가입/로그인은 PlayFab 이메일 또는 사용자명 + 비밀번호. 비밀번호를 로그에 찍거나 `PlayerPrefs`에 저장하지 않는다.
+- 계정은 **이메일 + 비밀번호**만 쓴다(사용자명 없음). 로그인 버튼 하나로 로그인을 먼저 시도하고, 가입되지 않은 계정이면 자동 가입한다(`LoginOrRegisterUseCase`). 가입이 "이미 있는 이메일"로 실패하면 비밀번호 오류로 안내한다.
+- 입력 규칙은 `ISpecification<string>` 명세로 두고 `AccountRules` 한 곳에서 쓴다(화면의 입력 즉시 검사와 로그인 직전 검사가 같은 규칙). 이메일 `이름@도메인.끝`(앞뒤 공백 제거·소문자), 비밀번호 8~30자 + 영문·숫자 각 1개 이상.
+- 로그인/가입은 자동 재시도하지 않는다(2절). 실패하면 화면에 이유를 보이고 버튼을 다시 연다.
+- 비밀번호를 로그에 찍거나 `PlayerPrefs`에 저장하지 않는다.
 - 서버 시크릿(`DeveloperSecretKey`)은 어디에도 커밋하지 않는다. (Husky.Net pre-commit 훅이 검사한다)
 - 클라이언트가 Player Data를 쓰는 구조라 값 조작이 가능하다. 잼 범위에서는 허용하고, README에 "서버 검증은 CloudScript/Azure Functions로 확장 가능"이라고 명시한다.
 

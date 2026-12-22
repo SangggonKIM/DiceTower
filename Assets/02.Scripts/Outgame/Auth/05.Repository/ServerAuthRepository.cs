@@ -13,14 +13,14 @@ namespace Game.Outgame.Auth
             _apiClient = apiClient;
         }
 
-        public Task<ApiResult<AuthSession>> LoginAsync(string username, string password, CancellationToken cancellationToken)
+        public Task<ApiResult<AuthSession>> LoginAsync(Account account, CancellationToken cancellationToken)
         {
-            return _apiClient.LoginAsync(username, password, cancellationToken);
+            return _apiClient.LoginAsync(account.Email, account.Password, cancellationToken);
         }
 
-        public Task<ApiResult<AuthSession>> RegisterAsync(string username, string email, string password, CancellationToken cancellationToken)
+        public Task<ApiResult<AuthSession>> RegisterAsync(Account account, CancellationToken cancellationToken)
         {
-            return _apiClient.RegisterAsync(username, email, password, cancellationToken);
+            return _apiClient.RegisterAsync(account.Email, account.Password, cancellationToken);
         }
     }
 }

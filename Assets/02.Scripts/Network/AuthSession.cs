@@ -2,14 +2,14 @@ namespace Game.Network
 {
     public sealed class AuthSession
     {
-        public AuthSession(string playerId, string username)
+        public AuthSession(string playerId, string email)
         {
             PlayerId = playerId;
-            Username = username;
+            Email = email;
         }
 
         public string PlayerId { get; }
 
-        public string Username { get; }
+        public string Email { get; }
     }
 }

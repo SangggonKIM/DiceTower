@@ -25,15 +25,15 @@ namespace Game.Outgame.Auth
             get { return Session != null; }
         }
 
-        public async Task<ApiResult> LoginAsync(string username, string password, CancellationToken cancellationToken)
+        public async Task<ApiResult> LoginAsync(Account account, CancellationToken cancellationToken)
         {
-            ApiResult<AuthSession> result = await _authRepository.LoginAsync(username, password, cancellationToken);
+            ApiResult<AuthSession> result = await _authRepository.LoginAsync(account, cancellationToken);
             return AcceptSession(result);
         }
 
-        public async Task<ApiResult> RegisterAsync(string username, string email, string password, CancellationToken cancellationToken)
+        public async Task<ApiResult> RegisterAsync(Account account, CancellationToken cancellationToken)
         {
-            ApiResult<AuthSession> result = await _authRepository.RegisterAsync(username, email, password, cancellationToken);
+            ApiResult<AuthSession> result = await _authRepository.RegisterAsync(account, cancellationToken);
             return AcceptSession(result);
         }
 

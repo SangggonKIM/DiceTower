@@ -6,7 +6,8 @@ using UnityEngine;
 namespace Game.Network
 {
     // 실패 형태(에러 코드, 신규 유저 null)를 PlayFabApiClient와 같게 맞춰야 전환해도 호출부가 그대로 동작한다.
-    // SaveData는 새로고침 후 이어하기를 오프라인으로 확인하려고 PlayerPrefs에 둔다. 로그인은 아무 비밀번호나 통과하고 비밀번호는 저장하지 않는다.
+    // SaveData는 새로고침 후 이어하기를 오프라인으로 확인하려고 PlayerPrefs에 둔다.
+    // 계정은 메모리에만 두어 처음 로그인하면 AccountNotFound → 자동 가입 흐름을 탄다. 가입된 이메일은 아무 비밀번호나 통과하고 비밀번호는 저장하지 않는다.
     public sealed class MockApiClient : IApiClient
     {
         private const string TablesFolder = "MockTables/";
@@ -15,7 +16,6 @@ namespace Game.Network
         // 응답을 바로 주면 로딩 표시·버튼 연타 방지 같은 비동기 UI 흐름을 확인할 수 없어서 지연을 넣는다.
         private const float LatencySeconds = 0.3f;
 
-        private readonly HashSet<string> _registeredUsernames = new HashSet<string>();
         private readonly HashSet<string> _registeredEmails = new HashSet<string>();
 
         private AuthSession _session;
@@ -25,46 +25,39 @@ namespace Game.Network
             get { return _session != null; }
         }
 
-        public async Task<ApiResult<AuthSession>> RegisterAsync(string username, string email, string password, CancellationToken cancellationToken = default)
+        public async Task<ApiResult<AuthSession>> RegisterAsync(string email, string password, CancellationToken cancellationToken = default)
         {
             await SimulateLatencyAsync(cancellationToken);
 
-            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrEmpty(password))
+            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrEmpty(password))
             {
-                return ApiResult<AuthSession>.Fail(ApiErrorCode.InvalidInput, "아이디와 비밀번호를 입력해야 합니다.");
+                return ApiResult<AuthSession>.Fail(ApiErrorCode.InvalidInput, "이메일과 비밀번호를 입력해야 합니다.");
             }
 
-            if (_registeredUsernames.Contains(username))
-            {
-                return ApiResult<AuthSession>.Fail(ApiErrorCode.UsernameTaken, "이미 사용 중인 아이디입니다. (Mock)");
-            }
-
-            bool hasEmail = !string.IsNullOrWhiteSpace(email);
-            if (hasEmail && _registeredEmails.Contains(email))
+            if (!_registeredEmails.Add(email))
             {
                 return ApiResult<AuthSession>.Fail(ApiErrorCode.EmailTaken, "이미 사용 중인 이메일입니다. (Mock)");
             }
 
-            _registeredUsernames.Add(username);
-            if (hasEmail)
-            {
-                _registeredEmails.Add(email);
-            }
-
-            _session = CreateSession(username);
+            _session = CreateSession(email);
             return ApiResult<AuthSession>.Ok(_session);
         }
 
-        public async Task<ApiResult<AuthSession>> LoginAsync(string username, string password, CancellationToken cancellationToken = default)
+        public async Task<ApiResult<AuthSession>> LoginAsync(string email, string password, CancellationToken cancellationToken = default)
         {
             await SimulateLatencyAsync(cancellationToken);
 
-            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrEmpty(password))
+            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrEmpty(password))
             {
-                return ApiResult<AuthSession>.Fail(ApiErrorCode.InvalidInput, "아이디와 비밀번호를 입력해야 합니다.");
+                return ApiResult<AuthSession>.Fail(ApiErrorCode.InvalidInput, "이메일과 비밀번호를 입력해야 합니다.");
             }
 
-            _session = CreateSession(username);
+            if (!_registeredEmails.Contains(email))
+            {
+                return ApiResult<AuthSession>.Fail(ApiErrorCode.AccountNotFound, "가입되지 않은 이메일입니다. (Mock)");
+            }
+
+            _session = CreateSession(email);
             return ApiResult<AuthSession>.Ok(_session);
         }
 
@@ -134,9 +127,9 @@ namespace Game.Network
             return ApiResult.Ok();
         }
 
-        private static AuthSession CreateSession(string username)
+        private static AuthSession CreateSession(string email)
         {
-            return new AuthSession("mock-" + username, username);
+            return new AuthSession("mock-" + email, email);
         }
 
         private static async Task SimulateLatencyAsync(CancellationToken cancellationToken)

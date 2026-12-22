@@ -6,8 +6,8 @@ namespace Game.Outgame.Auth
 {
     public interface IAuthRepository
     {
-        Task<ApiResult<AuthSession>> LoginAsync(string username, string password, CancellationToken cancellationToken);
+        Task<ApiResult<AuthSession>> LoginAsync(Account account, CancellationToken cancellationToken);
 
-        Task<ApiResult<AuthSession>> RegisterAsync(string username, string email, string password, CancellationToken cancellationToken);
+        Task<ApiResult<AuthSession>> RegisterAsync(Account account, CancellationToken cancellationToken);
     }
 }

@@ -75,7 +75,8 @@ namespace Game.App
             });
 
             _bootFlow.OnStepEntered += LoadMainSceneWhenBooted;
-            _loginView.Construct(new LoginUseCase(authManager), new RegisterUseCase(authManager));
+            var accountRules = new AccountRules(new EmailSpecification(), new PasswordSpecification());
+            _loginView.Construct(new LoginOrRegisterUseCase(authManager, accountRules));
             _bootScreenView.Construct(_bootFlow, _runBootUseCase, _errorPopupView, _loadingPopupView);
         }
 

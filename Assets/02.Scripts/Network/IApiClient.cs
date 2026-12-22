@@ -10,9 +10,10 @@ namespace Game.Network
     {
         bool IsLoggedIn { get; }
 
-        Task<ApiResult<AuthSession>> RegisterAsync(string username, string email, string password, CancellationToken cancellationToken = default);
+        Task<ApiResult<AuthSession>> RegisterAsync(string email, string password, CancellationToken cancellationToken = default);
 
-        Task<ApiResult<AuthSession>> LoginAsync(string username, string password, CancellationToken cancellationToken = default);
+        // 가입되지 않은 이메일은 AccountNotFound, 비밀번호가 틀리면 InvalidCredentials.
+        Task<ApiResult<AuthSession>> LoginAsync(string email, string password, CancellationToken cancellationToken = default);
 
         // 키별 JSON 원문. 요청한 키가 하나라도 없으면 실패로 돌려준다(기본값으로 대체하지 않는다).
         Task<ApiResult<IReadOnlyDictionary<string, string>>> GetTablesAsync(IReadOnlyList<string> keys, CancellationToken cancellationToken = default);

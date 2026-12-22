@@ -13,15 +13,15 @@ namespace Game.UI
                 case ApiErrorCode.Timeout:
                     return "서버 응답이 늦습니다.\n잠시 후 다시 시도해 주세요.";
                 case ApiErrorCode.InvalidCredentials:
-                    return "아이디 또는 비밀번호가 올바르지 않습니다.";
+                    return "비밀번호가 맞지 않습니다.";
                 case ApiErrorCode.AccountNotFound:
                     return "존재하지 않는 계정입니다.";
                 case ApiErrorCode.UsernameTaken:
-                    return "이미 사용 중인 아이디입니다.";
+                    return "이미 사용 중인 이름입니다.";
                 case ApiErrorCode.EmailTaken:
                     return "이미 사용 중인 이메일입니다.";
                 case ApiErrorCode.InvalidInput:
-                    return "입력값을 확인해 주세요.\n(아이디 3~20자, 비밀번호 6자 이상)";
+                    return "이메일 또는 비밀번호 형식을 확인해 주세요.";
                 case ApiErrorCode.NotLoggedIn:
                     return "로그인이 필요합니다.";
                 case ApiErrorCode.DataNotFound:

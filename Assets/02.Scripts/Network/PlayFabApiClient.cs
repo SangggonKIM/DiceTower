@@ -19,20 +19,18 @@ namespace Game.Network
             get { return PlayFabClientAPI.IsClientLoggedIn(); }
         }
 
-        public async Task<ApiResult<AuthSession>> RegisterAsync(string username, string email, string password, CancellationToken cancellationToken = default)
+        public async Task<ApiResult<AuthSession>> RegisterAsync(string email, string password, CancellationToken cancellationToken = default)
         {
-            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrEmpty(password))
+            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrEmpty(password))
             {
-                return ApiResult<AuthSession>.Fail(ApiErrorCode.InvalidInput, "아이디와 비밀번호를 입력해야 합니다.");
+                return ApiResult<AuthSession>.Fail(ApiErrorCode.InvalidInput, "이메일과 비밀번호를 입력해야 합니다.");
             }
 
-            bool hasEmail = !string.IsNullOrWhiteSpace(email);
             var request = new RegisterPlayFabUserRequest
             {
-                Username = username,
-                Email = hasEmail ? email : null,
+                Email = email,
                 Password = password,
-                RequireBothUsernameAndEmail = hasEmail,
+                RequireBothUsernameAndEmail = false,
             };
 
             ApiResult<RegisterPlayFabUserResult> result = await PlayFabAsync.CallAsync<RegisterPlayFabUserRequest, RegisterPlayFabUserResult>(
@@ -43,39 +41,37 @@ namespace Game.Network
 
             if (!result.IsSuccess)
             {
-                return ApiResult<AuthSession>.Fail(result.ErrorCode, result.Message);
+                return result.ToFailureOf<AuthSession>();
             }
 
-            string registeredName = string.IsNullOrEmpty(result.Value.Username) ? username : result.Value.Username;
-            return ApiResult<AuthSession>.Ok(new AuthSession(result.Value.PlayFabId, registeredName));
+            return ApiResult<AuthSession>.Ok(new AuthSession(result.Value.PlayFabId, email));
         }
 
-        public async Task<ApiResult<AuthSession>> LoginAsync(string username, string password, CancellationToken cancellationToken = default)
+        public async Task<ApiResult<AuthSession>> LoginAsync(string email, string password, CancellationToken cancellationToken = default)
         {
-            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrEmpty(password))
+            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrEmpty(password))
             {
-                return ApiResult<AuthSession>.Fail(ApiErrorCode.InvalidInput, "아이디와 비밀번호를 입력해야 합니다.");
+                return ApiResult<AuthSession>.Fail(ApiErrorCode.InvalidInput, "이메일과 비밀번호를 입력해야 합니다.");
             }
 
-            var request = new LoginWithPlayFabRequest
+            var request = new LoginWithEmailAddressRequest
             {
-                Username = username,
+                Email = email,
                 Password = password,
             };
 
-            ApiResult<LoginResult> result = await PlayFabAsync.CallAsync<LoginWithPlayFabRequest, LoginResult>(
-                (req, ok, fail) => PlayFabClientAPI.LoginWithPlayFab(req, ok, fail),
+            ApiResult<LoginResult> result = await PlayFabAsync.CallAsync<LoginWithEmailAddressRequest, LoginResult>(
+                (req, ok, fail) => PlayFabClientAPI.LoginWithEmailAddress(req, ok, fail),
                 request,
                 NoRetry,
                 cancellationToken);
 
             if (!result.IsSuccess)
             {
-                return ApiResult<AuthSession>.Fail(result.ErrorCode, result.Message);
+                return result.ToFailureOf<AuthSession>();
             }
 
-            // LoginResult에는 사용자명이 없어서 입력값을 그대로 쓴다.
-            return ApiResult<AuthSession>.Ok(new AuthSession(result.Value.PlayFabId, username));
+            return ApiResult<AuthSession>.Ok(new AuthSession(result.Value.PlayFabId, email));
         }
 
         public async Task<ApiResult<IReadOnlyDictionary<string, string>>> GetTablesAsync(IReadOnlyList<string> keys, CancellationToken cancellationToken = default)
