@@ -1,0 +1,1187 @@
+fileFormatVersion: 2
+guid: 3f9a88a27f9640178923e12f681c380b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+  isReadable: 0
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 33.333332
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bg_login_fx_chips_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 510
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc1e9040ced14e99b84be02045261e21
+      internalID: 1317030166000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_1
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 510
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e338eb6808c6488eb07c3f6abef306ce
+      internalID: 1861424941001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_2
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 510
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3235b500fbe4fa594c47586c3ebde0b
+      internalID: 1094924717002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_3
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 510
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7db7ec408d6f4a87af4d133075567ad4
+      internalID: 1988599274003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_4
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 510
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ba8ce59846543c88d68cf206233e4a2
+      internalID: 1765352901004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_5
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 510
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dd49ec62c80421c9a701bc3d5eb2169
+      internalID: 1766575159005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_6
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 510
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caf716302862425ba229bd17112d04a2
+      internalID: 1026837667006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_7
+      rect:
+        serializedVersion: 2
+        x: 1610
+        y: 510
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a7b1322268e4299b9cb653d462c67dd
+      internalID: 1472058392007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 408
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfc97dda3df54d008124d9de59c7853a
+      internalID: 1072021927008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_9
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 408
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0ecb6be28a844b19d9cba513365cb1a
+      internalID: 1920299788009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_10
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 408
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b2bdae2dded4d04af7272ff35113f67
+      internalID: 1398197237010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_11
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 408
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ddc715b0246460ab9ce1d39736c2d19
+      internalID: 1539010446011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_12
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 408
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 043a233e286748ad805482c6c381188d
+      internalID: 1491188463012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_13
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 408
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02b99b35fd1641b5a96e6a683508724f
+      internalID: 1879694499013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_14
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 408
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52faa77a07b74ed5ae4277900ef8ae82
+      internalID: 1499688400014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_15
+      rect:
+        serializedVersion: 2
+        x: 1610
+        y: 408
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0eb4fc375aad47259bd7bdc3a0141e58
+      internalID: 1168120398015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 306
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 527980061aef4131bf8e8cbc3c033fb8
+      internalID: 1933692896016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_17
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 306
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da337bbb33fd4e7bbb09563e22df42e7
+      internalID: 1017801958017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_18
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 306
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ceee6731df1f47c5b9f35b7bb9b23b58
+      internalID: 1591554748018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_19
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 306
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08fccf3954794e68afc28c74ab7c1726
+      internalID: 1491142748019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_20
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 306
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84a8445987a7474199159f1e555c1361
+      internalID: 1920083863020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_21
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 306
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35ecd58d40f84b558251d50536b37a43
+      internalID: 1471796675021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_22
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 306
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b212fa186ed5438f8bddf305b5cd9c06
+      internalID: 1335462989022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_23
+      rect:
+        serializedVersion: 2
+        x: 1610
+        y: 306
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3b8a8a80ca94006824c5916eec17230
+      internalID: 1068560972023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 204
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15bfd6f68b934159866072bf4702e0e6
+      internalID: 1373514632024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_25
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 204
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90d83244cd49487d9106816cfa445768
+      internalID: 1949971948025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_26
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 204
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 943348814e6f4e73bd50b21f0c00d78c
+      internalID: 1486803454026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_27
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 204
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3eb4833c6b64643a6ce47fb33741a66
+      internalID: 1266940993027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_28
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 204
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05b28448a53a4b0196b46e3f5e277b0a
+      internalID: 1631428878028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_29
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 204
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8952e6b12ae49fbb56fef63602be376
+      internalID: 1987324356029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_30
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 204
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed7ba0b2b925439799065d9fe724f849
+      internalID: 1224796919030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_31
+      rect:
+        serializedVersion: 2
+        x: 1610
+        y: 204
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bbafd9a2cb84a6f9366d132261ccfbe
+      internalID: 1703639109031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 102
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f6a8c67eee84da3bbccb75f6b473025
+      internalID: 1091582793032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_33
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 102
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5347b80754084b0fb956823a7b14b915
+      internalID: 1460779403033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_34
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 102
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d162238af784e4cae1985df049370ba
+      internalID: 1562682980034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_35
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 102
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a1d7b2ed5334793840bfe2073f1e2d2
+      internalID: 1497807054035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_36
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 102
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d0d3f132d2f4a0697262f26734b99ec
+      internalID: 1929069318036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_37
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 102
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ecc2f037bd64bc3b201a88e0a14ae25
+      internalID: 1579327775037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_38
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 102
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d3150fb5c0c4a98b88e01e025b23210
+      internalID: 1469378969038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_39
+      rect:
+        serializedVersion: 2
+        x: 1610
+        y: 102
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 079d94f41b324d8a9e8a28dc0918cf4c
+      internalID: 1371499362039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67efcd60074c47129d6ff751da234f28
+      internalID: 1211282598040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_41
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 0
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 512d5bb0b10a4be1b6ae4223f92bf2aa
+      internalID: 1576876650041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_42
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 0
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 095e5056dccf4035ad118e9fe8c1aaf3
+      internalID: 1265030813042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_43
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 0
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 972def9ce13f4f53bc84e2d5a5dcdd06
+      internalID: 1066664867043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_44
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 0
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d65c145ab974accad7030faa154616d
+      internalID: 1793229690044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_45
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 0
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a61e6760041c4284aad9c2f3902949fc
+      internalID: 1232428361045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_46
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 0
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2c337f325e3421291453e6ca690a7fe
+      internalID: 1353149573046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_chips_47
+      rect:
+        serializedVersion: 2
+        x: 1610
+        y: 0
+        width: 230
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19cb8daf192946e6845ffdf177ece437
+      internalID: 1628223388047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bg_login_fx_chips_0: 1317030166000
+      bg_login_fx_chips_1: 1861424941001
+      bg_login_fx_chips_2: 1094924717002
+      bg_login_fx_chips_3: 1988599274003
+      bg_login_fx_chips_4: 1765352901004
+      bg_login_fx_chips_5: 1766575159005
+      bg_login_fx_chips_6: 1026837667006
+      bg_login_fx_chips_7: 1472058392007
+      bg_login_fx_chips_8: 1072021927008
+      bg_login_fx_chips_9: 1920299788009
+      bg_login_fx_chips_10: 1398197237010
+      bg_login_fx_chips_11: 1539010446011
+      bg_login_fx_chips_12: 1491188463012
+      bg_login_fx_chips_13: 1879694499013
+      bg_login_fx_chips_14: 1499688400014
+      bg_login_fx_chips_15: 1168120398015
+      bg_login_fx_chips_16: 1933692896016
+      bg_login_fx_chips_17: 1017801958017
+      bg_login_fx_chips_18: 1591554748018
+      bg_login_fx_chips_19: 1491142748019
+      bg_login_fx_chips_20: 1920083863020
+      bg_login_fx_chips_21: 1471796675021
+      bg_login_fx_chips_22: 1335462989022
+      bg_login_fx_chips_23: 1068560972023
+      bg_login_fx_chips_24: 1373514632024
+      bg_login_fx_chips_25: 1949971948025
+      bg_login_fx_chips_26: 1486803454026
+      bg_login_fx_chips_27: 1266940993027
+      bg_login_fx_chips_28: 1631428878028
+      bg_login_fx_chips_29: 1987324356029
+      bg_login_fx_chips_30: 1224796919030
+      bg_login_fx_chips_31: 1703639109031
+      bg_login_fx_chips_32: 1091582793032
+      bg_login_fx_chips_33: 1460779403033
+      bg_login_fx_chips_34: 1562682980034
+      bg_login_fx_chips_35: 1497807054035
+      bg_login_fx_chips_36: 1929069318036
+      bg_login_fx_chips_37: 1579327775037
+      bg_login_fx_chips_38: 1469378969038
+      bg_login_fx_chips_39: 1371499362039
+      bg_login_fx_chips_40: 1211282598040
+      bg_login_fx_chips_41: 1576876650041
+      bg_login_fx_chips_42: 1265030813042
+      bg_login_fx_chips_43: 1066664867043
+      bg_login_fx_chips_44: 1793229690044
+      bg_login_fx_chips_45: 1232428361045
+      bg_login_fx_chips_46: 1353149573046
+      bg_login_fx_chips_47: 1628223388047
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

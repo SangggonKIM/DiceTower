@@ -1,71 +1,19 @@
 // 카지노 배경 생성기: node Tools/Art/casino-bg.mjs <출력.png> [--dark]
 // 인게임 조명 시트: node Tools/Art/casino-bg.mjs --anim <출력 폴더> (어두운 버전 위에 겹치는 프레임, 배치 정보는 표준 출력)
 // 640x360으로 그린 뒤 정수 3배 확대해야 1920x1080에서 픽셀 크기가 균일하다.
-import fs from 'node:fs';
-import zlib from 'node:zlib';
+import { W, H, col, glow, tag, aux, pen, C, mix, hash, px, dark, rect, frame, line, ell, poly, small, blur, bloom, quantize, writePng, writeSheet } from './pixel-canvas.mjs';
 
-const W = 640, H = 360, SCALE = 3, COLORS = 112, ANIM = process.argv[2] === '--anim', DARK = ANIM || process.argv.includes('--dark');
-const col = new Float32Array(W * H * 3), glow = new Float32Array(W * H * 3);
-// 조명 종류(tag)와 순번(aux)을 픽셀에 남긴다. 앞 물체가 덮으면 같이 지워져 가림이 저절로 맞는다.
-const tag = new Uint8Array(W * H), aux = new Int16Array(W * H);
+const ANIM = process.argv[2] === '--anim', DARK = ANIM || process.argv.includes('--dark');
 const LT = { BULB: 1, RIM: 2, PANEL: 3, ARC: 4, LETTER: 5, SUIT: 6, WHEEL: 7, EDGE: 8, DIGIT: 9, NAME: 10, LAMP: 11, NEON: 12, REEL: 13, WIN: 14 };
-let curTag = 0, curAux = 0, clip = null, frameNo = 0, turn = null; // turn: 휠 회전 위상(32프레임에 1). null이면 정지 그림
-function lit(t, a, f) { const p = [curTag, curAux]; curTag = t; curAux = a; f(); [curTag, curAux] = p; }
-const cache = {};
-const C = h => cache[h] ??= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const mix = (a, b, t) => { a = Array.isArray(a) ? a : C(a); b = Array.isArray(b) ? b : C(b); return a.map((v, i) => v + (b[i] - v) * t); };
+let frameNo = 0, turn = null; // turn: 휠 회전 위상(32프레임에 1). null이면 정지 그림
+function lit(t, a, f) { const p = [pen.tag, pen.aux]; pen.tag = t; pen.aux = a; f(); [pen.tag, pen.aux] = p; }
 let seed = 7;
 const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
-const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
-
-// e: 발광 세기. 불투명한 픽셀이 덮으면 뒤쪽 발광은 지워진다.
-function px(x, y, c, e = 0) {
-  x = Math.round(x); y = Math.round(y);
-  if (x < 0 || y < 0 || x >= W || y >= H || (clip && (y < clip[0] || y > clip[1]))) return;
-  const a = Array.isArray(c) ? c : C(c), i = (y * W + x) * 3;
-  for (let k = 0; k < 3; k++) { col[i + k] = a[k]; glow[i + k] = a[k] * e; }
-  tag[i / 3] = curTag; aux[i / 3] = curAux;
-}
-function dark(x, y, f) {
-  x = Math.round(x); y = Math.round(y);
-  if (x < 0 || y < 0 || x >= W || y >= H) return;
-  const i = (y * W + x) * 3;
-  for (let k = 0; k < 3; k++) { col[i + k] *= f; glow[i + k] *= f; }
-}
-const rect = (x, y, w, h, c, e) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) px(x + i, y + j, c, e); };
-const frame = (x, y, w, h, c, e) => { rect(x, y, w, 1, c, e); rect(x, y + h - 1, w, 1, c, e); rect(x, y, 1, h, c, e); rect(x + w - 1, y, 1, h, c, e); };
-function line(x0, y0, x1, y1, c, e) {
-  const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
-  for (let i = 0; i <= n; i++) px(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, c, e);
-}
-function ell(cx, cy, rx, ry, c, e) {
-  for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
-    const dx = (x - cx) / (rx + .3), dy = (y - cy) / (ry + .3);
-    if (dx * dx + dy * dy <= 1) { const v = typeof c === 'function' ? c(dx, dy, x, y) : c; if (v) px(x, y, v, e); }
-  }
-}
-function poly(p, c, e) {
-  const ys = p.map(q => q[1]);
-  for (let y = Math.ceil(Math.min(...ys)); y <= Math.max(...ys); y++) {
-    const xs = [];
-    p.forEach((a, i) => { const b = p[(i + 1) % p.length]; if ((a[1] <= y) !== (b[1] <= y)) xs.push(a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1])); });
-    xs.sort((a, b) => a - b);
-    for (let i = 0; i + 1 < xs.length; i += 2) for (let x = Math.round(xs[i]); x <= Math.round(xs[i + 1]); x++) px(x, y, typeof c === 'function' ? c(x, y) : c, e);
-  }
-}
 
 const F5 = {
   D: '11110100011000110001100011000111110', I: '11111001000010000100001000010011111', C: '01111100001000010000100001000001111', E: '11111100001000011110100001000011111',
   T: '11111001000010000100001000010000100', O: '01110100011000110001100011000101110', W: '10001100011000110101101011101110001', R: '11110100011000111110101001001010001',
 };
-const F3 = {
-  A: '010101111101101', B: '110101110101110', C: '011100100100011', D: '110101101101110', E: '111100110100111', G: '011100101101011', I: '111010010010111', J: '001001001101010', K: '101101110101101',
-  L: '100100100100111', N: '110101101101101', O: '111101101101111', P: '110101110100100', S: '011100010001110', T: '111010010010010', R: '110101110101101', U: '101101101101111', Y: '101101010010010', Q: '010101101110011',
-  0: '111101101101111', 1: '010110010010111', 2: '111001111100111', 3: '111001011001111', 4: '101101111001001', 5: '111100111001111', 6: '111100111101111', 7: '111001010010010', 8: '111101111101111', 9: '111101111001111', ',': '000000000010100', ' ': '000000000000000', '-': '000000111000000', X: '101101010101101',
-};
-function small(s, x, y, c, e, dy = () => 0) {
-  [...s].forEach((ch, n) => { const g = F3[ch]; for (let i = 0; i < 15; i++) if (g[i] === '1') px(x + n * 4 + i % 3, y + (i / 3 | 0) + dy(n), c, e); });
-}
 function scale2(g) { // EPX: 큰 글자의 계단을 정리한다
   const h = g.length, w = g[0].length, at = (y, x) => g[y]?.[x] ?? 0, o = Array.from({ length: h * 2 }, () => Array(w * 2).fill(0));
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -188,9 +136,9 @@ function slot(x, y, th, n) {
     const last = turn !== null && th.name === 'LUCKY' ? 0 : (r + th.n) % 3; // LUCKY만 777로 멈춘다
     if (turn === null) { symbol(last, rx, y); return; }
     const left = REEL_STOPS[r] - reelClock(n), shift = left > 0 ? -left * 6 : left === 0 ? 2 : 0; // 멈추는 순간 2px 지나쳤다 돌아온다
-    clip = [y + 49, y + 61];
+    pen.clip = [y + 49, y + 61];
     for (let i = Math.floor(-shift / 11) - 1; i <= Math.ceil(-shift / 11) + 2; i++) symbol((last + i + 33) % 3, rx, y + shift + i * 11);
-    clip = null;
+    pen.clip = null;
   });
   rect(x - 2, y + 65, w + 4, 5, '#4c3c60'); rect(x - 2, y + 65, w + 4, 1, '#8c78a4');
   ['#ff4048', '#ffe03c', '#40e860', '#35dcf6'].forEach((c, i) => rect(x + 3 + i * 7, y + 66, 4, 2, c, .7));
@@ -350,28 +298,6 @@ function plant(x, y) {
   poly([[x - 7, y], [x + 8, y], [x + 5, y + 12], [x - 4, y + 12]], '#c8743c'); rect(x - 8, y - 1, 17, 3, '#ffb468');
 }
 
-function blur(src, r) {
-  let a = src; const t = 2 * r + 1;
-  for (let pass = 0; pass < 2; pass++) for (const [st, len, lines, ls] of [[3, W, H, W * 3], [W * 3, H, W, 3]]) {
-    const o = new Float32Array(a.length);
-    for (let l = 0; l < lines; l++) for (let k = 0; k < 3; k++) {
-      const b = l * ls + k; let s = 0;
-      for (let i = -r; i <= r; i++) if (i >= 0 && i < len) s += a[b + i * st];
-      for (let i = 0; i < len; i++) { o[b + i * st] = s / t; if (i - r >= 0) s -= a[b + (i - r) * st]; if (i + r + 1 < len) s += a[b + (i + r + 1) * st]; }
-    }
-    a = o;
-  }
-  return a;
-}
-
-function bloom() {
-  const n = blur(glow, 2), f = blur(glow, 12);
-  for (let i = 0; i < col.length; i++) {
-    const y = (i / 3 / W | 0) / H, x = (i / 3 | 0) % W / W, vig = 1 - .28 * Math.min(1, ((x - .5) * 1.7) ** 4 + ((y - .5) * 1.5) ** 4);
-    const g = n[i] * .42 + f[i] * .85; col[i] = Math.min(255, (col[i] + g * (1 - col[i] / 340)) * vig);
-  }
-}
-
 // 인게임용: 주사위와 숫자가 묻히지 않게 바탕을 #0a0a1a 쪽으로 누르고 네온만 남긴다.
 // 주사위 통이 놓이는 중앙 59%는 한 단계 더 어둡다.
 function darken() {
@@ -385,39 +311,6 @@ function darken() {
       col[j + k] = Math.min(255, base[k] * (1 - keep) + v * keep * (k === 2 ? 1.15 : .95) + Math.min(255, glow[j + k]) * neon);
     }
   }
-}
-
-function palette(s, COLORS) {
-  let boxes = [s];
-  const span = b => { let best = [0, 0]; for (let k = 0; k < 3; k++) { let lo = 1e9, hi = -1; for (const p of b) { if (p[k] < lo) lo = p[k]; if (p[k] > hi) hi = p[k]; } if (hi - lo > best[0]) best = [hi - lo, k]; } return best; };
-  while (boxes.length < COLORS) {
-    let bi = 0, bs = -1, bk = 0; boxes.forEach((b, i) => { const [r, k] = span(b), v = r * Math.pow(b.length, .35); if (v > bs && b.length > 1) { bs = v; bi = i; bk = k; } });
-    const b = boxes[bi].sort((p, q) => p[bk] - q[bk]), m = b.length >> 1; boxes.splice(bi, 1, b.slice(0, m), b.slice(m));
-  }
-  return boxes.map(b => [0, 1, 2].map(k => Math.round(b.reduce((a, p) => a + p[k], 0) / b.length)));
-}
-
-function quantize() {
-  const s = []; for (let i = 0; i < W * H; i += 3) s.push([col[i * 3], col[i * 3 + 1], col[i * 3 + 2]]);
-  const pal = palette(s, COLORS);
-  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], idx = new Uint8Array(W * H);
-  for (let i = 0; i < W * H; i++) {
-    const t = (B[(i / W & 3) * 4 + (i % W & 3)] / 15 - .5) * (DARK ? 3 : 9); let bd = 1e9;
-    for (let j = 0; j < pal.length; j++) { const p = pal[j], a = col[i * 3] + t - p[0], b = col[i * 3 + 1] + t - p[1], c = col[i * 3 + 2] + t - p[2], d = a * a * .9 + b * b * 1.3 + c * c * .8; if (d < bd) { bd = d; idx[i] = j; } }
-  }
-  return { pal, idx };
-}
-
-function writeIndexed(file, w, h, raw, pal, clear) {
-  const chunk = (t, d) => { const b = Buffer.concat([Buffer.from(t), d]), o = Buffer.alloc(8 + b.length); o.writeUInt32BE(d.length); b.copy(o, 4); o.writeUInt32BE(zlib.crc32(b), 4 + b.length); return o; };
-  const ih = Buffer.alloc(13); ih.writeUInt32BE(w); ih.writeUInt32BE(h, 4); ih[8] = 8; ih[9] = 3;
-  fs.writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ih), chunk('PLTE', Buffer.from(pal.flat())), ...(clear ? [chunk('tRNS', Buffer.from([0]))] : []), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]));
-}
-
-function writePng(file, { pal, idx }) {
-  const w = W * SCALE, h = H * SCALE, raw = Buffer.alloc((w + 1) * h);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) raw[y * (w + 1) + 1 + x] = idx[(y / SCALE | 0) * W + (x / SCALE | 0)];
-  writeIndexed(file, w, h, raw, pal, false);
 }
 
 const ICE = { edge: '#35dcf6', dark: '#103c90', face: '#35dcf6', name: 'DICE', n: 0 }, RED = { edge: '#ffc83c', dark: '#8c1030', face: '#ff4048', name: 'LUCKY', n: 1 }, PINK = { edge: '#ff5ce0', dark: '#581078', face: '#ff2bd6', name: 'BONUS', n: 2 };
@@ -506,26 +399,12 @@ function animate(dir) {
       seen[si].push({ out, on });
     });
   }
-  const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-  const layout = SHEETS.map((s, si) => {
-    const sample = []; let c = 0;
-    seen[si].forEach(({ out, on }) => on.forEach((v, o) => { if (v && c++ % 23 === 0) sample.push([out[o * 3], out[o * 3 + 1], out[o * 3 + 2]]); }));
-    const pal = [[0, 0, 0], ...palette(sample, 200)], rows = s.n / s.cols, w = s.w * s.cols, h = s.h * rows, raw = Buffer.alloc((w + 1) * h), memo = new Map();
-    seen[si].forEach(({ out, on }, f) => on.forEach((v, o) => {
-      if (!v) return;
-      const x = o % s.w, y = o / s.w | 0, t = (B[(y & 3) * 4 + (x & 3)] / 15 - .5) * 5, p = [0, 1, 2].map(k => Math.max(0, Math.min(255, Math.round(out[o * 3 + k] + t)))), key = (p[0] >> 1) << 14 | (p[1] >> 1) << 7 | p[2] >> 1;
-      let q = memo.get(key);
-      if (!q) { let bd = 1e9; for (let j = 1; j < pal.length; j++) { const d = (p[0] - pal[j][0]) ** 2 * .9 + (p[1] - pal[j][1]) ** 2 * 1.3 + (p[2] - pal[j][2]) ** 2 * .8; if (d < bd) { bd = d; q = j; } } memo.set(key, q); }
-      raw[((f / s.cols | 0) * s.h + y) * (w + 1) + 1 + (f % s.cols) * s.w + x] = q;
-    }));
-    writeIndexed(`${dir}/bg_casino_fx_${s.name}.png`, w, h, raw, pal, true);
-    return { name: s.name, x: s.x, y: s.y, w: s.w, h: s.h, frames: s.n, cols: s.cols, sheetW: w, sheetH: h };
-  });
+  const layout = SHEETS.map((s, si) => writeSheet(`${dir}/bg_casino_fx_${s.name}.png`, s, seen[si]));
   console.log(JSON.stringify({ fps: FPS, sheets: layout }));
 }
 
 if (ANIM) animate(process.argv[3]);
 else {
   draw(null); bloom(); if (DARK) darken();
-  writePng(process.argv[2], quantize());
+  writePng(process.argv[2], quantize(DARK ? 3 : 9));
 }

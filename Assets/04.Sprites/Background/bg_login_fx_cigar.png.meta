@@ -1,0 +1,1187 @@
+fileFormatVersion: 2
+guid: 0c1c0c3fba6944c0b28d2d2ff635d58d
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+  isReadable: 0
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 33.333332
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b61a213427574a0980b10d2d8d56dcc2
+      internalID: 1633327133000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_1
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a20bd6950c694426a97ec1ac8deba72a
+      internalID: 1127232028001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_2
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 187787d3b7694080887c8915f8c453ea
+      internalID: 1762022821002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_3
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a368a8eba044bb5b9698bade74209b9
+      internalID: 1624518544003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_4
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00411de8e06c4cc98182d0e0f15745e1
+      internalID: 1724124747004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_5
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5c31fad700d4043a96dcad3e551970e
+      internalID: 1391644892005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_6
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0097bb408fa24374b3552c63b75016d9
+      internalID: 1692023355006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_7
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2df9693657c741b8a6222ab842d77003
+      internalID: 1368946985007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_8
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e044e5695180479faa6784451ba7a6e5
+      internalID: 1789497179008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_9
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7cb01e779b9474fb3e3289d70ef5350
+      internalID: 1317821416009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_10
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6163c30e1f14ae282d5cbc57d3c96ce
+      internalID: 1698611076010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_11
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83521528ae234d649654a2cc6a5ddd95
+      internalID: 1272022438011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_12
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ba16c08c57f4413bde48abe11e23b08
+      internalID: 1109272994012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_13
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a148f12796bb493e83e9340717f1e8ee
+      internalID: 1904139886013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_14
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f33b379bbf764ac2b9eeb36740e46454
+      internalID: 1409989076014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_15
+      rect:
+        serializedVersion: 2
+        x: 1740
+        y: 452
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aecca815681f48a6a1ffcfbb82ae2777
+      internalID: 1300295301015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05fd357b2c01475e9d2c2c07d30188ac
+      internalID: 1965579610016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_17
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73549ca74c1046948a2c103ebb4a1170
+      internalID: 1114762599017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_18
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ad82d1754ab484dabbbb1649dbfd1a7
+      internalID: 1682451996018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_19
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db6c7ea3d23c4ca5bcf1d7f5815fb2ec
+      internalID: 1243200484019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_20
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc0e8d24ad1546e1bc489ec1a8f8c581
+      internalID: 1917436815020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_21
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f85c8f19803f4d83bbe3bef76af60584
+      internalID: 1651472678021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_22
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 202f09507f8048ce94df2f5b5889326f
+      internalID: 1655835578022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_23
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cb5bec07b5e422eb05850622e78db00
+      internalID: 1409531539023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_24
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 723848658e774871823bb3bdca29a400
+      internalID: 1765406953024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_25
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af462a4461764eac9e5b55596d735b7c
+      internalID: 1240631794025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_26
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40e8646385294f22be94e617113d918f
+      internalID: 1132121097026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_27
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1e2f3ba27af4d2bba7c544c5aec45b2
+      internalID: 1714318696027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_28
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e27709017d514b6690d6da4dcabbc15a
+      internalID: 1358498366028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_29
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a30b0cbb6cca4c41b548d02dbd2f494c
+      internalID: 1206750203029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_30
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5efb0f68dfeb4d58b578029660cfef6a
+      internalID: 1631787324030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_31
+      rect:
+        serializedVersion: 2
+        x: 1740
+        y: 226
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59f34f4765c24de8a1aa8ffe8c4d1964
+      internalID: 1876830760031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bb74ab22a90469b97485b02fc5101b5
+      internalID: 1124306052032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_33
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 827238814154411c98a7b35a00bf1cb8
+      internalID: 1305959771033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_34
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d39ddfdaf0a7428da0b9ebf88cf9f06c
+      internalID: 1338905387034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_35
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 645b9c23ccbe43848f4a7b647dbb9dc6
+      internalID: 1977710680035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_36
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33ed08faebf14cc3908c478be50a443d
+      internalID: 1864658386036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_37
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e8707d8cffc4550b2233881bace988a
+      internalID: 1365759677037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_38
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 211e012b2c464f61afabe7ae38035e47
+      internalID: 1477812569038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_39
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dce49adf5b004c49aae466606a5bb688
+      internalID: 1226530774039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_40
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0951f9ba8e024fca93be262bb7233275
+      internalID: 1767886680040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_41
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36266eb04a224042be4bb26dff2f4812
+      internalID: 1669902776041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_42
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc54402961024bcdbfaa1d00b9ea11ee
+      internalID: 1234095650042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_43
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd077d5874bb4382b6388070b9892f4f
+      internalID: 1828970135043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_44
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b179b0d29da04b95be7d743325279756
+      internalID: 1803293803044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_45
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2512e3db4e44dcfb38d7610654f9591
+      internalID: 1800620322045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_46
+      rect:
+        serializedVersion: 2
+        x: 1624
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bfdee4ac51b40f7b08c876a67b1d1e2
+      internalID: 1815077811046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_login_fx_cigar_47
+      rect:
+        serializedVersion: 2
+        x: 1740
+        y: 0
+        width: 116
+        height: 226
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5be2c935859c4b40a70212357eff3d09
+      internalID: 1419467390047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bg_login_fx_cigar_0: 1633327133000
+      bg_login_fx_cigar_1: 1127232028001
+      bg_login_fx_cigar_2: 1762022821002
+      bg_login_fx_cigar_3: 1624518544003
+      bg_login_fx_cigar_4: 1724124747004
+      bg_login_fx_cigar_5: 1391644892005
+      bg_login_fx_cigar_6: 1692023355006
+      bg_login_fx_cigar_7: 1368946985007
+      bg_login_fx_cigar_8: 1789497179008
+      bg_login_fx_cigar_9: 1317821416009
+      bg_login_fx_cigar_10: 1698611076010
+      bg_login_fx_cigar_11: 1272022438011
+      bg_login_fx_cigar_12: 1109272994012
+      bg_login_fx_cigar_13: 1904139886013
+      bg_login_fx_cigar_14: 1409989076014
+      bg_login_fx_cigar_15: 1300295301015
+      bg_login_fx_cigar_16: 1965579610016
+      bg_login_fx_cigar_17: 1114762599017
+      bg_login_fx_cigar_18: 1682451996018
+      bg_login_fx_cigar_19: 1243200484019
+      bg_login_fx_cigar_20: 1917436815020
+      bg_login_fx_cigar_21: 1651472678021
+      bg_login_fx_cigar_22: 1655835578022
+      bg_login_fx_cigar_23: 1409531539023
+      bg_login_fx_cigar_24: 1765406953024
+      bg_login_fx_cigar_25: 1240631794025
+      bg_login_fx_cigar_26: 1132121097026
+      bg_login_fx_cigar_27: 1714318696027
+      bg_login_fx_cigar_28: 1358498366028
+      bg_login_fx_cigar_29: 1206750203029
+      bg_login_fx_cigar_30: 1631787324030
+      bg_login_fx_cigar_31: 1876830760031
+      bg_login_fx_cigar_32: 1124306052032
+      bg_login_fx_cigar_33: 1305959771033
+      bg_login_fx_cigar_34: 1338905387034
+      bg_login_fx_cigar_35: 1977710680035
+      bg_login_fx_cigar_36: 1864658386036
+      bg_login_fx_cigar_37: 1365759677037
+      bg_login_fx_cigar_38: 1477812569038
+      bg_login_fx_cigar_39: 1226530774039
+      bg_login_fx_cigar_40: 1767886680040
+      bg_login_fx_cigar_41: 1669902776041
+      bg_login_fx_cigar_42: 1234095650042
+      bg_login_fx_cigar_43: 1828970135043
+      bg_login_fx_cigar_44: 1803293803044
+      bg_login_fx_cigar_45: 1800620322045
+      bg_login_fx_cigar_46: 1815077811046
+      bg_login_fx_cigar_47: 1419467390047
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
