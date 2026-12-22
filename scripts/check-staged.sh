@@ -10,8 +10,11 @@ red()    { printf '\033[31m%s\033[0m\n' "$1"; }
 yellow() { printf '\033[33m%s\033[0m\n' "$1"; }
 
 # 1) 시크릿 유출 방지 (md 문서와 이 스크립트는 제외)
-SECRETS=$(git diff --cached -U0 -- . ':!*.md' ':!scripts/check-staged.sh' \
-  | grep -E '^\+' | grep -iE 'DeveloperSecretKey|PlayFabSecret|SECRET_KEY|BEGIN (RSA )?PRIVATE KEY')
+# PlayFab SDK 코드(.cs)는 필드 이름으로 DeveloperSecretKey를 쓰므로 제외한다.
+# 설정 에셋(PlayFabSharedSettings.asset)은 검사하되, 값이 빈 "DeveloperSecretKey:" 줄은 통과시킨다.
+SECRETS=$(git diff --cached -U0 -- . ':!*.md' ':!scripts/check-staged.sh' ':!Assets/PlayFabSDK/**/*.cs' \
+  | grep -E '^\+' | grep -iE 'DeveloperSecretKey|PlayFabSecret|SECRET_KEY|BEGIN (RSA )?PRIVATE KEY' \
+  | grep -vE '^\+[[:space:]]*DeveloperSecretKey:[[:space:]]*$')
 if [ -n "$SECRETS" ]; then
   red "[FAIL] 시크릿으로 보이는 문자열이 포함되어 있습니다:"
   echo "$SECRETS"
