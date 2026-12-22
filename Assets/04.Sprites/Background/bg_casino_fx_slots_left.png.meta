@@ -69,7 +69,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 324
+        y: 756
         width: 140
         height: 108
       alignment: 0
@@ -91,7 +91,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 140
-        y: 324
+        y: 756
         width: 140
         height: 108
       alignment: 0
@@ -113,7 +113,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 280
-        y: 324
+        y: 756
         width: 140
         height: 108
       alignment: 0
@@ -135,7 +135,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 420
-        y: 324
+        y: 756
         width: 140
         height: 108
       alignment: 0
@@ -157,7 +157,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 560
-        y: 324
+        y: 756
         width: 140
         height: 108
       alignment: 0
@@ -179,7 +179,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 700
-        y: 324
+        y: 756
         width: 140
         height: 108
       alignment: 0
@@ -201,7 +201,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 840
-        y: 324
+        y: 756
         width: 140
         height: 108
       alignment: 0
@@ -223,7 +223,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 980
-        y: 324
+        y: 756
         width: 140
         height: 108
       alignment: 0
@@ -245,7 +245,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 216
+        y: 648
         width: 140
         height: 108
       alignment: 0
@@ -267,7 +267,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 140
-        y: 216
+        y: 648
         width: 140
         height: 108
       alignment: 0
@@ -289,7 +289,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 280
-        y: 216
+        y: 648
         width: 140
         height: 108
       alignment: 0
@@ -311,7 +311,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 420
-        y: 216
+        y: 648
         width: 140
         height: 108
       alignment: 0
@@ -333,7 +333,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 560
-        y: 216
+        y: 648
         width: 140
         height: 108
       alignment: 0
@@ -355,7 +355,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 700
-        y: 216
+        y: 648
         width: 140
         height: 108
       alignment: 0
@@ -377,7 +377,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 840
-        y: 216
+        y: 648
         width: 140
         height: 108
       alignment: 0
@@ -399,7 +399,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 980
-        y: 216
+        y: 648
         width: 140
         height: 108
       alignment: 0
@@ -421,7 +421,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 108
+        y: 540
         width: 140
         height: 108
       alignment: 0
@@ -443,7 +443,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 140
-        y: 108
+        y: 540
         width: 140
         height: 108
       alignment: 0
@@ -465,7 +465,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 280
-        y: 108
+        y: 540
         width: 140
         height: 108
       alignment: 0
@@ -487,7 +487,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 420
-        y: 108
+        y: 540
         width: 140
         height: 108
       alignment: 0
@@ -509,7 +509,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 560
-        y: 108
+        y: 540
         width: 140
         height: 108
       alignment: 0
@@ -531,7 +531,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 700
-        y: 108
+        y: 540
         width: 140
         height: 108
       alignment: 0
@@ -553,7 +553,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 840
-        y: 108
+        y: 540
         width: 140
         height: 108
       alignment: 0
@@ -575,7 +575,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 980
-        y: 108
+        y: 540
         width: 140
         height: 108
       alignment: 0
@@ -597,7 +597,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
+        y: 432
         width: 140
         height: 108
       alignment: 0
@@ -619,7 +619,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 140
-        y: 0
+        y: 432
         width: 140
         height: 108
       alignment: 0
@@ -641,7 +641,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 280
-        y: 0
+        y: 432
         width: 140
         height: 108
       alignment: 0
@@ -663,7 +663,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 420
-        y: 0
+        y: 432
         width: 140
         height: 108
       alignment: 0
@@ -685,7 +685,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 560
-        y: 0
+        y: 432
         width: 140
         height: 108
       alignment: 0
@@ -707,7 +707,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 700
-        y: 0
+        y: 432
         width: 140
         height: 108
       alignment: 0
@@ -729,7 +729,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 840
-        y: 0
+        y: 432
         width: 140
         height: 108
       alignment: 0
@@ -751,7 +751,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 980
-        y: 0
+        y: 432
         width: 140
         height: 108
       alignment: 0
@@ -764,6 +764,710 @@ TextureImporter:
       bones: []
       spriteID: db64ef7446be48b6996dcd20b214c49b
       internalID: 1387203965031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 324
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2adeb985ea943339500146eaa78592f
+      internalID: 1796634320032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_33
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 324
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0803e6e9c2d648f18baa06cb2b9610ad
+      internalID: 1992638868033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_34
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 324
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80d44ad33d4f482e88dffd859d868959
+      internalID: 1360627630034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_35
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 324
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8d05b8296f54228b8710f12d18519e2
+      internalID: 1448819849035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_36
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 324
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c30dc9a09c5c4c96bf9df8d1f970a3b4
+      internalID: 1825563948036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_37
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 324
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05551eb7ac28410c9776cfafcf14e442
+      internalID: 1781182710037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_38
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 324
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77e2e3ba1fea49b59093b7047bb644d6
+      internalID: 1910042759038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_39
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 324
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f486324e10d94f899322cd967910ba89
+      internalID: 1657754566039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 216
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc120fb6ce9549f2ba0ba4febf12175f
+      internalID: 1905973167040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_41
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 216
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 555e327300f5455182eb7350ceabc2da
+      internalID: 1856471167041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_42
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 216
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4c300dac0c9462e85edb5aac5608c80
+      internalID: 1079907033042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_43
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 216
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 040c1f4a405c4fe8a0542ebdcbea3ccd
+      internalID: 1367524635043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_44
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 216
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f992fdb07ce47a2a2717fac5be9377e
+      internalID: 1485154620044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_45
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 216
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73dc946621134c66945467890e160f32
+      internalID: 1562824827045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_46
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 216
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b7261fa73b649508650afc7aae4919b
+      internalID: 1690385120046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_47
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 216
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f1b66a24a6e416f803df6dfde105d89
+      internalID: 1968939295047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 108
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5da3c1c20b384df4bf25bbe310c2e12e
+      internalID: 1126254941048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_49
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 108
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 115ed06f9aad4fdab386b45ef83fb101
+      internalID: 1243564748049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_50
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 108
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d3d7e596c9d4906b15095c8cc0ec2e0
+      internalID: 1758417088050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_51
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 108
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13a3379c145842b1a8a18f8cf56e530d
+      internalID: 1862397766051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_52
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 108
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6b39d9f8b2e46cb84979e6e7319b71b
+      internalID: 1968234325052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_53
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 108
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffcdab02177347fca6646a04f1a939a2
+      internalID: 1668151378053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_54
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 108
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0a9f779b11d48e7aa1a0ce0e7c15a2a
+      internalID: 1210617505054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_55
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 108
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38213c7f90f84dbaa598ca9ac50af2d0
+      internalID: 1314647312055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8ac5833c9da4a79a0edcad84a88b0a3
+      internalID: 1531989062056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_57
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 0
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5869aa509e348a69c9c64338a1aca77
+      internalID: 1927281733057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_58
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 0
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7054f0428b70441db738019dd7996c5e
+      internalID: 1482436900058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_59
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 0
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f625a40a1f4d4f3aa3bb1fd46f9d1af1
+      internalID: 1565112396059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_60
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b3e992af331451ab4e3564aa4e6f896
+      internalID: 1001635963060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_61
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 0
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9387f6aeed5740e182c8b7b72c7032b8
+      internalID: 1520838186061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_62
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 0
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15d6df5b419d4842b809bdf18fa56b13
+      internalID: 1912091717062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_casino_fx_slots_left_63
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 0
+        width: 140
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 751adc09840141cea6f56dbe9e087750
+      internalID: 1742224579063
       vertices: []
       indices: 
       edges: []
@@ -814,6 +1518,38 @@ TextureImporter:
       bg_casino_fx_slots_left_29: 1455189979029
       bg_casino_fx_slots_left_30: 1345680306030
       bg_casino_fx_slots_left_31: 1387203965031
+      bg_casino_fx_slots_left_32: 1796634320032
+      bg_casino_fx_slots_left_33: 1992638868033
+      bg_casino_fx_slots_left_34: 1360627630034
+      bg_casino_fx_slots_left_35: 1448819849035
+      bg_casino_fx_slots_left_36: 1825563948036
+      bg_casino_fx_slots_left_37: 1781182710037
+      bg_casino_fx_slots_left_38: 1910042759038
+      bg_casino_fx_slots_left_39: 1657754566039
+      bg_casino_fx_slots_left_40: 1905973167040
+      bg_casino_fx_slots_left_41: 1856471167041
+      bg_casino_fx_slots_left_42: 1079907033042
+      bg_casino_fx_slots_left_43: 1367524635043
+      bg_casino_fx_slots_left_44: 1485154620044
+      bg_casino_fx_slots_left_45: 1562824827045
+      bg_casino_fx_slots_left_46: 1690385120046
+      bg_casino_fx_slots_left_47: 1968939295047
+      bg_casino_fx_slots_left_48: 1126254941048
+      bg_casino_fx_slots_left_49: 1243564748049
+      bg_casino_fx_slots_left_50: 1758417088050
+      bg_casino_fx_slots_left_51: 1862397766051
+      bg_casino_fx_slots_left_52: 1968234325052
+      bg_casino_fx_slots_left_53: 1668151378053
+      bg_casino_fx_slots_left_54: 1210617505054
+      bg_casino_fx_slots_left_55: 1314647312055
+      bg_casino_fx_slots_left_56: 1531989062056
+      bg_casino_fx_slots_left_57: 1927281733057
+      bg_casino_fx_slots_left_58: 1482436900058
+      bg_casino_fx_slots_left_59: 1565112396059
+      bg_casino_fx_slots_left_60: 1001635963060
+      bg_casino_fx_slots_left_61: 1520838186061
+      bg_casino_fx_slots_left_62: 1912091717062
+      bg_casino_fx_slots_left_63: 1742224579063
   userData: 
   assetBundleName: 
   assetBundleVariant: 

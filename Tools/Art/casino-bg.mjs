@@ -8,8 +8,8 @@ const W = 640, H = 360, SCALE = 3, COLORS = 112, ANIM = process.argv[2] === '--a
 const col = new Float32Array(W * H * 3), glow = new Float32Array(W * H * 3);
 // 조명 종류(tag)와 순번(aux)을 픽셀에 남긴다. 앞 물체가 덮으면 같이 지워져 가림이 저절로 맞는다.
 const tag = new Uint8Array(W * H), aux = new Int16Array(W * H);
-const LT = { BULB: 1, RIM: 2, PANEL: 3, ARC: 4, LETTER: 5, SUIT: 6, WHEEL: 7, EDGE: 8, DIGIT: 9, NAME: 10, LAMP: 11, NEON: 12 };
-let curTag = 0, curAux = 0, turn = null; // turn: 휠 회전 위상(0~1). null이면 정지 그림
+const LT = { BULB: 1, RIM: 2, PANEL: 3, ARC: 4, LETTER: 5, SUIT: 6, WHEEL: 7, EDGE: 8, DIGIT: 9, NAME: 10, LAMP: 11, NEON: 12, REEL: 13, WIN: 14 };
+let curTag = 0, curAux = 0, clip = null, frameNo = 0, turn = null; // turn: 휠 회전 위상(32프레임에 1). null이면 정지 그림
 function lit(t, a, f) { const p = [curTag, curAux]; curTag = t; curAux = a; f(); [curTag, curAux] = p; }
 const cache = {};
 const C = h => cache[h] ??= [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -21,7 +21,7 @@ const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
 // e: 발광 세기. 불투명한 픽셀이 덮으면 뒤쪽 발광은 지워진다.
 function px(x, y, c, e = 0) {
   x = Math.round(x); y = Math.round(y);
-  if (x < 0 || y < 0 || x >= W || y >= H) return;
+  if (x < 0 || y < 0 || x >= W || y >= H || (clip && (y < clip[0] || y > clip[1]))) return;
   const a = Array.isArray(c) ? c : C(c), i = (y * W + x) * 3;
   for (let k = 0; k < 3; k++) { col[i + k] = a[k]; glow[i + k] = a[k] * e; }
   tag[i / 3] = curTag; aux[i / 3] = curAux;
@@ -157,6 +157,14 @@ function lantern(x, y, top, s, n) {
   rect(l - 1, y - 1, w + 2, 2, '#8a3c24'); rect(l - 1, y + h, w + 2, 2, '#8a3c24'); lit(LT.LAMP, n, () => rect(l + 1, y + h + 2, w - 2, 1, '#fffbe0', 1));
 }
 
+// 릴: 64프레임 동안 돌기 → 왼쪽부터 차례로 멈춤 → 결과 유지. 기계마다 시작을 어긋나게 한다.
+const REEL_LOOP = 64, REEL_STOPS = [16, 22, 28], REEL_START = [0, 22, 43, 11, 54, 32];
+const reelClock = n => (frameNo + REEL_START[n]) % REEL_LOOP;
+function symbol(k, x, y) {
+  if (k === 0) { rect(x + 2, y + 53, 4, 1, '#e01c34'); px(x + 5, y + 54, '#e01c34'); px(x + 4, y + 55, '#e01c34'); px(x + 4, y + 56, '#e01c34'); px(x + 3, y + 57, '#e01c34'); px(x + 3, y + 58, '#e01c34'); }
+  else if (k === 1) { ell(x + 2, y + 57, 1, 1, '#d8203c'); ell(x + 5, y + 57, 1, 1, '#d8203c'); line(x + 2, y + 55, x + 4, y + 52, '#209040'); }
+  else { ell(x + 3.5, y + 55.5, 2.6, 2, '#f8b81c'); px(x + 3, y + 55, '#fff4a0'); }
+}
 const WHEEL = ['#e8283c', '#ffd23c', '#28b84c', '#2a80f0', '#c038d8', '#ff7c24'];
 function slot(x, y, th, n) {
   const w = 34, m = x + 17, spin = turn === null ? 0 : n % 2 ? 24 - turn * 12 : turn * 18;
@@ -173,12 +181,17 @@ function slot(x, y, th, n) {
   });
   rect(m - 13, y + 37, 26, 7, '#200610'); lit(LT.DIGIT, n, () => small('77,777', m - 11, y + 38, '#ff4038', .9));
   rect(x + 1, y + 47, w - 2, 17, '#141024'); // 릴
-  for (let r = 0; r < 3; r++) {
+  const won = turn !== null && th.name === 'LUCKY' && reelClock(n) > REEL_STOPS[2];
+  if (won) lit(LT.WIN, n, () => { frame(x + 1, y + 47, w - 2, 17, '#ffd83c', .5); frame(x, y + 46, w, 19, '#ff9a24', .4); });
+  for (let r = 0; r < 3; r++) lit(LT.REEL, n, () => {
     const rx = x + 3 + r * 10; rect(rx, y + 49, 8, 13, '#fff8e4', .28); rect(rx, y + 49, 8, 2, '#b8a8c0'); rect(rx, y + 60, 8, 2, '#b8a8c0');
-    if ((r + th.n) % 3 === 0) { rect(rx + 2, y + 53, 4, 1, '#e01c34'); px(rx + 5, y + 54, '#e01c34'); px(rx + 4, y + 55, '#e01c34'); px(rx + 4, y + 56, '#e01c34'); px(rx + 3, y + 57, '#e01c34'); px(rx + 3, y + 58, '#e01c34'); }
-    else if ((r + th.n) % 3 === 1) { ell(rx + 2, y + 57, 1, 1, '#d8203c'); ell(rx + 5, y + 57, 1, 1, '#d8203c'); line(rx + 2, y + 55, rx + 4, y + 52, '#209040'); }
-    else { ell(rx + 3.5, y + 55.5, 2.6, 2, '#f8b81c'); px(rx + 3, y + 55, '#fff4a0'); }
-  }
+    const last = turn !== null && th.name === 'LUCKY' ? 0 : (r + th.n) % 3; // LUCKY만 777로 멈춘다
+    if (turn === null) { symbol(last, rx, y); return; }
+    const left = REEL_STOPS[r] - reelClock(n), shift = left > 0 ? -left * 6 : left === 0 ? 2 : 0; // 멈추는 순간 2px 지나쳤다 돌아온다
+    clip = [y + 49, y + 61];
+    for (let i = Math.floor(-shift / 11) - 1; i <= Math.ceil(-shift / 11) + 2; i++) symbol((last + i + 33) % 3, rx, y + shift + i * 11);
+    clip = null;
+  });
   rect(x - 2, y + 65, w + 4, 5, '#4c3c60'); rect(x - 2, y + 65, w + 4, 1, '#8c78a4');
   ['#ff4048', '#ffe03c', '#40e860', '#35dcf6'].forEach((c, i) => rect(x + 3 + i * 7, y + 66, 4, 2, c, .7));
   rect(x + 3, y + 72, w - 6, 12, th.dark); lit(LT.NAME, n, () => { frame(x + 3, y + 72, w - 6, 12, th.edge, .5); small(th.name, m - th.name.length * 2 + 1, y + 76, '#fff6c0', .5); });
@@ -408,8 +421,8 @@ function writePng(file, { pal, idx }) {
 }
 
 const ICE = { edge: '#35dcf6', dark: '#103c90', face: '#35dcf6', name: 'DICE', n: 0 }, RED = { edge: '#ffc83c', dark: '#8c1030', face: '#ff4048', name: 'LUCKY', n: 1 }, PINK = { edge: '#ff5ce0', dark: '#581078', face: '#ff2bd6', name: 'BONUS', n: 2 };
-function draw(phase) {
-  turn = phase; seed = 7; col.fill(0); glow.fill(0); tag.fill(0); aux.fill(0);
+function draw(f) {
+  frameNo = f ?? 0; turn = f === null ? null : f / 32; seed = 7; col.fill(0); glow.fill(0); tag.fill(0); aux.fill(0);
   ceiling(); wall(); floor();
   balcony(0, 190); balcony(450, 190);
   sign(); stairs();
@@ -423,11 +436,11 @@ function draw(phase) {
 }
 
 // 이하 --anim: 조명이 켜진 프레임에서 정지 배경과 달라진 픽셀만 남겨 시트로 묶는다.
-const FRAMES = 32, FPS = 10;
+const FRAMES = REEL_LOOP, FPS = 10;
 const SHEETS = [
   { name: 'sign', x: 198, y: 0, w: 244, h: 160, n: 32, cols: 8, tags: [1, 2, 3, 4, 5, 6, 11], lamps: [0, 1, 2, 3, 4] },
-  { name: 'slots_left', x: 38, y: 128, w: 140, h: 108, n: 32, cols: 8, tags: [7, 8, 9, 10], lamps: [] },
-  { name: 'slots_right', x: 462, y: 128, w: 140, h: 108, n: 32, cols: 8, tags: [7, 8, 9, 10], lamps: [] },
+  { name: 'slots_left', x: 38, y: 128, w: 140, h: 108, n: 64, cols: 8, tags: [7, 8, 9, 10, 13, 14], lamps: [] },
+  { name: 'slots_right', x: 462, y: 128, w: 140, h: 108, n: 64, cols: 8, tags: [7, 8, 9, 10, 13, 14], lamps: [] },
   { name: 'lantern_left', x: 50, y: 0, w: 116, h: 128, n: 16, cols: 8, tags: [11], lamps: [5] },
   { name: 'lantern_right', x: 474, y: 0, w: 116, h: 128, n: 16, cols: 8, tags: [11], lamps: [6] },
   { name: 'tables', x: 0, y: 290, w: 640, h: 70, n: 16, cols: 2, tags: [12], lamps: [] },
@@ -435,7 +448,7 @@ const SHEETS = [
 const chase = (k, f) => [1, .7, .3, .3][(((f - k) % 4) + 4) % 4];
 const wave = t => .5 + .5 * Math.cos(t * Math.PI * 2);
 
-// 픽셀 하나의 밝기(0~1). 모든 주기는 32프레임(테이블·천장은 16)의 약수라 끊김 없이 반복된다.
+// 픽셀 하나의 밝기(0~1). 주기는 모두 자기 시트 프레임 수의 약수라 끊김 없이 반복된다.
 function level(t, a, x, y, f, white) {
   switch (t) {
     case LT.BULB: return chase(a, f);
@@ -451,6 +464,8 @@ function level(t, a, x, y, f, white) {
     case LT.DIGIT: return (f + a * 5) % 16 < 2 ? .4 : 1;
     case LT.NAME: return .65 + .35 * wave(f / 16 - a / 3);
     case LT.LAMP: return .92 + .08 * wave(f / 8 - a / 3);
+    case LT.REEL: return a % 3 === 1 && reelClock(a) > REEL_STOPS[2] ? (reelClock(a) % 6 < 3 ? 1 : .75) : .62;
+    case LT.WIN: return reelClock(a) % 6 < 3 ? 1 : .45;
     case LT.NEON: return a ? .75 : .72 + .28 * wave(x / 107 - f / 16) ** 2;
   }
   return 0;
@@ -461,7 +476,7 @@ function animate(dir) {
   draw(null); const base = still();
   const seen = SHEETS.map(() => []);
   for (let f = 0; f < FRAMES; f++) {
-    draw(f / FRAMES);
+    draw(f);
     const raw = col.slice(), under = still();
     SHEETS.forEach((s, si) => {
       if (f >= s.n) return;
@@ -470,7 +485,7 @@ function animate(dir) {
         const i = y * W + x, t = tag[i];
         if (!s.tags.includes(t) || (t === LT.LAMP && !s.lamps.includes(aux[i])) || x < s.x || x >= s.x + s.w || y < s.y || y >= s.y + s.h) continue;
         const v = level(t, aux[i], x, y, f, raw[i * 3] > 250 && raw[i * 3 + 1] > 250 && raw[i * 3 + 2] > 250);
-        a[i] = v; const e = t === LT.PANEL ? .12 : t === LT.WHEEL || t === LT.ARC ? .4 : t === LT.LAMP ? .8 : t === LT.NEON ? 1.7 : 1;
+        a[i] = v; const e = t === LT.PANEL ? .12 : t === LT.WHEEL || t === LT.ARC ? .4 : t === LT.LAMP ? .8 : t === LT.NEON ? 1.7 : t === LT.REEL ? .22 : 1;
         for (let k = 0; k < 3; k++) lamp[i * 3 + k] = raw[i * 3 + k] * v * e;
       }
       const near = blur(lamp, 2), far = blur(lamp, 8), out = new Float32Array(s.w * s.h * 3), on = new Uint8Array(s.w * s.h);
