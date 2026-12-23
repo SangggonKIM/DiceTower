@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     // 기획서 20절 설정 창: 톱니 버튼·ESC로 열고, 열려 있는 동안 굴림을 막는다. M키는 창이 닫혀 있어도 음소거를 바꾼다.
-    // SFX는 슬라이더를 놓을 때 미리 듣기 소리를 낸다.
+    // 열려 있는 동안 배경음은 물속에서 듣는 것처럼 먹먹해진다. SFX는 슬라이더를 놓을 때 미리 듣기 소리를 낸다.
     public sealed class SettingsView : ViewBase, IModalScreen
     {
         [SerializeField] private PopupToggle _popupToggle;
@@ -19,6 +19,7 @@ namespace Game.UI
         private SettingsManager _settingsManager;
         private ChangeVolumeUseCase _changeVolumeUseCase;
         private ISfxPlayer _sfxPlayer;
+        private IBgmMuffler _bgmMuffler;
 
         public event Action OnClosed;
 
@@ -27,11 +28,12 @@ namespace Game.UI
             get { return _popupToggle.IsOpen; }
         }
 
-        public void Construct(SettingsManager settingsManager, ChangeVolumeUseCase changeVolumeUseCase, ISfxPlayer sfxPlayer)
+        public void Construct(SettingsManager settingsManager, ChangeVolumeUseCase changeVolumeUseCase, ISfxPlayer sfxPlayer, IBgmMuffler bgmMuffler)
         {
             _settingsManager = settingsManager;
             _changeVolumeUseCase = changeVolumeUseCase;
             _sfxPlayer = sfxPlayer;
+            _bgmMuffler = bgmMuffler;
             foreach (VolumeSliderView volumeSlider in _volumeSliders)
             {
                 volumeSlider.Bind(_changeVolumeUseCase.PreviewVolume, CommitVolume);
@@ -43,6 +45,8 @@ namespace Game.UI
         protected override void Subscribe()
         {
             _settingsManager.OnVolumeChanged += RenderVolume;
+            _popupToggle.OnOpened += MuffleBgm;
+            _popupToggle.OnClosed += RestoreBgm;
             _popupToggle.OnClosed += NotifyClosed;
             _muteToggle.onValueChanged.AddListener(ToggleMuteByCheckbox);
             RenderVolume(_settingsManager.Volume);
@@ -51,6 +55,8 @@ namespace Game.UI
         protected override void Unsubscribe()
         {
             _settingsManager.OnVolumeChanged -= RenderVolume;
+            _popupToggle.OnOpened -= MuffleBgm;
+            _popupToggle.OnClosed -= RestoreBgm;
             _popupToggle.OnClosed -= NotifyClosed;
             _muteToggle.onValueChanged.RemoveListener(ToggleMuteByCheckbox);
         }
@@ -89,6 +95,16 @@ namespace Game.UI
             {
                 _changeVolumeUseCase.ToggleMute();
             }
+        }
+
+        private void MuffleBgm()
+        {
+            _bgmMuffler.SetBgmMuffled(true);
+        }
+
+        private void RestoreBgm()
+        {
+            _bgmMuffler.SetBgmMuffled(false);
         }
 
         private void NotifyClosed()

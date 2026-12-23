@@ -19310,6 +19310,7 @@ GameObject:
   - component: {fileID: 1023613553}
   - component: {fileID: 1023613552}
   - component: {fileID: 1023613554}
+  - component: {fileID: 1023613555}
   m_Layer: 5
   m_Name: ClearScreen
   m_TagString: Untagged
@@ -19356,6 +19357,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1023613555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023613551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 211340514327d72c5933d19a37762b14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.GameSceneBgmPresenter
+  _mainBgm: {fileID: 11400000, guid: e5d49fffa5a8a20f25860b3a091cffd8, type: 2}
+  _endingBgm: {fileID: 11400000, guid: fa436f515f8f082fc731330a8ba1a2ab, type: 2}
 --- !u!114 &1023613554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45058,6 +45073,7 @@ MonoBehaviour:
   _itemDieMarkRenderer: {fileID: 1719221433}
   _itemCodexView: {fileID: 1364775234}
   _settingsView: {fileID: 2102580621}
+  _gameSceneBgmPresenter: {fileID: 1023613555}
 --- !u!4 &2130430164
 Transform:
   m_ObjectHideFlags: 0

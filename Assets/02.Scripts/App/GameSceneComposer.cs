@@ -64,6 +64,7 @@ namespace Game.App
         [SerializeField] private ItemDieMarkRenderer _itemDieMarkRenderer;
         [SerializeField] private ItemCodexView _itemCodexView;
         [SerializeField] private SettingsView _settingsView;
+        [SerializeField] private GameSceneBgmPresenter _gameSceneBgmPresenter;
 
         private DiceShopManager _diceShopManager;
         private UpgradeManager _upgradeManager;
@@ -135,13 +136,14 @@ namespace Game.App
                 _screenBannerView,
                 _fireworkLauncher,
                 _worldCamera);
-            _settingsView.Construct(session.SettingsManager, session.ChangeVolumeUseCase, session.SfxPlayer);
+            _settingsView.Construct(session.SettingsManager, session.ChangeVolumeUseCase, session.SfxPlayer, session.BgmMuffler);
             _augmentProgressView.Construct(_augmentManager);
             _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);
             _fireworkLauncher.Construct(_particleBurstSpawner);
             _endingFireworks.Construct(rollFlow, diceTub, _diceTubRenderer, _fireworkLauncher, _particleBurstSpawner, _gameFeelService, _screenBannerView);
             _clearView.Construct(rollService, rollFlow, _gameFeelService, _endingFireworks);
             _endingHudHider.Construct(_clearView);
+            _gameSceneBgmPresenter.Construct(session.BgmPlayer, _clearView);
             _dropRatesView.Construct(session.State, diceKindRoller, balance.Milestone);
             _rollStatsView.Construct(session.State, rollService, balance.ClearGold);
             _rarityRevealEffects.Construct(rollFlow, chuteEntry, diceTub, _gameFeelService, _particleBurstSpawner, _floatingTextSpawner, _screenBannerView);

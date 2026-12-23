@@ -11,103 +11,174 @@ namespace Game.Effects
     public sealed class BgmChannel
     {
         private const float SilentVolume = 0f;
+        // 인트로와 루프를 같은 오디오 시계에 예약할 여유. 0이면 인트로 시작만 한 버퍼 밀려 이음매가 벌어진다.
+        private const double ScheduleLeadSeconds = 0.1;
 
-        private readonly AudioSource _source;
+        private readonly AudioSource _introSource;
+        private readonly AudioSource _loopSource;
+        private readonly IBgmLoopPoint _loopPoint;
         private readonly MonoBehaviour _coroutineHost;
-        private BgmData _loadedBgm;
+        private BgmData _playingBgm;
         private BgmData _requestedBgm;
         private Coroutine _transition;
+        private float _fadeVolume;
+        private float _muffleVolume = 1f;
 
-        public BgmChannel(Transform parent, AudioMixerGroup output, MonoBehaviour coroutineHost)
+        public BgmChannel(Transform parent, AudioMixerGroup output, IBgmLoopPoint loopPoint, MonoBehaviour coroutineHost)
         {
-            var bgmObject = new GameObject("BgmVoice");
-            bgmObject.transform.SetParent(parent, false);
-            _source = bgmObject.AddComponent<AudioSource>();
-            _source.playOnAwake = false;
-            _source.outputAudioMixerGroup = output;
+            _introSource = CreateSource("BgmIntroVoice", parent, output);
+            _loopSource = CreateSource("BgmLoopVoice", parent, output);
+            _loopPoint = loopPoint;
             _coroutineHost = coroutineHost;
         }
 
-        public void Play(BgmData bgm)
+        public AudioSource[] Sources
         {
-            bool isAlreadyRequested = bgm == _requestedBgm && (_transition != null || _source.isPlaying);
+            get { return new[] { _introSource, _loopSource }; }
+        }
+
+        private bool IsPlaying
+        {
+            get { return _introSource.isPlaying || _loopSource.isPlaying; }
+        }
+
+        public void Play(BgmData bgm, bool isIntroSkipped)
+        {
+            bool isAlreadyRequested = bgm == _requestedBgm && (_transition != null || IsPlaying);
             if (isAlreadyRequested)
             {
                 return;
             }
 
-            StartTransition(bgm);
+            StartTransition(bgm, isIntroSkipped);
         }
 
         public void Stop()
         {
-            if (_requestedBgm == null && _transition == null)
+            if (_requestedBgm != null)
             {
-                _source.Stop();
-                return;
+                StartTransition(null, false);
             }
-
-            StartTransition(null);
         }
 
-        private void StartTransition(BgmData bgm)
+        public void SetMuffleVolume(float muffleVolume)
         {
-            _requestedBgm = bgm;
+            _muffleVolume = muffleVolume;
+            ApplyVolume();
+        }
+
+        private static AudioSource CreateSource(string voiceName, Transform parent, AudioMixerGroup output)
+        {
+            var voiceObject = new GameObject(voiceName);
+            voiceObject.transform.SetParent(parent, false);
+            var source = voiceObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.outputAudioMixerGroup = output;
+            return source;
+        }
+
+        private void StartTransition(BgmData bgm, bool isIntroSkipped)
+        {
             if (_transition != null)
             {
                 _coroutineHost.StopCoroutine(_transition);
             }
 
-            _transition = _coroutineHost.StartCoroutine(TransitionTo(bgm));
+            bool hasUnplayedRequest = _requestedBgm != null && _requestedBgm != _playingBgm && _requestedBgm != bgm;
+            if (hasUnplayedRequest)
+            {
+                BgmClipLoader.Unload(_requestedBgm);
+            }
+
+            _requestedBgm = bgm;
+            _transition = _coroutineHost.StartCoroutine(TransitionTo(bgm, isIntroSkipped));
         }
 
-        private IEnumerator TransitionTo(BgmData nextBgm)
+        private IEnumerator TransitionTo(BgmData nextBgm, bool isIntroSkipped)
         {
-            bool isSwitching = _loadedBgm != null && _loadedBgm != nextBgm && _source.isPlaying;
-            if (isSwitching || nextBgm == null)
+            if (nextBgm != null)
             {
-                float fadeOutSeconds = _loadedBgm == null ? 0f : _loadedBgm.FadeOutSeconds;
-                float fullVolume = _loadedBgm == null ? 0f : _loadedBgm.Volume;
-                yield return FadeVolume(SilentVolume, fadeOutSeconds, fullVolume);
-                _source.Stop();
-                _loadedBgm = null;
+                BgmClipLoader.Load(nextBgm);
+            }
+
+            if (_playingBgm != null && _playingBgm != nextBgm)
+            {
+                yield return FadeVolume(SilentVolume, _playingBgm.FadeOutSeconds, _playingBgm.Volume);
+                StopPlayingBgm();
             }
 
             if (nextBgm != null)
             {
-                StartClipIfNeeded(nextBgm);
+                while (BgmClipLoader.IsLoading(nextBgm) || !AudioOutputState.IsRunning)
+                {
+                    yield return null;
+                }
+
+                StartBgmIfNeeded(nextBgm, isIntroSkipped);
                 yield return FadeVolume(nextBgm.Volume, nextBgm.FadeInSeconds, nextBgm.Volume);
             }
 
             _transition = null;
         }
 
-        private void StartClipIfNeeded(BgmData bgm)
+        private void StopPlayingBgm()
         {
-            if (_loadedBgm == bgm && _source.isPlaying)
+            _introSource.Stop();
+            _loopSource.Stop();
+            _introSource.clip = null;
+            _loopSource.clip = null;
+            BgmClipLoader.Unload(_playingBgm);
+            _playingBgm = null;
+        }
+
+        private void StartBgmIfNeeded(BgmData bgm, bool isIntroSkipped)
+        {
+            if (_playingBgm == bgm && IsPlaying)
             {
                 return;
             }
 
-            _loadedBgm = bgm;
-            _source.clip = bgm.Clip;
-            _source.loop = bgm.IsLooping;
-            _source.volume = bgm.FadeInSeconds > 0f ? SilentVolume : bgm.Volume;
-            _source.Play();
+            _playingBgm = bgm;
+            _fadeVolume = bgm.FadeInSeconds > 0f ? SilentVolume : bgm.Volume;
+            ApplyVolume();
+
+            _loopSource.clip = bgm.Clip;
+            _loopSource.loop = bgm.IsLooping;
+            _loopPoint.SetLoopOverlap(bgm.LoopOverlapSeconds);
+            AudioClip introClip = isIntroSkipped ? null : bgm.IntroClip;
+            if (introClip == null)
+            {
+                _loopSource.Play();
+                return;
+            }
+
+            double introStartTime = AudioSettings.dspTime + ScheduleLeadSeconds;
+            double introSeconds = (double)introClip.samples / introClip.frequency;
+            _introSource.clip = introClip;
+            _introSource.PlayScheduled(introStartTime);
+            _loopSource.PlayScheduled(introStartTime + introSeconds - bgm.LoopOverlapSeconds);
         }
 
         // 전체 페이드 시간 중 남은 볼륨 차이만큼만 쓴다. 중간에서 이어받아도 같은 속도로 움직인다.
         private IEnumerator FadeVolume(float targetVolume, float fullFadeSeconds, float fullVolumeRange)
         {
-            float startVolume = _source.volume;
+            float startVolume = _fadeVolume;
             float fadeSeconds = fullVolumeRange > 0f ? fullFadeSeconds * Mathf.Abs(targetVolume - startVolume) / fullVolumeRange : 0f;
             for (float elapsed = 0f; elapsed < fadeSeconds; elapsed += Time.unscaledDeltaTime)
             {
-                _source.volume = Mathf.Lerp(startVolume, targetVolume, elapsed / fadeSeconds);
+                _fadeVolume = Mathf.Lerp(startVolume, targetVolume, elapsed / fadeSeconds);
+                ApplyVolume();
                 yield return null;
             }
 
-            _source.volume = targetVolume;
+            _fadeVolume = targetVolume;
+            ApplyVolume();
+        }
+
+        private void ApplyVolume()
+        {
+            _introSource.volume = _fadeVolume * _muffleVolume;
+            _loopSource.volume = _fadeVolume * _muffleVolume;
         }
     }
 }

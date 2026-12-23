@@ -6,8 +6,8 @@ using UnityEngine.Audio;
 namespace Game.Effects
 {
     // 모든 사운드 재생과 사용자 볼륨의 입구. LoginScene 루트에 하나 두면 씬이 바뀌어도 남는다.
-    // 쓰는 쪽은 ISfxPlayer / IBgmPlayer / IAudioVolume으로 주입받는다.
-    public sealed class AudioManager : SingletonBehaviour<AudioManager>, ISfxPlayer, IBgmPlayer, IAudioVolume
+    // 쓰는 쪽은 ISfxPlayer / IBgmPlayer / IBgmMuffler / IAudioVolume으로 주입받는다.
+    public sealed class AudioManager : SingletonBehaviour<AudioManager>, ISfxPlayer, IBgmPlayer, IBgmMuffler, IAudioVolume
     {
         private const string MasterVolumeParameter = "MasterVolume";
         private const string BgmVolumeParameter = "BGMVolume";
@@ -22,9 +22,11 @@ namespace Game.Effects
         [SerializeField, Range(0f, 1f)] private float _masterVolume = 1f;
         [SerializeField, Range(0f, 1f)] private float _bgmVolume = 1f;
         [SerializeField, Range(0f, 1f)] private float _sfxVolume = 1f;
+        [SerializeField] private BgmMuffleSettings _bgmMuffleSettings = new BgmMuffleSettings();
 
         private SfxVoicePool _sfxVoices;
         private BgmChannel _bgmChannel;
+        private BgmMuffler _bgmMuffler;
         private bool _canApplyVolume;
 
         public int PlayingSfxCount
@@ -58,24 +60,22 @@ namespace Game.Effects
 
         public void PlayBgm(BgmData bgm)
         {
-            if (bgm == null)
-            {
-                Debug.LogWarning("PlayBgm: BgmData가 비어 있어 재생하지 않았습니다.", this);
-                return;
-            }
+            RequestBgm(bgm, false);
+        }
 
-            if (bgm.Clip == null)
-            {
-                Debug.LogWarning($"PlayBgm: {bgm.name}에 AudioClip이 없어 재생하지 않았습니다.", bgm);
-                return;
-            }
-
-            _bgmChannel.Play(bgm);
+        public void PlayBgmLoop(BgmData bgm)
+        {
+            RequestBgm(bgm, true);
         }
 
         public void StopBgm()
         {
             _bgmChannel.Stop();
+        }
+
+        public void SetBgmMuffled(bool isMuffled)
+        {
+            _bgmMuffler.SetMuffled(isMuffled);
         }
 
         public void SetMasterVolume(float volume)
@@ -106,7 +106,26 @@ namespace Game.Effects
 
             DontDestroyOnLoad(gameObject);
             _sfxVoices = new SfxVoicePool(transform, _sfxGroup, _maxSfxVoices);
-            _bgmChannel = new BgmChannel(transform, _bgmGroup, this);
+            _bgmChannel = new BgmChannel(transform, _bgmGroup, CreateBgmLoopPoint(), this);
+            _bgmMuffler = new BgmMuffler(_bgmMuffleSettings, _bgmChannel, CreateBgmLowPass(_bgmChannel), this);
+        }
+
+        private static IBgmLoopPoint CreateBgmLoopPoint()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return new WebAudioBgmLoopPoint();
+#else
+            return new WholeClipBgmLoopPoint();
+#endif
+        }
+
+        private static IBgmLowPass CreateBgmLowPass(BgmChannel bgmChannel)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return new WebAudioBgmLowPass();
+#else
+            return new AudioFilterBgmLowPass(bgmChannel.Sources);
+#endif
         }
 
         // AudioMixer.SetFloat은 Awake에서 적용되지 않을 수 있어서, Start 전에 받은 값은 모아 두었다가 여기서 한 번에 넣는다.
@@ -121,6 +140,23 @@ namespace Game.Effects
             ApplyVolume(MasterVolumeParameter, _masterVolume);
             ApplyVolume(BgmVolumeParameter, _bgmVolume);
             ApplyVolume(SfxVolumeParameter, _sfxVolume);
+        }
+
+        private void RequestBgm(BgmData bgm, bool isIntroSkipped)
+        {
+            if (bgm == null)
+            {
+                Debug.LogWarning("PlayBgm: BgmData가 비어 있어 재생하지 않았습니다.", this);
+                return;
+            }
+
+            if (bgm.Clip == null)
+            {
+                Debug.LogWarning($"PlayBgm: {bgm.name}에 AudioClip이 없어 재생하지 않았습니다.", bgm);
+                return;
+            }
+
+            _bgmChannel.Play(bgm, isIntroSkipped);
         }
 
         private void ApplyVolume(string parameter, float volume)

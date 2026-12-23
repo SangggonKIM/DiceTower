@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 220b85ca9a758aa4a973f1ab94faffc1, type: 3}
+  m_Name: bgm_ending
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Common.BgmData
+  _introClip: {fileID: 0}
+  _clip: {fileID: 8300000, guid: 1a91a48738d77e83efab12bb00c43078, type: 3}
+  _volume: 0.6
+  _isLooping: 1
+  _loopOverlapSeconds: 0.02
+  _useFadeIn: 1
+  _fadeInSeconds: 2
+  _useFadeOut: 1
+  _fadeOutSeconds: 1.5

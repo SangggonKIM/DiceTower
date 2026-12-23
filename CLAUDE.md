@@ -62,8 +62,13 @@ Assets/02.Scripts/
 - 구조: `Effects/Audio/AudioManager`가 모든 재생과 사용자 볼륨의 입구다. LoginScene 루트에 하나 있고(`SingletonBehaviour`, `DontDestroyOnLoad`) 씬이 바뀌어도 남는다.
   - 효과음: `SfxVoicePool`이 미리 만든 AudioSource를 돌려 쓴다. 전체 최대 동시 재생 수는 AudioManager 인스펙터 `_maxSfxVoices`(기본 16). 넘치면 가장 오래된 소리를 끊는다.
   - 배경음: `BgmChannel`이 이전 곡 페이드 아웃 → 새 곡 페이드 인을 맡는다. 실제 시간으로 흘러서 히트스톱(timeScale 0) 중에도 진행된다.
+    - `BgmData`에 인트로 클립이 있으면 인트로를 한 번 재생하고 루프 클립으로 끊김 없이 넘어간다(`PlayScheduled`). `PlayBgmLoop`는 인트로를 건너뛴다.
+    - 곡은 재생할 때만 메모리에 올리고 끝나면 내린다(4분 곡 하나가 풀면 약 100MB). BGM 클립은 Preload Audio Data를 끈다.
+    - WebGL용 AAC는 클립 맨 앞 약 10ms가 비고 끝이 1024샘플 단위로 채워진다. 그래서 루프 클립은 끝에 앞부분 20ms를 겹쳐 넣고(`BgmData`의 `_loopOverlapSeconds`), 길이를 44.1kHz 1024샘플의 배수로 만든다. WebGL에서는 `BgmWebAudio.jslib`가 겹친 만큼 앞을 건너뛰고 돈다.
+  - 물속 효과: 설정 창이 열려 있는 동안 `IBgmMuffler`로 배경음에만 저역 필터와 볼륨 감소를 건다. 값은 AudioManager 인스펙터 `_bgmMuffleSettings`. WebGL은 Unity 오디오 필터·믹서 효과가 동작하지 않아서 `Assets/Plugins/WebGL/BgmWebAudio.jslib`가 Web Audio 필터를 끼운다(8초 이상인 소리를 배경음으로 본다).
+  - 곡 전환: 로그인~로딩은 `bgm_title`(`GameBootstrapper`), 게임은 `bgm_main`, 엔딩은 `bgm_ending`, KEEP ROLLING 뒤는 `bgm_main` 루프(`UI/Audio/GameSceneBgmPresenter`).
   - 믹서: `Assets/06.Audio/GameAudioMixer.mixer`. Master 아래 BGM·SFX 그룹, 노출 파라미터 `MasterVolume` / `BGMVolume` / `SFXVolume`. 모든 AudioSource는 BGM 또는 SFX 그룹으로 출력한다.
-- **모든 사운드는 AudioManager로 재생한다.** 게임 코드에서 AudioSource를 직접 만들거나 `AudioSource.PlayClipAtPoint`를 쓰지 않는다. 쓰는 쪽은 `ISfxPlayer` / `IBgmPlayer`(Common), 볼륨은 `IAudioVolume`(Core)을 Construct로 주입받는다. `AudioManager.Instance`를 직접 잡지 않는다.
+- **모든 사운드는 AudioManager로 재생한다.** 게임 코드에서 AudioSource를 직접 만들거나 `AudioSource.PlayClipAtPoint`를 쓰지 않는다. 쓰는 쪽은 `ISfxPlayer` / `IBgmPlayer` / `IBgmMuffler`(Common), 볼륨은 `IAudioVolume`(Core)을 Construct로 주입받는다. `AudioManager.Instance`를 직접 잡지 않는다.
 - **새 사운드는 SO 에셋으로 추가한다** (`SfxData`, `BgmData`, 메뉴 Create > DiceTower > Audio). 사용하는 쪽은 `[SerializeField] private SfxData _itemGetSfx;`처럼 SO를 참조한다. 문자열 이름이나 `Resources.Load`로 찾지 않는다.
 - 볼륨, 피치, 동시 재생 개수, 페이드 값은 코드가 아니라 SO나 AudioManager 인스펙터에서 조절한다. SO의 토글이 꺼진 세부 값은 인스펙터에서 비활성화된다(`ToggledBy` 속성).
 - 사용자 볼륨은 믹서 파라미터(dB = `Log10(max(v, 0.0001)) × 20`, 0은 -80dB)로, 페이드는 AudioSource 볼륨으로 처리한다. 둘을 섞지 않는다. 사용자 볼륨 저장(PlayerPrefs)은 `Outgame/Settings`가 맡는다.
@@ -72,7 +77,7 @@ Assets/02.Scripts/
   - 예: `_sfxPlayer.PlaySfx(_itemGetSfx);`
 - 새 BGM 추가 순서: 같은 방식으로 `Bgm/`에 Create > DiceTower > Audio > BGM, 루프·페이드 인/아웃 설정 → `IBgmPlayer`로 재생.
   - 예: `_bgmPlayer.PlayBgm(_mainBgm);` (같은 곡을 다시 요청하면 처음부터 재시작하지 않는다), 정지는 `_bgmPlayer.StopBgm();`
-- SO나 클립이 비어 있으면 예외 없이 경고 로그만 남기고 재생하지 않는다. WebGL은 첫 입력 이후에만 소리가 나므로 BGM은 로그인 클릭 뒤에 시작한다.
+- SO나 클립이 비어 있으면 예외 없이 경고 로그만 남기고 재생하지 않는다. WebGL은 첫 입력 이후에만 소리가 나므로 `BgmChannel`은 브라우저가 소리를 허용할 때까지 기다렸다가 인트로부터 시작한다.
 
 ## 작업 방식
 - 큰 변경 전에는 접근 방식을 3~5줄로 먼저 설명하고 시작한다.

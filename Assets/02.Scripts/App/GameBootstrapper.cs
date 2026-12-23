@@ -1,3 +1,4 @@
+using System.Collections;
 using Game.Common;
 using Game.Data;
 using Game.Effects;
@@ -18,6 +19,8 @@ namespace Game.App
     {
         private const string LoadingSceneName = "LoadingScene";
         private const string MainSceneName = "GameScene";
+        // allowSceneActivation이 false면 로딩은 여기서 멈춰 기다린다.
+        private const float SceneReadyProgress = 0.9f;
 
         [SerializeField] private BootScreenView _bootScreenView;
         [SerializeField] private LoginView _loginView;
@@ -25,6 +28,7 @@ namespace Game.App
         [SerializeField] private LoginCinematicView _loginCinematicView;
         [SerializeField] private AutoSaveDriver _autoSaveDriver;
         [SerializeField] private AudioManager _audioManager;
+        [SerializeField] private BgmData _titleBgm;
 
         private BootFlowManager _bootFlow;
         private RunBootUseCase _runBootUseCase;
@@ -65,6 +69,7 @@ namespace Game.App
                 return;
             }
 
+            _audioManager.PlayBgm(_titleBgm);
             _runBootUseCase.RunAsync(destroyCancellationToken).Forget();
         }
 
@@ -104,7 +109,7 @@ namespace Game.App
         {
             if (scene.name == LoadingSceneName)
             {
-                SceneManager.LoadSceneAsync(MainSceneName);
+                StartCoroutine(OpenMainSceneAfterTitleBgm());
                 return;
             }
 
@@ -112,6 +117,22 @@ namespace Game.App
             {
                 ComposeMainScene(scene);
             }
+        }
+
+        // sceneLoaded 안에서 바로 부르면 LoadScene이 끝나지 않은 로드까지 마무리해 버려서 allowSceneActivation이 무시된다. 한 프레임 뒤에 시작한다.
+        private IEnumerator OpenMainSceneAfterTitleBgm()
+        {
+            yield return null;
+            AsyncOperation mainSceneLoading = SceneManager.LoadSceneAsync(MainSceneName);
+            mainSceneLoading.allowSceneActivation = false;
+            while (mainSceneLoading.progress < SceneReadyProgress)
+            {
+                yield return null;
+            }
+
+            _audioManager.StopBgm();
+            yield return new WaitForSecondsRealtime(_titleBgm.FadeOutSeconds);
+            mainSceneLoading.allowSceneActivation = true;
         }
 
         // sceneLoaded는 새 씬 오브젝트의 Awake 뒤, Start 전에 오므로 화면들이 첫 프레임 전에 주입을 받는다.
@@ -129,6 +150,8 @@ namespace Game.App
                 _saveGameUseCase,
                 _settingsManager,
                 _changeVolumeUseCase,
+                _audioManager,
+                _audioManager,
                 _audioManager));
         }
 
