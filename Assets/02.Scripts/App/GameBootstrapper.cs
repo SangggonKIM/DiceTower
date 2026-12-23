@@ -1,8 +1,10 @@
 using Game.Common;
 using Game.Data;
+using Game.Effects;
 using Game.Network;
 using Game.Outgame.Auth;
 using Game.Outgame.Boot;
+using Game.Outgame.Settings;
 using Game.Outgame.Tables;
 using Game.Outgame.UserData;
 using Game.UI;
@@ -21,10 +23,13 @@ namespace Game.App
         [SerializeField] private ErrorPopupView _errorPopupView;
         [SerializeField] private LoadingPopupView _loadingPopupView;
         [SerializeField] private AutoSaveDriver _autoSaveDriver;
+        [SerializeField] private AudioManager _audioManager;
 
         private BootFlowManager _bootFlow;
         private RunBootUseCase _runBootUseCase;
         private SaveGameUseCase _saveGameUseCase;
+        private SettingsManager _settingsManager;
+        private ChangeVolumeUseCase _changeVolumeUseCase;
 
         public TableManager TableManager { get; private set; }
 
@@ -71,6 +76,8 @@ namespace Game.App
             UserDataManager = new UserDataManager(new ServerUserDataRepository(apiClient, new SaveMigrator(new ISaveMigrationStep[] { new SaveMigrationV1ToV2() })));
 
             _saveGameUseCase = new SaveGameUseCase(UserDataManager);
+            _settingsManager = new SettingsManager(new PlayerPrefsSettingsRepository(), _audioManager);
+            _changeVolumeUseCase = new ChangeVolumeUseCase(_settingsManager);
 
             _bootFlow = new BootFlowManager();
             _runBootUseCase = new RunBootUseCase(_bootFlow, new IBootStep[]
@@ -109,7 +116,13 @@ namespace Game.App
                 return;
             }
 
-            composer.Compose(new GameSession(TableManager.Tables, UserDataManager.State, _saveGameUseCase));
+            composer.Compose(new GameSession(
+                TableManager.Tables,
+                UserDataManager.State,
+                _saveGameUseCase,
+                _settingsManager,
+                _changeVolumeUseCase,
+                _audioManager));
         }
 
         private static bool TryFindSceneComposer(Scene scene, out GameSceneComposer composer)

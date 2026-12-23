@@ -62,6 +62,8 @@ namespace Game.App
         [SerializeField] private ItemTriggerEffects _itemTriggerEffects;
         [SerializeField] private GiftBoxOpenEffects _giftBoxOpenEffects;
         [SerializeField] private ItemDieMarkRenderer _itemDieMarkRenderer;
+        [SerializeField] private ItemCodexView _itemCodexView;
+        [SerializeField] private SettingsView _settingsView;
 
         private DiceShopManager _diceShopManager;
         private UpgradeManager _upgradeManager;
@@ -91,7 +93,7 @@ namespace Game.App
                 balance,
                 new ShakeGauge(balance.Gauge),
                 new ShakeGradeCalculator(balance.Gauge),
-                new CompositeRollGate(new IRollGate[] { _itemRewardView, _augmentChoiceView, _clearView, chuteEntry }),
+                new CompositeRollGate(new IRollGate[] { _settingsView, _itemRewardView, _augmentChoiceView, _clearView, chuteEntry }),
                 new NearestDiceFinder(diceTub),
                 _rollScorePresenter,
                 _giftBoxService);
@@ -125,6 +127,8 @@ namespace Game.App
             _itemTriggerEffects.Construct(rollService, potOfGoldTimer, _itemInventoryView, _screenBannerView, _gameFeelService, _flyingIconSpawner);
             _giftBoxOpenEffects.Construct(_giftBoxService, diceTub, _gameFeelService, _beamSpawner, _particleBurstSpawner, _floatingTextSpawner);
             _itemDieMarkRenderer.Construct(rollFlow, rollService, diceTub, _floatingTextSpawner);
+            _itemCodexView.Construct(_itemManager, _itemIconLibrary, _screenBannerView, _fireworkLauncher, _worldCamera);
+            _settingsView.Construct(session.SettingsManager, session.ChangeVolumeUseCase, session.SfxPlayer);
             _augmentProgressView.Construct(_augmentManager);
             _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);
             _fireworkLauncher.Construct(_particleBurstSpawner);

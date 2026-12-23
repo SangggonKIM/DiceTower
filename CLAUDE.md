@@ -25,7 +25,7 @@ Assets/02.Scripts/
   Outgame/   기능별 폴더/<02.UseCase|03.Manager|04.Domain|05.Repository> (outgame.md 0절, 훅이 강제)
   UI/        화면(View). 이벤트를 구독해 그리고, 입력은 UseCase/Service 호출로 넘긴다
   Ingame/    주사위 통/슈트, 굴리기 상태 머신, 물리(LowLevelPhysics2D), 입력(흔들기 충전)
-  Effects/   ObjectPool, CoinFx, FloatingText, 히트스톱, 카메라 셰이크
+  Effects/   ObjectPool, CoinFx, FloatingText, 히트스톱, 카메라 셰이크, 오디오(AudioManager)
   App/       조립 지점(GameBootstrapper). 구현체를 만들어 생성자/Construct로 주입하는 유일한 곳
 ```
 의존 방향: `App → (전부)`, `UI → Outgame / Ingame / Effects → Core ← Data`, `Network → Data`, 모두 `Common`을 쓸 수 있다. App 외에는 아무도 App을 참조하지 않는다.
@@ -57,6 +57,22 @@ Assets/02.Scripts/
 
 ## Outgame 상세 규칙
 @.claude/rules/outgame.md
+
+## 오디오
+- 구조: `Effects/Audio/AudioManager`가 모든 재생과 사용자 볼륨의 입구다. LoginScene 루트에 하나 있고(`SingletonBehaviour`, `DontDestroyOnLoad`) 씬이 바뀌어도 남는다.
+  - 효과음: `SfxVoicePool`이 미리 만든 AudioSource를 돌려 쓴다. 전체 최대 동시 재생 수는 AudioManager 인스펙터 `_maxSfxVoices`(기본 16). 넘치면 가장 오래된 소리를 끊는다.
+  - 배경음: `BgmChannel`이 이전 곡 페이드 아웃 → 새 곡 페이드 인을 맡는다. 실제 시간으로 흘러서 히트스톱(timeScale 0) 중에도 진행된다.
+  - 믹서: `Assets/06.Audio/GameAudioMixer.mixer`. Master 아래 BGM·SFX 그룹, 노출 파라미터 `MasterVolume` / `BGMVolume` / `SFXVolume`. 모든 AudioSource는 BGM 또는 SFX 그룹으로 출력한다.
+- **모든 사운드는 AudioManager로 재생한다.** 게임 코드에서 AudioSource를 직접 만들거나 `AudioSource.PlayClipAtPoint`를 쓰지 않는다. 쓰는 쪽은 `ISfxPlayer` / `IBgmPlayer`(Common), 볼륨은 `IAudioVolume`(Core)을 Construct로 주입받는다. `AudioManager.Instance`를 직접 잡지 않는다.
+- **새 사운드는 SO 에셋으로 추가한다** (`SfxData`, `BgmData`, 메뉴 Create > DiceTower > Audio). 사용하는 쪽은 `[SerializeField] private SfxData _itemGetSfx;`처럼 SO를 참조한다. 문자열 이름이나 `Resources.Load`로 찾지 않는다.
+- 볼륨, 피치, 동시 재생 개수, 페이드 값은 코드가 아니라 SO나 AudioManager 인스펙터에서 조절한다. SO의 토글이 꺼진 세부 값은 인스펙터에서 비활성화된다(`ToggledBy` 속성).
+- 사용자 볼륨은 믹서 파라미터(dB = `Log10(max(v, 0.0001)) × 20`, 0은 -80dB)로, 페이드는 AudioSource 볼륨으로 처리한다. 둘을 섞지 않는다. 사용자 볼륨 저장(PlayerPrefs)은 `Outgame/Settings`가 맡는다.
+- 에셋 위치와 이름: SFX SO는 `Assets/06.Audio/Sfx/`, BGM SO는 `Assets/06.Audio/Bgm/`, 클립 파일은 각 폴더의 `Clips/`. 에셋 이름은 노션 15-1 사운드 ID 그대로(소문자 스네이크, 예: `sfx_ui_click`, `bgm_main`).
+- 새 SFX 추가 순서: (1) 클립을 `Assets/06.Audio/Sfx/Clips/`에 넣는다 → (2) `Sfx/`에서 Create > DiceTower > Audio > SFX, 이름을 사운드 ID로 → (3) 클립·볼륨·랜덤 볼륨/피치·동시 재생 제한 설정 → (4) 재생할 View/연출에 `[SerializeField] SfxData` 필드를 두고 씬에서 연결, `ISfxPlayer`는 조립 지점에서 주입.
+  - 예: `_sfxPlayer.PlaySfx(_itemGetSfx);`
+- 새 BGM 추가 순서: 같은 방식으로 `Bgm/`에 Create > DiceTower > Audio > BGM, 루프·페이드 인/아웃 설정 → `IBgmPlayer`로 재생.
+  - 예: `_bgmPlayer.PlayBgm(_mainBgm);` (같은 곡을 다시 요청하면 처음부터 재시작하지 않는다), 정지는 `_bgmPlayer.StopBgm();`
+- SO나 클립이 비어 있으면 예외 없이 경고 로그만 남기고 재생하지 않는다. WebGL은 첫 입력 이후에만 소리가 나므로 BGM은 로그인 클릭 뒤에 시작한다.
 
 ## 작업 방식
 - 큰 변경 전에는 접근 방식을 3~5줄로 먼저 설명하고 시작한다.

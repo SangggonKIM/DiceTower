@@ -68,6 +68,11 @@ namespace Game.Outgame.Item
             return ownedItems;
         }
 
+        public int CountDiscoveredItems()
+        {
+            return _state.DiscoveredItemIds.Count;
+        }
+
         public bool IsDiscovered(string itemId)
         {
             return Contains(_state.DiscoveredItemIds, itemId);
