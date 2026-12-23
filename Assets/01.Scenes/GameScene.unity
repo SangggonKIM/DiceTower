@@ -657,7 +657,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4278249215
   m_fontColor: {r: 1, g: 0.9, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -670,7 +670,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -1077,6 +1077,7 @@ GameObject:
   - component: {fileID: 279806763}
   - component: {fileID: 279806768}
   - component: {fileID: 279806767}
+  - component: {fileID: 279806769}
   m_Layer: 0
   m_Name: DiceTub
   m_TagString: Untagged
@@ -1177,6 +1178,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73323113052826c4fae56b6ee402f127, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.PerfectClickInput
+--- !u!114 &279806769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279806762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25ded745c685a2e4f8d3f5ffefdbf5e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.DiceEffectTextRenderer
+  _explosiveColor: {r: 1, g: 0.17, b: 0.84, a: 1}
+  _genesisColor: {r: 1, g: 0.77, b: 0, a: 1}
 --- !u!1 &284090671
 GameObject:
   m_ObjectHideFlags: 0
@@ -1763,7 +1778,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4292460479
   m_fontColor: {r: 0.75, g: 0.75, b: 0.85, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1776,7 +1791,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -5485,7 +5500,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4294963200
   m_fontColor: {r: 0, g: 0.94, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -5498,7 +5513,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -7964,6 +7979,7 @@ MonoBehaviour:
   _floatingTextSpawner: {fileID: 1731227913}
   _augmentChoiceView: {fileID: 1105346216}
   _augmentProgressView: {fileID: 1638808200}
+  _diceEffectTextRenderer: {fileID: 279806769}
 --- !u!4 &2130430164
 Transform:
   m_ObjectHideFlags: 0

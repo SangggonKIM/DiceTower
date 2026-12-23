@@ -1,3 +1,4 @@
+using System;
 using Game.Data;
 
 namespace Game.Core
@@ -38,6 +39,12 @@ namespace Game.Core
         public RolledDie MarkPerfect()
         {
             return new RolledDie(Dice, Face, BonusPoints, isPerfect: true);
+        }
+
+        public RolledDie RaiseFace(int amount)
+        {
+            int raisedFace = Math.Min(DiceFaceCounts.MaxFace, Face + amount);
+            return new RolledDie(Dice, raisedFace, BonusPoints, IsPerfect);
         }
 
         public RolledDie RerollWithBonus(int rerolledFace, double bonusPoints)

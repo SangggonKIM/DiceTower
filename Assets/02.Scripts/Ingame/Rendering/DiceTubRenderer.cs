@@ -45,6 +45,7 @@ namespace Game.Ingame
         {
             _rollEvents.OnDiceLineupChanged += ApplyLineup;
             _rollEvents.OnDieRevealed += RevealFace;
+            _rollEvents.OnDieFaceRaised += ShowRaisedFace;
             _rollEvents.OnPhaseChanged += HideFacesWhileShaking;
         }
 
@@ -52,6 +53,7 @@ namespace Game.Ingame
         {
             _rollEvents.OnDiceLineupChanged -= ApplyLineup;
             _rollEvents.OnDieRevealed -= RevealFace;
+            _rollEvents.OnDieFaceRaised -= ShowRaisedFace;
             _rollEvents.OnPhaseChanged -= HideFacesWhileShaking;
         }
 
@@ -104,6 +106,26 @@ namespace Game.Ingame
 
             _dieViews[dieIndex].ShowFace(_faceSprites[LuckySixFace]);
             _pendingFlips.Add(new PendingFaceFlip(dieIndex, rolledDie, LuckySixFlipDelaySeconds));
+        }
+
+        // LUCKY SIX 전환을 기다리는 주사위는 전환할 때 오른 눈을 보이도록 대기 항목만 바꾼다.
+        private void ShowRaisedFace(DieFaceChange change)
+        {
+            if (!change.IsRevealed)
+            {
+                return;
+            }
+
+            for (int flipIndex = 0; flipIndex < _pendingFlips.Count; flipIndex++)
+            {
+                if (_pendingFlips[flipIndex].DieIndex == change.DieIndex)
+                {
+                    _pendingFlips[flipIndex] = _pendingFlips[flipIndex].ReplaceRolledDie(change.RolledDie);
+                    return;
+                }
+            }
+
+            _dieViews[change.DieIndex].ShowFace(_faceSprites[change.RolledDie.Face]);
         }
 
         private void AdvanceFaceFlips(float deltaTime)

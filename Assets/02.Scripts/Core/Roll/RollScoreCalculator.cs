@@ -33,7 +33,7 @@ namespace Game.Core
             _augmentModifierSource = augmentModifierSource;
         }
 
-        public RollResult CalculateRollResult(IReadOnlyList<RolledDie> rolledDice, int ownedDiceCount, RollShake shake)
+        public RollResult CalculateRollResult(IReadOnlyList<RolledDie> rolledDice, int ownedDiceCount, RollShake shake, DiceGrant diceGrant)
         {
             UpgradeModifiers upgrades = _upgradeModifierSource.CalculateModifiers();
             AugmentModifiers augments = _augmentModifierSource.CalculateModifiers();
@@ -53,7 +53,7 @@ namespace Game.Core
             double milestoneMultiplier = EconomyCalculator.CalculateMilestoneMultiplier(ownedDiceCount, _milestone);
             double gold = Math.Floor(diceScoreSum * comboMultiplier * upgrades.GoldMultiplier * milestoneMultiplier * shake.GoldMultiplier);
 
-            return new RollResult(rolledDice, diceScoreSum, perfectDieCount, combos, comboMultiplier, upgrades.GoldMultiplier, milestoneMultiplier, shake, gold);
+            return new RollResult(rolledDice, diceScoreSum, perfectDieCount, combos, comboMultiplier, upgrades.GoldMultiplier, milestoneMultiplier, shake, diceGrant, gold);
         }
 
         private double CalculateDieScore(RolledDie rolledDie, UpgradeModifiers upgrades, AugmentModifiers augments)

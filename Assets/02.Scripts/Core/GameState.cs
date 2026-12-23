@@ -163,6 +163,23 @@ namespace Game.Core
             OnStateChanged?.Invoke();
         }
 
+        public void ApplyDiceGrant(DiceGrant grant)
+        {
+            foreach (string diceId in grant.AddedDiceIds)
+            {
+                _diceCountsById[diceId] = GetDiceCount(diceId) + 1;
+            }
+
+            foreach (DicePromotion promotion in grant.Promotions)
+            {
+                _diceCountsById[promotion.FromDiceId] = GetDiceCount(promotion.FromDiceId) - 1;
+                _diceCountsById[promotion.ToDiceId] = GetDiceCount(promotion.ToDiceId) + 1;
+            }
+
+            OnDiceCountChanged?.Invoke(TotalDiceCount);
+            OnStateChanged?.Invoke();
+        }
+
         public void ApplyUpgradePurchase(string upgradeId, double cost)
         {
             if (cost > Gold)

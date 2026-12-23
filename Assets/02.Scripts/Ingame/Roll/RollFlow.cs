@@ -18,10 +18,12 @@ namespace Game.Ingame
         private readonly ShakeGradeCalculator _shakeGradeCalculator;
         private readonly IPerfectCatchWindows _perfectCatchWindows;
         private readonly IRollGate _rollGate;
+        private readonly NearestDiceFinder _nearestDiceFinder;
         private readonly float _quickShakeSeconds;
         private readonly float _settleTimeoutSeconds;
 
         private IReadOnlyList<RolledDie> _rolledDice;
+        private bool[] _isRevealedByDie;
         private float _phaseElapsedSeconds;
         private bool _isLineupDirty = true;
         private bool _isAllSettled;
@@ -34,7 +36,8 @@ namespace Game.Ingame
             ShakeGauge shakeGauge,
             ShakeGradeCalculator shakeGradeCalculator,
             IPerfectCatchWindows perfectCatchWindows,
-            IRollGate rollGate)
+            IRollGate rollGate,
+            NearestDiceFinder nearestDiceFinder)
         {
             _tub = tub;
             _rollService = rollService;
@@ -43,6 +46,7 @@ namespace Game.Ingame
             _shakeGradeCalculator = shakeGradeCalculator;
             _perfectCatchWindows = perfectCatchWindows;
             _rollGate = rollGate;
+            _nearestDiceFinder = nearestDiceFinder;
             _quickShakeSeconds = (float)balance.QuickShakeSeconds;
             _settleTimeoutSeconds = (float)balance.SettleTimeoutSeconds;
 
@@ -56,6 +60,8 @@ namespace Game.Ingame
         public event Action<IReadOnlyList<DiceRow>> OnDiceLineupChanged;
 
         public event Action<int, RolledDie> OnDieRevealed;
+
+        public event Action<DieFaceChange> OnDieFaceRaised;
 
         public event Action<RollShake> OnShakeGraded;
 
@@ -165,6 +171,7 @@ namespace Game.Ingame
         private void BeginRoll(RollShake shake)
         {
             _rolledDice = _rollService.BeginRoll(shake);
+            _isRevealedByDie = new bool[_rolledDice.Count];
             _isAllSettled = false;
             _perfectCatchWindows.BeginRoll(_rolledDice.Count);
         }
@@ -196,8 +203,27 @@ namespace Game.Ingame
 
         private void RevealDie(int dieIndex)
         {
+            _isRevealedByDie[dieIndex] = true;
+            IReadOnlyList<DieFaceRaise> raises = ApplySettleEffect(dieIndex);
             OnDieRevealed?.Invoke(dieIndex, _rolledDice[dieIndex]);
+            foreach (DieFaceRaise raise in raises)
+            {
+                var change = new DieFaceChange(raise.DieIndex, _rolledDice[raise.DieIndex], raise.RaisedAmount, _isRevealedByDie[raise.DieIndex]);
+                OnDieFaceRaised?.Invoke(change);
+            }
+
             _perfectCatchWindows.OpenWindow(dieIndex);
+        }
+
+        private IReadOnlyList<DieFaceRaise> ApplySettleEffect(int dieIndex)
+        {
+            int targetCount = _rollService.CountSettleTargets(dieIndex);
+            if (targetCount == 0)
+            {
+                return Array.Empty<DieFaceRaise>();
+            }
+
+            return _rollService.SettleDie(dieIndex, _nearestDiceFinder.FindNearestDice(dieIndex, targetCount));
         }
 
         private void MarkAllSettled()

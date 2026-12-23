@@ -13,6 +13,7 @@ namespace Game.Core
             double goldMultiplier,
             double milestoneMultiplier,
             RollShake shake,
+            DiceGrant diceGrant,
             double gold)
         {
             RolledDice = rolledDice;
@@ -23,6 +24,7 @@ namespace Game.Core
             GoldMultiplier = goldMultiplier;
             MilestoneMultiplier = milestoneMultiplier;
             Shake = shake;
+            DiceGrant = diceGrant;
             Gold = gold;
         }
 
@@ -41,6 +43,9 @@ namespace Game.Core
         public double MilestoneMultiplier { get; }
 
         public RollShake Shake { get; }
+
+        // Genesis로 얻은 공짜 주사위와 승급. 정산 뒤 보유 수에 더해지고 다음 굴림부터 통에 들어간다.
+        public DiceGrant DiceGrant { get; }
 
         public double Gold { get; }
     }

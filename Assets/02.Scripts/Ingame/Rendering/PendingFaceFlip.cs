@@ -22,6 +22,11 @@ namespace Game.Ingame
             get { return RemainingSeconds <= 0f; }
         }
 
+        public PendingFaceFlip ReplaceRolledDie(RolledDie rolledDie)
+        {
+            return new PendingFaceFlip(DieIndex, rolledDie, RemainingSeconds);
+        }
+
         public PendingFaceFlip Advance(float deltaTime)
         {
             return new PendingFaceFlip(DieIndex, RolledDie, RemainingSeconds - deltaTime);

@@ -36,6 +36,7 @@ namespace Game.App
         [SerializeField] private FloatingTextSpawner _floatingTextSpawner;
         [SerializeField] private AugmentChoiceView _augmentChoiceView;
         [SerializeField] private AugmentProgressView _augmentProgressView;
+        [SerializeField] private DiceEffectTextRenderer _diceEffectTextRenderer;
 
         private DiceShopManager _diceShopManager;
         private UpgradeManager _upgradeManager;
@@ -47,7 +48,9 @@ namespace Game.App
             BalanceTable balance = session.Tables.Balance;
             var upgradeModifiers = new UpgradeModifierCalculator(session.State, session.Tables.Upgrade, new UpgradeEffectRegistry());
             var augmentModifiers = new AugmentModifierCalculator(session.State, session.Tables.Augment, new AugmentEffectRegistry());
-            RollService rollService = CreateRollService(session.Tables, session.State, upgradeModifiers, augmentModifiers);
+            var diceKindRoller = new DiceKindRoller(session.Tables.Dice, new SystemRandomSource(), upgradeModifiers);
+            var diceGrantPlanner = new DiceGrantPlanner(session.Tables.Dice, balance, diceKindRoller);
+            RollService rollService = CreateRollService(session.Tables, session.State, upgradeModifiers, augmentModifiers, diceGrantPlanner);
             var diceTub = new DiceTubPhysics(_diceTubSettings, balance.MaxDiceCount);
             var perfectCatchTracker = new PerfectCatchTracker(rollService, balance.Perfect);
             var rollFlow = new RollFlow(
@@ -58,11 +61,11 @@ namespace Game.App
                 new ShakeGauge(balance.Gauge),
                 new ShakeGradeCalculator(balance.Gauge),
                 perfectCatchTracker,
-                _augmentChoiceView);
+                _augmentChoiceView,
+                new NearestDiceFinder(diceTub));
             var autoRollTimer = new AutoRollTimer(rollFlow, session.State, upgradeModifiers);
 
             var saveAfterPurchaseUseCase = new SaveAfterPurchaseUseCase(session.SaveGameUseCase);
-            var diceKindRoller = new DiceKindRoller(session.Tables.Dice, new SystemRandomSource(), upgradeModifiers);
             _diceShopManager = new DiceShopManager(session.State, balance, diceKindRoller);
             var purchaseDiceUseCase = new PurchaseDiceUseCase(_diceShopManager, saveAfterPurchaseUseCase);
             _upgradeManager = new UpgradeManager(session.State, session.Tables.Upgrade);
@@ -84,6 +87,7 @@ namespace Game.App
             _upgradePanelView.Construct(_upgradeManager, purchaseUpgradeUseCase, saveAfterPurchaseUseCase);
             _augmentChoiceView.Construct(_augmentManager, pickAugmentUseCase, saveAfterPurchaseUseCase, rollFlow);
             _augmentProgressView.Construct(_augmentManager);
+            _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);
         }
 
         private void OnDestroy()
@@ -98,12 +102,13 @@ namespace Game.App
             GameTables tables,
             GameState state,
             IUpgradeModifierSource upgradeModifiers,
-            IAugmentModifierSource augmentModifiers)
+            IAugmentModifierSource augmentModifiers,
+            DiceGrantPlanner diceGrantPlanner)
         {
             var comboEvaluator = new ComboEvaluator(tables.Combo, new ComboRuleRegistry());
             var scoreCalculator = new RollScoreCalculator(comboEvaluator, tables.Balance.Milestone, tables.Balance.Perfect, upgradeModifiers, augmentModifiers);
             var faceRoller = new DiceFaceRoller(new SystemRandomSource());
-            return new RollService(state, tables.Dice, tables.Balance, faceRoller, scoreCalculator, augmentModifiers);
+            return new RollService(state, tables.Dice, tables.Balance, faceRoller, scoreCalculator, augmentModifiers, new DiceEffectRegistry(), diceGrantPlanner);
         }
     }
 }

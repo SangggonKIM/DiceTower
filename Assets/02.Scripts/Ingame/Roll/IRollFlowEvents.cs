@@ -15,5 +15,8 @@ namespace Game.Ingame
         event Action<IReadOnlyList<DiceRow>> OnDiceLineupChanged;
 
         event Action<int, RolledDie> OnDieRevealed;
+
+        // 정착 효과(Explosive)로 다른 주사위의 눈이 올랐을 때.
+        event Action<DieFaceChange> OnDieFaceRaised;
     }
 }

@@ -54,6 +54,16 @@ namespace Game.UI
             {
                 _breakdownBuilder.AppendLine("SHAKE x" + NumberFormatter.FormatMultiplier(result.Shake.GoldMultiplier));
             }
+            if (result.DiceGrant.AddedDiceIds.Count > 0)
+            {
+                _breakdownBuilder.AppendLine("GENESIS +" + result.DiceGrant.AddedDiceIds.Count + " DICE");
+            }
+
+            if (result.DiceGrant.Promotions.Count > 0)
+            {
+                _breakdownBuilder.AppendLine("RANK UP " + result.DiceGrant.Promotions.Count);
+            }
+
             _breakdownText.text = _breakdownBuilder.ToString();
         }
     }

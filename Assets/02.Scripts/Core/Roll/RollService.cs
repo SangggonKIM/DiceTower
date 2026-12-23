@@ -11,6 +11,8 @@ namespace Game.Core
         private readonly DiceFaceRoller _faceRoller;
         private readonly RollScoreCalculator _scoreCalculator;
         private readonly IAugmentModifierSource _augmentModifierSource;
+        private readonly DiceEffectRegistry _diceEffectRegistry;
+        private readonly DiceGrantPlanner _diceGrantPlanner;
         private readonly Dictionary<string, DiceRow> _diceById = new Dictionary<string, DiceRow>();
         private readonly double _clearGold;
 
@@ -23,12 +25,16 @@ namespace Game.Core
             BalanceTable balance,
             DiceFaceRoller faceRoller,
             RollScoreCalculator scoreCalculator,
-            IAugmentModifierSource augmentModifierSource)
+            IAugmentModifierSource augmentModifierSource,
+            DiceEffectRegistry diceEffectRegistry,
+            DiceGrantPlanner diceGrantPlanner)
         {
             _state = state;
             _faceRoller = faceRoller;
             _scoreCalculator = scoreCalculator;
             _augmentModifierSource = augmentModifierSource;
+            _diceEffectRegistry = diceEffectRegistry;
+            _diceGrantPlanner = diceGrantPlanner;
             _clearGold = balance.ClearGold;
             foreach (DiceRow dice in diceTable.Dice)
             {
@@ -78,6 +84,25 @@ namespace Game.Core
             return _pendingRolledDice;
         }
 
+        public int CountSettleTargets(int dieIndex)
+        {
+            DiceRow dice = _pendingRolledDice[dieIndex].Dice;
+            return _diceEffectRegistry.FindEffect(dice).CountSettleTargets(dice);
+        }
+
+        // 정착한 주사위의 효과(예: Explosive)를 적용하고, 눈이 실제로 오른 주사위 목록을 돌려준다.
+        public IReadOnlyList<DieFaceRaise> SettleDie(int dieIndex, IReadOnlyList<int> nearbyDieIndices)
+        {
+            if (!IsRollInProgress)
+            {
+                throw new InvalidOperationException("굴림이 끝난 뒤에 주사위를 정착시키려고 했다.");
+            }
+
+            var context = new DiceSettleContext(dieIndex, nearbyDieIndices, _pendingRolledDice);
+            _diceEffectRegistry.FindEffect(context.SourceDie.Dice).ApplyOnSettle(context);
+            return context.Raises;
+        }
+
         public void MarkPerfectDie(int dieIndex)
         {
             if (!IsRollInProgress)
@@ -98,10 +123,27 @@ namespace Game.Core
             List<RolledDie> rolledDice = _pendingRolledDice;
             _pendingRolledDice = null;
 
-            RollResult result = _scoreCalculator.CalculateRollResult(rolledDice, rolledDice.Count, _pendingShake);
+            DiceGrant diceGrant = PlanDiceGrant(rolledDice);
+            RollResult result = _scoreCalculator.CalculateRollResult(rolledDice, rolledDice.Count, _pendingShake, diceGrant);
             _state.ApplyRollGold(result.Gold, isClearReached: result.Gold >= _clearGold);
+            if (!diceGrant.IsEmpty)
+            {
+                _state.ApplyDiceGrant(diceGrant);
+            }
+
             OnRollCompleted?.Invoke(result);
             return result;
+        }
+
+        private DiceGrant PlanDiceGrant(List<RolledDie> rolledDice)
+        {
+            var tally = new DiceRewardTally();
+            foreach (RolledDie rolledDie in rolledDice)
+            {
+                _diceEffectRegistry.FindEffect(rolledDie.Dice).ApplyOnRollComplete(rolledDie, tally);
+            }
+
+            return _diceGrantPlanner.PlanGenesisGrant(tally.GenesisGainCount, _state.DiceCountsById);
         }
 
         // 기획서 11절 LUCKY SIX: 실제 눈 6이면 적립하고 그 주사위만 1회 다시 굴린다. 다시 나온 6은 적립하지 않는다.
