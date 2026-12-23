@@ -6,8 +6,8 @@ using UnityEngine.Audio;
 namespace Game.Effects
 {
     // 모든 사운드 재생과 사용자 볼륨의 입구. LoginScene 루트에 하나 두면 씬이 바뀌어도 남는다.
-    // 쓰는 쪽은 ISfxPlayer / IBgmPlayer / IBgmMuffler / IAudioVolume으로 주입받는다.
-    public sealed class AudioManager : SingletonBehaviour<AudioManager>, ISfxPlayer, IBgmPlayer, IBgmMuffler, IAudioVolume
+    // 쓰는 쪽은 ISfxPlayer / ISfxLoopPlayer / IBgmPlayer / IBgmMuffler / IAudioVolume으로 주입받는다.
+    public sealed class AudioManager : SingletonBehaviour<AudioManager>, ISfxPlayer, ISfxLoopPlayer, IBgmPlayer, IBgmMuffler, IAudioVolume
     {
         private const string MasterVolumeParameter = "MasterVolume";
         private const string BgmVolumeParameter = "BGMVolume";
@@ -25,6 +25,7 @@ namespace Game.Effects
         [SerializeField] private BgmMuffleSettings _bgmMuffleSettings = new BgmMuffleSettings();
 
         private SfxVoicePool _sfxVoices;
+        private SfxLoopChannel _sfxLoop;
         private BgmChannel _bgmChannel;
         private BgmMuffler _bgmMuffler;
         private bool _canApplyVolume;
@@ -42,20 +43,33 @@ namespace Game.Effects
 
         public void PlaySfx(SfxData sfx)
         {
-            if (sfx == null)
-            {
-                Debug.LogWarning("PlaySfx: SfxData가 비어 있어 재생하지 않았습니다.", this);
-                return;
-            }
+            PlaySfx(sfx, SfxShape.Original);
+        }
 
-            AudioClip clip = sfx.PickClip();
-            if (clip == null)
+        public void PlaySfx(SfxData sfx, SfxShape shape)
+        {
+            if (TryPickSfxClip(sfx, out AudioClip clip))
             {
-                Debug.LogWarning($"PlaySfx: {sfx.name}에 AudioClip이 없어 재생하지 않았습니다.", sfx);
-                return;
+                _sfxVoices.Play(sfx, clip, shape);
             }
+        }
 
-            _sfxVoices.Play(sfx, clip);
+        public void PlaySfxLoop(SfxData sfx)
+        {
+            if (TryPickSfxClip(sfx, out AudioClip clip))
+            {
+                _sfxLoop.Play(sfx, clip);
+            }
+        }
+
+        public void ShapeSfxLoop(SfxShape shape)
+        {
+            _sfxLoop.SetShape(shape);
+        }
+
+        public void StopSfxLoop()
+        {
+            _sfxLoop.Stop();
         }
 
         public void PlayBgm(BgmData bgm)
@@ -106,6 +120,7 @@ namespace Game.Effects
 
             DontDestroyOnLoad(gameObject);
             _sfxVoices = new SfxVoicePool(transform, _sfxGroup, _maxSfxVoices);
+            _sfxLoop = new SfxLoopChannel(transform, _sfxGroup, this);
             _bgmChannel = new BgmChannel(transform, _bgmGroup, CreateBgmLoopPoint(), this);
             _bgmMuffler = new BgmMuffler(_bgmMuffleSettings, _bgmChannel, CreateBgmLowPass(_bgmChannel), this);
         }
@@ -140,6 +155,25 @@ namespace Game.Effects
             ApplyVolume(MasterVolumeParameter, _masterVolume);
             ApplyVolume(BgmVolumeParameter, _bgmVolume);
             ApplyVolume(SfxVolumeParameter, _sfxVolume);
+        }
+
+        private bool TryPickSfxClip(SfxData sfx, out AudioClip clip)
+        {
+            clip = null;
+            if (sfx == null)
+            {
+                Debug.LogWarning("PlaySfx: SfxData가 비어 있어 재생하지 않았습니다.", this);
+                return false;
+            }
+
+            clip = sfx.PickClip();
+            if (clip == null)
+            {
+                Debug.LogWarning($"PlaySfx: {sfx.name}에 AudioClip이 없어 재생하지 않았습니다.", sfx);
+                return false;
+            }
+
+            return true;
         }
 
         private void RequestBgm(BgmData bgm, bool isIntroSkipped)

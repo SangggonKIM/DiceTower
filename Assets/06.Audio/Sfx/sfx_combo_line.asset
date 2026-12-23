@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 483d2839ebfac1c409893bf1fb5b442e, type: 3}
+  m_Name: sfx_combo_line
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Common.SfxData
+  _clips:
+  - {fileID: 8300000, guid: 409a15080a544cc0b322baa4ad7628f0, type: 3}
+  _volume: 0.45
+  _pitch: 0.5
+  _useRandomVolume: 0
+  _minVolume: 0.8
+  _maxVolume: 1
+  _useRandomPitch: 0
+  _minPitch: 0.9
+  _maxPitch: 1.1
+  _useVoiceLimit: 1
+  _maxVoices: 6
+  _useMinInterval: 1
+  _minIntervalSeconds: 0.03

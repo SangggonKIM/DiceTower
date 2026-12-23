@@ -70,6 +70,10 @@ namespace Game.App
         [SerializeField] private GameSceneBgmPresenter _gameSceneBgmPresenter;
         [SerializeField] private BannerFireworkCelebration _celebration;
         [SerializeField] private RecordGoalCelebrationView _recordGoalCelebrationView;
+        [SerializeField] private RollSfxPresenter _rollSfxPresenter;
+        [SerializeField] private RollScoreSfxPresenter _rollScoreSfxPresenter;
+        [SerializeField] private PurchaseSfxPresenter _purchaseSfxPresenter;
+        [SerializeField] private ButtonSfxPresenter _buttonSfxPresenter;
 
         private DiceShopManager _diceShopManager;
         private DiceRankUpManager _diceRankUpManager;
@@ -93,7 +97,8 @@ namespace Game.App
             RollService rollService = CreateRollService(session.Tables, session.State, upgradeModifiers, augmentModifiers, itemModifiers, diceGrantPlanner);
             _giftBoxService = new GiftBoxService(session.State, session.Tables.Item, itemModifiers);
             var chuteEntry = new DiceChuteEntry(_diceTubSettings);
-            var diceTub = new DiceTubPhysics(_diceTubSettings, chuteEntry, balance.MaxDiceCount);
+            var impactSensor = new DiceImpactSensor(_diceTubSettings);
+            var diceTub = new DiceTubPhysics(_diceTubSettings, chuteEntry, impactSensor, balance.MaxDiceCount);
             var rollFlow = new RollFlow(
                 diceTub,
                 rollService,
@@ -165,6 +170,10 @@ namespace Game.App
             _chuteLidView.Construct(chuteEntry, _diceTubSettings.Chute.LidSeconds);
             _rankUpEffects.Construct(rollFlow, diceTub, _beamSpawner, _particleBurstSpawner, _floatingTextSpawner);
             _gameSpeedToggleView.Construct(new GameSpeedCycle(balance.SpeedOptions, _gameFeelService));
+            _rollSfxPresenter.Construct(session.SfxPlayer, session.SfxLoopPlayer, rollFlow, rollFlow, impactSensor, balance.Gauge.MaxValue);
+            _rollScoreSfxPresenter.Construct(session.SfxPlayer, _rollScorePresenter);
+            _purchaseSfxPresenter.Construct(session.SfxPlayer, session.State);
+            _buttonSfxPresenter.Construct(session.SfxPlayer);
         }
 
         private void OnDestroy()

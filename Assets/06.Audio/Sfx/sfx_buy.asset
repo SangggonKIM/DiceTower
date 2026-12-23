@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 483d2839ebfac1c409893bf1fb5b442e, type: 3}
+  m_Name: sfx_buy
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Common.SfxData
+  _clips:
+  - {fileID: 8300000, guid: 29c4df4f7b1f4e0b99816e32c578d797, type: 3}
+  _volume: 0.9
+  _pitch: 1
+  _useRandomVolume: 0
+  _minVolume: 0.8
+  _maxVolume: 1
+  _useRandomPitch: 0
+  _minPitch: 0.9
+  _maxPitch: 1.1
+  _useVoiceLimit: 1
+  _maxVoices: 2
+  _useMinInterval: 0
+  _minIntervalSeconds: 0.04

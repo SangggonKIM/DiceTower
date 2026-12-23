@@ -41,6 +41,11 @@ namespace Game.Outgame.Augment
             get { return _currentOffer; }
         }
 
+        public int ChoiceCount
+        {
+            get { return _table.ChoiceCount; }
+        }
+
         public bool HasOffer
         {
             get { return _currentOffer != null; }

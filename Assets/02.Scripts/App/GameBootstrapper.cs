@@ -29,6 +29,7 @@ namespace Game.App
         [SerializeField] private AutoSaveDriver _autoSaveDriver;
         [SerializeField] private AudioManager _audioManager;
         [SerializeField] private BgmData _titleBgm;
+        [SerializeField] private ButtonSfxPresenter _buttonSfxPresenter;
 
         private BootFlowManager _bootFlow;
         private RunBootUseCase _runBootUseCase;
@@ -96,6 +97,7 @@ namespace Game.App
             var accountRules = new AccountRules(new EmailSpecification(), new PasswordSpecification());
             _loginView.Construct(new LoginOrRegisterUseCase(authManager, accountRules), _loginCinematicView);
             _bootScreenView.Construct(_bootFlow, _runBootUseCase, _errorPopupView, _loginCinematicView);
+            _buttonSfxPresenter.Construct(_audioManager);
         }
 
         // 연출은 부팅이 Main 단계까지 끝나야 마무리되므로 여기서는 데이터가 모두 준비돼 있다.
@@ -150,6 +152,7 @@ namespace Game.App
                 _saveGameUseCase,
                 _settingsManager,
                 _changeVolumeUseCase,
+                _audioManager,
                 _audioManager,
                 _audioManager,
                 _audioManager));

@@ -12,7 +12,7 @@ namespace Game.UI
     // 기획서 4절 SCORING → PAYOUT 연출 순서:
     // 점(pip)이 주사위에서 이번 굴림 숫자로 날아가며 SUM이 오른다 → 내역 줄이 한 줄씩 펼쳐진다(족보는 단계 색·흔들림·플래시)
     // → 최종값 점프 → 동전이 총 재화로 날아간다. 끝날 때까지 IsPresenting이 true라 RollFlow가 IDLE로 가지 않는다.
-    public sealed class RollScorePresenter : ViewBase, IRollPresentation, IPayoutEvents
+    public sealed class RollScorePresenter : ViewBase, IRollPresentation, IPayoutEvents, IRollScoreEvents
     {
         private const int MaxPipCount = 30;
         private const float PipSpreadSeconds = 0.45f;
@@ -37,8 +37,19 @@ namespace Game.UI
         private Camera _worldCamera;
         private Sequence _presentationSequence;
         private int _arrivedPipCount;
+        private int _arrivedCoinCount;
 
         public event Action<double, float> OnPayoutStarted;
+
+        public event Action OnScoreStarted;
+
+        public event Action<int, int> OnPipArrived;
+
+        public event Action<BreakdownLine> OnLineShown;
+
+        public event Action OnFinalGoldShown;
+
+        public event Action<int, int> OnCoinArrived;
 
         public bool IsPresenting { get; private set; }
 
@@ -76,6 +87,7 @@ namespace Game.UI
             _presentationSequence?.Kill();
             IsPresenting = true;
             _rollResultView.BeginRoll();
+            OnScoreStarted?.Invoke();
 
             int pipCount = FlyPips(result);
             BuildBreakdownLines(result);
@@ -87,7 +99,7 @@ namespace Game.UI
             }
 
             _presentationSequence
-                .AppendCallback(() => _rollResultView.ShowFinalGold(result.Gold))
+                .AppendCallback(() => ShowFinalGold(result.Gold))
                 .AppendInterval(FinalHoldSeconds)
                 .AppendCallback(() => FlyCoins(result.Gold))
                 .AppendInterval(CoinSpreadSeconds + CoinFlightSeconds)
@@ -129,6 +141,7 @@ namespace Game.UI
         {
             _arrivedPipCount++;
             _rollResultView.ShowRunningGold(Math.Floor(diceScoreSum * _arrivedPipCount / pipCount));
+            OnPipArrived?.Invoke(_arrivedPipCount, pipCount);
         }
 
         private void BuildBreakdownLines(RollResult result)
@@ -179,6 +192,7 @@ namespace Game.UI
         private void ShowLine(BreakdownLine line)
         {
             _rollResultView.AppendLine(line.Text, line.Color);
+            OnLineShown?.Invoke(line);
             if (line.Tier == null)
             {
                 return;
@@ -191,6 +205,12 @@ namespace Game.UI
             }
         }
 
+        private void ShowFinalGold(double gold)
+        {
+            _rollResultView.ShowFinalGold(gold);
+            OnFinalGoldShown?.Invoke();
+        }
+
         private void FlyCoins(double gold)
         {
             float payoutSeconds = CoinSpreadSeconds + CoinFlightSeconds;
@@ -200,11 +220,18 @@ namespace Game.UI
                 return;
             }
 
+            _arrivedCoinCount = 0;
             for (int coinIndex = 0; coinIndex < CoinCount; coinIndex++)
             {
                 float delaySeconds = CoinSpreadSeconds * coinIndex / CoinCount;
-                _flyingIconSpawner.FlyIcon(FlyingIconKind.Coin, _rollResultView.RollGoldPosition, _coinTarget.position, delaySeconds, CoinFlightSeconds, null);
+                _flyingIconSpawner.FlyIcon(FlyingIconKind.Coin, _rollResultView.RollGoldPosition, _coinTarget.position, delaySeconds, CoinFlightSeconds, NotifyCoinArrived);
             }
+        }
+
+        private void NotifyCoinArrived()
+        {
+            _arrivedCoinCount++;
+            OnCoinArrived?.Invoke(_arrivedCoinCount, CoinCount);
         }
 
         private void FinishPresentation()

@@ -3797,6 +3797,7 @@ MonoBehaviour:
   _autoSaveDriver: {fileID: 576084930}
   _audioManager: {fileID: 933919778}
   _titleBgm: {fileID: 11400000, guid: 85dff2e23ddb846d0668c6e766799825, type: 2}
+  _buttonSfxPresenter: {fileID: 2060000102}
 --- !u!4 &576084929
 Transform:
   m_ObjectHideFlags: 0
@@ -16052,6 +16053,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2144361645}
   m_CullTransparentMesh: 1
+--- !u!1 &2060000100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2060000101}
+  - component: {fileID: 2060000102}
+  m_Layer: 0
+  m_Name: LoginSceneSfx
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2060000101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2060000102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11e8427ca6534daf87f573d330cc6cfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ButtonSfxPresenter
+  _clickSfx: {fileID: 11400000, guid: c9e15a5a6dfc6964785cd91952e14e79, type: 2}
+  _silentButtons: []
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -16063,3 +16110,4 @@ SceneRoots:
   - {fileID: 576084929}
   - {fileID: 2050000002}
   - {fileID: 933919779}
+  - {fileID: 2060000101}

@@ -47554,6 +47554,10 @@ MonoBehaviour:
   _gameSceneBgmPresenter: {fileID: 1023613555}
   _celebration: {fileID: 1383382387}
   _recordGoalCelebrationView: {fileID: 170628260}
+  _rollSfxPresenter: {fileID: 2060000102}
+  _rollScoreSfxPresenter: {fileID: 2060000103}
+  _purchaseSfxPresenter: {fileID: 2060000104}
+  _buttonSfxPresenter: {fileID: 2060000105}
 --- !u!4 &2130430164
 Transform:
   m_ObjectHideFlags: 0
@@ -48156,6 +48160,109 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2145338023}
   m_CullTransparentMesh: 1
+--- !u!1 &2060000100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2060000101}
+  - component: {fileID: 2060000102}
+  - component: {fileID: 2060000103}
+  - component: {fileID: 2060000104}
+  - component: {fileID: 2060000105}
+  m_Layer: 0
+  m_Name: GameSceneSfx
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2060000101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2060000102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06c651df9c224fc98f827b37b5060529, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.RollSfxPresenter
+  _shakeRattleSfx: {fileID: 11400000, guid: 3bb486680c4344439cafb4962cec6d09, type: 2}
+  _shakeIntensity: {fileID: 11400000, guid: 5c145fa2e0a045fca0432b9ae7f8f074, type: 2}
+  _quickShakeIntensity: 0.4
+  _tossSfx: {fileID: 11400000, guid: a47d8bdabacd4ec9b676d91ea88168c4, type: 2}
+  _landSfx: {fileID: 11400000, guid: e2843815fecd41b8881565562669620d, type: 2}
+  _landIntensity: {fileID: 11400000, guid: f101850f2eaf43fdba71b9480ac7d353, type: 2}
+  _revealTickSfx: {fileID: 11400000, guid: fd4528ad6acd4891b92c98b3f608b919, type: 2}
+  _faceLadder: {fileID: 11400000, guid: 2c4e7de730304c27ac873bedc01fa4ac, type: 2}
+--- !u!114 &2060000103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6ba980930640aca23c8ab2759d0659, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.RollScoreSfxPresenter
+  _pipSfx: {fileID: 11400000, guid: 7aa466e9a84b49f493c9d24b063c976a, type: 2}
+  _comboLineSfx: {fileID: 11400000, guid: 763e08cebeb140258493be41460dd271, type: 2}
+  _scoreJumpSfx: {fileID: 11400000, guid: 052c0683f4f04d4c980d1745660c80fe, type: 2}
+  _coinSfx: {fileID: 11400000, guid: 966acac71f7d4313a0947936290a0e5d, type: 2}
+  _scoreLadder: {fileID: 11400000, guid: e706a80e179949c497d89c15b35b47e1, type: 2}
+  _coinLadder: {fileID: 11400000, guid: ee64a3779d974431b86bbac22b2df255, type: 2}
+  _maxPipNotes: 8
+  _maxCoinNotes: 5
+--- !u!114 &2060000104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 845b5e291480485b80c8ca01c54d095e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.PurchaseSfxPresenter
+  _buySfx: {fileID: 11400000, guid: c900d96b1c664735b5e04363253b3620, type: 2}
+--- !u!114 &2060000105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11e8427ca6534daf87f573d330cc6cfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ButtonSfxPresenter
+  _clickSfx: {fileID: 11400000, guid: c9e15a5a6dfc6964785cd91952e14e79, type: 2}
+  _silentButtons:
+  - {fileID: 507393127}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -48174,3 +48281,4 @@ SceneRoots:
   - {fileID: 1106563836}
   - {fileID: 1383382386}
   - {fileID: 1719221435}
+  - {fileID: 2060000101}

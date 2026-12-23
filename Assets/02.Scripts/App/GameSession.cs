@@ -15,12 +15,14 @@ namespace Game.App
             SettingsManager settingsManager,
             ChangeVolumeUseCase changeVolumeUseCase,
             ISfxPlayer sfxPlayer,
+            ISfxLoopPlayer sfxLoopPlayer,
             IBgmPlayer bgmPlayer,
             IBgmMuffler bgmMuffler)
         {
             SettingsManager = settingsManager;
             ChangeVolumeUseCase = changeVolumeUseCase;
             SfxPlayer = sfxPlayer;
+            SfxLoopPlayer = sfxLoopPlayer;
             BgmPlayer = bgmPlayer;
             BgmMuffler = bgmMuffler;
             Tables = tables;
@@ -39,6 +41,8 @@ namespace Game.App
         public ChangeVolumeUseCase ChangeVolumeUseCase { get; }
 
         public ISfxPlayer SfxPlayer { get; }
+
+        public ISfxLoopPlayer SfxLoopPlayer { get; }
 
         public IBgmPlayer BgmPlayer { get; }
 

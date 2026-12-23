@@ -23,6 +23,7 @@ namespace Game.Ingame
         private readonly PhysicsShapeDefinition _dieSurfaceDefinition;
         private readonly DiceSettleTracker _settleTracker;
         private readonly DiceChuteEntry _chuteEntry;
+        private readonly DiceImpactSensor _impactSensor;
         private readonly List<PhysicsBody> _dieBodies = new List<PhysicsBody>();
         private readonly List<PhysicsShape> _dieShapes = new List<PhysicsShape>();
         private readonly List<float?> _snappedAngles = new List<float?>();
@@ -36,14 +37,15 @@ namespace Game.Ingame
         private float _dieSize;
         private bool _isDisposed;
 
-        public DiceTubPhysics(DiceTubSettings settings, DiceChuteEntry chuteEntry, int maxDiceCount)
+        public DiceTubPhysics(DiceTubSettings settings, DiceChuteEntry chuteEntry, DiceImpactSensor impactSensor, int maxDiceCount)
         {
             _settings = settings;
             _chuteEntry = chuteEntry;
+            _impactSensor = impactSensor;
             _fillArea = maxDiceCount * settings.DieMinSize * settings.DieMinSize;
             _dieSize = settings.DieMaxSize;
             _settleTracker = new DiceSettleTracker(settings.SettleSpeed, settings.SettleHoldSeconds);
-            _dieSurfaceDefinition = CreateSurfaceDefinition(settings.DieBounciness, settings.RollingResistance);
+            _dieSurfaceDefinition = CreateDieSurfaceDefinition();
             _world = PhysicsWorld.Create(CreateWorldDefinition(settings));
             CreateWalls();
         }
@@ -219,11 +221,19 @@ namespace Game.Ingame
             definition.simulationSubSteps = settings.SolverSubSteps;
             definition.bounceThreshold = settings.BounceThresholdSpeed;
             definition.maximumLinearSpeed = settings.MaxDieSpeed;
+            definition.contactHitEventThreshold = settings.WeakImpactSpeed;
 
             // 기본값은 에디터에서 모든 충돌체를 Game 뷰에 그려 스프라이트를 가린다.
             definition.drawOptions = settings.IsPhysicsDebugDrawOn
                 ? PhysicsWorld.DrawOptions.DefaultAll
                 : PhysicsWorld.DrawOptions.Off;
+            return definition;
+        }
+
+        private PhysicsShapeDefinition CreateDieSurfaceDefinition()
+        {
+            PhysicsShapeDefinition definition = CreateSurfaceDefinition(_settings.DieBounciness, _settings.RollingResistance);
+            definition.hitEvents = true;
             return definition;
         }
 
@@ -337,6 +347,7 @@ namespace Game.Ingame
             _world.Simulate(fixedTimeStep);
             _stepStopwatch.Stop();
             RecordStepTime(_stepStopwatch.Elapsed.TotalMilliseconds);
+            _impactSensor.SenseImpacts(_world);
 
             if (_motion == TubMotion.Flying)
             {

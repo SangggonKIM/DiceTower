@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Game.Common;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -13,6 +14,7 @@ namespace Game.Effects
         private readonly AudioSource[] _sources;
         private readonly SfxData[] _playingSfx;
         private readonly long[] _playOrder;
+        private readonly Dictionary<SfxData, float> _lastPlayTimes = new Dictionary<SfxData, float>();
         private long _playCount;
 
         public SfxVoicePool(Transform parent, AudioMixerGroup output, int voiceCount)
@@ -40,15 +42,21 @@ namespace Game.Effects
             return playingCount;
         }
 
-        public void Play(SfxData sfx, AudioClip clip)
+        public void Play(SfxData sfx, AudioClip clip, SfxShape shape)
         {
+            if (IsTooSoon(sfx))
+            {
+                return;
+            }
+
+            _lastPlayTimes[sfx] = Time.unscaledTime;
             bool isOverSfxLimit = sfx.UseVoiceLimit && CountPlayingVoicesOf(sfx) >= sfx.MaxVoices;
             int voice = isOverSfxLimit ? FindOldestVoice(sfx) : FindFreeOrOldestVoice();
             AudioSource source = _sources[voice];
             source.Stop();
             source.clip = clip;
-            source.volume = sfx.PickVolume();
-            source.pitch = sfx.PickPitch();
+            source.volume = sfx.PickVolume() * shape.VolumeScale;
+            source.pitch = sfx.PickPitch() * shape.PitchScale;
             source.Play();
             _playingSfx[voice] = sfx;
             _playOrder[voice] = ++_playCount;
@@ -62,6 +70,12 @@ namespace Game.Effects
             source.playOnAwake = false;
             source.outputAudioMixerGroup = output;
             return source;
+        }
+
+        private bool IsTooSoon(SfxData sfx)
+        {
+            return _lastPlayTimes.TryGetValue(sfx, out float lastPlayTime)
+                && Time.unscaledTime - lastPlayTime < sfx.MinIntervalSeconds;
         }
 
         private int CountPlayingVoicesOf(SfxData sfx)

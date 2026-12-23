@@ -45,6 +45,7 @@ namespace Game.UI
             _pickAugmentUseCase = pickAugmentUseCase;
             _saveAfterPurchaseUseCase = saveAfterPurchaseUseCase;
             _rollEvents = rollEvents;
+            EnsureCardCount(_augmentManager.ChoiceCount);
             CompleteBinding();
         }
 

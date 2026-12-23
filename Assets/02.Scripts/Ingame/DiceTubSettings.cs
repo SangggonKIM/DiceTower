@@ -55,6 +55,10 @@ namespace Game.Ingame
         [SerializeField] private float _settleSpeed = 0.53f;
         [SerializeField] private float _settleHoldSeconds = 0.25f;
 
+        [Header("Impact")]
+        [SerializeField] private float _weakImpactSpeed = 2.5f;
+        [SerializeField] private float _strongImpactSpeed = 11f;
+
         [Header("Chute Entry")]
         [SerializeField] private DiceChuteSettings _chute = new DiceChuteSettings();
 
@@ -229,6 +233,16 @@ namespace Game.Ingame
         public float SettleHoldSeconds
         {
             get { return _settleHoldSeconds; }
+        }
+
+        public float WeakImpactSpeed
+        {
+            get { return _weakImpactSpeed; }
+        }
+
+        public float StrongImpactSpeed
+        {
+            get { return _strongImpactSpeed; }
         }
 
         public DiceChuteSettings Chute
