@@ -5,14 +5,16 @@ using Game.Data;
 
 namespace Game.Ingame
 {
-    // 한 턴의 흐름: IDLE → SHAKING → (토스) → SETTLING → SCORING → IDLE
-    public sealed class RollFlow : IQuickRollInput, IRollFlowEvents, IRollTicker
+    // 한 턴의 흐름: IDLE → (CHARGING) → SHAKING 또는 토스 → SETTLING → SCORING → IDLE
+    public sealed class RollFlow : IQuickRollInput, IChargeRollInput, IRollFlowEvents, IRollTicker
     {
         private const float QuickRollTossPower = 1f;
 
         private readonly IDiceTub _tub;
         private readonly RollService _rollService;
         private readonly GameState _state;
+        private readonly ShakeGauge _shakeGauge;
+        private readonly ShakeGradeCalculator _shakeGradeCalculator;
         private readonly float _quickShakeSeconds;
         private readonly float _settleTimeoutSeconds;
 
@@ -20,11 +22,19 @@ namespace Game.Ingame
         private float _phaseElapsedSeconds;
         private bool _isLineupDirty = true;
 
-        public RollFlow(IDiceTub tub, RollService rollService, GameState state, BalanceTable balance)
+        public RollFlow(
+            IDiceTub tub,
+            RollService rollService,
+            GameState state,
+            BalanceTable balance,
+            ShakeGauge shakeGauge,
+            ShakeGradeCalculator shakeGradeCalculator)
         {
             _tub = tub;
             _rollService = rollService;
             _state = state;
+            _shakeGauge = shakeGauge;
+            _shakeGradeCalculator = shakeGradeCalculator;
             _quickShakeSeconds = (float)balance.QuickShakeSeconds;
             _settleTimeoutSeconds = (float)balance.SettleTimeoutSeconds;
 
@@ -39,7 +49,14 @@ namespace Game.Ingame
 
         public event Action<int, RolledDie> OnDieRevealed;
 
+        public event Action<RollShake> OnShakeGraded;
+
         public RollPhase Phase { get; private set; } = RollPhase.Idle;
+
+        public double ChargeGaugeValue
+        {
+            get { return _shakeGauge.Value; }
+        }
 
         public bool TryStartQuickRoll()
         {
@@ -49,10 +66,50 @@ namespace Game.Ingame
             }
 
             SyncLineupIfDirty();
-            _rolledDice = _rollService.BeginRoll();
             _tub.StartShake();
-            ChangePhase(RollPhase.Shaking);
+            BeginQuickShake();
             return true;
+        }
+
+        public bool TryBeginCharge()
+        {
+            if (Phase != RollPhase.Idle)
+            {
+                return false;
+            }
+
+            SyncLineupIfDirty();
+            _shakeGauge.Restart();
+            _tub.StartShake();
+            ChangePhase(RollPhase.Charging);
+            return true;
+        }
+
+        public void ReleaseCharge()
+        {
+            if (Phase != RollPhase.Charging)
+            {
+                return;
+            }
+
+            if (_shakeGauge.IsTap)
+            {
+                BeginQuickShake();
+                return;
+            }
+
+            double gaugeValue = _shakeGauge.Value;
+            if (_shakeGradeCalculator.IsCancelled(gaugeValue))
+            {
+                _tub.StopShake();
+                ChangePhase(RollPhase.Idle);
+                return;
+            }
+
+            RollShake shake = _shakeGradeCalculator.GradeShake(gaugeValue);
+            _rolledDice = _rollService.BeginRoll(shake);
+            OnShakeGraded?.Invoke(shake);
+            Toss(_shakeGradeCalculator.CalculateTossPower(gaugeValue));
         }
 
         public void Tick(float deltaTime)
@@ -63,9 +120,11 @@ namespace Game.Ingame
                 case RollPhase.Idle:
                     SyncLineupIfDirty();
                     break;
+                case RollPhase.Charging:
+                    _shakeGauge.Advance(deltaTime);
+                    break;
                 case RollPhase.Shaking when _phaseElapsedSeconds >= _quickShakeSeconds:
-                    ChangePhase(RollPhase.Settling);
-                    _tub.Toss(QuickRollTossPower);
+                    Toss(QuickRollTossPower);
                     break;
                 case RollPhase.Settling when _phaseElapsedSeconds >= _settleTimeoutSeconds:
                     _tub.ForceSettleAll();
@@ -78,6 +137,18 @@ namespace Game.Ingame
             _state.OnDiceCountChanged -= MarkLineupDirty;
             _tub.OnDieSettled -= RevealDie;
             _tub.OnAllSettled -= ScoreRoll;
+        }
+
+        private void BeginQuickShake()
+        {
+            _rolledDice = _rollService.BeginRoll(RollShake.Quick);
+            ChangePhase(RollPhase.Shaking);
+        }
+
+        private void Toss(float tossPower)
+        {
+            ChangePhase(RollPhase.Settling);
+            _tub.Toss(tossPower);
         }
 
         private void MarkLineupDirty(int totalDiceCount)

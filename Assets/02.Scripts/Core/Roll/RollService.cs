@@ -14,6 +14,7 @@ namespace Game.Core
         private readonly double _clearGold;
 
         private List<RolledDie> _pendingRolledDice;
+        private RollShake _pendingShake;
 
         public RollService(
             GameState state,
@@ -55,7 +56,7 @@ namespace Game.Core
             return ownedDice;
         }
 
-        public IReadOnlyList<RolledDie> BeginRoll()
+        public IReadOnlyList<RolledDie> BeginRoll(RollShake shake)
         {
             if (IsRollInProgress)
             {
@@ -63,6 +64,7 @@ namespace Game.Core
             }
 
             List<DiceRow> ownedDice = ListOwnedDice();
+            _pendingShake = shake;
             _pendingRolledDice = new List<RolledDie>(ownedDice.Count);
             foreach (DiceRow dice in ownedDice)
             {
@@ -82,7 +84,7 @@ namespace Game.Core
             List<RolledDie> rolledDice = _pendingRolledDice;
             _pendingRolledDice = null;
 
-            RollResult result = _scoreCalculator.CalculateRollResult(rolledDice, rolledDice.Count);
+            RollResult result = _scoreCalculator.CalculateRollResult(rolledDice, rolledDice.Count, _pendingShake);
             _state.ApplyRollGold(result.Gold, isClearReached: result.Gold >= _clearGold);
             OnRollCompleted?.Invoke(result);
             return result;

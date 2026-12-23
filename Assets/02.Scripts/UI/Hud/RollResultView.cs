@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Game.UI
 {
-    // 기획서 6절 내역 순서: SUM → 족보들 → COMBO → GOLD → MILESTONE → TOTAL
+    // 기획서 6절 내역 순서: SUM → 족보들 → COMBO → GOLD → MILESTONE → 흔들기 → TOTAL
     public sealed class RollResultView : ViewBase
     {
         [SerializeField] private TMP_Text _rollGoldText;
@@ -46,6 +46,10 @@ namespace Game.UI
             _breakdownBuilder.AppendLine("COMBO x" + NumberFormatter.FormatMultiplier(result.ComboMultiplier));
             _breakdownBuilder.AppendLine("GOLD x" + NumberFormatter.FormatMultiplier(result.GoldMultiplier));
             _breakdownBuilder.AppendLine("MILESTONE x" + NumberFormatter.FormatMultiplier(result.MilestoneMultiplier));
+            if (result.Shake.IsCharged)
+            {
+                _breakdownBuilder.AppendLine("SHAKE x" + NumberFormatter.FormatMultiplier(result.Shake.GoldMultiplier));
+            }
             _breakdownText.text = _breakdownBuilder.ToString();
         }
     }

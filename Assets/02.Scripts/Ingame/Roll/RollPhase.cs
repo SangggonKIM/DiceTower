@@ -4,6 +4,7 @@ namespace Game.Ingame
     public enum RollPhase
     {
         Idle,
+        Charging,
         Shaking,
         Settling,
         Scoring,

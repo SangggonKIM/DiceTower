@@ -7,8 +7,8 @@ namespace Game.Core
     // 기획서 6절:
     // sum       = Σ (눈 + PIP+) × 주사위 GoldMult
     // comboMult = 1 + Σ족보 보너스 × COMBO+ 배율
-    // gold      = floor(sum × comboMult × GOLD MULT × 마일스톤 배율)
-    // 증강, PERFECT, 흔들기 배율은 각 기능을 만들 때 이 공식에 더한다.
+    // gold      = floor(sum × comboMult × GOLD MULT × 마일스톤 배율 × 흔들기 배율)
+    // 증강, PERFECT 배율은 각 기능을 만들 때 이 공식에 더한다.
     public sealed class RollScoreCalculator
     {
         private const double BaseComboMultiplier = 1;
@@ -24,7 +24,7 @@ namespace Game.Core
             _upgradeModifierSource = upgradeModifierSource;
         }
 
-        public RollResult CalculateRollResult(IReadOnlyList<RolledDie> rolledDice, int ownedDiceCount)
+        public RollResult CalculateRollResult(IReadOnlyList<RolledDie> rolledDice, int ownedDiceCount, RollShake shake)
         {
             UpgradeModifiers upgrades = _upgradeModifierSource.CalculateModifiers();
 
@@ -39,9 +39,9 @@ namespace Game.Core
             List<ComboHit> combos = _comboEvaluator.FindCombos(new DiceFaceCounts(faces));
             double comboMultiplier = BaseComboMultiplier + SumComboBonus(combos) * upgrades.ComboBonusMultiplier;
             double milestoneMultiplier = EconomyCalculator.CalculateMilestoneMultiplier(ownedDiceCount, _milestone);
-            double gold = Math.Floor(diceScoreSum * comboMultiplier * upgrades.GoldMultiplier * milestoneMultiplier);
+            double gold = Math.Floor(diceScoreSum * comboMultiplier * upgrades.GoldMultiplier * milestoneMultiplier * shake.GoldMultiplier);
 
-            return new RollResult(rolledDice, diceScoreSum, combos, comboMultiplier, upgrades.GoldMultiplier, milestoneMultiplier, gold);
+            return new RollResult(rolledDice, diceScoreSum, combos, comboMultiplier, upgrades.GoldMultiplier, milestoneMultiplier, shake, gold);
         }
 
         private static double SumComboBonus(List<ComboHit> combos)

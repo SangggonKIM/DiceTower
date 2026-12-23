@@ -14,6 +14,8 @@ namespace Game.Ingame
 
         void StartShake();
 
+        void StopShake();
+
         void Toss(float tossPower);
 
         void ForceSettleAll();

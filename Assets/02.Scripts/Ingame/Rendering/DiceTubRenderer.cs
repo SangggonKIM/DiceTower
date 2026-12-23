@@ -38,14 +38,14 @@ namespace Game.Ingame
         {
             _rollEvents.OnDiceLineupChanged += ApplyLineup;
             _rollEvents.OnDieRevealed += RevealFace;
-            _rollEvents.OnPhaseChanged += HideFacesWhenShaking;
+            _rollEvents.OnPhaseChanged += HideFacesWhileShaking;
         }
 
         protected override void Unsubscribe()
         {
             _rollEvents.OnDiceLineupChanged -= ApplyLineup;
             _rollEvents.OnDieRevealed -= RevealFace;
-            _rollEvents.OnPhaseChanged -= HideFacesWhenShaking;
+            _rollEvents.OnPhaseChanged -= HideFacesWhileShaking;
         }
 
         private void LateUpdate()
@@ -89,9 +89,9 @@ namespace Game.Ingame
             _dieViews[dieIndex].ShowFace(_faceSprites[rolledDie.Face]);
         }
 
-        private void HideFacesWhenShaking(RollPhase phase)
+        private void HideFacesWhileShaking(RollPhase phase)
         {
-            if (phase != RollPhase.Shaking)
+            if (phase != RollPhase.Charging && phase != RollPhase.Shaking)
             {
                 return;
             }

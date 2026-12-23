@@ -100,6 +100,14 @@ namespace Game.Ingame
             _shakeKickElapsed = _settings.ShakeKickInterval;
         }
 
+        public void StopShake()
+        {
+            if (_motion == TubMotion.Shaking)
+            {
+                _motion = TubMotion.Resting;
+            }
+        }
+
         public void Toss(float tossPower)
         {
             _motion = TubMotion.Flying;

@@ -18,6 +18,7 @@ namespace Game.App
         [SerializeField] private DiceShopView _diceShopView;
         [SerializeField] private UpgradePanelView _upgradePanelView;
         [SerializeField] private AutoRollToggleView _autoRollToggleView;
+        [SerializeField] private ShakeGaugeView _shakeGaugeView;
         [SerializeField] private DiceTubSettings _diceTubSettings;
         [SerializeField] private DiceTubDriver _diceTubDriver;
         [SerializeField] private DiceTubRenderer _diceTubRenderer;
@@ -32,7 +33,13 @@ namespace Game.App
             var upgradeModifiers = new UpgradeModifierCalculator(session.State, session.Tables.Upgrade, new UpgradeEffectRegistry());
             RollService rollService = CreateRollService(session.Tables, session.State, upgradeModifiers);
             var diceTub = new DiceTubPhysics(_diceTubSettings, balance.MaxDiceCount);
-            var rollFlow = new RollFlow(diceTub, rollService, session.State, balance);
+            var rollFlow = new RollFlow(
+                diceTub,
+                rollService,
+                session.State,
+                balance,
+                new ShakeGauge(balance.Gauge),
+                new ShakeGradeCalculator(balance.Gauge));
             var autoRollTimer = new AutoRollTimer(rollFlow, session.State, upgradeModifiers);
 
             var saveAfterPurchaseUseCase = new SaveAfterPurchaseUseCase(session.SaveGameUseCase);
@@ -48,6 +55,7 @@ namespace Game.App
             _goldView.Construct(session.State);
             _rollButtonView.Construct(rollFlow);
             _autoRollToggleView.Construct(autoRollTimer);
+            _shakeGaugeView.Construct(rollFlow, balance.Gauge);
             _rollResultView.Construct(rollService);
             _diceShopView.Construct(_diceShopManager, purchaseDiceUseCase, saveAfterPurchaseUseCase);
             _upgradePanelView.Construct(_upgradeManager, purchaseUpgradeUseCase, saveAfterPurchaseUseCase);

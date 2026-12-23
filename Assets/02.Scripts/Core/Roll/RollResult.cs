@@ -11,6 +11,7 @@ namespace Game.Core
             double comboMultiplier,
             double goldMultiplier,
             double milestoneMultiplier,
+            RollShake shake,
             double gold)
         {
             RolledDice = rolledDice;
@@ -19,6 +20,7 @@ namespace Game.Core
             ComboMultiplier = comboMultiplier;
             GoldMultiplier = goldMultiplier;
             MilestoneMultiplier = milestoneMultiplier;
+            Shake = shake;
             Gold = gold;
         }
 
@@ -33,6 +35,8 @@ namespace Game.Core
         public double GoldMultiplier { get; }
 
         public double MilestoneMultiplier { get; }
+
+        public RollShake Shake { get; }
 
         public double Gold { get; }
     }
