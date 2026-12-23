@@ -18,6 +18,11 @@ namespace Game.Ingame
             _renderer.color = tint;
         }
 
+        public void SetVisible(bool isVisible)
+        {
+            _renderer.enabled = isVisible;
+        }
+
         public void SetPose(DiePose pose, float spriteWorldSize)
         {
             Transform viewTransform = transform;
@@ -29,6 +34,7 @@ namespace Game.Ingame
         public void OnRentFromPool()
         {
             _renderer.color = Color.white;
+            _renderer.enabled = true;
         }
 
         public void OnReturnToPool()

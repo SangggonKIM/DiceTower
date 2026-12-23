@@ -143,6 +143,7 @@ namespace Game.UI
         {
             _showSequence?.Kill();
             _popupRoot.SetActive(false);
+            _endingFireworks.RestoreLaunchedDice();
             IsRollBlocked = false;
             OnClosed?.Invoke();
         }

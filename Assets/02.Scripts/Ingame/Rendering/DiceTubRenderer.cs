@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Game.Ingame
 {
     // 물리 바디마다 GameObject를 두지 않고, 풀링한 스프라이트를 매 프레임 바디 위치로 옮긴다.
-    public sealed class DiceTubRenderer : ViewBase
+    public sealed class DiceTubRenderer : ViewBase, IDieVisibility
     {
         private const int HiddenFaceIndex = 0;
         private const int LowestFace = 1;
@@ -48,6 +48,22 @@ namespace Game.Ingame
             _dieViewPool = new ComponentPool<DiceSpriteView>(_dieViewPrefab, _dieViewRoot);
             _spriteWorldSize = _faceSprites[HiddenFaceIndex].bounds.size.x;
             CompleteBinding();
+        }
+
+        public void HideDie(int dieIndex)
+        {
+            if (dieIndex < _dieViews.Count)
+            {
+                _dieViews[dieIndex].SetVisible(false);
+            }
+        }
+
+        public void ShowDie(int dieIndex)
+        {
+            if (dieIndex < _dieViews.Count)
+            {
+                _dieViews[dieIndex].SetVisible(true);
+            }
         }
 
         protected override void Subscribe()

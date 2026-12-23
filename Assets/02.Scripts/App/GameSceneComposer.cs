@@ -139,7 +139,7 @@ namespace Game.App
             _augmentProgressView.Construct(_augmentManager);
             _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);
             _fireworkLauncher.Construct(_particleBurstSpawner);
-            _endingFireworks.Construct(rollFlow, diceTub, _fireworkLauncher, _particleBurstSpawner, _gameFeelService, _screenBannerView);
+            _endingFireworks.Construct(rollFlow, diceTub, _diceTubRenderer, _fireworkLauncher, _particleBurstSpawner, _gameFeelService, _screenBannerView);
             _clearView.Construct(rollService, rollFlow, _gameFeelService, _endingFireworks);
             _endingHudHider.Construct(_clearView);
             _dropRatesView.Construct(session.State, diceKindRoller, balance.Milestone);
