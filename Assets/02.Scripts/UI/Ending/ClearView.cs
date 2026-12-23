@@ -16,6 +16,7 @@ namespace Game.UI
     {
         private const float FlashFadeSeconds = 0.6f;
         private const float BannerPopSeconds = 0.5f;
+        private const float BannerHideSeconds = 0.25f;
         private const float BannerStartScale = 0.2f;
         private const float DimFadeSeconds = 0.3f;
         private const float JackpotHitstopSeconds = 0.35f;
@@ -120,6 +121,7 @@ namespace Game.UI
                 .Append(_flashImage.DOFade(0f, FlashFadeSeconds))
                 .Join(_jackpotBanner.DOScale(1f, BannerPopSeconds).SetEase(Ease.OutBack))
                 .Insert(fireworksSeconds, _dimImage.DOFade(_dimAlpha, DimFadeSeconds))
+                .Insert(fireworksSeconds, _jackpotBanner.DOScale(0f, BannerHideSeconds).SetEase(Ease.InBack))
                 .InsertCallback(fireworksSeconds, ShowStatsPanel);
         }
 
