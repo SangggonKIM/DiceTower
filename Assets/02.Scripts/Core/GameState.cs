@@ -48,6 +48,8 @@ namespace Game.Core
 
         public event Action<int> OnDiceCountChanged;
 
+        public event Action<string, int> OnUpgradeLevelChanged;
+
         // 저장할 변경이 생겼다는 신호. 값별 이벤트(OnGoldChanged 등)를 낸 뒤 마지막에 한 번 낸다.
         public event Action OnStateChanged;
 
@@ -156,6 +158,36 @@ namespace Game.Core
 
             OnGoldChanged?.Invoke(Gold);
             OnDiceCountChanged?.Invoke(TotalDiceCount);
+            OnStateChanged?.Invoke();
+        }
+
+        public void ApplyUpgradePurchase(string upgradeId, double cost)
+        {
+            if (cost > Gold)
+            {
+                throw new InvalidOperationException($"골드({Gold})가 강화 비용({cost})보다 적다.");
+            }
+
+            Gold -= cost;
+            int level = GetUpgradeLevel(upgradeId) + 1;
+            _upgradeLevelsById[upgradeId] = level;
+
+            OnGoldChanged?.Invoke(Gold);
+            OnUpgradeLevelChanged?.Invoke(upgradeId, level);
+            OnStateChanged?.Invoke();
+        }
+
+        // 디버그 치트용. 굴림으로 번 골드가 아니라서 누적 획득 골드(증강 조건)에는 넣지 않는다.
+        public void GrantGold(double amount)
+        {
+            if (amount <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(amount), amount, "지급할 골드는 0보다 커야 한다.");
+            }
+
+            Gold += amount;
+
+            OnGoldChanged?.Invoke(Gold);
             OnStateChanged?.Invoke();
         }
 

@@ -4,10 +4,12 @@ using UnityEngine.InputSystem;
 
 namespace Game.Ingame
 {
-    // 기획서 16절 디버그 키. D = 공짜 주사위 10개, P = 성능 로그 켜기/끄기. 에디터와 Development Build에서만 동작한다.
+    // 기획서 16절 디버그 키. G = 골드 10배(최소 +1000), D = 공짜 주사위 10개, P = 성능 로그 켜기/끄기. 에디터와 Development Build에서만 동작한다.
     public sealed class DebugCheatInput : MonoBehaviour
     {
         private const int FreeDiceCount = 10;
+        private const double CheatGoldMultiplier = 10;
+        private const double MinCheatGold = 1000;
         private const float PerformanceLogIntervalSeconds = 2f;
 
         private GameState _state;
@@ -39,6 +41,11 @@ namespace Game.Ingame
                 return;
             }
 
+            if (keyboard.gKey.wasPressedThisFrame)
+            {
+                GrantCheatGold();
+            }
+
             if (keyboard.dKey.wasPressedThisFrame)
             {
                 GrantFreeDice();
@@ -55,6 +62,11 @@ namespace Game.Ingame
             {
                 LogPerformancePeriodically();
             }
+        }
+
+        private void GrantCheatGold()
+        {
+            _state.GrantGold(System.Math.Max(MinCheatGold, _state.Gold * (CheatGoldMultiplier - 1)));
         }
 
         private void GrantFreeDice()

@@ -9,6 +9,7 @@ namespace Game.Core
             double diceScoreSum,
             IReadOnlyList<ComboHit> combos,
             double comboMultiplier,
+            double goldMultiplier,
             double milestoneMultiplier,
             double gold)
         {
@@ -16,6 +17,7 @@ namespace Game.Core
             DiceScoreSum = diceScoreSum;
             Combos = combos;
             ComboMultiplier = comboMultiplier;
+            GoldMultiplier = goldMultiplier;
             MilestoneMultiplier = milestoneMultiplier;
             Gold = gold;
         }
@@ -27,6 +29,8 @@ namespace Game.Core
         public IReadOnlyList<ComboHit> Combos { get; }
 
         public double ComboMultiplier { get; }
+
+        public double GoldMultiplier { get; }
 
         public double MilestoneMultiplier { get; }
 

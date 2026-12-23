@@ -2,6 +2,7 @@ using System.Threading.Tasks;
 using Game.Common;
 using Game.Core;
 using Game.Outgame.Shop;
+using Game.Outgame.UserData;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,8 +15,6 @@ namespace Game.UI
         private const int SingleQuantity = 1;
         private const int TenQuantity = 10;
         private const string FullTubLabel = "FULL";
-        private const string SaveFailedMessage = "저장 실패! 잠시 후 자동으로 다시 저장합니다";
-        private const float StatusMessageSeconds = 4f;
 
         [SerializeField] private Button _decreaseButton;
         [SerializeField] private Button _increaseButton;
@@ -25,19 +24,23 @@ namespace Game.UI
         [SerializeField] private Button _buyButton;
         [SerializeField] private TMP_Text _quantityText;
         [SerializeField] private TMP_Text _priceText;
-        [SerializeField] private TMP_Text _statusText;
+        [SerializeField] private TimedStatusText _statusText;
         [SerializeField] private Color _affordablePriceColor = new Color(1f, 0.9f, 0f);
         [SerializeField] private Color _unaffordablePriceColor = new Color(1f, 0.25f, 0.25f);
 
         private DiceShopManager _shopManager;
         private PurchaseDiceUseCase _purchaseDiceUseCase;
+        private SaveAfterPurchaseUseCase _saveAfterPurchaseUseCase;
         private DicePurchaseQuote _shownQuote;
-        private float _statusHideTime;
 
-        public void Construct(DiceShopManager shopManager, PurchaseDiceUseCase purchaseDiceUseCase)
+        public void Construct(
+            DiceShopManager shopManager,
+            PurchaseDiceUseCase purchaseDiceUseCase,
+            SaveAfterPurchaseUseCase saveAfterPurchaseUseCase)
         {
             _shopManager = shopManager;
             _purchaseDiceUseCase = purchaseDiceUseCase;
+            _saveAfterPurchaseUseCase = saveAfterPurchaseUseCase;
             CompleteBinding();
         }
 
@@ -50,7 +53,7 @@ namespace Game.UI
             _maxButton.onClick.AddListener(SelectMax);
             _buyButton.onClick.AddListener(PurchaseSelectedDice);
             _shopManager.OnQuoteChanged += RenderQuote;
-            _purchaseDiceUseCase.OnPurchasingChanged += RenderPurchasing;
+            _saveAfterPurchaseUseCase.OnSavingChanged += RenderPurchasing;
             RenderQuote(_shopManager.CreateQuote());
         }
 
@@ -63,7 +66,7 @@ namespace Game.UI
             _maxButton.onClick.RemoveListener(SelectMax);
             _buyButton.onClick.RemoveListener(PurchaseSelectedDice);
             _shopManager.OnQuoteChanged -= RenderQuote;
-            _purchaseDiceUseCase.OnPurchasingChanged -= RenderPurchasing;
+            _saveAfterPurchaseUseCase.OnSavingChanged -= RenderPurchasing;
         }
 
         private void DecreaseQuantity()
@@ -91,14 +94,6 @@ namespace Game.UI
             _shopManager.SelectMax();
         }
 
-        private void Update()
-        {
-            if (_statusText.gameObject.activeSelf && Time.unscaledTime >= _statusHideTime)
-            {
-                _statusText.gameObject.SetActive(false);
-            }
-        }
-
         private void PurchaseSelectedDice()
         {
             PurchaseAndReportAsync().Forget();
@@ -109,15 +104,8 @@ namespace Game.UI
             DicePurchaseResult result = await _purchaseDiceUseCase.PurchaseSelectedDiceAsync(destroyCancellationToken);
             if (result.Status == DicePurchaseStatus.PurchasedButSaveFailed)
             {
-                ShowStatus(SaveFailedMessage);
+                _statusText.Show(StatusMessages.PurchaseSaveFailed);
             }
-        }
-
-        private void ShowStatus(string message)
-        {
-            _statusText.text = message;
-            _statusText.gameObject.SetActive(true);
-            _statusHideTime = Time.unscaledTime + StatusMessageSeconds;
         }
 
         private void RenderQuote(DicePurchaseQuote quote)
@@ -127,7 +115,7 @@ namespace Game.UI
             _quantityText.text = isTubFull ? FullTubLabel : "x" + quote.Quantity;
             _priceText.text = isTubFull ? "-" : NumberFormatter.Format(quote.TotalPrice);
             _priceText.color = quote.CanAfford ? _affordablePriceColor : _unaffordablePriceColor;
-            RenderPurchasing(_purchaseDiceUseCase.IsPurchasing);
+            RenderPurchasing(_saveAfterPurchaseUseCase.IsSaving);
         }
 
         private void RenderPurchasing(bool isPurchasing)

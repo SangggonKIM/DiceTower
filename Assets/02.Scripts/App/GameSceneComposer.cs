@@ -2,6 +2,8 @@ using Game.Core;
 using Game.Data;
 using Game.Ingame;
 using Game.Outgame.Shop;
+using Game.Outgame.Upgrade;
+using Game.Outgame.UserData;
 using Game.UI;
 using UnityEngine;
 
@@ -14,43 +16,54 @@ namespace Game.App
         [SerializeField] private RollButtonView _rollButtonView;
         [SerializeField] private RollResultView _rollResultView;
         [SerializeField] private DiceShopView _diceShopView;
+        [SerializeField] private UpgradePanelView _upgradePanelView;
+        [SerializeField] private AutoRollToggleView _autoRollToggleView;
         [SerializeField] private DiceTubSettings _diceTubSettings;
         [SerializeField] private DiceTubDriver _diceTubDriver;
         [SerializeField] private DiceTubRenderer _diceTubRenderer;
         [SerializeField] private DebugCheatInput _debugCheatInput;
 
         private DiceShopManager _diceShopManager;
+        private UpgradeManager _upgradeManager;
 
         public void Compose(GameSession session)
         {
             BalanceTable balance = session.Tables.Balance;
-            RollService rollService = CreateRollService(session.Tables, session.State);
+            var upgradeModifiers = new UpgradeModifierCalculator(session.State, session.Tables.Upgrade, new UpgradeEffectRegistry());
+            RollService rollService = CreateRollService(session.Tables, session.State, upgradeModifiers);
             var diceTub = new DiceTubPhysics(_diceTubSettings, balance.MaxDiceCount);
             var rollFlow = new RollFlow(diceTub, rollService, session.State, balance);
+            var autoRollTimer = new AutoRollTimer(rollFlow, session.State, upgradeModifiers);
 
-            var diceKindRoller = new DiceKindRoller(session.Tables.Dice, new SystemRandomSource());
+            var saveAfterPurchaseUseCase = new SaveAfterPurchaseUseCase(session.SaveGameUseCase);
+            var diceKindRoller = new DiceKindRoller(session.Tables.Dice, new SystemRandomSource(), upgradeModifiers);
             _diceShopManager = new DiceShopManager(session.State, balance, diceKindRoller);
-            var purchaseDiceUseCase = new PurchaseDiceUseCase(_diceShopManager, session.SaveGameUseCase);
+            var purchaseDiceUseCase = new PurchaseDiceUseCase(_diceShopManager, saveAfterPurchaseUseCase);
+            _upgradeManager = new UpgradeManager(session.State, session.Tables.Upgrade);
+            var purchaseUpgradeUseCase = new PurchaseUpgradeUseCase(_upgradeManager, saveAfterPurchaseUseCase);
 
-            _diceTubDriver.Construct(rollFlow, diceTub);
+            _diceTubDriver.Construct(new IRollTicker[] { rollFlow, autoRollTimer }, diceTub);
             _diceTubRenderer.Construct(diceTub, rollFlow);
             _debugCheatInput.Construct(session.State, diceTub, balance.StartDiceId, balance.MaxDiceCount);
             _goldView.Construct(session.State);
             _rollButtonView.Construct(rollFlow);
+            _autoRollToggleView.Construct(autoRollTimer);
             _rollResultView.Construct(rollService);
-            _diceShopView.Construct(_diceShopManager, purchaseDiceUseCase);
+            _diceShopView.Construct(_diceShopManager, purchaseDiceUseCase, saveAfterPurchaseUseCase);
+            _upgradePanelView.Construct(_upgradeManager, purchaseUpgradeUseCase, saveAfterPurchaseUseCase);
         }
 
         private void OnDestroy()
         {
             // GameState는 씬보다 오래 살아서, 구독을 풀지 않으면 씬이 사라진 뒤에도 Manager가 이벤트를 받는다.
             _diceShopManager?.Dispose();
+            _upgradeManager?.Dispose();
         }
 
-        private static RollService CreateRollService(GameTables tables, GameState state)
+        private static RollService CreateRollService(GameTables tables, GameState state, IUpgradeModifierSource upgradeModifiers)
         {
             var comboEvaluator = new ComboEvaluator(tables.Combo, new ComboRuleRegistry());
-            var scoreCalculator = new RollScoreCalculator(comboEvaluator, tables.Balance.Milestone);
+            var scoreCalculator = new RollScoreCalculator(comboEvaluator, tables.Balance.Milestone, upgradeModifiers);
             var faceRoller = new DiceFaceRoller(new SystemRandomSource());
             return new RollService(state, tables.Dice, tables.Balance, faceRoller, scoreCalculator);
         }
