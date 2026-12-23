@@ -37,6 +37,7 @@ namespace Game.App
         [SerializeField] private AugmentChoiceView _augmentChoiceView;
         [SerializeField] private AugmentProgressView _augmentProgressView;
         [SerializeField] private DiceEffectTextRenderer _diceEffectTextRenderer;
+        [SerializeField] private ClearView _clearView;
 
         private DiceShopManager _diceShopManager;
         private UpgradeManager _upgradeManager;
@@ -61,7 +62,7 @@ namespace Game.App
                 new ShakeGauge(balance.Gauge),
                 new ShakeGradeCalculator(balance.Gauge),
                 perfectCatchTracker,
-                _augmentChoiceView,
+                new CompositeRollGate(new IRollGate[] { _augmentChoiceView, _clearView }),
                 new NearestDiceFinder(diceTub));
             var autoRollTimer = new AutoRollTimer(rollFlow, session.State, upgradeModifiers);
 
@@ -73,7 +74,7 @@ namespace Game.App
             _augmentManager = new AugmentManager(session.State, session.Tables.Augment, new SystemRandomSource());
             var pickAugmentUseCase = new PickAugmentUseCase(_augmentManager, saveAfterPurchaseUseCase);
 
-            _diceTubDriver.Construct(new IRollTicker[] { rollFlow, autoRollTimer }, diceTub);
+            _diceTubDriver.Construct(new IRollTicker[] { rollFlow, autoRollTimer, new PlayTimeTracker(session.State) }, diceTub);
             _diceTubRenderer.Construct(diceTub, rollFlow, _floatingTextSpawner);
             _perfectClickInput.Construct(perfectCatchTracker, diceTub, _worldCamera);
             _perfectCatchRenderer.Construct(perfectCatchTracker, diceTub, _floatingTextSpawner);
@@ -88,6 +89,7 @@ namespace Game.App
             _augmentChoiceView.Construct(_augmentManager, pickAugmentUseCase, saveAfterPurchaseUseCase, rollFlow);
             _augmentProgressView.Construct(_augmentManager);
             _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);
+            _clearView.Construct(rollService);
         }
 
         private void OnDestroy()

@@ -44,6 +44,9 @@ namespace Game.Core
 
         public event Action<RollResult> OnRollCompleted;
 
+        // 한 번의 굴림으로 처음 ClearGold 이상을 벌었을 때 한 번만 낸다(기획서 14절, 엔딩은 1회).
+        public event Action<ClearSummary> OnGameCleared;
+
         public bool IsRollInProgress
         {
             get { return _pendingRolledDice != null; }
@@ -125,13 +128,20 @@ namespace Game.Core
 
             DiceGrant diceGrant = PlanDiceGrant(rolledDice);
             RollResult result = _scoreCalculator.CalculateRollResult(rolledDice, rolledDice.Count, _pendingShake, diceGrant);
-            _state.ApplyRollGold(result.Gold, isClearReached: result.Gold >= _clearGold);
+            bool isClearReached = result.Gold >= _clearGold;
+            bool isFirstClear = isClearReached && !_state.IsCleared;
+            _state.ApplyRollGold(result.Gold, isClearReached);
             if (!diceGrant.IsEmpty)
             {
                 _state.ApplyDiceGrant(diceGrant);
             }
 
             OnRollCompleted?.Invoke(result);
+            if (isFirstClear)
+            {
+                OnGameCleared?.Invoke(ClearSummary.FromState(_state));
+            }
+
             return result;
         }
 

@@ -40,7 +40,7 @@ namespace Game.Core
 
         public int RollCount { get; private set; }
 
-        public double PlayTimeSeconds { get; }
+        public double PlayTimeSeconds { get; private set; }
 
         public bool IsCleared { get; private set; }
 
@@ -161,6 +161,12 @@ namespace Game.Core
             OnGoldChanged?.Invoke(Gold);
             OnDiceCountChanged?.Invoke(TotalDiceCount);
             OnStateChanged?.Invoke();
+        }
+
+        // 매 프레임 불려서 저장 신호(OnStateChanged)를 내지 않는다. 다른 변경을 저장할 때 함께 저장된다.
+        public void AddPlayTime(double seconds)
+        {
+            PlayTimeSeconds += seconds;
         }
 
         public void ApplyDiceGrant(DiceGrant grant)
