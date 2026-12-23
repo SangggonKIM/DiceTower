@@ -11,8 +11,6 @@ namespace Game.UI
         private const float SecondBounceRatio = 0.3f;
         private const float LastBounceRatio = 0.08f;
 
-        private const float GlowSteps = 6f;
-
         [SerializeField] private RectTransform _body;
         [SerializeField] private Image _bodyImage;
         [SerializeField] private Image _glowImage;
@@ -24,26 +22,15 @@ namespace Game.UI
         [SerializeField] private LitDiceSprite[] _digitSprites;
         [SerializeField] private LitDiceSprite _luckySevenSprite;
         [SerializeField] private float _tumbleFramesPerSecond = 24f;
-        [SerializeField] private float _glowPulseSeconds = 1.6f;
-        [SerializeField] private float _dimmestGlow = 0.45f;
 
         private Vector2 _restPosition;
         private int _tumbleOffset;
-        private float _glowPhase;
 
         private void Awake()
         {
             _restPosition = _body.anchoredPosition;
             _tumbleOffset = Random.Range(0, _tumbleSprites.Length);
-            _glowPhase = Random.value;
             Hide();
-        }
-
-        private void Update()
-        {
-            float wave = 0.5f + 0.5f * Mathf.Sin((Time.unscaledTime / _glowPulseSeconds + _glowPhase) * Mathf.PI * 2f);
-            float brightness = Mathf.Round(Mathf.Lerp(_dimmestGlow, 1f, wave) * GlowSteps) / GlowSteps;
-            _glowImage.color = new Color(1f, 1f, 1f, brightness);
         }
 
         public Tween CreateDropTween(Vector2 startPosition, float dropHeight, float duration)

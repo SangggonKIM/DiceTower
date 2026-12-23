@@ -15,6 +15,7 @@ namespace Game.UI
             Finished,
         }
 
+        [SerializeField] private GameTitleView _title;
         [SerializeField] private LoginFormDiceView _formDice;
         [SerializeField] private DiceCupView _diceCup;
         [SerializeField] private DiceResultView _diceResult;
@@ -49,7 +50,10 @@ namespace Game.UI
             _sequence = DOTween.Sequence();
             if (_phase == Phase.Form)
             {
-                _sequence.Append(_formDice.CreateTransformSequence()).AppendInterval(_beforeLidSeconds);
+                _sequence
+                    .Append(_formDice.CreateTransformSequence())
+                    .Join(_title.CreateVanishSequence())
+                    .AppendInterval(_beforeLidSeconds);
             }
 
             _phase = Phase.Shaking;
@@ -75,11 +79,14 @@ namespace Game.UI
 
         public void ReturnToForm(Action onReturned)
         {
-            _sequence = _formDice.CreateRestoreSequence().OnComplete(() =>
-            {
-                _phase = Phase.Form;
-                onReturned();
-            });
+            _sequence = DOTween.Sequence()
+                .Append(_formDice.CreateRestoreSequence())
+                .Join(_title.CreateAppearSequence())
+                .OnComplete(() =>
+                {
+                    _phase = Phase.Form;
+                    onReturned();
+                });
         }
 
         private void ShakeUntilRevealed()

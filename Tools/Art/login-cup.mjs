@@ -5,7 +5,7 @@ import { C, mix, hash, writeRgba } from './pixel-canvas.mjs';
 
 const OUT = process.argv[2];
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-const INK = '#160e1a';
+const OUTLINE = '#2c2046';
 
 class Layer {
   constructor(w, h) { this.w = w; this.h = h; this.data = Buffer.alloc(w * h * 4); }
@@ -25,82 +25,54 @@ const ramp = (colors, t, x, y) => {
   const s = clamp(t) * (colors.length - 1) + ([0, .5, .75, .25][(y & 1) * 2 + (x & 1)] - .375) * .5;
   return colors[clamp(Math.round(s), 0, colors.length - 1)];
 };
-const VELVET = ['#2c0818', '#3e0c20', '#541228', '#6a1830', '#80203a', '#983048'];
-const RED = ['#4c0c20', '#6c1228', '#901a30', '#b4243a', '#d03a48', '#ec6058'];
-const LEATHER = ['#0e0a14', '#1a1420', '#261e2e', '#382c40', '#54445a', '#7c6a7c'];
-const GOLD = ['#7a4418', '#b0702a', '#dca040', '#ffd878'];
+const WALL = '#5c1830', WALL_SHADE = '#4a1228', FLOOR = '#7e2440', FLOOR_SHADE = '#6c1c36';
+const RED = { shade: '#8e2438', side: '#a42c40', base: '#c23a4a', shine: '#dc5a60' };
+const RIM = { side: '#40325e', base: '#57467c', shine: '#8572a8' };
+const GOLD = { shade: '#c08a3c', base: '#e0ac50', shine: '#ffdc88' };
 
 function dashed(angle, count) { return ((angle / Math.PI / 2 * count) % 1 + 1) % 1 < .6; }
 
-const CUP = { w: 244, h: 254, cx: 120, cy: 114, rim: 110, body: 13, mouth: 101, floor: 85, drop: 9 };
+const CUP = { w: 244, h: 254, cx: 120, cy: 114, rim: 109, body: 9, mouth: 103, floor: 87, drop: 7 };
+// 원을 아래로 depth만큼 끌었을 때 생기는 옆면의 깊이. 옆면이 아니면 -1.
+const sideDepth = (dx, dy, radius, depth) => { for (let k = 1; k <= depth; k++) if (Math.hypot(dx, dy - k) <= radius + .4) return k; return -1; };
 function cup() {
   const { w, h, cx, cy, rim, body, mouth, floor, drop } = CUP, layer = new Layer(w, h);
   layer.each((x, y) => {
-    const dx = x - cx, dy = y - cy, r = Math.hypot(dx, dy), angle = Math.atan2(dy, dx), light = -(dx * .6 + dy * .8) / Math.max(r, 1);
-    if (Math.hypot(dx - 7, dy - body - 5) < rim + 1) layer.put(x, y, '#04100c', Math.hypot(dx - 7, dy - body - 5) < rim - 2 ? .55 : .3);
+    const dx = x - cx, dy = y - cy, r = Math.hypot(dx, dy), angle = Math.atan2(dy, dx), isLit = dx * .6 + dy * .8 < -r * .55;
+    if (Math.hypot(dx - 6, dy - body - 6) < rim) layer.put(x, y, '#04100c', .38);
     if (r > rim + .4) {
-      const sunk = [...Array(body).keys()].find(k => Math.hypot(dx, dy - k - 1) <= rim + .4);
-      if (sunk === undefined) return;
-      const side = dx / rim;
-      if (sunk === body - 1) return layer.put(x, y, INK);
-      if (sunk === 6 && dashed(angle, 110)) return layer.put(x, y, ramp(GOLD, .55 - side * .5, x, y));
-      return layer.put(x, y, ramp(LEATHER, .42 - Math.abs(side + .45) * .5 - sunk * .015, x, y));
+      const depth = sideDepth(dx, dy, rim, body);
+      if (depth > 0) layer.put(x, y, depth === body ? OUTLINE : RIM.side);
+      return;
     }
-    if (r > rim - .8) return layer.put(x, y, LEATHER[0]);
-    if (r > mouth + 1.5) {
-      const across = (r - mouth) / (rim - mouth), bulge = Math.sin(across * Math.PI);
-      return layer.put(x, y, ramp(LEATHER, .12 + bulge * (.3 + light * .32) + (across > .5 ? light : -light) * .12, x, y));
-    }
-    if (r > mouth - .8) return layer.put(x, y, ramp(GOLD, .5 + light * .5, x, y));
+    if (r > rim - .7) return layer.put(x, y, RIM.shine);
+    if (r > mouth + .7) return layer.put(x, y, RIM.base);
+    if (r > mouth - .6) return layer.put(x, y, isLit ? GOLD.shine : GOLD.base);
     const floorRadius = Math.hypot(dx, dy - drop);
-    if (floorRadius > floor) {
-      let depth = 0;
-      while (depth < 1 && Math.hypot(dx, dy - drop * depth) < mouth - (mouth - floor) * depth) depth += .02;
-      const pleat = Math.abs(Math.sin(angle * 28));
-      return layer.put(x, y, pleat < .2 ? VELVET[0] : ramp(VELVET, .24 + pleat * .3 - light * .24 - depth * .3, x, y));
-    }
-    if (floorRadius > floor - 1.3) return layer.put(x, y, VELVET[0]);
-    if (Math.abs(floorRadius - floor + 5) < .75) return layer.put(x, y, dashed(angle, 72) ? ramp(GOLD, .35 + light * .2, x, y) : VELVET[1]);
-    const nap = (hash(x >> 1, y) - .5) * .16 + Math.sin(x * .05 + y * .09 + Math.sin(y * .04) * 2) * .05;
-    const wallShade = clamp((Math.hypot(dx - 9, dy - drop - 11) - floor + 14) / 16);
-    layer.put(x, y, ramp(VELVET, .66 - floorRadius / floor * .2 + nap - wallShade * .4, x, y));
+    if (floorRadius > floor) return layer.put(x, y, Math.hypot(dx - 4, dy - 12) > mouth ? WALL_SHADE : WALL);
+    if (Math.abs(floorRadius - floor + 5) < .6 && dashed(angle, 72)) return layer.put(x, y, GOLD.shade);
+    layer.put(x, y, Math.hypot(dx - 5, dy - drop - 7) > floor ? FLOOR_SHADE : FLOOR);
   });
   layer.save('login_cup.png');
 }
 
-const LID = { w: 240, h: 264, cx: 119, cy: 117, r: 115, skirt: 28 };
+const LID = { w: 240, h: 264, cx: 119, cy: 117, r: 115, skirt: 24 };
 function lid() {
   const { w, h, cx, cy, r: radius, skirt } = LID, layer = new Layer(w, h);
   layer.each((x, y) => {
-    const dx = x - cx, dy = y - cy, r = Math.hypot(dx, dy), angle = Math.atan2(dy, dx), light = -(dx * .6 + dy * .8) / Math.max(r, 1);
+    const dx = x - cx, dy = y - cy, r = Math.hypot(dx, dy), isLit = dx * .6 + dy * .8 < -r * .55;
     if (r > radius + .4) {
-      const sunk = [...Array(skirt).keys()].find(k => Math.hypot(dx, dy - k - 1) <= radius + .4);
-      if (sunk === undefined) return;
-      if (sunk === skirt - 1) return layer.put(x, y, INK);
-      if (sunk >= skirt - 5) return layer.put(x, y, sunk === skirt - 5 ? RED[0] : ramp(GOLD, .75 - Math.abs(dx / radius + .4) * .7 - (sunk - skirt + 4) * .12, x, y));
-      const rib = Math.abs(Math.sin(Math.asin(clamp(dx / radius, -1, 1)) * 34));
-      return layer.put(x, y, rib < .28 ? RED[0] : ramp(RED, .28 + rib * .3 - Math.abs(dx / radius + .4) * .3 - sunk * .006, x, y));
+      const depth = sideDepth(dx, dy, radius, skirt);
+      if (depth > 0) layer.put(x, y, depth === skirt ? RED.shade : depth > skirt - 4 ? GOLD.base : RED.side);
+      return;
     }
-    if (r > radius - .8) return layer.put(x, y, RED[1]);
-    if (r > radius - 11) {
-      const bulge = Math.sin((radius - r) / 11 * Math.PI);
-      return layer.put(x, y, ramp(RED, .3 + bulge * (.24 + light * .26), x, y));
-    }
-    if (r > radius - 13.2) return layer.put(x, y, ramp(GOLD, .5 + light * .5, x, y));
-    if (r > radius - 15) return layer.put(x, y, RED[0]);
-    if (r < 40) {
-      if (r > 38) return layer.put(x, y, ramp(GOLD, .5 + light * .5, x, y));
-      if (r > 36.6) return layer.put(x, y, RED[0]);
-      const stitch = emblem(dx, dy);
-      return layer.put(x, y, stitch ?? ramp(RED, .3 + light * r / 40 * .1 + (hash(x >> 1, y) - .5) * .14, x, y));
-    }
-    // 마름모로 누빈 솜: 솔기에서 멀수록 볼록하고, 솔기가 만나는 곳에 금단추.
+    if (r > radius - .7) return layer.put(x, y, RED.shine);
+    if (r > radius - 11) return layer.put(x, y, RED.base);
+    if (r > radius - 12.3) return layer.put(x, y, isLit ? GOLD.shine : GOLD.base);
+    if (r < 40) return layer.put(x, y, r > 38.7 ? isLit ? GOLD.shine : GOLD.base : emblem(dx, dy) ?? RED.side);
     const a = (dx + dy) / 26, b = (dx - dy) / 26, fa = a - Math.round(a), fb = b - Math.round(b);
-    if (Math.hypot(fa, fb) < .13) return layer.put(x, y, fa + fb < 0 ? GOLD[3] : GOLD[1]);
-    const seam = Math.min(Math.abs(fa), Math.abs(fb));
-    if (seam < .045) return layer.put(x, y, RED[1]);
-    const slope = (a - Math.floor(a) - .5) * -.42;
-    layer.put(x, y, ramp(RED, .4 + seam * .5 + slope + light * r / radius * .1, x, y));
+    if (Math.hypot(fa, fb) < .1) return layer.put(x, y, GOLD.shine);
+    layer.put(x, y, Math.min(Math.abs(fa), Math.abs(fb)) < .03 ? RED.side : RED.base);
   });
   layer.save('login_lid.png');
 }
@@ -109,10 +81,10 @@ function lid() {
 function emblem(dx, dy) {
   const near = (x0, y0, x1, y1) => { const ex = x1 - x0, ey = y1 - y0, t = clamp(((dx - x0) * ex + (dy - y0) * ey) / (ex * ex + ey * ey)); return Math.hypot(dx - x0 - t * ex, dy - y0 - t * ey) < 1.05; };
   const edges = [[0, -22, 20, -12], [20, -12, 20, 11], [20, 11, 0, 21], [0, 21, -20, 11], [-20, 11, -20, -12], [-20, -12, 0, -22], [-20, -12, 0, -2], [20, -12, 0, -2], [0, -2, 0, 21]];
-  if (edges.some(edge => near(...edge))) return dy < -2 ? GOLD[3] : GOLD[2];
+  if (edges.some(edge => near(...edge))) return dy < -2 ? GOLD.shine : GOLD.base;
   const dot = (x, y, rx, ry) => ((dx - x) / rx) ** 2 + ((dy - y) / ry) ** 2 <= 1;
-  if (dot(0, -12, 4.4, 2.4)) return GOLD[3];
-  if ([[-14, -1], [-10, 5], [-6, 11], [14, -1], [6, 11]].some(([x, y]) => dot(x, y, 1.8, 2.5))) return GOLD[2];
+  if (dot(0, -12, 4.4, 2.4)) return GOLD.shine;
+  if ([[-14, -1], [-10, 5], [-6, 11], [14, -1], [6, 11]].some(([x, y]) => dot(x, y, 1.8, 2.5))) return GOLD.base;
   return null;
 }
 
@@ -184,7 +156,7 @@ function die(body, glow, index, edge, turn, numbers, digit = null) {
     }
   }
   for (let y = 0; y < cell; y++) for (let x = 0; x < cell; x++) {
-    if (!inside.has(key(x, y)) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => inside.has(key(x + i, y + j)))) body.put(ox + x, oy + y, '#22142e');
+    if (!inside.has(key(x, y)) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([i, j]) => inside.has(key(x + i, y + j)))) body.put(ox + x, oy + y, '#54487c');
     let sum = 0; const color = [0, 0, 0];
     for (const light of lights) {
       const far = Math.hypot(light.x - x, light.y - y);
