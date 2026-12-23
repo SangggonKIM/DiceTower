@@ -6,18 +6,14 @@ using Game.Data;
 namespace Game.Outgame.Shop
 {
     // 구매 수량 선택(1씩, x1, x10, MAX)과 그 수량의 가격·구매 가능 여부를 계산한다. 골드나 보유 수가 바뀌면 다시 알린다.
-    public sealed class DiceShopManager : IDisposable
+    public sealed class DiceShopManager : IQuantityShop, IDisposable
     {
-        private const int MinQuantity = 1;
-
         private readonly GameState _state;
         private readonly DicePriceSettings _price;
         private readonly int _maxDiceCount;
         private readonly DiceKindRoller _kindRoller;
         private readonly IItemModifierSource _itemModifierSource;
-
-        private int _selectedQuantity = MinQuantity;
-        private bool _isMaxSelected;
+        private readonly ShopQuantitySelection _quantitySelection = new ShopQuantitySelection();
 
         public DiceShopManager(GameState state, BalanceTable balance, DiceKindRoller kindRoller, IItemModifierSource itemModifierSource)
         {
@@ -32,29 +28,28 @@ namespace Game.Outgame.Shop
             _state.OnItemsChanged += NotifyQuoteChanged;
         }
 
-        public event Action<DicePurchaseQuote> OnQuoteChanged;
+        public event Action<ShopQuote> OnQuoteChanged;
 
-        public DicePurchaseQuote CreateQuote()
+        public ShopQuote CreateQuote()
         {
             int ownedDiceCount = _state.TotalDiceCount;
             int remainingRoom = _maxDiceCount - ownedDiceCount;
             if (remainingRoom <= 0)
             {
-                return new DicePurchaseQuote(0, 0, canAfford: false);
+                return new ShopQuote(0, 0, canAfford: false);
             }
 
             double priceMultiplier = _itemModifierSource.CalculateModifiers().DicePriceMultiplier;
-            int quantity = _isMaxSelected
-                ? Math.Max(MinQuantity, EconomyCalculator.CalculateAffordableDiceCount(ownedDiceCount, _state.Gold, remainingRoom, _price, priceMultiplier))
-                : Math.Min(_selectedQuantity, remainingRoom);
+            int quantity = _quantitySelection.ResolveQuantity(
+                remainingRoom,
+                () => EconomyCalculator.CalculateAffordableDiceCount(ownedDiceCount, _state.Gold, remainingRoom, _price, priceMultiplier));
             double totalPrice = EconomyCalculator.CalculateDiceBatchPrice(ownedDiceCount, quantity, _price, priceMultiplier);
-            return new DicePurchaseQuote(quantity, totalPrice, totalPrice <= _state.Gold);
+            return new ShopQuote(quantity, totalPrice, totalPrice <= _state.Gold);
         }
 
         public void SelectQuantity(int quantity)
         {
-            _isMaxSelected = false;
-            _selectedQuantity = Math.Max(MinQuantity, quantity);
+            _quantitySelection.Select(quantity);
             NotifyQuoteChanged();
         }
 
@@ -65,15 +60,14 @@ namespace Game.Outgame.Shop
 
         public void SelectMax()
         {
-            _isMaxSelected = true;
+            _quantitySelection.SelectMax();
             NotifyQuoteChanged();
         }
 
-        public IReadOnlyList<string> PurchaseDice(DicePurchaseQuote quote)
+        public void Purchase(ShopQuote quote)
         {
             List<string> purchasedDiceIds = _kindRoller.RollDiceIds(quote.Quantity);
             _state.ApplyDicePurchase(quote.TotalPrice, purchasedDiceIds);
-            return purchasedDiceIds;
         }
 
         public void Dispose()

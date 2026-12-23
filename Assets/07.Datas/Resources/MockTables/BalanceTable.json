@@ -21,6 +21,8 @@
     ]
   },
   "Genesis": { "MaxGainPerRoll": 0 },
+  "RankUp": { "Base": 1e28, "Growth": 1.02, "TopDiceId": "golden" },
+  "RecordGoalStep": 1000,
   "SpeedOptions": [1, 2, 3, 5],
   "QuickShakeSeconds": 0.6,
   "SettleTimeoutSeconds": 5

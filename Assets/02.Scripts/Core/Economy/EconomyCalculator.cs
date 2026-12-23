@@ -41,6 +41,60 @@ namespace Game.Core
             return totalPrice;
         }
 
+        public static double CalculateRankUpPrice(int promotedSteps, RankUpSettings rankUp)
+        {
+            return Math.Floor(rankUp.Base * Math.Pow(rankUp.Growth, promotedSteps));
+        }
+
+        public static double CalculateRankUpBatchPrice(int promotedSteps, int quantity, RankUpSettings rankUp)
+        {
+            double totalPrice = 0;
+            for (int offset = 0; offset < quantity; offset++)
+            {
+                totalPrice += CalculateRankUpPrice(promotedSteps + offset, rankUp);
+            }
+
+            return totalPrice;
+        }
+
+        public static int CalculateAffordableRankUpCount(int promotedSteps, double gold, int maxQuantity, RankUpSettings rankUp)
+        {
+            double totalPrice = 0;
+            int quantity = 0;
+            while (quantity < maxQuantity)
+            {
+                double nextPrice = CalculateRankUpPrice(promotedSteps + quantity, rankUp);
+                if (totalPrice + nextPrice > gold)
+                {
+                    break;
+                }
+
+                totalPrice += nextPrice;
+                quantity++;
+            }
+
+            return quantity;
+        }
+
+        // 기록 목표: ClearGold × RecordGoalStep^k. 최고 굴림이 넘은 가장 큰 k(클리어 전이면 -1).
+        public static int CalculateReachedRecordTier(double bestRollGold, double clearGold, double recordGoalStep)
+        {
+            int tier = -1;
+            double goal = clearGold;
+            while (bestRollGold >= goal && !double.IsInfinity(goal))
+            {
+                tier++;
+                goal *= recordGoalStep;
+            }
+
+            return tier;
+        }
+
+        public static double CalculateRecordGoal(int tier, double clearGold, double recordGoalStep)
+        {
+            return clearGold * Math.Pow(recordGoalStep, tier);
+        }
+
         public static int CalculateAffordableDiceCount(int ownedDiceCount, double gold, int maxQuantity, DicePriceSettings price, double priceMultiplier = 1)
         {
             double totalPrice = 0;

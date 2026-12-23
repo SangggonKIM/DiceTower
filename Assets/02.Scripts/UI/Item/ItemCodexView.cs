@@ -19,12 +19,7 @@ namespace Game.UI
         private const string CollectHint = "16종을 모두 찾으면 원하는 아이템을 골라 장착할 수 있습니다";
         private const string EquipHint = "도감 완성! 장착할 아이템을 누르세요";
         private const string ReplaceHint = "바꿀 보유 아이템을 고르세요 (다시 누르면 취소)";
-        private const float FireworkStartViewportY = 0.05f;
-        private const float FireworkApexViewportY = 0.65f;
-        private const int FireworkBurstCount = 2;
         private const int NoSelection = -1;
-
-        private static readonly float[] FireworkViewportXs = { 0.3f, 0.5f, 0.7f };
 
         [SerializeField] private PopupToggle _popupToggle;
         [SerializeField] private TMP_Text _titleText;
@@ -33,15 +28,12 @@ namespace Game.UI
         [SerializeField] private ItemReplaceRowView _replaceRow;
         [SerializeField] private TimedStatusText _statusText;
         [SerializeField] private Color _completeColor = new Color(1f, 0.84f, 0.2f);
-        [SerializeField] private Color[] _fireworkColors = { new Color(1f, 0.84f, 0.2f), new Color(1f, 0.17f, 0.84f), new Color(0f, 0.94f, 1f) };
 
         private ItemManager _itemManager;
         private EquipCodexItemUseCase _equipCodexItemUseCase;
         private SaveAfterPurchaseUseCase _saveAfterPurchaseUseCase;
         private IItemIconLookup _iconLookup;
-        private IScreenBanner _screenBanner;
-        private IFireworkLauncher _fireworkLauncher;
-        private Camera _worldCamera;
+        private ICelebration _celebration;
         private int _discoveredCount;
         private int _selectedCell = NoSelection;
 
@@ -50,17 +42,13 @@ namespace Game.UI
             EquipCodexItemUseCase equipCodexItemUseCase,
             SaveAfterPurchaseUseCase saveAfterPurchaseUseCase,
             IItemIconLookup iconLookup,
-            IScreenBanner screenBanner,
-            IFireworkLauncher fireworkLauncher,
-            Camera worldCamera)
+            ICelebration celebration)
         {
             _itemManager = itemManager;
             _equipCodexItemUseCase = equipCodexItemUseCase;
             _saveAfterPurchaseUseCase = saveAfterPurchaseUseCase;
             _iconLookup = iconLookup;
-            _screenBanner = screenBanner;
-            _fireworkLauncher = fireworkLauncher;
-            _worldCamera = worldCamera;
+            _celebration = celebration;
             _discoveredCount = itemManager.CountDiscoveredItems();
             for (int cellIndex = 0; cellIndex < _cells.Length; cellIndex++)
             {
@@ -211,14 +199,7 @@ namespace Game.UI
 
         private void CelebrateCompletion()
         {
-            _screenBanner.ShowBanner(CompleteBanner, _completeColor);
-            for (int fireworkIndex = 0; fireworkIndex < FireworkViewportXs.Length; fireworkIndex++)
-            {
-                float viewportX = FireworkViewportXs[fireworkIndex];
-                Vector2 from = _worldCamera.ViewportToWorldPoint(new Vector3(viewportX, FireworkStartViewportY, 0f));
-                Vector2 apex = _worldCamera.ViewportToWorldPoint(new Vector3(viewportX, FireworkApexViewportY, 0f));
-                _fireworkLauncher.Launch(from, apex, _fireworkColors[fireworkIndex % _fireworkColors.Length], FireworkBurstCount);
-            }
+            _celebration.Celebrate(CompleteBanner, _completeColor);
         }
     }
 }

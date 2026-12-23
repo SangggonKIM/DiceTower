@@ -5,6 +5,7 @@ using Game.Effects;
 using Game.Ingame;
 using Game.Outgame.Augment;
 using Game.Outgame.Item;
+using Game.Outgame.Record;
 using Game.Outgame.Shop;
 using Game.Outgame.Upgrade;
 using Game.Outgame.UserData;
@@ -28,6 +29,8 @@ namespace Game.App
         [SerializeField] private RollScorePresenter _rollScorePresenter;
         [SerializeField] private FlyingIconSpawner _flyingIconSpawner;
         [SerializeField] private DiceShopView _diceShopView;
+        [SerializeField] private DiceShopView _diceRankUpView;
+        [SerializeField] private ShopPanelSwitchView _shopPanelSwitchView;
         [SerializeField] private UpgradePanelView _upgradePanelView;
         [SerializeField] private AutoRollToggleView _autoRollToggleView;
         [SerializeField] private ShakeGaugeView _shakeGaugeView;
@@ -65,8 +68,12 @@ namespace Game.App
         [SerializeField] private ItemCodexView _itemCodexView;
         [SerializeField] private SettingsView _settingsView;
         [SerializeField] private GameSceneBgmPresenter _gameSceneBgmPresenter;
+        [SerializeField] private BannerFireworkCelebration _celebration;
+        [SerializeField] private RecordGoalCelebrationView _recordGoalCelebrationView;
 
         private DiceShopManager _diceShopManager;
+        private DiceRankUpManager _diceRankUpManager;
+        private RecordGoalManager _recordGoalManager;
         private UpgradeManager _upgradeManager;
         private AugmentManager _augmentManager;
         private ItemManager _itemManager;
@@ -103,7 +110,10 @@ namespace Game.App
 
             var saveAfterPurchaseUseCase = new SaveAfterPurchaseUseCase(session.SaveGameUseCase);
             _diceShopManager = new DiceShopManager(session.State, balance, diceKindRoller, itemModifiers);
-            var purchaseDiceUseCase = new PurchaseDiceUseCase(_diceShopManager, saveAfterPurchaseUseCase);
+            var purchaseDiceUseCase = new PurchaseFromShopUseCase(_diceShopManager, saveAfterPurchaseUseCase);
+            _diceRankUpManager = new DiceRankUpManager(session.State, session.Tables.Dice, balance);
+            var purchaseRankUpUseCase = new PurchaseFromShopUseCase(_diceRankUpManager, saveAfterPurchaseUseCase);
+            _recordGoalManager = new RecordGoalManager(session.State, rollService, balance);
             _upgradeManager = new UpgradeManager(session.State, session.Tables.Upgrade);
             var purchaseUpgradeUseCase = new PurchaseUpgradeUseCase(_upgradeManager, saveAfterPurchaseUseCase);
             _augmentManager = new AugmentManager(session.State, session.Tables.Augment, new SystemRandomSource(), itemModifiers);
@@ -121,9 +131,12 @@ namespace Game.App
             _shakeGaugeView.Construct(rollFlow, balance.Gauge);
             _rollScorePresenter.Construct(rollService, diceTub, session.Tables.Combo, _flyingIconSpawner, _rollResultView, _worldCamera);
             _diceShopView.Construct(_diceShopManager, purchaseDiceUseCase, saveAfterPurchaseUseCase);
+            _diceRankUpView.Construct(_diceRankUpManager, purchaseRankUpUseCase, saveAfterPurchaseUseCase);
+            _shopPanelSwitchView.Construct(_diceRankUpManager);
             _upgradePanelView.Construct(_upgradeManager, purchaseUpgradeUseCase, saveAfterPurchaseUseCase);
-            _augmentChoiceView.Construct(_augmentManager, pickAugmentUseCase, saveAfterPurchaseUseCase, rollFlow, new IModalScreen[] { _clearView, _itemRewardView });
+            // 증강 선택창은 열릴 때 획득 카드가 열려 있는지 묻는다. 저장 기록에 남은 증강 선택이 있으면 연결 즉시 열리므로 획득 카드를 먼저 연결한다.
             _itemRewardView.Construct(_itemManager, claimItemUseCase, saveAfterPurchaseUseCase, _itemIconLibrary, rollFlow, _clearView);
+            _augmentChoiceView.Construct(_augmentManager, pickAugmentUseCase, saveAfterPurchaseUseCase, rollFlow, new IModalScreen[] { _clearView, _itemRewardView });
             _itemInventoryView.Construct(_itemManager, _itemIconLibrary, rollService, session.State, potOfGoldTimer);
             _itemTriggerEffects.Construct(rollService, potOfGoldTimer, _itemInventoryView, _screenBannerView, _gameFeelService, _flyingIconSpawner);
             _giftBoxOpenEffects.Construct(_giftBoxService, diceTub, _gameFeelService, _beamSpawner, _particleBurstSpawner, _floatingTextSpawner);
@@ -133,19 +146,19 @@ namespace Game.App
                 new EquipCodexItemUseCase(_itemManager, saveAfterPurchaseUseCase),
                 saveAfterPurchaseUseCase,
                 _itemIconLibrary,
-                _screenBannerView,
-                _fireworkLauncher,
-                _worldCamera);
+                _celebration);
             _settingsView.Construct(session.SettingsManager, session.ChangeVolumeUseCase, session.SfxPlayer, session.BgmMuffler);
             _augmentProgressView.Construct(_augmentManager);
             _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);
             _fireworkLauncher.Construct(_particleBurstSpawner);
+            _celebration.Construct(_screenBannerView, _fireworkLauncher, _worldCamera);
             _endingFireworks.Construct(rollFlow, diceTub, _diceTubRenderer, _fireworkLauncher, _particleBurstSpawner, _gameFeelService, _screenBannerView);
             _clearView.Construct(rollService, rollFlow, _gameFeelService, _endingFireworks);
             _endingHudHider.Construct(_clearView);
             _gameSceneBgmPresenter.Construct(session.BgmPlayer, _clearView);
-            _dropRatesView.Construct(session.State, diceKindRoller, balance.Milestone);
-            _rollStatsView.Construct(session.State, rollService, balance.ClearGold);
+            _dropRatesView.Construct(session.State, diceKindRoller, balance.Milestone, balance.MaxDiceCount);
+            _rollStatsView.Construct(session.State, rollService, _recordGoalManager);
+            _recordGoalCelebrationView.Construct(_recordGoalManager, rollFlow, _celebration);
             _rarityRevealEffects.Construct(rollFlow, chuteEntry, diceTub, _gameFeelService, _particleBurstSpawner, _floatingTextSpawner, _screenBannerView);
             _shakeGradeEffects.Construct(rollFlow, _gameFeelService, _particleBurstSpawner);
             _payoutArrowView.Construct(_rollScorePresenter);
@@ -158,6 +171,8 @@ namespace Game.App
         {
             // GameState는 씬보다 오래 살아서, 구독을 풀지 않으면 씬이 사라진 뒤에도 Manager가 이벤트를 받는다.
             _diceShopManager?.Dispose();
+            _diceRankUpManager?.Dispose();
+            _recordGoalManager?.Dispose();
             _upgradeManager?.Dispose();
             _augmentManager?.Dispose();
             _itemManager?.Dispose();

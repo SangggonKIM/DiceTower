@@ -2,15 +2,15 @@ using Game.Network;
 
 namespace Game.Outgame.Shop
 {
-    public readonly struct DicePurchaseResult
+    public readonly struct ShopPurchaseResult
     {
-        public DicePurchaseResult(DicePurchaseStatus status, ApiErrorCode saveErrorCode = ApiErrorCode.None)
+        public ShopPurchaseResult(ShopPurchaseStatus status, ApiErrorCode saveErrorCode = ApiErrorCode.None)
         {
             Status = status;
             SaveErrorCode = saveErrorCode;
         }
 
-        public DicePurchaseStatus Status { get; }
+        public ShopPurchaseStatus Status { get; }
 
         public ApiErrorCode SaveErrorCode { get; }
     }

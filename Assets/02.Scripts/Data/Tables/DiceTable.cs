@@ -101,6 +101,26 @@ namespace Game.Data
 
             return errors;
         }
+
+        // startDiceId에서 RankUpTo를 따라간 승급 사다리(시작 포함, 낮은 등급 → 높은 등급). 순환하면 거기서 멈춘다.
+        public List<string> ListRankLadderIds(string startDiceId)
+        {
+            var rankUpToById = new Dictionary<string, string>();
+            foreach (DiceRow row in Dice)
+            {
+                rankUpToById[row.Id] = row.RankUpTo;
+            }
+
+            var ladderIds = new List<string>();
+            string currentId = startDiceId;
+            while (!string.IsNullOrEmpty(currentId) && rankUpToById.ContainsKey(currentId) && !ladderIds.Contains(currentId))
+            {
+                ladderIds.Add(currentId);
+                currentId = rankUpToById[currentId];
+            }
+
+            return ladderIds;
+        }
     }
 
     [Serializable]

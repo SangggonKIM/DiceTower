@@ -18,6 +18,11 @@ namespace Game.Data
         public MilestoneSettings Milestone;
         public GaugeSettings Gauge;
         public GenesisSettings Genesis;
+        public RankUpSettings RankUp;
+
+        // 클리어 뒤 다음 기록 목표 = ClearGold × RecordGoalStep^k.
+        public double RecordGoalStep;
+
         public double[] SpeedOptions;
         public double QuickShakeSeconds;
 
@@ -95,6 +100,16 @@ namespace Game.Data
                 errors.Add("BalanceTable.Genesis.MaxGainPerRoll은 0 이상이어야 한다.");
             }
 
+            if (RankUp == null || RankUp.Base <= 0 || RankUp.Growth < 1 || string.IsNullOrEmpty(RankUp.TopDiceId))
+            {
+                errors.Add("BalanceTable.RankUp: Base > 0, Growth >= 1 이고 TopDiceId가 있어야 한다.");
+            }
+
+            if (RecordGoalStep <= 1)
+            {
+                errors.Add("BalanceTable.RecordGoalStep은 1보다 커야 한다.");
+            }
+
             if (SpeedOptions == null || SpeedOptions.Length == 0)
             {
                 errors.Add("BalanceTable.SpeedOptions가 비어 있다.");
@@ -107,6 +122,16 @@ namespace Game.Data
 
             return errors;
         }
+    }
+
+    // 통이 꽉 찬 뒤 승급 상점. 다음 승급 가격 = Base × Growth^s, s = 모든 주사위가 시작 주사위였다면 지금까지 한 승급 수.
+    // TopDiceId까지만 올린다(시작 주사위에서 RankUpTo를 따라가는 사다리 위에 있어야 한다).
+    [Serializable]
+    public sealed class RankUpSettings
+    {
+        public double Base;
+        public double Growth;
+        public string TopDiceId;
     }
 
     // 현재 보유 n개일 때 다음 주사위 가격 = Base × 10^(ExponentScale × n^CountPower)

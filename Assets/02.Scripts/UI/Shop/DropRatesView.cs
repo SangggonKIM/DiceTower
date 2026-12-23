@@ -13,6 +13,7 @@ namespace Game.UI
         private const string MilestonePrefix = "MILESTONE x";
         private const string NextMilestonePrefix = "NEXT @";
         private const string NextMilestoneSuffix = " DICE: x";
+        private const string TubFullLabel = "TUB FULL - RANK UP!";
 
         [SerializeField] private TMP_Text _diceNamesText;
         [SerializeField] private TMP_Text _probabilitiesText;
@@ -23,12 +24,14 @@ namespace Game.UI
         private GameState _state;
         private DiceKindRoller _diceKindRoller;
         private MilestoneSettings _milestone;
+        private int _maxDiceCount;
 
-        public void Construct(GameState state, DiceKindRoller diceKindRoller, MilestoneSettings milestone)
+        public void Construct(GameState state, DiceKindRoller diceKindRoller, MilestoneSettings milestone, int maxDiceCount)
         {
             _state = state;
             _diceKindRoller = diceKindRoller;
             _milestone = milestone;
+            _maxDiceCount = maxDiceCount;
             CompleteBinding();
         }
 
@@ -64,6 +67,12 @@ namespace Game.UI
         private void RenderMilestone(int totalDiceCount)
         {
             double currentMultiplier = EconomyCalculator.CalculateMilestoneMultiplier(totalDiceCount, _milestone);
+            if (totalDiceCount >= _maxDiceCount)
+            {
+                _milestoneText.text = MilestonePrefix + NumberFormatter.FormatMultiplier(currentMultiplier) + "\n" + TubFullLabel;
+                return;
+            }
+
             int nextDiceCount = EconomyCalculator.CalculateNextMilestoneDiceCount(totalDiceCount, _milestone);
             double nextMultiplier = EconomyCalculator.CalculateMilestoneMultiplier(nextDiceCount, _milestone);
             _milestoneText.text = MilestonePrefix + NumberFormatter.FormatMultiplier(currentMultiplier) + "\n"

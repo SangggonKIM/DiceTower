@@ -200,12 +200,23 @@ namespace Game.Core
                 _diceCountsById[diceId] = GetDiceCount(diceId) + 1;
             }
 
-            foreach (DicePromotion promotion in grant.Promotions)
+            PromoteDice(grant.Promotions);
+
+            OnDiceCountChanged?.Invoke(TotalDiceCount);
+            OnStateChanged?.Invoke();
+        }
+
+        public void ApplyDiceRankUpPurchase(double totalPrice, IReadOnlyList<DicePromotion> promotions)
+        {
+            if (totalPrice > Gold)
             {
-                _diceCountsById[promotion.FromDiceId] = GetDiceCount(promotion.FromDiceId) - 1;
-                _diceCountsById[promotion.ToDiceId] = GetDiceCount(promotion.ToDiceId) + 1;
+                throw new InvalidOperationException($"골드({Gold})가 승급 가격({totalPrice})보다 적다.");
             }
 
+            Gold -= totalPrice;
+            PromoteDice(promotions);
+
+            OnGoldChanged?.Invoke(Gold);
             OnDiceCountChanged?.Invoke(TotalDiceCount);
             OnStateChanged?.Invoke();
         }
@@ -275,6 +286,15 @@ namespace Game.Core
 
             OnGoldChanged?.Invoke(Gold);
             OnStateChanged?.Invoke();
+        }
+
+        private void PromoteDice(IReadOnlyList<DicePromotion> promotions)
+        {
+            foreach (DicePromotion promotion in promotions)
+            {
+                _diceCountsById[promotion.FromDiceId] = GetDiceCount(promotion.FromDiceId) - 1;
+                _diceCountsById[promotion.ToDiceId] = GetDiceCount(promotion.ToDiceId) + 1;
+            }
         }
 
         private void PutItemInSlot(string itemId, int replacedSlot)

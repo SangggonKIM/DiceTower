@@ -9,12 +9,12 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
+    // 수량을 골라 사는 상점 화면. 주사위 구매 패널과 승급 패널이 같은 화면을 쓰고, 다 산 뒤 문구만 다르다(FULL / MAX RANK).
     public sealed class DiceShopView : ViewBase
     {
         private const int QuantityStep = 1;
         private const int SingleQuantity = 1;
         private const int TenQuantity = 10;
-        private const string FullTubLabel = "FULL";
 
         [SerializeField] private Button _decreaseButton;
         [SerializeField] private Button _increaseButton;
@@ -25,21 +25,22 @@ namespace Game.UI
         [SerializeField] private TMP_Text _quantityText;
         [SerializeField] private TMP_Text _priceText;
         [SerializeField] private TimedStatusText _statusText;
+        [SerializeField] private string _soldOutLabel = "FULL";
         [SerializeField] private Color _affordablePriceColor = new Color(1f, 0.9f, 0f);
         [SerializeField] private Color _unaffordablePriceColor = new Color(1f, 0.25f, 0.25f);
 
-        private DiceShopManager _shopManager;
-        private PurchaseDiceUseCase _purchaseDiceUseCase;
+        private IQuantityShop _shop;
+        private PurchaseFromShopUseCase _purchaseUseCase;
         private SaveAfterPurchaseUseCase _saveAfterPurchaseUseCase;
-        private DicePurchaseQuote _shownQuote;
+        private ShopQuote _shownQuote;
 
         public void Construct(
-            DiceShopManager shopManager,
-            PurchaseDiceUseCase purchaseDiceUseCase,
+            IQuantityShop shop,
+            PurchaseFromShopUseCase purchaseUseCase,
             SaveAfterPurchaseUseCase saveAfterPurchaseUseCase)
         {
-            _shopManager = shopManager;
-            _purchaseDiceUseCase = purchaseDiceUseCase;
+            _shop = shop;
+            _purchaseUseCase = purchaseUseCase;
             _saveAfterPurchaseUseCase = saveAfterPurchaseUseCase;
             CompleteBinding();
         }
@@ -51,10 +52,10 @@ namespace Game.UI
             _singleButton.onClick.AddListener(SelectSingle);
             _tenButton.onClick.AddListener(SelectTen);
             _maxButton.onClick.AddListener(SelectMax);
-            _buyButton.onClick.AddListener(PurchaseSelectedDice);
-            _shopManager.OnQuoteChanged += RenderQuote;
+            _buyButton.onClick.AddListener(PurchaseSelected);
+            _shop.OnQuoteChanged += RenderQuote;
             _saveAfterPurchaseUseCase.OnSavingChanged += RenderPurchasing;
-            RenderQuote(_shopManager.CreateQuote());
+            RenderQuote(_shop.CreateQuote());
         }
 
         protected override void Unsubscribe()
@@ -64,56 +65,56 @@ namespace Game.UI
             _singleButton.onClick.RemoveListener(SelectSingle);
             _tenButton.onClick.RemoveListener(SelectTen);
             _maxButton.onClick.RemoveListener(SelectMax);
-            _buyButton.onClick.RemoveListener(PurchaseSelectedDice);
-            _shopManager.OnQuoteChanged -= RenderQuote;
+            _buyButton.onClick.RemoveListener(PurchaseSelected);
+            _shop.OnQuoteChanged -= RenderQuote;
             _saveAfterPurchaseUseCase.OnSavingChanged -= RenderPurchasing;
         }
 
         private void DecreaseQuantity()
         {
-            _shopManager.StepQuantity(-QuantityStep);
+            _shop.StepQuantity(-QuantityStep);
         }
 
         private void IncreaseQuantity()
         {
-            _shopManager.StepQuantity(QuantityStep);
+            _shop.StepQuantity(QuantityStep);
         }
 
         private void SelectSingle()
         {
-            _shopManager.SelectQuantity(SingleQuantity);
+            _shop.SelectQuantity(SingleQuantity);
         }
 
         private void SelectTen()
         {
-            _shopManager.SelectQuantity(TenQuantity);
+            _shop.SelectQuantity(TenQuantity);
         }
 
         private void SelectMax()
         {
-            _shopManager.SelectMax();
+            _shop.SelectMax();
         }
 
-        private void PurchaseSelectedDice()
+        private void PurchaseSelected()
         {
             PurchaseAndReportAsync().Forget();
         }
 
         private async Task PurchaseAndReportAsync()
         {
-            DicePurchaseResult result = await _purchaseDiceUseCase.PurchaseSelectedDiceAsync(destroyCancellationToken);
-            if (result.Status == DicePurchaseStatus.PurchasedButSaveFailed)
+            ShopPurchaseResult result = await _purchaseUseCase.PurchaseSelectedQuantityAsync(destroyCancellationToken);
+            if (result.Status == ShopPurchaseStatus.PurchasedButSaveFailed)
             {
                 _statusText.Show(StatusMessages.PurchaseSaveFailed);
             }
         }
 
-        private void RenderQuote(DicePurchaseQuote quote)
+        private void RenderQuote(ShopQuote quote)
         {
             _shownQuote = quote;
-            bool isTubFull = quote.Quantity <= 0;
-            _quantityText.text = isTubFull ? FullTubLabel : "x" + quote.Quantity;
-            _priceText.text = isTubFull ? "-" : NumberFormatter.Format(quote.TotalPrice);
+            bool isSoldOut = quote.Quantity <= 0;
+            _quantityText.text = isSoldOut ? _soldOutLabel : "x" + quote.Quantity;
+            _priceText.text = isSoldOut ? "-" : NumberFormatter.Format(quote.TotalPrice);
             _priceText.color = quote.CanAfford ? _affordablePriceColor : _unaffordablePriceColor;
             RenderPurchasing(_saveAfterPurchaseUseCase.IsSaving);
         }

@@ -10,20 +10,14 @@ namespace Game.Core
     {
         private const int Unlimited = 0;
 
-        private readonly DiceRow[] _diceByRankOrder;
-        private readonly Dictionary<string, DiceRow> _diceById = new Dictionary<string, DiceRow>();
+        private readonly DiceRankLadder _rankLadder;
         private readonly DiceKindRoller _diceKindRoller;
         private readonly int _maxDiceCount;
         private readonly int _maxGainPerRoll;
 
         public DiceGrantPlanner(DiceTable diceTable, BalanceTable balance, DiceKindRoller diceKindRoller)
         {
-            _diceByRankOrder = diceTable.Dice;
-            foreach (DiceRow dice in diceTable.Dice)
-            {
-                _diceById[dice.Id] = dice;
-            }
-
+            _rankLadder = new DiceRankLadder(diceTable, dice => dice.Rarity != Rarities.Legendary);
             _diceKindRoller = diceKindRoller;
             _maxDiceCount = balance.MaxDiceCount;
             _maxGainPerRoll = balance.Genesis.MaxGainPerRoll;
@@ -53,47 +47,7 @@ namespace Game.Core
                 countsById[diceId] = count + 1;
             }
 
-            return new DiceGrant(addedDiceIds, PlanPromotions(gainCount - addCount, countsById));
-        }
-
-        private List<DicePromotion> PlanPromotions(int promotionCount, Dictionary<string, int> countsById)
-        {
-            var promotions = new List<DicePromotion>();
-            for (int order = 0; order < promotionCount; order++)
-            {
-                DiceRow from = FindLowestPromotableDice(countsById);
-                if (from == null)
-                {
-                    break;
-                }
-
-                countsById[from.Id]--;
-                countsById.TryGetValue(from.RankUpTo, out int toCount);
-                countsById[from.RankUpTo] = toCount + 1;
-                promotions.Add(new DicePromotion(from.Id, from.RankUpTo));
-            }
-
-            return promotions;
-        }
-
-        // DiceTable 행 순서를 낮은 등급 → 높은 등급으로 본다.
-        private DiceRow FindLowestPromotableDice(Dictionary<string, int> countsById)
-        {
-            foreach (DiceRow dice in _diceByRankOrder)
-            {
-                bool isOwned = countsById.TryGetValue(dice.Id, out int count) && count > 0;
-                if (isOwned && IsPromotable(dice))
-                {
-                    return dice;
-                }
-            }
-
-            return null;
-        }
-
-        private bool IsPromotable(DiceRow dice)
-        {
-            return !string.IsNullOrEmpty(dice.RankUpTo) && _diceById[dice.RankUpTo].Rarity != Rarities.Legendary;
+            return new DiceGrant(addedDiceIds, _rankLadder.PlanPromotionsInPlace(gainCount - addCount, countsById));
         }
     }
 }

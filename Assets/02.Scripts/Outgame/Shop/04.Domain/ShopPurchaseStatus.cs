@@ -1,6 +1,6 @@
 namespace Game.Outgame.Shop
 {
-    public enum DicePurchaseStatus
+    public enum ShopPurchaseStatus
     {
         Purchased,
 

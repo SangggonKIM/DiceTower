@@ -117,6 +117,10 @@ namespace Game.Data
             {
                 errors.Add($"BalanceTable.StartDiceId '{balance.StartDiceId}'가 DiceTable에 없다.");
             }
+            else if (!dice.ListRankLadderIds(balance.StartDiceId).Contains(balance.RankUp.TopDiceId))
+            {
+                errors.Add($"BalanceTable.RankUp.TopDiceId '{balance.RankUp.TopDiceId}'가 시작 주사위의 RankUpTo 사다리 위에 없다.");
+            }
 
             foreach (AugmentRow row in augment.Augments)
             {
