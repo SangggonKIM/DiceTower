@@ -7,22 +7,17 @@ namespace Game.UI
 {
     public sealed class BootScreenView : ViewBase
     {
-        private const string LoadingTablesMessage = "게임 데이터를 불러오는 중...";
-        private const string LoadingUserDataMessage = "저장 데이터를 불러오는 중...";
-
-        [SerializeField] private GameObject _loginPanel;
-
         private BootFlowManager _bootFlow;
         private RunBootUseCase _runBootUseCase;
         private IErrorPopup _errorPopup;
-        private ILoadingPopup _loadingPopup;
+        private ILoginCinematic _loginCinematic;
 
-        public void Construct(BootFlowManager bootFlow, RunBootUseCase runBootUseCase, IErrorPopup errorPopup, ILoadingPopup loadingPopup)
+        public void Construct(BootFlowManager bootFlow, RunBootUseCase runBootUseCase, IErrorPopup errorPopup, ILoginCinematic loginCinematic)
         {
             _bootFlow = bootFlow;
             _runBootUseCase = runBootUseCase;
             _errorPopup = errorPopup;
-            _loadingPopup = loadingPopup;
+            _loginCinematic = loginCinematic;
             CompleteBinding();
         }
 
@@ -41,19 +36,16 @@ namespace Game.UI
 
         private void ShowStep(BootStep step)
         {
-            _loginPanel.SetActive(step == BootStep.Login);
             _errorPopup.Hide();
 
             switch (step)
             {
                 case BootStep.LoadTables:
-                    _loadingPopup.Show(LoadingTablesMessage);
-                    break;
                 case BootStep.LoadUserData:
-                    _loadingPopup.Show(LoadingUserDataMessage);
+                    _loginCinematic.BeginShaking();
                     break;
-                default:
-                    _loadingPopup.Hide();
+                case BootStep.Main:
+                    _loginCinematic.RevealConnected();
                     break;
             }
         }
@@ -61,8 +53,12 @@ namespace Game.UI
         private void ShowFailure(BootStep step, ApiResult failure)
         {
             Debug.LogWarning($"부팅 실패 [{step}] {failure.ErrorCode}: {failure.Message}");
-            _loadingPopup.Hide();
-            _errorPopup.Show(ApiErrorMessages.ToPlayerMessage(failure.ErrorCode), RetryBoot, QuitGame);
+            _loginCinematic.RevealFailure(failure.ErrorCode, () => ShowRetryPopup(failure.ErrorCode));
+        }
+
+        private void ShowRetryPopup(ApiErrorCode errorCode)
+        {
+            _errorPopup.Show(ApiErrorMessages.ToNumberedPlayerMessage(errorCode), RetryBoot, QuitGame);
         }
 
         private void RetryBoot()

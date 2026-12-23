@@ -16,12 +16,13 @@ namespace Game.App
     // 조립 지점. 객체 생성과 주입은 여기서만 하고, 씬이 바뀌어도 부팅 결과(테이블, 유저 데이터)를 들고 간다.
     public sealed class GameBootstrapper : SingletonBehaviour<GameBootstrapper>
     {
+        private const string LoadingSceneName = "LoadingScene";
         private const string MainSceneName = "GameScene";
 
         [SerializeField] private BootScreenView _bootScreenView;
         [SerializeField] private LoginView _loginView;
         [SerializeField] private ErrorPopupView _errorPopupView;
-        [SerializeField] private LoadingPopupView _loadingPopupView;
+        [SerializeField] private LoginCinematicView _loginCinematicView;
         [SerializeField] private AutoSaveDriver _autoSaveDriver;
         [SerializeField] private AudioManager _audioManager;
 
@@ -45,7 +46,7 @@ namespace Game.App
 
             DontDestroyOnLoad(gameObject);
             ComposeBoot();
-            SceneManager.sceneLoaded += ComposeLoadedMainScene;
+            SceneManager.sceneLoaded += HandleLoadedScene;
         }
 
         protected override void OnDestroy()
@@ -53,8 +54,7 @@ namespace Game.App
             base.OnDestroy();
             if (_bootFlow != null)
             {
-                _bootFlow.OnStepEntered -= LoadMainSceneWhenBooted;
-                SceneManager.sceneLoaded -= ComposeLoadedMainScene;
+                SceneManager.sceneLoaded -= HandleLoadedScene;
             }
         }
 
@@ -87,29 +87,36 @@ namespace Game.App
                 new LoadUserDataUseCase(TableManager, UserDataManager),
             });
 
-            _bootFlow.OnStepEntered += LoadMainSceneWhenBooted;
+            _loginCinematicView.OnFinished += OpenLoadingScene;
             var accountRules = new AccountRules(new EmailSpecification(), new PasswordSpecification());
-            _loginView.Construct(new LoginOrRegisterUseCase(authManager, accountRules));
-            _bootScreenView.Construct(_bootFlow, _runBootUseCase, _errorPopupView, _loadingPopupView);
+            _loginView.Construct(new LoginOrRegisterUseCase(authManager, accountRules), _loginCinematicView);
+            _bootScreenView.Construct(_bootFlow, _runBootUseCase, _errorPopupView, _loginCinematicView);
         }
 
-        private void LoadMainSceneWhenBooted(BootStep step)
+        // 연출은 부팅이 Main 단계까지 끝나야 마무리되므로 여기서는 데이터가 모두 준비돼 있다.
+        private void OpenLoadingScene()
         {
-            if (step == BootStep.Main)
+            _autoSaveDriver.Construct(_saveGameUseCase);
+            SceneManager.LoadScene(LoadingSceneName);
+        }
+
+        private void HandleLoadedScene(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.name == LoadingSceneName)
             {
-                _autoSaveDriver.Construct(_saveGameUseCase);
-                SceneManager.LoadScene(MainSceneName);
+                SceneManager.LoadSceneAsync(MainSceneName);
+                return;
+            }
+
+            if (scene.name == MainSceneName)
+            {
+                ComposeMainScene(scene);
             }
         }
 
         // sceneLoaded는 새 씬 오브젝트의 Awake 뒤, Start 전에 오므로 화면들이 첫 프레임 전에 주입을 받는다.
-        private void ComposeLoadedMainScene(Scene scene, LoadSceneMode mode)
+        private void ComposeMainScene(Scene scene)
         {
-            if (scene.name != MainSceneName)
-            {
-                return;
-            }
-
             if (!TryFindSceneComposer(scene, out GameSceneComposer composer))
             {
                 Debug.LogError($"{MainSceneName} 루트에 {nameof(GameSceneComposer)}가 없어 게임 화면을 조립하지 못했습니다.");

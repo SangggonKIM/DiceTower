@@ -18,11 +18,13 @@ namespace Game.UI
         [SerializeField] private TMP_Text _statusText;
 
         private LoginOrRegisterUseCase _loginOrRegisterUseCase;
+        private ILoginCinematic _loginCinematic;
         private bool _isRequesting;
 
-        public void Construct(LoginOrRegisterUseCase loginOrRegisterUseCase)
+        public void Construct(LoginOrRegisterUseCase loginOrRegisterUseCase, ILoginCinematic loginCinematic)
         {
             _loginOrRegisterUseCase = loginOrRegisterUseCase;
+            _loginCinematic = loginCinematic;
             CompleteBinding();
         }
 
@@ -77,7 +79,13 @@ namespace Game.UI
             }
 
             Debug.LogWarning($"로그인 실패 {result.ErrorCode}: {result.Message}");
-            _statusText.text = ApiErrorMessages.ToPlayerMessage(result.ErrorCode);
+            _loginCinematic.BeginShaking();
+            _loginCinematic.RevealFailure(result.ErrorCode, () => _loginCinematic.ReturnToForm(() => ShowFailure(result.ErrorCode)));
+        }
+
+        private void ShowFailure(ApiErrorCode errorCode)
+        {
+            _statusText.text = ApiErrorMessages.ToNumberedPlayerMessage(errorCode);
             SetRequesting(false);
         }
 

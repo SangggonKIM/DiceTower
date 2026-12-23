@@ -32,7 +32,7 @@ function plate(x, y, edge, rows) {
 const PAINT = {
   hud: panel,
   login: panel,
-  field: (x, y) => plate(x, y, '#7c3c1a', row => row < 3 ? '#081c1a' : row === H - 2 ? '#1c4a3c' : '#0e2c28'),
+  field: (x, y) => plate(x, y, '#b0702a', row => row < 3 ? '#10040a' : row === H - 2 ? '#4a1428' : '#1c0812'),
   button: (x, y) => plate(x, y, '#4a1a20', row => row === 1 ? '#ffd48c' : row > H - 5 ? '#a04a24' : row < H / 2 ? '#f0a048' : '#e48c3c'),
 };
 

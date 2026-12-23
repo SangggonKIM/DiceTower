@@ -4,7 +4,12 @@ namespace Game.UI
 {
     public static class ApiErrorMessages
     {
-        public static string ToPlayerMessage(ApiErrorCode errorCode)
+        public static string ToNumberedPlayerMessage(ApiErrorCode errorCode)
+        {
+            return $"{ToPlayerMessage(errorCode)} ({ApiErrorNumbers.NumberOf(errorCode)})";
+        }
+
+        private static string ToPlayerMessage(ApiErrorCode errorCode)
         {
             switch (errorCode)
             {
