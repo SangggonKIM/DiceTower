@@ -7,6 +7,7 @@ namespace Game.Core
         public RollResult(
             IReadOnlyList<RolledDie> rolledDice,
             double diceScoreSum,
+            int perfectDieCount,
             IReadOnlyList<ComboHit> combos,
             double comboMultiplier,
             double goldMultiplier,
@@ -16,6 +17,7 @@ namespace Game.Core
         {
             RolledDice = rolledDice;
             DiceScoreSum = diceScoreSum;
+            PerfectDieCount = perfectDieCount;
             Combos = combos;
             ComboMultiplier = comboMultiplier;
             GoldMultiplier = goldMultiplier;
@@ -27,6 +29,8 @@ namespace Game.Core
         public IReadOnlyList<RolledDie> RolledDice { get; }
 
         public double DiceScoreSum { get; }
+
+        public int PerfectDieCount { get; }
 
         public IReadOnlyList<ComboHit> Combos { get; }
 

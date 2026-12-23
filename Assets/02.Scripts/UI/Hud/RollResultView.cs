@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Game.UI
 {
-    // 기획서 6절 내역 순서: SUM → 족보들 → COMBO → GOLD → MILESTONE → 흔들기 → TOTAL
+    // 기획서 6절 내역 순서: SUM → PERFECT DICE → 족보들 → COMBO → GOLD → MILESTONE → 흔들기 → TOTAL
     public sealed class RollResultView : ViewBase
     {
         [SerializeField] private TMP_Text _rollGoldText;
@@ -37,6 +37,10 @@ namespace Game.UI
 
             _breakdownBuilder.Clear();
             _breakdownBuilder.AppendLine("SUM " + NumberFormatter.Format(result.DiceScoreSum));
+            if (result.PerfectDieCount > 0)
+            {
+                _breakdownBuilder.AppendLine("PERFECT DICE " + result.PerfectDieCount);
+            }
             foreach (ComboHit combo in result.Combos)
             {
                 string hitCountSuffix = combo.HitCount > 1 ? " x" + combo.HitCount : "";

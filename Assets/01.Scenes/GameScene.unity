@@ -786,6 +786,8 @@ GameObject:
   - component: {fileID: 279806765}
   - component: {fileID: 279806764}
   - component: {fileID: 279806763}
+  - component: {fileID: 279806768}
+  - component: {fileID: 279806767}
   m_Layer: 0
   m_Name: DiceTub
   m_TagString: Untagged
@@ -853,8 +855,38 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1650446726}
+  - {fileID: 890167113}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &279806767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279806762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb28fbc9c1d81e744a6fadbb39193b3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.PerfectCatchRenderer
+  _ringPrefab: {fileID: 7370197637539774264, guid: b49bb7b237061f0498b60e2e3d4b2880, type: 3}
+  _caughtMarkPrefab: {fileID: 4084237474776291158, guid: 7f73d6d491547a144bb656bcce95a40e, type: 3}
+  _markerRoot: {fileID: 890167113}
+  _perfectColor: {r: 1, g: 0.9, b: 0, a: 1}
+  _missColor: {r: 0.7, g: 0.7, b: 0.75, a: 1}
+--- !u!114 &279806768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279806762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73323113052826c4fae56b6ee402f127, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.PerfectClickInput
 --- !u!1 &336579860
 GameObject:
   m_ObjectHideFlags: 0
@@ -3007,6 +3039,37 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -196}
   m_SizeDelta: {x: 0, y: 48}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!1 &890167112
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 890167113}
+  m_Layer: 0
+  m_Name: PerfectMarkers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &890167113
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 890167112}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 279806766}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &975229436
 GameObject:
   m_ObjectHideFlags: 0
@@ -4661,6 +4724,52 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1699753535}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1731227912
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1731227914}
+  - component: {fileID: 1731227913}
+  m_Layer: 0
+  m_Name: FloatingTexts
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1731227913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1731227912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13dde791d78ee934993023e2d00635c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Effects.FloatingTextSpawner
+  _textPrefab: {fileID: 4757648667049872747, guid: 8e982454edbf1384880fee3c2fcfd94b, type: 3}
+  _textRoot: {fileID: 1731227914}
+--- !u!4 &1731227914
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1731227912}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -6659,6 +6768,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0370b242ee16fd42a37d5e30ca3595c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.App.GameSceneComposer
+  _worldCamera: {fileID: 519420031}
   _goldView: {fileID: 518941870}
   _rollButtonView: {fileID: 507393130}
   _rollResultView: {fileID: 392914755}
@@ -6670,6 +6780,9 @@ MonoBehaviour:
   _diceTubDriver: {fileID: 279806765}
   _diceTubRenderer: {fileID: 279806764}
   _debugCheatInput: {fileID: 279806763}
+  _perfectClickInput: {fileID: 279806768}
+  _perfectCatchRenderer: {fileID: 279806767}
+  _floatingTextSpawner: {fileID: 1731227913}
 --- !u!4 &2130430164
 Transform:
   m_ObjectHideFlags: 0
@@ -6697,3 +6810,4 @@ SceneRoots:
   - {fileID: 1699753538}
   - {fileID: 2130430164}
   - {fileID: 279806766}
+  - {fileID: 1731227914}

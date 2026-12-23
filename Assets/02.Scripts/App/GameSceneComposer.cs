@@ -1,5 +1,7 @@
+using DG.Tweening;
 using Game.Core;
 using Game.Data;
+using Game.Effects;
 using Game.Ingame;
 using Game.Outgame.Shop;
 using Game.Outgame.Upgrade;
@@ -12,6 +14,11 @@ namespace Game.App
     // GameScene의 조립 지점. GameBootstrapper가 씬을 연 직후 부팅 결과를 넘겨 준다.
     public sealed class GameSceneComposer : MonoBehaviour
     {
+        // 착지 PERFECT 링이 주사위 수(최대 694)만큼 동시에 돌 수 있어서 기본 용량(200)보다 크게 잡는다.
+        private const int TweenerCapacity = 1500;
+        private const int SequenceCapacity = 50;
+
+        [SerializeField] private Camera _worldCamera;
         [SerializeField] private GoldView _goldView;
         [SerializeField] private RollButtonView _rollButtonView;
         [SerializeField] private RollResultView _rollResultView;
@@ -23,23 +30,29 @@ namespace Game.App
         [SerializeField] private DiceTubDriver _diceTubDriver;
         [SerializeField] private DiceTubRenderer _diceTubRenderer;
         [SerializeField] private DebugCheatInput _debugCheatInput;
+        [SerializeField] private PerfectClickInput _perfectClickInput;
+        [SerializeField] private PerfectCatchRenderer _perfectCatchRenderer;
+        [SerializeField] private FloatingTextSpawner _floatingTextSpawner;
 
         private DiceShopManager _diceShopManager;
         private UpgradeManager _upgradeManager;
 
         public void Compose(GameSession session)
         {
+            DOTween.SetTweensCapacity(TweenerCapacity, SequenceCapacity);
             BalanceTable balance = session.Tables.Balance;
             var upgradeModifiers = new UpgradeModifierCalculator(session.State, session.Tables.Upgrade, new UpgradeEffectRegistry());
             RollService rollService = CreateRollService(session.Tables, session.State, upgradeModifiers);
             var diceTub = new DiceTubPhysics(_diceTubSettings, balance.MaxDiceCount);
+            var perfectCatchTracker = new PerfectCatchTracker(rollService, balance.Perfect);
             var rollFlow = new RollFlow(
                 diceTub,
                 rollService,
                 session.State,
                 balance,
                 new ShakeGauge(balance.Gauge),
-                new ShakeGradeCalculator(balance.Gauge));
+                new ShakeGradeCalculator(balance.Gauge),
+                perfectCatchTracker);
             var autoRollTimer = new AutoRollTimer(rollFlow, session.State, upgradeModifiers);
 
             var saveAfterPurchaseUseCase = new SaveAfterPurchaseUseCase(session.SaveGameUseCase);
@@ -51,6 +64,8 @@ namespace Game.App
 
             _diceTubDriver.Construct(new IRollTicker[] { rollFlow, autoRollTimer }, diceTub);
             _diceTubRenderer.Construct(diceTub, rollFlow);
+            _perfectClickInput.Construct(perfectCatchTracker, diceTub, _worldCamera);
+            _perfectCatchRenderer.Construct(perfectCatchTracker, diceTub, _floatingTextSpawner);
             _debugCheatInput.Construct(session.State, diceTub, balance.StartDiceId, balance.MaxDiceCount);
             _goldView.Construct(session.State);
             _rollButtonView.Construct(rollFlow);
@@ -71,7 +86,7 @@ namespace Game.App
         private static RollService CreateRollService(GameTables tables, GameState state, IUpgradeModifierSource upgradeModifiers)
         {
             var comboEvaluator = new ComboEvaluator(tables.Combo, new ComboRuleRegistry());
-            var scoreCalculator = new RollScoreCalculator(comboEvaluator, tables.Balance.Milestone, upgradeModifiers);
+            var scoreCalculator = new RollScoreCalculator(comboEvaluator, tables.Balance.Milestone, tables.Balance.Perfect, upgradeModifiers);
             var faceRoller = new DiceFaceRoller(new SystemRandomSource());
             return new RollService(state, tables.Dice, tables.Balance, faceRoller, scoreCalculator);
         }

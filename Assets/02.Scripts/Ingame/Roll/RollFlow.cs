@@ -6,6 +6,7 @@ using Game.Data;
 namespace Game.Ingame
 {
     // 한 턴의 흐름: IDLE → (CHARGING) → SHAKING 또는 토스 → SETTLING → SCORING → IDLE
+    // 모든 주사위가 정착해도 착지 PERFECT 판정 창이 남아 있으면 창이 닫힐 때까지 점수를 미룬다.
     public sealed class RollFlow : IQuickRollInput, IChargeRollInput, IRollFlowEvents, IRollTicker
     {
         private const float QuickRollTossPower = 1f;
@@ -15,12 +16,14 @@ namespace Game.Ingame
         private readonly GameState _state;
         private readonly ShakeGauge _shakeGauge;
         private readonly ShakeGradeCalculator _shakeGradeCalculator;
+        private readonly IPerfectCatchWindows _perfectCatchWindows;
         private readonly float _quickShakeSeconds;
         private readonly float _settleTimeoutSeconds;
 
         private IReadOnlyList<RolledDie> _rolledDice;
         private float _phaseElapsedSeconds;
         private bool _isLineupDirty = true;
+        private bool _isAllSettled;
 
         public RollFlow(
             IDiceTub tub,
@@ -28,19 +31,21 @@ namespace Game.Ingame
             GameState state,
             BalanceTable balance,
             ShakeGauge shakeGauge,
-            ShakeGradeCalculator shakeGradeCalculator)
+            ShakeGradeCalculator shakeGradeCalculator,
+            IPerfectCatchWindows perfectCatchWindows)
         {
             _tub = tub;
             _rollService = rollService;
             _state = state;
             _shakeGauge = shakeGauge;
             _shakeGradeCalculator = shakeGradeCalculator;
+            _perfectCatchWindows = perfectCatchWindows;
             _quickShakeSeconds = (float)balance.QuickShakeSeconds;
             _settleTimeoutSeconds = (float)balance.SettleTimeoutSeconds;
 
             _state.OnDiceCountChanged += MarkLineupDirty;
             _tub.OnDieSettled += RevealDie;
-            _tub.OnAllSettled += ScoreRoll;
+            _tub.OnAllSettled += MarkAllSettled;
         }
 
         public event Action<RollPhase> OnPhaseChanged;
@@ -107,7 +112,7 @@ namespace Game.Ingame
             }
 
             RollShake shake = _shakeGradeCalculator.GradeShake(gaugeValue);
-            _rolledDice = _rollService.BeginRoll(shake);
+            BeginRoll(shake);
             OnShakeGraded?.Invoke(shake);
             Toss(_shakeGradeCalculator.CalculateTossPower(gaugeValue));
         }
@@ -115,6 +120,7 @@ namespace Game.Ingame
         public void Tick(float deltaTime)
         {
             _phaseElapsedSeconds += deltaTime;
+            _perfectCatchWindows.Advance(deltaTime);
             switch (Phase)
             {
                 case RollPhase.Idle:
@@ -126,7 +132,10 @@ namespace Game.Ingame
                 case RollPhase.Shaking when _phaseElapsedSeconds >= _quickShakeSeconds:
                     Toss(QuickRollTossPower);
                     break;
-                case RollPhase.Settling when _phaseElapsedSeconds >= _settleTimeoutSeconds:
+                case RollPhase.Settling when _isAllSettled && !_perfectCatchWindows.HasOpenWindow:
+                    ScoreRoll();
+                    break;
+                case RollPhase.Settling when !_isAllSettled && _phaseElapsedSeconds >= _settleTimeoutSeconds:
                     _tub.ForceSettleAll();
                     break;
             }
@@ -136,13 +145,20 @@ namespace Game.Ingame
         {
             _state.OnDiceCountChanged -= MarkLineupDirty;
             _tub.OnDieSettled -= RevealDie;
-            _tub.OnAllSettled -= ScoreRoll;
+            _tub.OnAllSettled -= MarkAllSettled;
         }
 
         private void BeginQuickShake()
         {
-            _rolledDice = _rollService.BeginRoll(RollShake.Quick);
+            BeginRoll(RollShake.Quick);
             ChangePhase(RollPhase.Shaking);
+        }
+
+        private void BeginRoll(RollShake shake)
+        {
+            _rolledDice = _rollService.BeginRoll(shake);
+            _isAllSettled = false;
+            _perfectCatchWindows.BeginRoll(_rolledDice.Count);
         }
 
         private void Toss(float tossPower)
@@ -173,11 +189,18 @@ namespace Game.Ingame
         private void RevealDie(int dieIndex)
         {
             OnDieRevealed?.Invoke(dieIndex, _rolledDice[dieIndex]);
+            _perfectCatchWindows.OpenWindow(dieIndex);
+        }
+
+        private void MarkAllSettled()
+        {
+            _isAllSettled = true;
         }
 
         private void ScoreRoll()
         {
             ChangePhase(RollPhase.Scoring);
+            _perfectCatchWindows.EndRoll();
             _rollService.CompleteRoll();
             _rolledDice = null;
             ChangePhase(RollPhase.Idle);

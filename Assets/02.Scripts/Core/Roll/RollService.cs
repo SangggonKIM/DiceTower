@@ -74,6 +74,16 @@ namespace Game.Core
             return _pendingRolledDice;
         }
 
+        public void MarkPerfectDie(int dieIndex)
+        {
+            if (!IsRollInProgress)
+            {
+                throw new InvalidOperationException("굴림이 끝난 뒤에 PERFECT를 표시하려고 했다.");
+            }
+
+            _pendingRolledDice[dieIndex] = _pendingRolledDice[dieIndex].MarkPerfect();
+        }
+
         public RollResult CompleteRoll()
         {
             if (!IsRollInProgress)
