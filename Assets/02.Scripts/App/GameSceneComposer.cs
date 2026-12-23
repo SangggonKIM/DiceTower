@@ -33,6 +33,7 @@ namespace Game.App
         [SerializeField] private DiceTubSettings _diceTubSettings;
         [SerializeField] private DiceTubDriver _diceTubDriver;
         [SerializeField] private DiceTubRenderer _diceTubRenderer;
+        [SerializeField] private DiceTubWobbleView _diceTubWobbleView;
         [SerializeField] private DebugCheatInput _debugCheatInput;
         [SerializeField] private PerfectClickInput _perfectClickInput;
         [SerializeField] private PerfectCatchRenderer _perfectCatchRenderer;
@@ -41,6 +42,8 @@ namespace Game.App
         [SerializeField] private AugmentProgressView _augmentProgressView;
         [SerializeField] private DiceEffectTextRenderer _diceEffectTextRenderer;
         [SerializeField] private ClearView _clearView;
+        [SerializeField] private DropRatesView _dropRatesView;
+        [SerializeField] private RollStatsView _rollStatsView;
 
         private DiceShopManager _diceShopManager;
         private UpgradeManager _upgradeManager;
@@ -80,10 +83,11 @@ namespace Game.App
 
             _diceTubDriver.Construct(new IRollTicker[] { rollFlow, autoRollTimer, new PlayTimeTracker(session.State) }, diceTub);
             _diceTubRenderer.Construct(diceTub, rollFlow, _floatingTextSpawner);
+            _diceTubWobbleView.Construct(rollFlow, _diceTubSettings, (float)balance.QuickShakeSeconds);
             _perfectClickInput.Construct(perfectCatchTracker, diceTub, _worldCamera);
             _perfectCatchRenderer.Construct(perfectCatchTracker, diceTub, _floatingTextSpawner);
             _debugCheatInput.Construct(session.State, diceTub, balance.StartDiceId, balance.MaxDiceCount);
-            _goldView.Construct(session.State, rollService, _rollScorePresenter);
+            _goldView.Construct(session.State, rollService, _rollScorePresenter, balance.MaxDiceCount);
             _rollButtonView.Construct(rollFlow);
             _autoRollToggleView.Construct(autoRollTimer);
             _shakeGaugeView.Construct(rollFlow, balance.Gauge);
@@ -94,6 +98,8 @@ namespace Game.App
             _augmentProgressView.Construct(_augmentManager);
             _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);
             _clearView.Construct(rollService, rollFlow);
+            _dropRatesView.Construct(session.State, diceKindRoller, balance.Milestone);
+            _rollStatsView.Construct(session.State, rollService, balance.ClearGold);
         }
 
         private void OnDestroy()

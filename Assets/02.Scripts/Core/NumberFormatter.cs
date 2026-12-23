@@ -11,6 +11,8 @@ namespace Game.Core
         private const string TrimmedDecimalPattern = "0.##";
         private const string ScientificPattern = "0.##e0";
         private const double FloatingPointTolerance = 1e-12;
+        private const double PercentScale = 100d;
+        private const string PercentPattern = "0.0";
 
         private static readonly string[] SuffixesByThousandPower =
         {
@@ -51,6 +53,11 @@ namespace Game.Core
             }
 
             return Format(multiplier);
+        }
+
+        public static string FormatPercent(double ratio)
+        {
+            return (ratio * PercentScale).ToString(PercentPattern, CultureInfo.InvariantCulture) + "%";
         }
 
         // 반올림하면 999.9K가 1000K로 보이므로 버림으로 자른다.

@@ -18,6 +18,11 @@ namespace Game.Core
             return multiplier;
         }
 
+        public static int CalculateNextMilestoneDiceCount(int totalDiceCount, MilestoneSettings milestone)
+        {
+            return ((totalDiceCount / milestone.Interval) + 1) * milestone.Interval;
+        }
+
         // 기획서 8절 표(보유 1개 → 22, 10개 → 365)가 소수점 아래를 버린 값이라 버림으로 맞춘다.
         public static double CalculateDicePrice(int ownedDiceCount, DicePriceSettings price)
         {

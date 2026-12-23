@@ -83,7 +83,6 @@ namespace Game.Ingame
             }
 
             SyncLineupIfDirty();
-            _tub.StartShake();
             BeginQuickShake();
             return true;
         }
@@ -97,7 +96,7 @@ namespace Game.Ingame
 
             SyncLineupIfDirty();
             _shakeGauge.Restart();
-            _tub.StartShake();
+            _tub.StartChargeShake();
             ChangePhase(RollPhase.Charging);
             return true;
         }
@@ -140,6 +139,7 @@ namespace Game.Ingame
                     break;
                 case RollPhase.Charging:
                     _shakeGauge.Advance(deltaTime);
+                    _tub.SetShakeGauge((float)_shakeGauge.Value);
                     break;
                 case RollPhase.Shaking when _phaseElapsedSeconds >= _quickShakeSeconds:
                     Toss(QuickRollTossPower);
@@ -170,6 +170,7 @@ namespace Game.Ingame
 
         private void BeginQuickShake()
         {
+            _tub.StartShake();
             BeginRoll(RollShake.Quick);
             ChangePhase(RollPhase.Shaking);
         }

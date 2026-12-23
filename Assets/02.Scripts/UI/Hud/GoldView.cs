@@ -17,10 +17,12 @@ namespace Game.UI
         private RollService _rollService;
         private IPayoutEvents _payoutEvents;
         private double _unpaidGold;
+        private int _maxDiceCount;
         private Tween _payoutTween;
 
-        public void Construct(GameState state, RollService rollService, IPayoutEvents payoutEvents)
+        public void Construct(GameState state, RollService rollService, IPayoutEvents payoutEvents, int maxDiceCount)
         {
+            _maxDiceCount = maxDiceCount;
             _state = state;
             _rollService = rollService;
             _payoutEvents = payoutEvents;
@@ -70,7 +72,7 @@ namespace Game.UI
 
         private void RenderDiceCount(int totalDiceCount)
         {
-            _diceCountText.text = NumberFormatter.Format(totalDiceCount);
+            _diceCountText.text = totalDiceCount + "/" + _maxDiceCount;
         }
 
         // 연출 중 상점에서 골드를 쓰면 미지급분보다 잔액이 작아질 수 있어 0 아래로 내리지 않는다.

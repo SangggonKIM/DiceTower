@@ -29,13 +29,37 @@ namespace Game.Core
             return diceIds;
         }
 
-        private DiceRow RollDice(double luckWeightMultiplier)
+        // 기획서 3절 5번 위쪽 등장 확률 표시. 가중치가 0인 행은 뽑히지 않으므로 뺀다.
+        public List<DiceDropRate> CalculateDropRates()
+        {
+            double luckWeightMultiplier = _upgradeModifierSource.CalculateModifiers().LuckWeightMultiplier;
+            double totalWeight = CalculateTotalWeight(luckWeightMultiplier);
+            var dropRates = new List<DiceDropRate>(_dice.Length);
+            foreach (DiceRow dice in _dice)
+            {
+                if (dice.Weight > 0)
+                {
+                    dropRates.Add(new DiceDropRate(dice, CalculateWeight(dice, luckWeightMultiplier) / totalWeight));
+                }
+            }
+
+            return dropRates;
+        }
+
+        private double CalculateTotalWeight(double luckWeightMultiplier)
         {
             double totalWeight = 0;
             foreach (DiceRow dice in _dice)
             {
                 totalWeight += CalculateWeight(dice, luckWeightMultiplier);
             }
+
+            return totalWeight;
+        }
+
+        private DiceRow RollDice(double luckWeightMultiplier)
+        {
+            double totalWeight = CalculateTotalWeight(luckWeightMultiplier);
 
             double pick = _randomSource.NextDouble() * totalWeight;
             DiceRow lastWeighted = null;

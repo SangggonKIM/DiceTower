@@ -19,7 +19,7 @@ namespace Game.Ingame
         private readonly DiceTubSettings _settings;
         private readonly float _fillArea;
         private readonly PhysicsWorld _world;
-        private readonly PhysicsShapeDefinition _surfaceDefinition;
+        private readonly PhysicsShapeDefinition _dieSurfaceDefinition;
         private readonly DiceSettleTracker _settleTracker;
         private readonly List<PhysicsBody> _dieBodies = new List<PhysicsBody>();
         private readonly List<PhysicsShape> _dieShapes = new List<PhysicsShape>();
@@ -29,6 +29,8 @@ namespace Game.Ingame
         private TubMotion _motion = TubMotion.Resting;
         private float _stepAccumulator;
         private float _shakeKickElapsed;
+        private DiceShakeKick _shakeKick;
+        private float _shakeGauge;
         private float _dieSize;
         private bool _isDisposed;
 
@@ -38,7 +40,7 @@ namespace Game.Ingame
             _fillArea = maxDiceCount * settings.DieMinSize * settings.DieMinSize;
             _dieSize = settings.DieMaxSize;
             _settleTracker = new DiceSettleTracker(settings.SettleSpeed, settings.SettleHoldSeconds);
-            _surfaceDefinition = CreateSurfaceDefinition(settings);
+            _dieSurfaceDefinition = CreateSurfaceDefinition(settings.DieBounciness, settings.RollingResistance);
             _world = PhysicsWorld.Create(CreateWorldDefinition(settings));
             CreateWalls();
         }
@@ -96,8 +98,17 @@ namespace Game.Ingame
 
         public void StartShake()
         {
-            _motion = TubMotion.Shaking;
-            _shakeKickElapsed = _settings.ShakeKickInterval;
+            BeginShake(_settings.QuickShakeKick);
+        }
+
+        public void StartChargeShake()
+        {
+            BeginShake(_settings.ChargeShakeKick);
+        }
+
+        public void SetShakeGauge(float gauge)
+        {
+            _shakeGauge = gauge;
         }
 
         public void StopShake()
@@ -181,6 +192,8 @@ namespace Game.Ingame
             definition.simulationMode = SimulationMode2D.Script;
             definition.gravity = new Vector2(0f, -settings.Gravity);
             definition.simulationSubSteps = settings.SolverSubSteps;
+            definition.bounceThreshold = settings.BounceThresholdSpeed;
+            definition.maximumLinearSpeed = settings.MaxDieSpeed;
 
             // 기본값은 에디터에서 모든 충돌체를 Game 뷰에 그려 스프라이트를 가린다.
             definition.drawOptions = settings.IsPhysicsDebugDrawOn
@@ -189,31 +202,34 @@ namespace Game.Ingame
             return definition;
         }
 
-        private static PhysicsShapeDefinition CreateSurfaceDefinition(DiceTubSettings settings)
+        private PhysicsShapeDefinition CreateSurfaceDefinition(float bounciness, float rollingResistance)
         {
             PhysicsShapeDefinition definition = PhysicsShapeDefinition.defaultDefinition;
             PhysicsShape.SurfaceMaterial material = definition.surfaceMaterial;
-            material.friction = settings.Friction;
-            material.bounciness = settings.Bounciness;
+            material.friction = _settings.Friction;
+            material.bounciness = bounciness;
+            material.rollingResistance = rollingResistance;
             definition.surfaceMaterial = material;
             return definition;
         }
 
         private void CreateWalls()
         {
-            PhysicsBodyDefinition wallDefinition = PhysicsBodyDefinition.defaultDefinition;
-            wallDefinition.type = PhysicsBody.BodyType.Static;
-            PhysicsBody wallBody = _world.CreateBody(wallDefinition);
+            PhysicsBodyDefinition wallBodyDefinition = PhysicsBodyDefinition.defaultDefinition;
+            wallBodyDefinition.type = PhysicsBody.BodyType.Static;
+            PhysicsBody wallBody = _world.CreateBody(wallBodyDefinition);
 
             Rect bounds = _settings.TubBounds;
             var bottomLeft = new Vector2(bounds.xMin, bounds.yMin);
             var bottomRight = new Vector2(bounds.xMax, bounds.yMin);
             var topLeft = new Vector2(bounds.xMin, bounds.yMax);
             var topRight = new Vector2(bounds.xMax, bounds.yMax);
-            wallBody.CreateShape(SegmentGeometry.Create(bottomLeft, bottomRight), _surfaceDefinition);
-            wallBody.CreateShape(SegmentGeometry.Create(bottomLeft, topLeft), _surfaceDefinition);
-            wallBody.CreateShape(SegmentGeometry.Create(bottomRight, topRight), _surfaceDefinition);
-            wallBody.CreateShape(SegmentGeometry.Create(topLeft, topRight), _surfaceDefinition);
+            PhysicsShapeDefinition floorSurfaceDefinition = CreateSurfaceDefinition(_settings.FloorBounciness, 0f);
+            PhysicsShapeDefinition wallSurfaceDefinition = CreateSurfaceDefinition(_settings.WallBounciness, 0f);
+            wallBody.CreateShape(SegmentGeometry.Create(bottomLeft, bottomRight), floorSurfaceDefinition);
+            wallBody.CreateShape(SegmentGeometry.Create(bottomLeft, topLeft), wallSurfaceDefinition);
+            wallBody.CreateShape(SegmentGeometry.Create(bottomRight, topRight), wallSurfaceDefinition);
+            wallBody.CreateShape(SegmentGeometry.Create(topLeft, topRight), wallSurfaceDefinition);
         }
 
         // 기획서 8절: 최대 개수를 채웠을 때 최소 크기가 되도록, 개수가 늘수록 같은 면적을 나눠 쓴다.
@@ -268,7 +284,7 @@ namespace Game.Ingame
             definition.linearDamping = _settings.LinearDamping;
             definition.angularDamping = _settings.AngularDamping;
             PhysicsBody body = _world.CreateBody(definition);
-            PhysicsShape shape = body.CreateShape(CircleGeometry.Create(ColliderRadius), _surfaceDefinition);
+            PhysicsShape shape = body.CreateShape(CircleGeometry.Create(ColliderRadius), _dieSurfaceDefinition);
 
             _dieBodies.Add(body);
             _dieShapes.Add(shape);
@@ -305,7 +321,7 @@ namespace Game.Ingame
         private void KickDiceWhileShaking(float fixedTimeStep)
         {
             _shakeKickElapsed += fixedTimeStep;
-            if (_shakeKickElapsed < _settings.ShakeKickInterval)
+            if (_shakeKickElapsed < _shakeKick.IntervalSeconds)
             {
                 return;
             }
@@ -313,11 +329,27 @@ namespace Game.Ingame
             _shakeKickElapsed = 0f;
             foreach (PhysicsBody body in _dieBodies)
             {
-                float sideKick = Random.Range(-_settings.ShakeKickSideSpeed, _settings.ShakeKickSideSpeed);
-                float upKick = Random.Range(0f, _settings.ShakeKickUpSpeed);
-                body.linearVelocity += new Vector2(sideKick, upKick);
+                if (!_shakeKick.RollKickChance(_shakeGauge))
+                {
+                    continue;
+                }
+
+                // 프로토타입처럼 위 속도는 덮어쓰고(쌓이지 않게) 옆 속도와 회전만 더한다.
+                Vector2 velocity = body.linearVelocity;
+                velocity.x += _shakeKick.RollSideSpeedChange(_shakeGauge);
+                velocity.y = _shakeKick.RollUpSpeed(_shakeGauge);
+                body.linearVelocity = velocity;
+                body.angularVelocity += _shakeKick.RollSpinChangeRadians();
                 body.awake = true;
             }
+        }
+
+        private void BeginShake(DiceShakeKick shakeKick)
+        {
+            _motion = TubMotion.Shaking;
+            _shakeKick = shakeKick;
+            _shakeGauge = 0f;
+            _shakeKickElapsed = shakeKick.IntervalSeconds;
         }
 
         private void TrackSettling(float fixedTimeStep)

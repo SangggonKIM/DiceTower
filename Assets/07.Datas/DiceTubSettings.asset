@@ -14,27 +14,58 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.DiceTubSettings
   _tubBounds:
     serializedVersion: 2
-    x: -4.9
-    y: -5
-    width: 9.8
-    height: 10.2
-  _dieMaxSize: 0.44
-  _dieMinSize: 0.22
+    x: -4.8
+    y: -5.22
+    width: 9.41
+    height: 9
+  _headroomLineY: 2.22
+  _entranceBottomY: 2.24
+  _entranceTopY: 3.06
+  _dieMaxSize: 0.624
+  _dieMinSize: 0.288
   _colliderRadiusPerSize: 0.55
-  _gravity: 25
+  _gravity: 23.5
   _fixedTimeStep: 0.016666668
   _maxStepsPerFrame: 4
   _solverSubSteps: 4
-  _friction: 0.4
-  _bounciness: 0.25
-  _linearDamping: 0.1
+  _friction: 0.3
+  _dieBounciness: 0.3
+  _wallBounciness: 0.45
+  _floorBounciness: 0.3
+  _bounceThresholdSpeed: 2.88
+  _maxDieSpeed: 21.6
+  _rollingResistance: 0.2
+  _linearDamping: 0
   _angularDamping: 0.5
-  _shakeKickInterval: 0.08
-  _shakeKickUpSpeed: 3
-  _shakeKickSideSpeed: 2
-  _tossUpSpeedMin: 10
-  _tossUpSpeedMax: 15
-  _tossSideSpeed: 3
-  _tossSpinDegrees: 720
-  _settleSpeed: 0.22
+  _quickShakeKick:
+    _intervalSeconds: 0.11
+    _chance: 0.6
+    _chancePerGauge: 0
+    _upSpeedMin: 1.2
+    _upSpeedMax: 3.12
+    _upSpeedMaxPerGauge: 0
+    _sideSpeed: 0.96
+    _sideSpeedPerGauge: 0
+    _spinDegrees: 286
+  _chargeShakeKick:
+    _intervalSeconds: 0.09
+    _chance: 0.2
+    _chancePerGauge: 0.5
+    _upSpeedMin: 0.96
+    _upSpeedMax: 1.92
+    _upSpeedMaxPerGauge: 3.84
+    _sideSpeed: 0.48
+    _sideSpeedPerGauge: 0.96
+    _spinDegrees: 286
+  _wobbleAmplitude: 0.168
+  _quickWobbleFrequency: 75
+  _chargeWobbleFrequency: 40
+  _chargeWobbleFrequencyPerGauge: 30
+  _chargeWobbleAmplitudeScale: 0.35
+  _tossUpSpeedMin: 7.2
+  _tossUpSpeedMax: 12.5
+  _tossSideSpeed: 4.08
+  _tossSpinDegrees: 917
+  _settleSpeed: 0.53
   _settleHoldSeconds: 0.25
+  _isPhysicsDebugDrawOn: 0
