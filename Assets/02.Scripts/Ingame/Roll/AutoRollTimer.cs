@@ -46,14 +46,14 @@ namespace Game.Ingame
             OnAutoRollChanged?.Invoke();
         }
 
-        public void Tick(float deltaTime)
+        public void Tick(float gameDeltaTime, float realDeltaTime)
         {
             if (!IsEnabled || _quickRollInput.Phase != RollPhase.Idle)
             {
                 return;
             }
 
-            _idleElapsedSeconds += deltaTime;
+            _idleElapsedSeconds += realDeltaTime;
             if (_idleElapsedSeconds >= IntervalSeconds)
             {
                 _quickRollInput.TryStartQuickRoll();

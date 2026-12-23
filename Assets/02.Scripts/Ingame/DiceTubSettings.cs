@@ -55,6 +55,9 @@ namespace Game.Ingame
         [SerializeField] private float _settleSpeed = 0.53f;
         [SerializeField] private float _settleHoldSeconds = 0.25f;
 
+        [Header("Chute Entry")]
+        [SerializeField] private DiceChuteSettings _chute = new DiceChuteSettings();
+
         [Header("Debug")]
         [SerializeField] private bool _isPhysicsDebugDrawOn;
 
@@ -226,6 +229,11 @@ namespace Game.Ingame
         public float SettleHoldSeconds
         {
             get { return _settleHoldSeconds; }
+        }
+
+        public DiceChuteSettings Chute
+        {
+            get { return _chute; }
         }
     }
 }

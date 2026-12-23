@@ -10,6 +10,8 @@ namespace Game.Ingame
     public sealed class DiceTubRenderer : ViewBase
     {
         private const int HiddenFaceIndex = 0;
+        private const int LowestFace = 1;
+        private const int HighestFace = 6;
         private const int LuckySixFace = 6;
         private const float LuckySixFlipDelaySeconds = 0.3f;
         private const string BonusPointsPrefix = "+";
@@ -85,7 +87,7 @@ namespace Game.Ingame
             while (_dieViews.Count < lineup.Count)
             {
                 DiceSpriteView dieView = _dieViewPool.Rent();
-                dieView.ShowFace(_faceSprites[HiddenFaceIndex]);
+                dieView.ShowFace(_faceSprites[PickArrivalFace()]);
                 _dieViews.Add(dieView);
             }
 
@@ -164,6 +166,12 @@ namespace Game.Ingame
             {
                 dieView.ShowFace(_faceSprites[HiddenFaceIndex]);
             }
+        }
+
+        // 새로 들어오는 주사위의 눈은 보이기만 하는 값이다. 점수에 쓰는 눈은 토스할 때 RollService가 정한다.
+        private static int PickArrivalFace()
+        {
+            return Random.Range(LowestFace, HighestFace + 1);
         }
 
         private Color FindTint(DiceRow dice)

@@ -8,16 +8,15 @@ namespace Game.Core
         private const double NoBonusPoints = 0;
 
         public RolledDie(DiceRow dice, int face)
-            : this(dice, face, NoBonusPoints, isPerfect: false)
+            : this(dice, face, NoBonusPoints)
         {
         }
 
-        private RolledDie(DiceRow dice, int face, double bonusPoints, bool isPerfect)
+        private RolledDie(DiceRow dice, int face, double bonusPoints)
         {
             Dice = dice;
             Face = face;
             BonusPoints = bonusPoints;
-            IsPerfect = isPerfect;
         }
 
         public DiceRow Dice { get; }
@@ -33,23 +32,15 @@ namespace Game.Core
             get { return BonusPoints > NoBonusPoints; }
         }
 
-        // 기획서 5-2: 착지 순간 클릭에 성공한 주사위. 이 주사위 골드만 PERFECT 배율을 받는다.
-        public bool IsPerfect { get; }
-
-        public RolledDie MarkPerfect()
-        {
-            return new RolledDie(Dice, Face, BonusPoints, isPerfect: true);
-        }
-
         public RolledDie RaiseFace(int amount)
         {
             int raisedFace = Math.Min(DiceFaceCounts.MaxFace, Face + amount);
-            return new RolledDie(Dice, raisedFace, BonusPoints, IsPerfect);
+            return new RolledDie(Dice, raisedFace, BonusPoints);
         }
 
         public RolledDie RerollWithBonus(int rerolledFace, double bonusPoints)
         {
-            return new RolledDie(Dice, rerolledFace, BonusPoints + bonusPoints, IsPerfect);
+            return new RolledDie(Dice, rerolledFace, BonusPoints + bonusPoints);
         }
     }
 }

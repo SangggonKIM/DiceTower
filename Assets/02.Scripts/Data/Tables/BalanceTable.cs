@@ -17,7 +17,6 @@ namespace Game.Data
         public DicePriceSettings DicePrice;
         public MilestoneSettings Milestone;
         public GaugeSettings Gauge;
-        public PerfectSettings Perfect;
         public GenesisSettings Genesis;
         public double[] SpeedOptions;
         public double QuickShakeSeconds;
@@ -91,11 +90,6 @@ namespace Game.Data
                 }
             }
 
-            if (Perfect == null || Perfect.WindowSeconds <= 0 || Perfect.GoldMult <= 0)
-            {
-                errors.Add("BalanceTable.Perfect: WindowSeconds, GoldMult는 0보다 커야 한다.");
-            }
-
             if (Genesis == null || Genesis.MaxGainPerRoll < 0)
             {
                 errors.Add("BalanceTable.Genesis.MaxGainPerRoll은 0 이상이어야 한다.");
@@ -155,15 +149,6 @@ namespace Game.Data
         public double Max;
 
         // 이번 굴림 전체 골드에 곱한다.
-        public double GoldMult;
-    }
-
-    [Serializable]
-    public sealed class PerfectSettings
-    {
-        public double WindowSeconds;
-
-        // 착지 순간 클릭한 그 주사위 골드에만 곱한다.
         public double GoldMult;
     }
 

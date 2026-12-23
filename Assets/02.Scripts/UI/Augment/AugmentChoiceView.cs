@@ -11,6 +11,7 @@ using UnityEngine;
 namespace Game.UI
 {
     // 기획서 11절 증강 선택창. 굴림이 끝나 IDLE일 때 선택지가 있으면 열리고, 열려 있는 동안 굴림을 막는다.
+    // 엔딩 화면이 떠 있으면 닫힐 때까지 기다린다.
     // 이벤트를 계속 받아야 해서 이 오브젝트는 켜 두고 _popupRoot만 켜고 끈다.
     public sealed class AugmentChoiceView : ViewBase, IRollGate
     {
@@ -28,6 +29,7 @@ namespace Game.UI
         private PickAugmentUseCase _pickAugmentUseCase;
         private SaveAfterPurchaseUseCase _saveAfterPurchaseUseCase;
         private IRollFlowEvents _rollEvents;
+        private IEndingScreen _endingScreen;
 
         public bool IsRollBlocked { get; private set; }
 
@@ -35,8 +37,10 @@ namespace Game.UI
             AugmentManager augmentManager,
             PickAugmentUseCase pickAugmentUseCase,
             SaveAfterPurchaseUseCase saveAfterPurchaseUseCase,
-            IRollFlowEvents rollEvents)
+            IRollFlowEvents rollEvents,
+            IEndingScreen endingScreen)
         {
+            _endingScreen = endingScreen;
             _augmentManager = augmentManager;
             _pickAugmentUseCase = pickAugmentUseCase;
             _saveAfterPurchaseUseCase = saveAfterPurchaseUseCase;
@@ -49,6 +53,7 @@ namespace Game.UI
             _augmentManager.OnOfferChanged += RenderPopup;
             _rollEvents.OnPhaseChanged += RenderPopupByPhase;
             _saveAfterPurchaseUseCase.OnSavingChanged += RenderPopupBySaving;
+            _endingScreen.OnEndingClosed += RenderPopup;
             RenderPopup();
         }
 
@@ -57,6 +62,7 @@ namespace Game.UI
             _augmentManager.OnOfferChanged -= RenderPopup;
             _rollEvents.OnPhaseChanged -= RenderPopupByPhase;
             _saveAfterPurchaseUseCase.OnSavingChanged -= RenderPopupBySaving;
+            _endingScreen.OnEndingClosed -= RenderPopup;
         }
 
         private void RenderPopupByPhase(RollPhase phase)
@@ -72,7 +78,7 @@ namespace Game.UI
         private void RenderPopup()
         {
             AugmentOffer offer = _augmentManager.CurrentOffer;
-            IsRollBlocked = offer != null && _rollEvents.Phase == RollPhase.Idle;
+            IsRollBlocked = offer != null && _rollEvents.Phase == RollPhase.Idle && !_endingScreen.IsRollBlocked;
             _popupRoot.SetActive(IsRollBlocked);
             if (!IsRollBlocked)
             {

@@ -22,13 +22,14 @@ namespace Game.Ingame
                 return;
             }
 
-            float deltaTime = Time.deltaTime;
+            float gameDeltaTime = Time.deltaTime;
+            float realDeltaTime = Time.unscaledDeltaTime;
             foreach (IRollTicker rollTicker in _rollTickers)
             {
-                rollTicker.Tick(deltaTime);
+                rollTicker.Tick(gameDeltaTime, realDeltaTime);
             }
 
-            _simulation.Step(deltaTime);
+            _simulation.Step(gameDeltaTime, realDeltaTime);
         }
 
         private void OnDestroy()

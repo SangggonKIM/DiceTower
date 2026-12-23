@@ -20,7 +20,6 @@
       { "Id": "too_hard", "Min": 1.05, "Max": 1.25, "GoldMult": 1 }
     ]
   },
-  "Perfect": { "WindowSeconds": 0.4, "GoldMult": 2 },
   "Genesis": { "MaxGainPerRoll": 0 },
   "SpeedOptions": [1, 2, 3, 5],
   "QuickShakeSeconds": 0.6,

@@ -6,7 +6,6 @@ using Game.Data;
 namespace Game.Ingame
 {
     // 한 턴의 흐름: IDLE → (CHARGING) → SHAKING 또는 토스 → SETTLING → SCORING(점수·정산 연출이 끝날 때까지) → IDLE
-    // 모든 주사위가 정착해도 착지 PERFECT 판정 창이 남아 있으면 창이 닫힐 때까지 점수를 미룬다.
     public sealed class RollFlow : IQuickRollInput, IChargeRollInput, IRollFlowEvents, IRollTicker
     {
         private const float QuickRollTossPower = 1f;
@@ -16,10 +15,10 @@ namespace Game.Ingame
         private readonly GameState _state;
         private readonly ShakeGauge _shakeGauge;
         private readonly ShakeGradeCalculator _shakeGradeCalculator;
-        private readonly IPerfectCatchWindows _perfectCatchWindows;
         private readonly IRollGate _rollGate;
         private readonly NearestDiceFinder _nearestDiceFinder;
         private readonly IRollPresentation _rollPresentation;
+        private readonly DiceLineup _lineup = new DiceLineup();
         private readonly float _quickShakeSeconds;
         private readonly float _settleTimeoutSeconds;
 
@@ -36,7 +35,6 @@ namespace Game.Ingame
             BalanceTable balance,
             ShakeGauge shakeGauge,
             ShakeGradeCalculator shakeGradeCalculator,
-            IPerfectCatchWindows perfectCatchWindows,
             IRollGate rollGate,
             NearestDiceFinder nearestDiceFinder,
             IRollPresentation rollPresentation)
@@ -46,7 +44,6 @@ namespace Game.Ingame
             _state = state;
             _shakeGauge = shakeGauge;
             _shakeGradeCalculator = shakeGradeCalculator;
-            _perfectCatchWindows = perfectCatchWindows;
             _rollGate = rollGate;
             _nearestDiceFinder = nearestDiceFinder;
             _rollPresentation = rollPresentation;
@@ -65,6 +62,8 @@ namespace Game.Ingame
         public event Action<int, RolledDie> OnDieRevealed;
 
         public event Action<DieFaceChange> OnDieFaceRaised;
+
+        public event Action<int, DiceRow> OnDieRankedUp;
 
         public event Action<RollShake> OnShakeGraded;
 
@@ -128,23 +127,22 @@ namespace Game.Ingame
             Toss(_shakeGradeCalculator.CalculateTossPower(gaugeValue));
         }
 
-        public void Tick(float deltaTime)
+        public void Tick(float gameDeltaTime, float realDeltaTime)
         {
-            _phaseElapsedSeconds += deltaTime;
-            _perfectCatchWindows.Advance(deltaTime);
+            _phaseElapsedSeconds += gameDeltaTime;
             switch (Phase)
             {
                 case RollPhase.Idle:
                     SyncLineupIfDirty();
                     break;
                 case RollPhase.Charging:
-                    _shakeGauge.Advance(deltaTime);
+                    _shakeGauge.Advance(realDeltaTime);
                     _tub.SetShakeGauge((float)_shakeGauge.Value);
                     break;
                 case RollPhase.Shaking when _phaseElapsedSeconds >= _quickShakeSeconds:
                     Toss(QuickRollTossPower);
                     break;
-                case RollPhase.Settling when _isAllSettled && !_perfectCatchWindows.HasOpenWindow:
+                case RollPhase.Settling when _isAllSettled:
                     ScoreRoll();
                     break;
                 case RollPhase.Settling when !_isAllSettled && _phaseElapsedSeconds >= _settleTimeoutSeconds:
@@ -177,10 +175,9 @@ namespace Game.Ingame
 
         private void BeginRoll(RollShake shake)
         {
-            _rolledDice = _rollService.BeginRoll(shake);
+            _rolledDice = _rollService.BeginRoll(shake, _lineup.Dice);
             _isRevealedByDie = new bool[_rolledDice.Count];
             _isAllSettled = false;
-            _perfectCatchWindows.BeginRoll(_rolledDice.Count);
         }
 
         private void Toss(float tossPower)
@@ -203,9 +200,13 @@ namespace Game.Ingame
             }
 
             _isLineupDirty = false;
-            List<DiceRow> lineup = _rollService.ListOwnedDice();
-            _tub.SetDieCount(lineup.Count);
-            OnDiceLineupChanged?.Invoke(lineup);
+            _lineup.Apply(_rollService.ListOwnedDice());
+            _tub.SetDieCount(_lineup.Dice.Count);
+            OnDiceLineupChanged?.Invoke(new List<DiceRow>(_lineup.Dice));
+            foreach (int dieIndex in _lineup.RankedUpIndices)
+            {
+                OnDieRankedUp?.Invoke(dieIndex, _lineup.Dice[dieIndex]);
+            }
         }
 
         private void RevealDie(int dieIndex)
@@ -218,8 +219,6 @@ namespace Game.Ingame
                 var change = new DieFaceChange(raise.DieIndex, _rolledDice[raise.DieIndex], raise.RaisedAmount, _isRevealedByDie[raise.DieIndex]);
                 OnDieFaceRaised?.Invoke(change);
             }
-
-            _perfectCatchWindows.OpenWindow(dieIndex);
         }
 
         private IReadOnlyList<DieFaceRaise> ApplySettleEffect(int dieIndex)
@@ -241,7 +240,6 @@ namespace Game.Ingame
         private void ScoreRoll()
         {
             ChangePhase(RollPhase.Scoring);
-            _perfectCatchWindows.EndRoll();
             _rollService.CompleteRoll();
             _rolledDice = null;
         }

@@ -26,7 +26,6 @@ namespace Game.UI
         [SerializeField] private Canvas _hudCanvas;
         [SerializeField] private RectTransform _coinTarget;
         [SerializeField] private Color _lineColor = new Color(0f, 0.94f, 1f);
-        [SerializeField] private Color _perfectLineColor = new Color(1f, 0.9f, 0f);
 
         private readonly List<BreakdownLine> _lines = new List<BreakdownLine>();
         private RollService _rollService;
@@ -135,11 +134,6 @@ namespace Game.UI
         {
             _lines.Clear();
             AddLine("SUM " + NumberFormatter.Format(result.DiceScoreSum));
-            if (result.PerfectDieCount > 0)
-            {
-                _lines.Add(new BreakdownLine("PERFECT DICE " + result.PerfectDieCount, _perfectLineColor, null));
-            }
-
             foreach (ComboHit combo in result.Combos)
             {
                 string hitCountSuffix = combo.HitCount > 1 ? " x" + combo.HitCount : string.Empty;

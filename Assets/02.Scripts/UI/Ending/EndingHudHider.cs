@@ -1,0 +1,67 @@
+using DG.Tweening;
+using Game.Common;
+using UnityEngine;
+
+namespace Game.UI
+{
+    // 엔딩(JACKPOT → 폭죽 → 클리어 통계) 동안 HUD 패널과 다른 팝업을 숨겨 폭죽과 클리어 화면만 보이게 한다.
+    public sealed class EndingHudHider : ViewBase
+    {
+        private const float HiddenAlpha = 0f;
+        private const float VisibleAlpha = 1f;
+
+        [SerializeField] private CanvasGroup[] _hiddenDuringEnding;
+        [SerializeField] private float _fadeSeconds = 0.3f;
+
+        private IEndingScreen _endingScreen;
+
+        public void Construct(IEndingScreen endingScreen)
+        {
+            _endingScreen = endingScreen;
+            CompleteBinding();
+        }
+
+        protected override void Subscribe()
+        {
+            _endingScreen.OnEndingOpened += HideHud;
+            _endingScreen.OnEndingClosed += ShowHud;
+        }
+
+        protected override void Unsubscribe()
+        {
+            _endingScreen.OnEndingOpened -= HideHud;
+            _endingScreen.OnEndingClosed -= ShowHud;
+        }
+
+        private void HideHud()
+        {
+            FadeHud(HiddenAlpha);
+        }
+
+        private void ShowHud()
+        {
+            FadeHud(VisibleAlpha);
+        }
+
+        // 엔딩은 히트스톱(시간 정지)으로 시작하므로 실제 시간으로 흐리게 한다.
+        private void FadeHud(float alpha)
+        {
+            bool isVisible = alpha > HiddenAlpha;
+            foreach (CanvasGroup hudGroup in _hiddenDuringEnding)
+            {
+                hudGroup.DOKill();
+                hudGroup.blocksRaycasts = isVisible;
+                hudGroup.interactable = isVisible;
+                hudGroup.DOFade(alpha, _fadeSeconds).SetUpdate(true);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            foreach (CanvasGroup hudGroup in _hiddenDuringEnding)
+            {
+                hudGroup.DOKill();
+            }
+        }
+    }
+}

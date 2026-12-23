@@ -1,5 +1,6 @@
 using Game.Common;
 using Game.Ingame;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -8,15 +9,24 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     // 기획서 5-1: ROLL 버튼 또는 SPACE를 누르면 충전, 떼면 토스. 짧게 누르면 빠른 굴림.
+    // 기획서 8절: 주사위가 슈트로 들어오는 동안은 LOAD로 잠근다.
     public sealed class RollButtonView : ViewBase, IPointerDownHandler, IPointerUpHandler
     {
+        private const string RollLabel = "ROLL";
+        private const string ChargingLabel = "SHAKE";
+        private const string BusyLabel = "....";
+        private const string LoadingLabel = "LOAD";
+
         [SerializeField] private Button _rollButton;
+        [SerializeField] private TMP_Text _labelText;
 
         private IChargeRollInput _chargeRollInput;
+        private IDiceTubEntrance _entrance;
 
-        public void Construct(IChargeRollInput chargeRollInput)
+        public void Construct(IChargeRollInput chargeRollInput, IDiceTubEntrance entrance)
         {
             _chargeRollInput = chargeRollInput;
+            _entrance = entrance;
             CompleteBinding();
         }
 
@@ -38,13 +48,15 @@ namespace Game.UI
 
         protected override void Subscribe()
         {
-            _chargeRollInput.OnPhaseChanged += RenderInteractable;
-            RenderInteractable(_chargeRollInput.Phase);
+            _chargeRollInput.OnPhaseChanged += RenderOnPhaseChanged;
+            _entrance.OnEntranceOpenChanged += RenderOnEntranceChanged;
+            RenderRollButton();
         }
 
         protected override void Unsubscribe()
         {
-            _chargeRollInput.OnPhaseChanged -= RenderInteractable;
+            _chargeRollInput.OnPhaseChanged -= RenderOnPhaseChanged;
+            _entrance.OnEntranceOpenChanged -= RenderOnEntranceChanged;
         }
 
         private void Update()
@@ -65,9 +77,25 @@ namespace Game.UI
             }
         }
 
-        private void RenderInteractable(RollPhase phase)
+        private void RenderOnPhaseChanged(RollPhase phase)
         {
-            _rollButton.interactable = phase == RollPhase.Idle || phase == RollPhase.Charging;
+            RenderRollButton();
+        }
+
+        private void RenderOnEntranceChanged(bool isEntranceOpen)
+        {
+            RenderRollButton();
+        }
+
+        private void RenderRollButton()
+        {
+            RollPhase phase = _chargeRollInput.Phase;
+            bool isLoading = phase == RollPhase.Idle && _entrance.IsEntranceOpen;
+            _rollButton.interactable = (phase == RollPhase.Idle && !isLoading) || phase == RollPhase.Charging;
+            _labelText.text = phase == RollPhase.Charging ? ChargingLabel
+                : phase != RollPhase.Idle ? BusyLabel
+                : isLoading ? LoadingLabel
+                : RollLabel;
         }
     }
 }

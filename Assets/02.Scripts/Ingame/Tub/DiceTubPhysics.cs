@@ -15,12 +15,14 @@ namespace Game.Ingame
         private const float SpawnSpacingPerSize = 1.15f;
         private const float SpawnJitterPerSize = 0.2f;
         private const double StepTimeSmoothing = 0.05;
+        private const float SpeedFactorTolerance = 0.01f;
 
         private readonly DiceTubSettings _settings;
         private readonly float _fillArea;
         private readonly PhysicsWorld _world;
         private readonly PhysicsShapeDefinition _dieSurfaceDefinition;
         private readonly DiceSettleTracker _settleTracker;
+        private readonly DiceChuteEntry _chuteEntry;
         private readonly List<PhysicsBody> _dieBodies = new List<PhysicsBody>();
         private readonly List<PhysicsShape> _dieShapes = new List<PhysicsShape>();
         private readonly List<float?> _snappedAngles = new List<float?>();
@@ -34,9 +36,10 @@ namespace Game.Ingame
         private float _dieSize;
         private bool _isDisposed;
 
-        public DiceTubPhysics(DiceTubSettings settings, int maxDiceCount)
+        public DiceTubPhysics(DiceTubSettings settings, DiceChuteEntry chuteEntry, int maxDiceCount)
         {
             _settings = settings;
+            _chuteEntry = chuteEntry;
             _fillArea = maxDiceCount * settings.DieMinSize * settings.DieMinSize;
             _dieSize = settings.DieMaxSize;
             _settleTracker = new DiceSettleTracker(settings.SettleSpeed, settings.SettleHoldSeconds);
@@ -87,12 +90,22 @@ namespace Game.Ingame
                 RemoveLastDie();
             }
 
+            _chuteEntry.DropDiceFrom(dieCount);
             ResizeDice(CalculateDieSize(dieCount));
 
+            // 처음 채울 때는 바로 쌓고, 그 뒤에 늘어난 주사위는 슈트로 굴러 들어온다.
+            bool isEnteringByChute = _dieBodies.Count > 0;
             int spawnStartCount = _dieBodies.Count;
             while (_dieBodies.Count < dieCount)
             {
-                AddDie(CalculateSpawnPosition(_dieBodies.Count - spawnStartCount));
+                if (isEnteringByChute)
+                {
+                    AddDie(_chuteEntry.WaitingPosition, PhysicsBody.BodyType.Kinematic);
+                    _chuteEntry.Enqueue(_dieBodies.Count - 1);
+                    continue;
+                }
+
+                AddDie(CalculateSpawnPosition(_dieBodies.Count - spawnStartCount), PhysicsBody.BodyType.Dynamic);
             }
         }
 
@@ -121,6 +134,7 @@ namespace Game.Ingame
 
         public void Toss(float tossPower)
         {
+            _chuteEntry.FinishAll(_dieBodies, _dieSize);
             _motion = TubMotion.Flying;
             _settleTracker.ResetAll(_dieBodies.Count);
             float spinRadians = _settings.TossSpinDegrees * Mathf.Deg2Rad;
@@ -159,12 +173,13 @@ namespace Game.Ingame
             FinishIfAllSettled();
         }
 
-        public void Step(float deltaTime)
+        public void Step(float gameDeltaTime, float realDeltaTime)
         {
             float fixedTimeStep = _settings.FixedTimeStep;
-            _stepAccumulator += deltaTime;
+            _stepAccumulator += gameDeltaTime;
+            int maxStepCount = _settings.MaxStepsPerFrame * CalculateSpeedFactor(gameDeltaTime, realDeltaTime);
             int stepCount = 0;
-            while (_stepAccumulator >= fixedTimeStep && stepCount < _settings.MaxStepsPerFrame)
+            while (_stepAccumulator >= fixedTimeStep && stepCount < maxStepCount)
             {
                 SimulateFixedStep(fixedTimeStep);
                 _stepAccumulator -= fixedTimeStep;
@@ -173,6 +188,16 @@ namespace Game.Ingame
 
             // 느린 프레임에서 밀린 스텝을 다음 프레임에 몰아 돌리면 더 느려지므로 버린다.
             _stepAccumulator = Mathf.Min(_stepAccumulator, fixedTimeStep);
+        }
+
+        private static int CalculateSpeedFactor(float gameDeltaTime, float realDeltaTime)
+        {
+            if (realDeltaTime <= 0f)
+            {
+                return 1;
+            }
+
+            return Mathf.Max(1, Mathf.CeilToInt((gameDeltaTime / realDeltaTime) - SpeedFactorTolerance));
         }
 
         public void Dispose()
@@ -276,10 +301,10 @@ namespace Game.Ingame
             return new Vector2(x, y);
         }
 
-        private void AddDie(Vector2 position)
+        private void AddDie(Vector2 position, PhysicsBody.BodyType bodyType)
         {
             PhysicsBodyDefinition definition = PhysicsBodyDefinition.defaultDefinition;
-            definition.type = PhysicsBody.BodyType.Dynamic;
+            definition.type = bodyType;
             definition.position = position;
             definition.linearDamping = _settings.LinearDamping;
             definition.angularDamping = _settings.AngularDamping;
@@ -302,6 +327,7 @@ namespace Game.Ingame
 
         private void SimulateFixedStep(float fixedTimeStep)
         {
+            _chuteEntry.Advance(fixedTimeStep, _dieBodies, _dieSize);
             if (_motion == TubMotion.Shaking)
             {
                 KickDiceWhileShaking(fixedTimeStep);
@@ -346,6 +372,7 @@ namespace Game.Ingame
 
         private void BeginShake(DiceShakeKick shakeKick)
         {
+            _chuteEntry.FinishAll(_dieBodies, _dieSize);
             _motion = TubMotion.Shaking;
             _shakeKick = shakeKick;
             _shakeGauge = 0f;

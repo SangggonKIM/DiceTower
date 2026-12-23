@@ -12,9 +12,9 @@ namespace Game.Ingame
             _state = state;
         }
 
-        public void Tick(float deltaTime)
+        public void Tick(float gameDeltaTime, float realDeltaTime)
         {
-            _state.AddPlayTime(deltaTime);
+            _state.AddPlayTime(realDeltaTime);
         }
 
         public void Dispose()

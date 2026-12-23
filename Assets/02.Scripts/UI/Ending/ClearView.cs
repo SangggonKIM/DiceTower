@@ -10,16 +10,19 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // 기획서 14절 최소 엔딩: 흰 플래시 + JACKPOT!! 배너 → GAME CLEAR 통계 → KEEP ROLLING으로 계속.
-    // 폭죽·히트스톱·화면 흔들림은 3일 차 연출에서 붙인다. 열려 있는 동안 굴림을 막는다.
-    public sealed class ClearView : ViewBase, IRollGate
+    // 기획서 14절 엔딩: 흰 플래시 + JACKPOT!! 배너 → 주사위 폭죽(배경을 어둡게 하지 않음) → GAME CLEAR 통계 → KEEP ROLLING으로 계속.
+    // 열려 있는 동안 굴림을 막는다.
+    public sealed class ClearView : ViewBase, IEndingScreen
     {
         private const float FlashFadeSeconds = 0.6f;
         private const float BannerPopSeconds = 0.5f;
         private const float BannerStartScale = 0.2f;
-        private const float StatsDelaySeconds = 1.2f;
+        private const float DimFadeSeconds = 0.3f;
+        private const float JackpotHitstopSeconds = 0.35f;
+        private const float JackpotScreenShake = 0.24f;
 
         [SerializeField] private GameObject _popupRoot;
+        [SerializeField] private Image _dimImage;
         [SerializeField] private Image _flashImage;
         [SerializeField] private RectTransform _jackpotBanner;
         [SerializeField] private GameObject _clearPanel;
@@ -29,13 +32,23 @@ namespace Game.UI
         private readonly StringBuilder _statsBuilder = new StringBuilder();
         private RollService _rollService;
         private IRollFlowEvents _rollEvents;
+        private IGameFeel _gameFeel;
+        private IEndingFireworks _endingFireworks;
+        private float _dimAlpha;
         private ClearSummary _pendingSummary;
         private Sequence _showSequence;
 
+        public event Action OnEndingOpened;
+
+        public event Action OnEndingClosed;
+
         public bool IsRollBlocked { get; private set; }
 
-        public void Construct(RollService rollService, IRollFlowEvents rollEvents)
+        public void Construct(RollService rollService, IRollFlowEvents rollEvents, IGameFeel gameFeel, IEndingFireworks endingFireworks)
         {
+            _endingFireworks = endingFireworks;
+            _dimAlpha = _dimImage.color.a;
+            _gameFeel = gameFeel;
             _rollService = rollService;
             _rollEvents = rollEvents;
             _popupRoot.SetActive(false);
@@ -54,6 +67,12 @@ namespace Game.UI
             _rollService.OnGameCleared -= HoldClearUntilIdle;
             _rollEvents.OnPhaseChanged -= ShowPendingClear;
             _keepRollingButton.onClick.RemoveListener(KeepRolling);
+        }
+
+        private static Color WithAlpha(Color color, float alpha)
+        {
+            color.a = alpha;
+            return color;
         }
 
         private static string FormatPlayTime(double playTimeSeconds)
@@ -84,19 +103,24 @@ namespace Game.UI
 
         private void ShowClear(ClearSummary summary)
         {
+            _gameFeel.Hitstop(JackpotHitstopSeconds);
+            _gameFeel.AddScreenShake(JackpotScreenShake);
             IsRollBlocked = true;
             _statsText.text = BuildStats(summary);
             _popupRoot.SetActive(true);
             _clearPanel.SetActive(false);
             _flashImage.color = Color.white;
             _jackpotBanner.localScale = Vector3.one * BannerStartScale;
+            _dimImage.color = WithAlpha(_dimImage.color, 0f);
+            float fireworksSeconds = _endingFireworks.PlayEndingFireworks();
+            OnEndingOpened?.Invoke();
 
             _showSequence?.Kill();
             _showSequence = DOTween.Sequence()
                 .Append(_flashImage.DOFade(0f, FlashFadeSeconds))
                 .Join(_jackpotBanner.DOScale(1f, BannerPopSeconds).SetEase(Ease.OutBack))
-                .AppendInterval(StatsDelaySeconds)
-                .AppendCallback(ShowStatsPanel);
+                .Insert(fireworksSeconds, _dimImage.DOFade(_dimAlpha, DimFadeSeconds))
+                .InsertCallback(fireworksSeconds, ShowStatsPanel);
         }
 
         private void ShowStatsPanel()
@@ -120,6 +144,7 @@ namespace Game.UI
             _showSequence?.Kill();
             _popupRoot.SetActive(false);
             IsRollBlocked = false;
+            OnEndingClosed?.Invoke();
         }
 
         private void OnDestroy()

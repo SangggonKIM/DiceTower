@@ -52,7 +52,6 @@ namespace Game.Core
             get { return _pendingRolledDice != null; }
         }
 
-        // BeginRoll이 돌려주는 눈 목록과 같은 순서다.
         public List<DiceRow> ListOwnedDice()
         {
             var ownedDice = new List<DiceRow>(_state.TotalDiceCount);
@@ -68,18 +67,18 @@ namespace Game.Core
             return ownedDice;
         }
 
-        public IReadOnlyList<RolledDie> BeginRoll(RollShake shake)
+        // lineup은 통 안 주사위 순서. 돌려주는 눈 목록도 같은 순서다.
+        public IReadOnlyList<RolledDie> BeginRoll(RollShake shake, IReadOnlyList<DiceRow> lineup)
         {
             if (IsRollInProgress)
             {
                 throw new InvalidOperationException("이전 굴림이 끝나기 전에 새 굴림을 시작했다.");
             }
 
-            List<DiceRow> ownedDice = ListOwnedDice();
             double luckySixBonusPoints = _augmentModifierSource.CalculateModifiers().LuckySixBonusPoints;
             _pendingShake = shake;
-            _pendingRolledDice = new List<RolledDie>(ownedDice.Count);
-            foreach (DiceRow dice in ownedDice)
+            _pendingRolledDice = new List<RolledDie>(lineup.Count);
+            foreach (DiceRow dice in lineup)
             {
                 _pendingRolledDice.Add(RollDie(dice, luckySixBonusPoints));
             }
@@ -104,16 +103,6 @@ namespace Game.Core
             var context = new DiceSettleContext(dieIndex, nearbyDieIndices, _pendingRolledDice);
             _diceEffectRegistry.FindEffect(context.SourceDie.Dice).ApplyOnSettle(context);
             return context.Raises;
-        }
-
-        public void MarkPerfectDie(int dieIndex)
-        {
-            if (!IsRollInProgress)
-            {
-                throw new InvalidOperationException("굴림이 끝난 뒤에 PERFECT를 표시하려고 했다.");
-            }
-
-            _pendingRolledDice[dieIndex] = _pendingRolledDice[dieIndex].MarkPerfect();
         }
 
         public RollResult CompleteRoll()

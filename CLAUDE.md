@@ -2,7 +2,7 @@
 
 Unity 2D 인크리멘탈 게임 (3일 게임잼, 마감 12/24 15:00, WebGL 빌드 → itch.io).
 주사위를 사서 쌓고, 전체를 굴려 골드를 얻고, 업그레이드로 성장한다.
-직접 플레이(ROLL 길게 눌러 흔들기 충전, 착지 순간 PERFECT 클릭) + 방치(자동 굴리기) 이중 구조.
+직접 플레이(ROLL 길게 눌러 흔들기 충전) + 방치(자동 굴리기) 이중 구조.
 족보(요트다이스), 주사위 희귀도, 강화, 증강, 마일스톤으로 성장하고 한 번의 굴림으로 1e18 골드를 벌면 클리어.
 
 ## 기술 스택
@@ -24,7 +24,7 @@ Assets/02.Scripts/
   Network/   IApiClient, PlayFabApiClient, MockApiClient, PlayFabAsync (콜백→async 래퍼)
   Outgame/   기능별 폴더/<02.UseCase|03.Manager|04.Domain|05.Repository> (outgame.md 0절, 훅이 강제)
   UI/        화면(View). 이벤트를 구독해 그리고, 입력은 UseCase/Service 호출로 넘긴다
-  Ingame/    주사위 통/슈트, 굴리기 상태 머신, 물리(LowLevelPhysics2D), 입력(흔들기 충전/PERFECT 클릭)
+  Ingame/    주사위 통/슈트, 굴리기 상태 머신, 물리(LowLevelPhysics2D), 입력(흔들기 충전)
   Effects/   ObjectPool, CoinFx, FloatingText, 히트스톱, 카메라 셰이크
   App/       조립 지점(GameBootstrapper). 구현체를 만들어 생성자/Construct로 주입하는 유일한 곳
 ```
