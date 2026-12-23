@@ -10,6 +10,7 @@ namespace Game.Core
         private readonly GameState _state;
         private readonly DiceFaceRoller _faceRoller;
         private readonly RollScoreCalculator _scoreCalculator;
+        private readonly IAugmentModifierSource _augmentModifierSource;
         private readonly Dictionary<string, DiceRow> _diceById = new Dictionary<string, DiceRow>();
         private readonly double _clearGold;
 
@@ -21,11 +22,13 @@ namespace Game.Core
             DiceTable diceTable,
             BalanceTable balance,
             DiceFaceRoller faceRoller,
-            RollScoreCalculator scoreCalculator)
+            RollScoreCalculator scoreCalculator,
+            IAugmentModifierSource augmentModifierSource)
         {
             _state = state;
             _faceRoller = faceRoller;
             _scoreCalculator = scoreCalculator;
+            _augmentModifierSource = augmentModifierSource;
             _clearGold = balance.ClearGold;
             foreach (DiceRow dice in diceTable.Dice)
             {
@@ -64,11 +67,12 @@ namespace Game.Core
             }
 
             List<DiceRow> ownedDice = ListOwnedDice();
+            double luckySixBonusPoints = _augmentModifierSource.CalculateModifiers().LuckySixBonusPoints;
             _pendingShake = shake;
             _pendingRolledDice = new List<RolledDie>(ownedDice.Count);
             foreach (DiceRow dice in ownedDice)
             {
-                _pendingRolledDice.Add(new RolledDie(dice, _faceRoller.RollFace(dice)));
+                _pendingRolledDice.Add(RollDie(dice, luckySixBonusPoints));
             }
 
             return _pendingRolledDice;
@@ -98,6 +102,18 @@ namespace Game.Core
             _state.ApplyRollGold(result.Gold, isClearReached: result.Gold >= _clearGold);
             OnRollCompleted?.Invoke(result);
             return result;
+        }
+
+        // 기획서 11절 LUCKY SIX: 실제 눈 6이면 적립하고 그 주사위만 1회 다시 굴린다. 다시 나온 6은 적립하지 않는다.
+        private RolledDie RollDie(DiceRow dice, double luckySixBonusPoints)
+        {
+            var rolledDie = new RolledDie(dice, _faceRoller.RollFace(dice));
+            if (luckySixBonusPoints <= 0 || rolledDie.Face != DiceFaceCounts.MaxFace)
+            {
+                return rolledDie;
+            }
+
+            return rolledDie.RerollWithBonus(_faceRoller.RollFace(dice), luckySixBonusPoints);
         }
 
         private DiceRow FindDice(string diceId)

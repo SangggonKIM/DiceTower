@@ -50,6 +50,8 @@ namespace Game.Core
 
         public event Action<string, int> OnUpgradeLevelChanged;
 
+        public event Action<string> OnAugmentAdded;
+
         // 저장할 변경이 생겼다는 신호. 값별 이벤트(OnGoldChanged 등)를 낸 뒤 마지막에 한 번 낸다.
         public event Action OnStateChanged;
 
@@ -174,6 +176,14 @@ namespace Game.Core
 
             OnGoldChanged?.Invoke(Gold);
             OnUpgradeLevelChanged?.Invoke(upgradeId, level);
+            OnStateChanged?.Invoke();
+        }
+
+        public void AddAugment(string augmentId)
+        {
+            _augmentIds.Add(augmentId);
+
+            OnAugmentAdded?.Invoke(augmentId);
             OnStateChanged?.Invoke();
         }
 

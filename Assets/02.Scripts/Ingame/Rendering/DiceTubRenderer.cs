@@ -10,25 +10,32 @@ namespace Game.Ingame
     public sealed class DiceTubRenderer : ViewBase
     {
         private const int HiddenFaceIndex = 0;
+        private const int LuckySixFace = 6;
+        private const float LuckySixFlipDelaySeconds = 0.3f;
+        private const string BonusPointsPrefix = "+";
 
         [SerializeField] private DiceSpriteView _dieViewPrefab;
         [SerializeField] private Transform _dieViewRoot;
 
         // 0번은 눈이 보이지 않는 빈 면(공중), 1~6번은 눈 1~6.
         [SerializeField] private Sprite[] _faceSprites;
+        [SerializeField] private Color _luckySixTextColor = new Color(0.22f, 1f, 0.08f);
 
         private readonly List<DiceSpriteView> _dieViews = new List<DiceSpriteView>();
         private readonly Dictionary<string, Color> _tintByDiceId = new Dictionary<string, Color>();
+        private readonly List<PendingFaceFlip> _pendingFlips = new List<PendingFaceFlip>();
 
         private ComponentPool<DiceSpriteView> _dieViewPool;
         private IDiceTubPoses _poses;
         private IRollFlowEvents _rollEvents;
+        private IFloatingTextSpawner _floatingTextSpawner;
         private float _spriteWorldSize;
 
-        public void Construct(IDiceTubPoses poses, IRollFlowEvents rollEvents)
+        public void Construct(IDiceTubPoses poses, IRollFlowEvents rollEvents, IFloatingTextSpawner floatingTextSpawner)
         {
             _poses = poses;
             _rollEvents = rollEvents;
+            _floatingTextSpawner = floatingTextSpawner;
             _dieViewPool = new ComponentPool<DiceSpriteView>(_dieViewPrefab, _dieViewRoot);
             _spriteWorldSize = _faceSprites[HiddenFaceIndex].bounds.size.x;
             CompleteBinding();
@@ -55,6 +62,7 @@ namespace Game.Ingame
                 return;
             }
 
+            AdvanceFaceFlips(Time.deltaTime);
             int visibleCount = Mathf.Min(_dieViews.Count, _poses.DieCount);
             for (int dieIndex = 0; dieIndex < visibleCount; dieIndex++)
             {
@@ -64,6 +72,7 @@ namespace Game.Ingame
 
         private void ApplyLineup(IReadOnlyList<DiceRow> lineup)
         {
+            _pendingFlips.Clear();
             while (_dieViews.Count > lineup.Count)
             {
                 int lastIndex = _dieViews.Count - 1;
@@ -84,9 +93,41 @@ namespace Game.Ingame
             }
         }
 
+        // LUCKY SIX로 다시 굴린 주사위는 먼저 6을 보여 주고, 잠깐 뒤 적립 점수를 띄우며 다시 굴린 눈으로 바꾼다.
         private void RevealFace(int dieIndex, RolledDie rolledDie)
         {
-            _dieViews[dieIndex].ShowFace(_faceSprites[rolledDie.Face]);
+            if (!rolledDie.IsLuckySixRerolled)
+            {
+                _dieViews[dieIndex].ShowFace(_faceSprites[rolledDie.Face]);
+                return;
+            }
+
+            _dieViews[dieIndex].ShowFace(_faceSprites[LuckySixFace]);
+            _pendingFlips.Add(new PendingFaceFlip(dieIndex, rolledDie, LuckySixFlipDelaySeconds));
+        }
+
+        private void AdvanceFaceFlips(float deltaTime)
+        {
+            for (int flipIndex = _pendingFlips.Count - 1; flipIndex >= 0; flipIndex--)
+            {
+                PendingFaceFlip flip = _pendingFlips[flipIndex].Advance(deltaTime);
+                if (!flip.IsDue)
+                {
+                    _pendingFlips[flipIndex] = flip;
+                    continue;
+                }
+
+                _pendingFlips.RemoveAt(flipIndex);
+                ShowLuckySixFlip(flip);
+            }
+        }
+
+        private void ShowLuckySixFlip(PendingFaceFlip flip)
+        {
+            _dieViews[flip.DieIndex].ShowFace(_faceSprites[flip.RolledDie.Face]);
+            DiePose pose = _poses.GetDiePose(flip.DieIndex);
+            string label = BonusPointsPrefix + NumberFormatter.Format(flip.RolledDie.BonusPoints);
+            _floatingTextSpawner.ShowText(label, _luckySixTextColor, pose.Position + (Vector2.up * pose.Size));
         }
 
         private void HideFacesWhileShaking(RollPhase phase)
@@ -96,6 +137,7 @@ namespace Game.Ingame
                 return;
             }
 
+            _pendingFlips.Clear();
             foreach (DiceSpriteView dieView in _dieViews)
             {
                 dieView.ShowFace(_faceSprites[HiddenFaceIndex]);

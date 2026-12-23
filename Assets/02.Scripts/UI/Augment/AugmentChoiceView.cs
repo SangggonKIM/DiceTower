@@ -1,0 +1,121 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Game.Common;
+using Game.Data;
+using Game.Ingame;
+using Game.Outgame.Augment;
+using Game.Outgame.UserData;
+using TMPro;
+using UnityEngine;
+
+namespace Game.UI
+{
+    // 기획서 11절 증강 선택창. 굴림이 끝나 IDLE일 때 선택지가 있으면 열리고, 열려 있는 동안 굴림을 막는다.
+    // 이벤트를 계속 받아야 해서 이 오브젝트는 켜 두고 _popupRoot만 켜고 끈다.
+    public sealed class AugmentChoiceView : ViewBase, IRollGate
+    {
+        private const string TitleLabel = "증강 선택";
+        private const string PendingCountPrefix = "  남은 선택 ";
+
+        [SerializeField] private GameObject _popupRoot;
+        [SerializeField] private TMP_Text _titleText;
+        [SerializeField] private AugmentCardView _cardPrefab;
+        [SerializeField] private Transform _cardParent;
+        [SerializeField] private TimedStatusText _statusText;
+
+        private readonly List<AugmentCardView> _cards = new List<AugmentCardView>();
+        private AugmentManager _augmentManager;
+        private PickAugmentUseCase _pickAugmentUseCase;
+        private SaveAfterPurchaseUseCase _saveAfterPurchaseUseCase;
+        private IRollFlowEvents _rollEvents;
+
+        public bool IsRollBlocked { get; private set; }
+
+        public void Construct(
+            AugmentManager augmentManager,
+            PickAugmentUseCase pickAugmentUseCase,
+            SaveAfterPurchaseUseCase saveAfterPurchaseUseCase,
+            IRollFlowEvents rollEvents)
+        {
+            _augmentManager = augmentManager;
+            _pickAugmentUseCase = pickAugmentUseCase;
+            _saveAfterPurchaseUseCase = saveAfterPurchaseUseCase;
+            _rollEvents = rollEvents;
+            CompleteBinding();
+        }
+
+        protected override void Subscribe()
+        {
+            _augmentManager.OnOfferChanged += RenderPopup;
+            _rollEvents.OnPhaseChanged += RenderPopupByPhase;
+            _saveAfterPurchaseUseCase.OnSavingChanged += RenderPopupBySaving;
+            RenderPopup();
+        }
+
+        protected override void Unsubscribe()
+        {
+            _augmentManager.OnOfferChanged -= RenderPopup;
+            _rollEvents.OnPhaseChanged -= RenderPopupByPhase;
+            _saveAfterPurchaseUseCase.OnSavingChanged -= RenderPopupBySaving;
+        }
+
+        private void RenderPopupByPhase(RollPhase phase)
+        {
+            RenderPopup();
+        }
+
+        private void RenderPopupBySaving(bool isSaving)
+        {
+            RenderPopup();
+        }
+
+        private void RenderPopup()
+        {
+            AugmentOffer offer = _augmentManager.CurrentOffer;
+            IsRollBlocked = offer != null && _rollEvents.Phase == RollPhase.Idle;
+            _popupRoot.SetActive(IsRollBlocked);
+            if (!IsRollBlocked)
+            {
+                return;
+            }
+
+            _titleText.text = TitleLabel + PendingCountPrefix + _augmentManager.CalculateProgress().PendingPickCount;
+            EnsureCardCount(offer.Choices.Count);
+            bool isPickable = !_saveAfterPurchaseUseCase.IsSaving;
+            for (int cardIndex = 0; cardIndex < _cards.Count; cardIndex++)
+            {
+                bool hasChoice = cardIndex < offer.Choices.Count;
+                _cards[cardIndex].gameObject.SetActive(hasChoice);
+                if (hasChoice)
+                {
+                    AugmentRow augment = offer.Choices[cardIndex];
+                    _cards[cardIndex].Render(augment, _augmentManager.CountStacks(augment.Id), isPickable);
+                }
+            }
+        }
+
+        private void EnsureCardCount(int choiceCount)
+        {
+            while (_cards.Count < choiceCount)
+            {
+                AugmentCardView card = Instantiate(_cardPrefab, _cardParent); // allow-instantiate: 선택지 수(테이블 ChoiceCount)만큼 한 번만 만든다
+                card.Bind(_cards.Count, PickAugment);
+                _cards.Add(card);
+            }
+        }
+
+        private void PickAugment(int choiceIndex)
+        {
+            PickAndReportAsync(choiceIndex).Forget();
+        }
+
+        private async Task PickAndReportAsync(int choiceIndex)
+        {
+            AugmentPickResult result = await _pickAugmentUseCase.PickAugmentAsync(choiceIndex, destroyCancellationToken);
+            if (result.Status == AugmentPickStatus.PickedButSaveFailed)
+            {
+                _statusText.Show(StatusMessages.PurchaseSaveFailed);
+            }
+        }
+    }
+}

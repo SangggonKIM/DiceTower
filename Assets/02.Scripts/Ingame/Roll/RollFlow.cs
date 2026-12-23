@@ -17,6 +17,7 @@ namespace Game.Ingame
         private readonly ShakeGauge _shakeGauge;
         private readonly ShakeGradeCalculator _shakeGradeCalculator;
         private readonly IPerfectCatchWindows _perfectCatchWindows;
+        private readonly IRollGate _rollGate;
         private readonly float _quickShakeSeconds;
         private readonly float _settleTimeoutSeconds;
 
@@ -32,7 +33,8 @@ namespace Game.Ingame
             BalanceTable balance,
             ShakeGauge shakeGauge,
             ShakeGradeCalculator shakeGradeCalculator,
-            IPerfectCatchWindows perfectCatchWindows)
+            IPerfectCatchWindows perfectCatchWindows,
+            IRollGate rollGate)
         {
             _tub = tub;
             _rollService = rollService;
@@ -40,6 +42,7 @@ namespace Game.Ingame
             _shakeGauge = shakeGauge;
             _shakeGradeCalculator = shakeGradeCalculator;
             _perfectCatchWindows = perfectCatchWindows;
+            _rollGate = rollGate;
             _quickShakeSeconds = (float)balance.QuickShakeSeconds;
             _settleTimeoutSeconds = (float)balance.SettleTimeoutSeconds;
 
@@ -65,7 +68,7 @@ namespace Game.Ingame
 
         public bool TryStartQuickRoll()
         {
-            if (Phase != RollPhase.Idle)
+            if (!CanStartRoll())
             {
                 return false;
             }
@@ -78,7 +81,7 @@ namespace Game.Ingame
 
         public bool TryBeginCharge()
         {
-            if (Phase != RollPhase.Idle)
+            if (!CanStartRoll())
             {
                 return false;
             }
@@ -146,6 +149,11 @@ namespace Game.Ingame
             _state.OnDiceCountChanged -= MarkLineupDirty;
             _tub.OnDieSettled -= RevealDie;
             _tub.OnAllSettled -= MarkAllSettled;
+        }
+
+        private bool CanStartRoll()
+        {
+            return Phase == RollPhase.Idle && !_rollGate.IsRollBlocked;
         }
 
         private void BeginQuickShake()

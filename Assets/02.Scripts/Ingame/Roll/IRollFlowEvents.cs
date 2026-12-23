@@ -9,6 +9,8 @@ namespace Game.Ingame
     {
         event Action<RollPhase> OnPhaseChanged;
 
+        RollPhase Phase { get; }
+
         // 통 안 주사위 순서(인덱스)와 같은 순서의 주사위 종류 목록.
         event Action<IReadOnlyList<DiceRow>> OnDiceLineupChanged;
 
