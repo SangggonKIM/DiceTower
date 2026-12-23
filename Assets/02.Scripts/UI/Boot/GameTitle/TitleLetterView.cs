@@ -9,7 +9,6 @@ namespace Game.UI
     {
         [SerializeField] private RectTransform _letter;
         [SerializeField] private Image _letterImage;
-        [SerializeField] private Image _glowImage;
         [SerializeField] private RectTransform _shadow;
         [SerializeField] private Image _shadowImage;
         [SerializeField] private OneShotFlipbookView[] _puffs;
@@ -94,7 +93,6 @@ namespace Game.UI
         private void SetVisible(bool isVisible)
         {
             _letterImage.enabled = isVisible;
-            _glowImage.enabled = isVisible;
             _shadowImage.enabled = isVisible;
         }
     }
