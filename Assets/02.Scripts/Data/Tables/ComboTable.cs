@@ -15,6 +15,20 @@ namespace Game.Data
         // MaxBonus 오름차순이고, 마지막 단계가 그 이상 전부를 맡는다.
         public ComboTier[] Tiers;
 
+        // 기획서 6절: 보너스가 단계 MaxBonus 미만이면 그 단계(+0.5 미만 시안 / +1.5 미만 초록 / +5 미만 마젠타 / 그 이상 노랑).
+        public ComboTier FindTier(double bonus)
+        {
+            foreach (ComboTier tier in Tiers)
+            {
+                if (bonus < tier.MaxBonus)
+                {
+                    return tier;
+                }
+            }
+
+            return Tiers[Tiers.Length - 1];
+        }
+
         public IReadOnlyList<string> Validate()
         {
             var errors = new List<string>();

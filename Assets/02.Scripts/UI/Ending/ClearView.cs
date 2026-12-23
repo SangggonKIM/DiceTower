@@ -28,26 +28,31 @@ namespace Game.UI
 
         private readonly StringBuilder _statsBuilder = new StringBuilder();
         private RollService _rollService;
+        private IRollFlowEvents _rollEvents;
+        private ClearSummary _pendingSummary;
         private Sequence _showSequence;
 
         public bool IsRollBlocked { get; private set; }
 
-        public void Construct(RollService rollService)
+        public void Construct(RollService rollService, IRollFlowEvents rollEvents)
         {
             _rollService = rollService;
+            _rollEvents = rollEvents;
             _popupRoot.SetActive(false);
             CompleteBinding();
         }
 
         protected override void Subscribe()
         {
-            _rollService.OnGameCleared += ShowClear;
+            _rollService.OnGameCleared += HoldClearUntilIdle;
+            _rollEvents.OnPhaseChanged += ShowPendingClear;
             _keepRollingButton.onClick.AddListener(KeepRolling);
         }
 
         protected override void Unsubscribe()
         {
-            _rollService.OnGameCleared -= ShowClear;
+            _rollService.OnGameCleared -= HoldClearUntilIdle;
+            _rollEvents.OnPhaseChanged -= ShowPendingClear;
             _keepRollingButton.onClick.RemoveListener(KeepRolling);
         }
 
@@ -55,6 +60,26 @@ namespace Game.UI
         {
             TimeSpan playTime = TimeSpan.FromSeconds(playTimeSeconds);
             return $"{(int)playTime.TotalHours:D2}:{playTime.Minutes:D2}:{playTime.Seconds:D2}";
+        }
+
+        // 점수·PAYOUT 연출이 끝나 IDLE로 돌아온 뒤에 띄운다. 그 사이 다음 굴림이 시작되지 않게 바로 막는다.
+        private void HoldClearUntilIdle(ClearSummary summary)
+        {
+            IsRollBlocked = true;
+            _pendingSummary = summary;
+            ShowPendingClear(_rollEvents.Phase);
+        }
+
+        private void ShowPendingClear(RollPhase phase)
+        {
+            if (_pendingSummary == null || phase != RollPhase.Idle)
+            {
+                return;
+            }
+
+            ClearSummary summary = _pendingSummary;
+            _pendingSummary = null;
+            ShowClear(summary);
         }
 
         private void ShowClear(ClearSummary summary)

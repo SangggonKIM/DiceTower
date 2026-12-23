@@ -17,12 +17,15 @@ namespace Game.App
     {
         // 착지 PERFECT 링이 주사위 수(최대 694)만큼 동시에 돌 수 있어서 기본 용량(200)보다 크게 잡는다.
         private const int TweenerCapacity = 1500;
-        private const int SequenceCapacity = 50;
+        // 점수 연출이 점·동전마다 시퀀스를 하나씩 만든다(최대 30 + 10).
+        private const int SequenceCapacity = 100;
 
         [SerializeField] private Camera _worldCamera;
         [SerializeField] private GoldView _goldView;
         [SerializeField] private RollButtonView _rollButtonView;
         [SerializeField] private RollResultView _rollResultView;
+        [SerializeField] private RollScorePresenter _rollScorePresenter;
+        [SerializeField] private FlyingIconSpawner _flyingIconSpawner;
         [SerializeField] private DiceShopView _diceShopView;
         [SerializeField] private UpgradePanelView _upgradePanelView;
         [SerializeField] private AutoRollToggleView _autoRollToggleView;
@@ -63,7 +66,8 @@ namespace Game.App
                 new ShakeGradeCalculator(balance.Gauge),
                 perfectCatchTracker,
                 new CompositeRollGate(new IRollGate[] { _augmentChoiceView, _clearView }),
-                new NearestDiceFinder(diceTub));
+                new NearestDiceFinder(diceTub),
+                _rollScorePresenter);
             var autoRollTimer = new AutoRollTimer(rollFlow, session.State, upgradeModifiers);
 
             var saveAfterPurchaseUseCase = new SaveAfterPurchaseUseCase(session.SaveGameUseCase);
@@ -79,17 +83,17 @@ namespace Game.App
             _perfectClickInput.Construct(perfectCatchTracker, diceTub, _worldCamera);
             _perfectCatchRenderer.Construct(perfectCatchTracker, diceTub, _floatingTextSpawner);
             _debugCheatInput.Construct(session.State, diceTub, balance.StartDiceId, balance.MaxDiceCount);
-            _goldView.Construct(session.State);
+            _goldView.Construct(session.State, rollService, _rollScorePresenter);
             _rollButtonView.Construct(rollFlow);
             _autoRollToggleView.Construct(autoRollTimer);
             _shakeGaugeView.Construct(rollFlow, balance.Gauge);
-            _rollResultView.Construct(rollService);
+            _rollScorePresenter.Construct(rollService, diceTub, session.Tables.Combo, _flyingIconSpawner, _rollResultView, _worldCamera);
             _diceShopView.Construct(_diceShopManager, purchaseDiceUseCase, saveAfterPurchaseUseCase);
             _upgradePanelView.Construct(_upgradeManager, purchaseUpgradeUseCase, saveAfterPurchaseUseCase);
             _augmentChoiceView.Construct(_augmentManager, pickAugmentUseCase, saveAfterPurchaseUseCase, rollFlow);
             _augmentProgressView.Construct(_augmentManager);
             _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);
-            _clearView.Construct(rollService);
+            _clearView.Construct(rollService, rollFlow);
         }
 
         private void OnDestroy()

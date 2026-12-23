@@ -5,7 +5,7 @@ using Game.Data;
 
 namespace Game.Ingame
 {
-    // 한 턴의 흐름: IDLE → (CHARGING) → SHAKING 또는 토스 → SETTLING → SCORING → IDLE
+    // 한 턴의 흐름: IDLE → (CHARGING) → SHAKING 또는 토스 → SETTLING → SCORING(점수·정산 연출이 끝날 때까지) → IDLE
     // 모든 주사위가 정착해도 착지 PERFECT 판정 창이 남아 있으면 창이 닫힐 때까지 점수를 미룬다.
     public sealed class RollFlow : IQuickRollInput, IChargeRollInput, IRollFlowEvents, IRollTicker
     {
@@ -19,6 +19,7 @@ namespace Game.Ingame
         private readonly IPerfectCatchWindows _perfectCatchWindows;
         private readonly IRollGate _rollGate;
         private readonly NearestDiceFinder _nearestDiceFinder;
+        private readonly IRollPresentation _rollPresentation;
         private readonly float _quickShakeSeconds;
         private readonly float _settleTimeoutSeconds;
 
@@ -37,7 +38,8 @@ namespace Game.Ingame
             ShakeGradeCalculator shakeGradeCalculator,
             IPerfectCatchWindows perfectCatchWindows,
             IRollGate rollGate,
-            NearestDiceFinder nearestDiceFinder)
+            NearestDiceFinder nearestDiceFinder,
+            IRollPresentation rollPresentation)
         {
             _tub = tub;
             _rollService = rollService;
@@ -47,6 +49,7 @@ namespace Game.Ingame
             _perfectCatchWindows = perfectCatchWindows;
             _rollGate = rollGate;
             _nearestDiceFinder = nearestDiceFinder;
+            _rollPresentation = rollPresentation;
             _quickShakeSeconds = (float)balance.QuickShakeSeconds;
             _settleTimeoutSeconds = (float)balance.SettleTimeoutSeconds;
 
@@ -147,6 +150,9 @@ namespace Game.Ingame
                 case RollPhase.Settling when !_isAllSettled && _phaseElapsedSeconds >= _settleTimeoutSeconds:
                     _tub.ForceSettleAll();
                     break;
+                case RollPhase.Scoring when !_rollPresentation.IsPresenting:
+                    ChangePhase(RollPhase.Idle);
+                    break;
             }
         }
 
@@ -237,7 +243,6 @@ namespace Game.Ingame
             _perfectCatchWindows.EndRoll();
             _rollService.CompleteRoll();
             _rolledDice = null;
-            ChangePhase(RollPhase.Idle);
         }
 
         private void ChangePhase(RollPhase phase)
