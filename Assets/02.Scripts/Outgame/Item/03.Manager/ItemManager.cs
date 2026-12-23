@@ -68,6 +68,11 @@ namespace Game.Outgame.Item
             return ownedItems;
         }
 
+        public bool IsCodexComplete
+        {
+            get { return CountDiscoveredItems() >= _table.Items.Length; }
+        }
+
         public int CountDiscoveredItems()
         {
             return _state.DiscoveredItemIds.Count;
@@ -101,6 +106,30 @@ namespace Game.Outgame.Item
                 ? claim.ReplacedSlot >= 0 && claim.ReplacedSlot < _state.ItemIds.Count
                 : claim.ReplacedSlot == ItemClaim.NoSlot;
             return isChoiceValid && isSlotValid;
+        }
+
+        // 기획서 19-5절: 도감 16/16이면 가지지 않은 아이템을 골라 빈 칸에 넣거나(가득 찼으면) 바꿀 칸을 고른다.
+        // 대기 중인 획득 카드에 나온 아이템은 겹치지 않게 뺀다.
+        public bool CanEquipFromCodex(string itemId, int replacedSlot)
+        {
+            if (!IsCodexComplete || !_itemById.TryGetValue(itemId, out ItemRow item) || IsOwned(itemId) || IsPending(item))
+            {
+                return false;
+            }
+
+            return IsInventoryFull
+                ? replacedSlot >= 0 && replacedSlot < _state.ItemIds.Count
+                : replacedSlot == ItemClaim.NoSlot;
+        }
+
+        public void EquipFromCodex(string itemId, int replacedSlot)
+        {
+            if (!CanEquipFromCodex(itemId, replacedSlot))
+            {
+                throw new InvalidOperationException($"도감에서 끼울 수 없는 아이템: {itemId}, 슬롯 {replacedSlot}");
+            }
+
+            _state.EquipItem(itemId, replacedSlot);
         }
 
         public void Claim(ItemClaim claim)

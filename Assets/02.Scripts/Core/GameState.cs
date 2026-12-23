@@ -255,6 +255,14 @@ namespace Game.Core
             OnStateChanged?.Invoke();
         }
 
+        // 도감을 다 채운 뒤 원하는 아이템을 바로 끼운다. 선물 상자를 연 것이 아니라 받은 선물 수는 그대로다.
+        public void EquipItem(string itemId, int replacedSlot)
+        {
+            PutItemInSlot(itemId, replacedSlot);
+            OnItemsChanged?.Invoke();
+            OnStateChanged?.Invoke();
+        }
+
         // 굴림 밖에서 받는 골드(디버그 치트, POT OF GOLD). 굴림으로 번 골드가 아니라서 누적 획득 골드(증강 조건)에는 넣지 않는다.
         public void GrantGold(double amount)
         {

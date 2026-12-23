@@ -127,7 +127,14 @@ namespace Game.App
             _itemTriggerEffects.Construct(rollService, potOfGoldTimer, _itemInventoryView, _screenBannerView, _gameFeelService, _flyingIconSpawner);
             _giftBoxOpenEffects.Construct(_giftBoxService, diceTub, _gameFeelService, _beamSpawner, _particleBurstSpawner, _floatingTextSpawner);
             _itemDieMarkRenderer.Construct(rollFlow, rollService, diceTub, _floatingTextSpawner);
-            _itemCodexView.Construct(_itemManager, _itemIconLibrary, _screenBannerView, _fireworkLauncher, _worldCamera);
+            _itemCodexView.Construct(
+                _itemManager,
+                new EquipCodexItemUseCase(_itemManager, saveAfterPurchaseUseCase),
+                saveAfterPurchaseUseCase,
+                _itemIconLibrary,
+                _screenBannerView,
+                _fireworkLauncher,
+                _worldCamera);
             _settingsView.Construct(session.SettingsManager, session.ChangeVolumeUseCase, session.SfxPlayer);
             _augmentProgressView.Construct(_augmentManager);
             _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);

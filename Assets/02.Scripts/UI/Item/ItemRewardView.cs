@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 using DG.Tweening;
 using Game.Common;
@@ -29,8 +28,7 @@ namespace Game.UI
         [SerializeField] private GameObject _popupRoot;
         [SerializeField] private TMP_Text _hintText;
         [SerializeField] private ItemCardView[] _cards;
-        [SerializeField] private GameObject _replaceRoot;
-        [SerializeField] private ItemSlotView[] _replaceSlots;
+        [SerializeField] private ItemReplaceRowView _replaceRow;
         [SerializeField] private Button _discardButton;
         [SerializeField] private TimedStatusText _statusText;
 
@@ -95,10 +93,7 @@ namespace Game.UI
                 _cards[cardIndex].Bind(cardIndex, SelectChoice);
             }
 
-            for (int slot = 0; slot < _replaceSlots.Length; slot++)
-            {
-                _replaceSlots[slot].Bind(slot, ReplaceSlot, ShowReplaceSlotDescription);
-            }
+            _replaceRow.Bind(ReplaceSlot, ShowReplaceSlotDescription);
 
             _discardButton.onClick.AddListener(DiscardReward);
         }
@@ -165,7 +160,7 @@ namespace Game.UI
         private void RenderReplaceSlots()
         {
             bool isFull = _itemManager.IsInventoryFull;
-            _replaceRoot.SetActive(isFull);
+            _replaceRow.gameObject.SetActive(isFull);
             _discardButton.gameObject.SetActive(isFull);
             _discardButton.interactable = !_saveAfterPurchaseUseCase.IsSaving;
             _hintText.text = ChooseHint();
@@ -174,14 +169,8 @@ namespace Game.UI
                 return;
             }
 
-            List<ItemRow> ownedItems = _itemManager.ListOwnedItems();
             bool isReplaceable = _selectedChoice != NoChoice && !_saveAfterPurchaseUseCase.IsSaving;
-            for (int slot = 0; slot < _replaceSlots.Length; slot++)
-            {
-                ItemRow owned = slot < ownedItems.Count ? ownedItems[slot] : null;
-                _replaceSlots[slot].Render(owned, owned == null ? null : _iconLookup.FindIcon(owned));
-                _replaceSlots[slot].SetInteractable(isReplaceable && owned != null);
-            }
+            _replaceRow.Render(_itemManager.ListOwnedItems(), _iconLookup, isReplaceable);
         }
 
         private string ChooseHint()
@@ -222,7 +211,7 @@ namespace Game.UI
 
         private void ShowReplaceSlotDescription(int slot, bool isHovered)
         {
-            ItemRow owned = _replaceSlots[slot].Item;
+            ItemRow owned = _replaceRow.FindItem(slot);
             if (owned == null)
             {
                 return;
