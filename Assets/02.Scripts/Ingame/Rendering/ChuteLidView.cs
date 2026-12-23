@@ -54,16 +54,18 @@ namespace Game.Ingame
         private void RenderEntrance(bool isOpen)
         {
             float openAngle = isOpen ? _openAngleDegrees : 0f;
-            RotateLid(_leftLidPivot, openAngle);
-            RotateLid(_rightLidPivot, -openAngle);
+            // 열릴 때는 첫 프레임부터 크게 움직여야 덮개 소리의 타격과 맞는다.
+            Ease ease = isOpen ? Ease.OutBack : Ease.InOutSine;
+            RotateLid(_leftLidPivot, openAngle, ease);
+            RotateLid(_rightLidPivot, -openAngle, ease);
             DOTween.Kill(this);
             DOTween.To(() => _railBrightness, ApplyRailBrightness, isOpen ? 1f : 0f, _lidSeconds).SetTarget(this);
         }
 
-        private void RotateLid(Transform lidPivot, float angleDegrees)
+        private void RotateLid(Transform lidPivot, float angleDegrees, Ease ease)
         {
             lidPivot.DOKill();
-            lidPivot.DOLocalRotate(new Vector3(0f, 0f, angleDegrees), _lidSeconds).SetEase(Ease.InOutSine);
+            lidPivot.DOLocalRotate(new Vector3(0f, 0f, angleDegrees), _lidSeconds).SetEase(ease);
         }
 
         private void ApplyRailBrightness(float brightness)

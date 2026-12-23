@@ -7,7 +7,14 @@ namespace Game.Ingame
     {
         bool IsEntranceOpen { get; }
 
+        bool IsFreeDiceEntering { get; }
+
         event Action<bool> OnEntranceOpenChanged;
+
+        event Action<DiceArrival> OnRideStarted;
+
+        // 공짜 주사위의 첫 묶음이 바닥이나 쌓인 주사위에 처음 닿은 순간. 둘째 묶음이 있으면 true.
+        event Action<bool> OnFreeDiceLanded;
 
         // 슈트를 다 내려와 통 안으로 들어온 순간.
         event Action<int> OnDieEntered;

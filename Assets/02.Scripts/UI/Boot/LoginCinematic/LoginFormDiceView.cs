@@ -34,8 +34,9 @@ namespace Game.UI
 
         [SerializeField] private GameObject _form;
         [SerializeField] private FormRow[] _rows;
-        [SerializeField] private float _rowInterval = 0.08f;
-        [SerializeField] private float _formHideDelay = 0.12f;
+        [Tooltip("0이면 세 줄이 연기 소리의 타격에 한꺼번에 사라진다.")]
+        [SerializeField] private float _rowInterval;
+        [SerializeField] private float _formHideDelay;
         [SerializeField] private float _dropHeight = 150f;
         [SerializeField] private float _dropSeconds = 0.85f;
         [SerializeField] private float _dieInterval = 0.04f;
@@ -81,7 +82,7 @@ namespace Game.UI
         {
             foreach (OneShotFlipbookView puff in _rows[rowIndex].Puffs)
             {
-                sequence.Insert(rowIndex * _rowInterval, puff.CreatePlayTween());
+                sequence.Insert(rowIndex * _rowInterval, puff.CreateBurstTween());
             }
         }
 

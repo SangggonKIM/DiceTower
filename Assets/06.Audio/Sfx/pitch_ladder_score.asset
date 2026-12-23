@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fce501c25c245538accd507e72516be, type: 3}
   m_Name: pitch_ladder_score
   m_EditorClassIdentifier: Assembly-CSharp::Game.Common.PitchLadderData
-  _startSemitones: -5
+  _startSemitones: 0
   _semitonesPerStep: 1
-  _maxSemitones: 19
+  _maxSemitones: 12

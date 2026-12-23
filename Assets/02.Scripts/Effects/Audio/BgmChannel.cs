@@ -23,6 +23,7 @@ namespace Game.Effects
         private Coroutine _transition;
         private float _fadeVolume;
         private float _muffleVolume = 1f;
+        private float _duckVolume = 1f;
 
         public BgmChannel(Transform parent, AudioMixerGroup output, IBgmLoopPoint loopPoint, MonoBehaviour coroutineHost)
         {
@@ -64,6 +65,12 @@ namespace Game.Effects
         public void SetMuffleVolume(float muffleVolume)
         {
             _muffleVolume = muffleVolume;
+            ApplyVolume();
+        }
+
+        public void SetDuckVolume(float duckVolume)
+        {
+            _duckVolume = duckVolume;
             ApplyVolume();
         }
 
@@ -177,8 +184,9 @@ namespace Game.Effects
 
         private void ApplyVolume()
         {
-            _introSource.volume = _fadeVolume * _muffleVolume;
-            _loopSource.volume = _fadeVolume * _muffleVolume;
+            float volume = _fadeVolume * _muffleVolume * _duckVolume;
+            _introSource.volume = volume;
+            _loopSource.volume = volume;
         }
     }
 }

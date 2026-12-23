@@ -2861,6 +2861,7 @@ GameObject:
   - component: {fileID: 168337329}
   - component: {fileID: 168337328}
   - component: {fileID: 168337327}
+  - component: {fileID: 168337330}
   m_Layer: 0
   m_Name: BuyButton
   m_TagString: Untagged
@@ -2970,6 +2971,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 168337325}
   m_CullTransparentMesh: 1
+--- !u!114 &168337330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168337325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aab87d0d40005e44698325558e1ca16e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.UnaffordablePress
 --- !u!1 &169772006
 GameObject:
   m_ObjectHideFlags: 0
@@ -4737,6 +4750,7 @@ MonoBehaviour:
   _tenButton: {fileID: 1328451949}
   _maxButton: {fileID: 678183520}
   _buyButton: {fileID: 1990346884}
+  _unaffordablePress: {fileID: 1990346885}
   _quantityText: {fileID: 481517742}
   _priceText: {fileID: 1262714848}
   _statusText: {fileID: 699207376}
@@ -5490,19 +5504,34 @@ MonoBehaviour:
         _color: {r: 1, g: 1, b: 1, a: 1}
         _count: 16
         _maxSpeed: 1.92
+    _isPerfectHit: 0
+    _sfx: {fileID: 11400000, guid: a4ed1fff1e5a9054da0a6044ef349511, type: 2}
   - _gradeId: perfect
     _color: {r: 1, g: 0.9, b: 0, a: 1}
     _pulse:
       _screenShake: 0
-      _flashAlpha: 0.35
+      _flashAlpha: 0
       _flashUsesSourceColor: 1
       _flashColor: {r: 1, g: 1, b: 1, a: 1}
-      _hitstopSeconds: 0.08
+      _hitstopSeconds: 0
       _bursts:
       - _usesSourceColor: 1
         _color: {r: 1, g: 1, b: 1, a: 1}
         _count: 40
         _maxSpeed: 3.12
+    _isPerfectHit: 1
+    _sfx: {fileID: 0}
+  - _gradeId: too_hard
+    _color: {r: 1, g: 0.25, b: 0.25, a: 1}
+    _pulse:
+      _screenShake: 0
+      _flashAlpha: 0
+      _flashUsesSourceColor: 1
+      _flashColor: {r: 1, g: 1, b: 1, a: 1}
+      _hitstopSeconds: 0
+      _bursts: []
+    _isPerfectHit: 0
+    _sfx: {fileID: 11400000, guid: a3c4342934c3158469cf232bf3b9d005, type: 2}
 --- !u!114 &279806772
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5530,6 +5559,8 @@ MonoBehaviour:
         _maxSpeed: 0.84
     _showsDiceName: 0
     _bannerText: 
+    _sfx: {fileID: 11400000, guid: 9712b24ad0c5e0341aad2f05abbdd1d4, type: 2}
+    _hasLightSweep: 0
   - _rarity: Rare
     _pulse:
       _screenShake: 0.048
@@ -5544,6 +5575,8 @@ MonoBehaviour:
         _maxSpeed: 1.56
     _showsDiceName: 1
     _bannerText: 
+    _sfx: {fileID: 11400000, guid: e9e2cbe119ab6f349a0a256334b64de8, type: 2}
+    _hasLightSweep: 1
   - _rarity: Epic
     _pulse:
       _screenShake: 0.12
@@ -5562,6 +5595,8 @@ MonoBehaviour:
         _maxSpeed: 1.92
     _showsDiceName: 1
     _bannerText: 
+    _sfx: {fileID: 11400000, guid: 2ab494181c225bb4f88ea25dababab62, type: 2}
+    _hasLightSweep: 0
   - _rarity: Legendary
     _pulse:
       _screenShake: 0.18
@@ -5584,6 +5619,8 @@ MonoBehaviour:
         _maxSpeed: 2.4
     _showsDiceName: 1
     _bannerText: LEGENDARY!
+    _sfx: {fileID: 11400000, guid: fc386c40248802446adc5ff01e69ed31, type: 2}
+    _hasLightSweep: 0
 --- !u!114 &279806773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5652,6 +5689,8 @@ MonoBehaviour:
     _color: {r: 1, g: 0.77, b: 0, a: 1}
     _count: 10
     _maxSpeed: 1.2
+  _rankUpSfx: {fileID: 11400000, guid: 75fc035078ee5d542af77be341f6de54, type: 2}
+  _syncTimings: {fileID: 11400000, guid: acf9d574b9cf3b946a9014bcb25ce3ce, type: 2}
 --- !u!114 &279806775
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5695,6 +5734,7 @@ GameObject:
   m_Component:
   - component: {fileID: 280940798}
   - component: {fileID: 280940797}
+  - component: {fileID: 280940799}
   m_Layer: 0
   m_Name: GameFeel
   m_TagString: Untagged
@@ -5731,6 +5771,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &280940799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 280940796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e352dd174abe1d47a96270f12471f0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Effects.PerfectHitEffects
+  _hitSfx: {fileID: 11400000, guid: f9604142bce6d6d4190fb9fd518c1347, type: 2}
+  _hitstopSeconds: 0.06
+  _shakeStrength: 0.14
+  _shakeSeconds: 0.15
+  _flashColor: {r: 1, g: 1, b: 1, a: 1}
+  _flashAlpha: 0.7
+  _flashFrames: 2
 --- !u!1 &284090671
 GameObject:
   m_ObjectHideFlags: 0
@@ -6303,6 +6362,7 @@ MonoBehaviour:
   _tenButton: {fileID: 1349955260}
   _maxButton: {fileID: 8845877}
   _buyButton: {fileID: 168337327}
+  _unaffordablePress: {fileID: 168337330}
   _quantityText: {fileID: 1655860932}
   _priceText: {fileID: 1820702857}
   _statusText: {fileID: 1660664243}
@@ -6938,6 +6998,7 @@ MonoBehaviour:
   _breakdownText: {fileID: 336579861}
   _shakeRoot: {fileID: 392914756}
   _flashImage: {fileID: 595023441}
+  _hotGoldColor: {r: 1, g: 0.17, b: 0.84, a: 1}
 --- !u!224 &392914756
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6973,10 +7034,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88d65bc67db793148a14c5d03be4f2a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.RollScorePresenter
-  _hudCanvas: {fileID: 1574937464}
   _coinTarget: {fileID: 448603938}
   _lineColor: {r: 0, g: 0.94, b: 1, a: 1}
   _itemLineColor: {r: 1, g: 0.84, b: 0.2, a: 1}
+  _addedPointsColor: {r: 1, g: 0.95, b: 0.6, a: 1}
+  _timing:
+    _firstIntervalSeconds: 0.18
+    _intervalRatio: 0.92
+    _minIntervalSeconds: 0.06
+    _silenceSeconds: 0.15
+    _maxTotalSeconds: 2.9
 --- !u!225 &392914758
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -8043,6 +8110,7 @@ GameObject:
   - component: {fileID: 462661487}
   - component: {fileID: 462661486}
   - component: {fileID: 462661490}
+  - component: {fileID: 462661491}
   m_Layer: 5
   m_Name: Slot2
   m_TagString: Untagged
@@ -8194,6 +8262,18 @@ MonoBehaviour:
   _button: {fileID: 462661486}
   _filledFrameColor: {r: 1, g: 0.84, b: 0.2, a: 1}
   _emptyFrameColor: {r: 1, g: 1, b: 1, a: 0.25}
+--- !u!114 &462661491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 462661484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b002fa5e288ec84e8aa2a3062bca489, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ConfirmButton
 --- !u!1 &464700801
 GameObject:
   m_ObjectHideFlags: 0
@@ -16682,6 +16762,7 @@ GameObject:
   - component: {fileID: 869689310}
   - component: {fileID: 869689309}
   - component: {fileID: 869689312}
+  - component: {fileID: 869689313}
   m_Layer: 5
   m_Name: Card1
   m_TagString: Untagged
@@ -16814,6 +16895,18 @@ MonoBehaviour:
   _newStamp: {fileID: 2017207991}
   _selectionFrame: {fileID: 26880463}
   _pickButton: {fileID: 869689309}
+--- !u!114 &869689313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 869689307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b002fa5e288ec84e8aa2a3062bca489, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ConfirmButton
 --- !u!1 &874484057
 GameObject:
   m_ObjectHideFlags: 0
@@ -18534,6 +18627,74 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 937190060}
   m_CullTransparentMesh: 1
+--- !u!1 &947397081
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 947397083}
+  - component: {fileID: 947397084}
+  - component: {fileID: 947397082}
+  m_Layer: 5
+  m_Name: ItemSwapFx
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &947397082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947397081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6e7151a5dcd6e499b603149d3c103f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ItemNewStampEffects
+  _codexNewSfx: {fileID: 11400000, guid: 802cde05096f61f47988e9de6bb80472, type: 2}
+  _itemGetSfx: {fileID: 11400000, guid: aceeb8b520fea024bb955fb645791124, type: 2}
+  _syncTimings: {fileID: 11400000, guid: acf9d574b9cf3b946a9014bcb25ce3ce, type: 2}
+--- !u!224 &947397083
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947397081}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2055698721}
+  m_Father: {fileID: 2050000015}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &947397084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947397081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7d4984104ae5094fa9fadae078321e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ItemSwapEffects
+  _swapSfx: {fileID: 11400000, guid: ac5c27769736e4b4585a88e04a04a269, type: 2}
+  _syncTimings: {fileID: 11400000, guid: acf9d574b9cf3b946a9014bcb25ce3ce, type: 2}
+  _flyingIcon: {fileID: 2055698722}
 --- !u!1 &952976533
 GameObject:
   m_ObjectHideFlags: 0
@@ -20414,20 +20575,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1023613555
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1023613551}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 211340514327d72c5933d19a37762b14, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.GameSceneBgmPresenter
-  _mainBgm: {fileID: 11400000, guid: e5d49fffa5a8a20f25860b3a091cffd8, type: 2}
-  _endingBgm: {fileID: 11400000, guid: fa436f515f8f082fc731330a8ba1a2ab, type: 2}
 --- !u!114 &1023613554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20449,6 +20596,20 @@ MonoBehaviour:
   - {fileID: 392914758}
   - {fileID: 1105346218}
   _fadeSeconds: 0.3
+--- !u!114 &1023613555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023613551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 211340514327d72c5933d19a37762b14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.GameSceneBgmPresenter
+  _mainBgm: {fileID: 11400000, guid: e5d49fffa5a8a20f25860b3a091cffd8, type: 2}
+  _endingBgm: {fileID: 11400000, guid: fa436f515f8f082fc731330a8ba1a2ab, type: 2}
 --- !u!1 &1026103573
 GameObject:
   m_ObjectHideFlags: 0
@@ -20832,6 +20993,7 @@ GameObject:
   - component: {fileID: 1041026242}
   - component: {fileID: 1041026241}
   - component: {fileID: 1041026245}
+  - component: {fileID: 1041026246}
   m_Layer: 5
   m_Name: Slot3
   m_TagString: Untagged
@@ -20983,6 +21145,18 @@ MonoBehaviour:
   _button: {fileID: 1041026241}
   _filledFrameColor: {r: 1, g: 0.84, b: 0.2, a: 1}
   _emptyFrameColor: {r: 1, g: 1, b: 1, a: 0.25}
+--- !u!114 &1041026246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1041026239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b002fa5e288ec84e8aa2a3062bca489, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ConfirmButton
 --- !u!1 &1046031452
 GameObject:
   m_ObjectHideFlags: 0
@@ -22227,6 +22401,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1106563836}
   - component: {fileID: 1106563835}
+  - component: {fileID: 1106563837}
   m_Layer: 0
   m_Name: LightBeams
   m_TagString: Untagged
@@ -22263,6 +22438,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1106563837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1106563834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98aec9b95b94cb245b4e02b0d8da6985, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Effects.LightSweepSpawner
+  _sweepPrefab: {fileID: 5791121693031043316, guid: 8c9b0c085683cd34d8e4fa3c730fd338, type: 3}
+  _sweepRoot: {fileID: 1106563836}
 --- !u!1 &1108514585
 GameObject:
   m_ObjectHideFlags: 0
@@ -24148,6 +24337,7 @@ GameObject:
   - component: {fileID: 1189569548}
   - component: {fileID: 1189569547}
   - component: {fileID: 1189569550}
+  - component: {fileID: 1189569551}
   m_Layer: 5
   m_Name: Card0
   m_TagString: Untagged
@@ -24280,6 +24470,18 @@ MonoBehaviour:
   _newStamp: {fileID: 779116596}
   _selectionFrame: {fileID: 988802019}
   _pickButton: {fileID: 1189569547}
+--- !u!114 &1189569551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1189569545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b002fa5e288ec84e8aa2a3062bca489, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ConfirmButton
 --- !u!1 &1190511526
 GameObject:
   m_ObjectHideFlags: 0
@@ -24959,6 +25161,7 @@ GameObject:
   - component: {fileID: 1242054274}
   - component: {fileID: 1242054273}
   - component: {fileID: 1242054272}
+  - component: {fileID: 1242054276}
   m_Layer: 5
   m_Name: KeepRollingButton
   m_TagString: Untagged
@@ -25068,6 +25271,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 36}
   m_SizeDelta: {x: 440, y: 88}
   m_Pivot: {x: 0.5, y: 0}
+--- !u!114 &1242054276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1242054271}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b002fa5e288ec84e8aa2a3062bca489, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ConfirmButton
 --- !u!1 &1247071213
 GameObject:
   m_ObjectHideFlags: 0
@@ -27373,6 +27588,7 @@ MonoBehaviour:
   - {fileID: 1247071215}
   _replaceRow: {fileID: 1737918021}
   _statusText: {fileID: 908808277}
+  _swapEffects: {fileID: 947397084}
   _completeColor: {r: 1, g: 0.84, b: 0.2, a: 1}
 --- !u!1 &1378765177
 GameObject:
@@ -27544,6 +27760,9 @@ MonoBehaviour:
   _rocketPrefab: {fileID: 7082385805709706868, guid: 02fc707037450194ab32d84de43fc764, type: 3}
   _rocketRoot: {fileID: 1383382386}
   _burstMaxSpeed: 2.76
+  _launchSfx: {fileID: 11400000, guid: c36113b8f48ad104d8ca88d725fcc456, type: 2}
+  _burstSfx: {fileID: 11400000, guid: caa10490c67efd3439020044067616df, type: 2}
+  _syncTimings: {fileID: 11400000, guid: acf9d574b9cf3b946a9014bcb25ce3ce, type: 2}
 --- !u!4 &1383382386
 Transform:
   m_ObjectHideFlags: 0
@@ -28278,6 +28497,7 @@ GameObject:
   - component: {fileID: 1429068311}
   - component: {fileID: 1429068310}
   - component: {fileID: 1429068312}
+  - component: {fileID: 1429068313}
   m_Layer: 5
   m_Name: DiscardButton
   m_TagString: Untagged
@@ -28387,6 +28607,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1429068313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1429068308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b002fa5e288ec84e8aa2a3062bca489, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ConfirmButton
 --- !u!1 &1432950994
 GameObject:
   m_ObjectHideFlags: 0
@@ -38534,6 +38766,7 @@ GameObject:
   - component: {fileID: 1778153478}
   - component: {fileID: 1778153477}
   - component: {fileID: 1778153481}
+  - component: {fileID: 1778153482}
   m_Layer: 5
   m_Name: Slot0
   m_TagString: Untagged
@@ -38685,6 +38918,18 @@ MonoBehaviour:
   _button: {fileID: 1778153477}
   _filledFrameColor: {r: 1, g: 0.84, b: 0.2, a: 1}
   _emptyFrameColor: {r: 1, g: 1, b: 1, a: 0.25}
+--- !u!114 &1778153482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778153475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b002fa5e288ec84e8aa2a3062bca489, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ConfirmButton
 --- !u!1 &1800774199
 GameObject:
   m_ObjectHideFlags: 0
@@ -39044,6 +39289,7 @@ GameObject:
   - component: {fileID: 1806041877}
   - component: {fileID: 1806041876}
   - component: {fileID: 1806041880}
+  - component: {fileID: 1806041881}
   m_Layer: 5
   m_Name: Slot1
   m_TagString: Untagged
@@ -39195,6 +39441,18 @@ MonoBehaviour:
   _button: {fileID: 1806041876}
   _filledFrameColor: {r: 1, g: 0.84, b: 0.2, a: 1}
   _emptyFrameColor: {r: 1, g: 1, b: 1, a: 0.25}
+--- !u!114 &1806041881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1806041874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b002fa5e288ec84e8aa2a3062bca489, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ConfirmButton
 --- !u!1 &1814755197
 GameObject:
   m_ObjectHideFlags: 0
@@ -41382,6 +41640,8 @@ MonoBehaviour:
   _replaceRow: {fileID: 1871873050}
   _discardButton: {fileID: 1429068312}
   _statusText: {fileID: 606141657}
+  _swapEffects: {fileID: 947397084}
+  _newStampEffects: {fileID: 947397082}
 --- !u!224 &1916918831
 RectTransform:
   m_ObjectHideFlags: 0
@@ -42830,6 +43090,7 @@ GameObject:
   - component: {fileID: 1990346883}
   - component: {fileID: 1990346882}
   - component: {fileID: 1990346884}
+  - component: {fileID: 1990346885}
   m_Layer: 0
   m_Name: BuyButton
   m_TagString: Untagged
@@ -42939,6 +43200,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1990346885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1990346880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aab87d0d40005e44698325558e1ca16e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.UnaffordablePress
 --- !u!1 &1993354541
 GameObject:
   m_ObjectHideFlags: 0
@@ -45001,6 +45274,7 @@ RectTransform:
   - {fileID: 1364775232}
   - {fileID: 1916918831}
   - {fileID: 2102580622}
+  - {fileID: 947397083}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -46050,6 +46324,81 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ShopPanelSwitchView
   _purchasePanel: {fileID: 246576718}
   _rankUpPanel: {fileID: 311081249}
+--- !u!1 &2055698720
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2055698721}
+  - component: {fileID: 2055698723}
+  - component: {fileID: 2055698722}
+  m_Layer: 5
+  m_Name: FlyingIcon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2055698721
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2055698720}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 947397083}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 128, y: 128}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2055698722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2055698720}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &2055698723
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2055698720}
+  m_CullTransparentMesh: 1
 --- !u!1 &2056690795
 GameObject:
   m_ObjectHideFlags: 0
@@ -46125,6 +46474,192 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2056690795}
   m_CullTransparentMesh: 1
+--- !u!1 &2060000100
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2060000101}
+  - component: {fileID: 2060000102}
+  - component: {fileID: 2060000103}
+  - component: {fileID: 2060000104}
+  - component: {fileID: 2060000105}
+  - component: {fileID: 2060000109}
+  - component: {fileID: 2060000108}
+  - component: {fileID: 2060000107}
+  - component: {fileID: 2060000106}
+  - component: {fileID: 2060000110}
+  m_Layer: 0
+  m_Name: GameSceneSfx
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2060000101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2060000102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06c651df9c224fc98f827b37b5060529, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.RollSfxPresenter
+  _shakeRattleSfx: {fileID: 11400000, guid: 3bb486680c4344439cafb4962cec6d09, type: 2}
+  _shakeIntensity: {fileID: 11400000, guid: 5c145fa2e0a045fca0432b9ae7f8f074, type: 2}
+  _quickShakeIntensity: 0.4
+  _tossSfx: {fileID: 11400000, guid: a47d8bdabacd4ec9b676d91ea88168c4, type: 2}
+  _landSfx: {fileID: 11400000, guid: e2843815fecd41b8881565562669620d, type: 2}
+  _landIntensity: {fileID: 11400000, guid: f101850f2eaf43fdba71b9480ac7d353, type: 2}
+  _revealTickSfx: {fileID: 11400000, guid: fd4528ad6acd4891b92c98b3f608b919, type: 2}
+  _faceLadder: {fileID: 11400000, guid: 2c4e7de730304c27ac873bedc01fa4ac, type: 2}
+--- !u!114 &2060000103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6ba980930640aca23c8ab2759d0659, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.RollScoreSfxPresenter
+  _tickSfx: {fileID: 11400000, guid: 7aa466e9a84b49f493c9d24b063c976a, type: 2}
+  _comboSfx: {fileID: 11400000, guid: 763e08cebeb140258493be41460dd271, type: 2}
+  _finalSfx: {fileID: 11400000, guid: a4ed1fff1e5a9054da0a6044ef349511, type: 2}
+  _finalJumpSfx: {fileID: 11400000, guid: 052c0683f4f04d4c980d1745660c80fe, type: 2}
+  _coinSfx: {fileID: 11400000, guid: 966acac71f7d4313a0947936290a0e5d, type: 2}
+  _scoreLadder: {fileID: 11400000, guid: e706a80e179949c497d89c15b35b47e1, type: 2}
+  _comboTierLadder: {fileID: 11400000, guid: 1ed4119871e105f4fa55f011ced5fcfa, type: 2}
+  _coinLadder: {fileID: 11400000, guid: ee64a3779d974431b86bbac22b2df255, type: 2}
+  _maxCoinNotes: 5
+--- !u!114 &2060000104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 845b5e291480485b80c8ca01c54d095e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.PurchaseSfxPresenter
+  _buySfx: {fileID: 11400000, guid: c900d96b1c664735b5e04363253b3620, type: 2}
+--- !u!114 &2060000105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11e8427ca6534daf87f573d330cc6cfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ButtonSfxPresenter
+  _clickSfx: {fileID: 11400000, guid: c9e15a5a6dfc6964785cd91952e14e79, type: 2}
+  _confirmSfx: {fileID: 11400000, guid: a4ed1fff1e5a9054da0a6044ef349511, type: 2}
+  _errorSfx: {fileID: 11400000, guid: a3c4342934c3158469cf232bf3b9d005, type: 2}
+  _silentButtons:
+  - {fileID: 507393127}
+--- !u!114 &2060000106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 007ba6210e2db3e4aa46c2b3b89963f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.EndingSfxPresenter
+  _jackpotSfx: {fileID: 11400000, guid: a1b93f497caa48f44847b0b2631e42a2, type: 2}
+--- !u!114 &2060000107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c538e5f15e43f748ab385f740849cd4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ItemSfxPresenter
+  _giftEnterSfx: {fileID: 11400000, guid: 55747e6c8de32e9409a8449d1dc338c8, type: 2}
+  _giftOpenSfx: {fileID: 11400000, guid: 3cc2ce5960817984ca11f3df6ca1e87c, type: 2}
+  _itemGetSfx: {fileID: 11400000, guid: aceeb8b520fea024bb955fb645791124, type: 2}
+  _triggerSfx: {fileID: 11400000, guid: ad66d485e5994574da69440e7d73b7ae, type: 2}
+  _slotLadder: {fileID: 11400000, guid: b7b5087c4e10dcf4dbff419cc40e2cc4, type: 2}
+  _jackpotTriggerSfx: {fileID: 11400000, guid: 8c1632be541664546bfaa3bdbd66861e, type: 2}
+  _jackpotMultiplier: 8
+--- !u!114 &2060000108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96d95c3c2fefa1749bd75f52ef77e6fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.AugmentSfxPresenter
+  _openSfx: {fileID: 11400000, guid: 0485ee4a2f35054438580b94d6194438, type: 2}
+  _pickSfx: {fileID: 11400000, guid: 5c1215337d0cee44f9f51e8cce8d9197, type: 2}
+--- !u!114 &2060000109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2527b50b24d9c54d8f340308e6ba4d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.MilestoneSfxPresenter
+  _milestoneSfx: {fileID: 11400000, guid: 7d053195fd91fa84bae60e8ea02f0ddb, type: 2}
+--- !u!114 &2060000110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dbcce546fe7dce478d1b091cd8071e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ChuteSfxPresenter
+  _hatchSfx: {fileID: 11400000, guid: bd3e34bf63f6d7745a15a640ae5d69db, type: 2}
+  _chuteRollSfx: {fileID: 11400000, guid: d90612b898ac2cb4385068ee4f8a0cf3, type: 2}
+  _genesisRainSfx: {fileID: 11400000, guid: cb2162fda8233f04f9cb8105259c720f, type: 2}
+  _syncTimings: {fileID: 11400000, guid: acf9d574b9cf3b946a9014bcb25ce3ce, type: 2}
 --- !u!1 &2060875776
 GameObject:
   m_ObjectHideFlags: 0
@@ -46963,9 +47498,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -46}
+  m_AnchoredPosition: {x: 342, y: -78}
   m_SizeDelta: {x: 292, y: 64}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &2112254601
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -47531,6 +48066,7 @@ MonoBehaviour:
   _dropRatesView: {fileID: 857905336}
   _rollStatsView: {fileID: 1685374681}
   _gameFeelService: {fileID: 280940797}
+  _perfectHitEffects: {fileID: 280940799}
   _particleBurstSpawner: {fileID: 1750375071}
   _screenBannerView: {fileID: 170628259}
   _rarityRevealEffects: {fileID: 279806772}
@@ -47558,6 +48094,16 @@ MonoBehaviour:
   _rollScoreSfxPresenter: {fileID: 2060000103}
   _purchaseSfxPresenter: {fileID: 2060000104}
   _buttonSfxPresenter: {fileID: 2060000105}
+  _milestoneSfxPresenter: {fileID: 2060000109}
+  _augmentSfxPresenter: {fileID: 2060000108}
+  _itemSfxPresenter: {fileID: 2060000107}
+  _endingSfxPresenter: {fileID: 2060000106}
+  _chuteSfxPresenter: {fileID: 2060000110}
+  _lightSweepSpawner: {fileID: 1106563837}
+  _itemSwapEffects: {fileID: 947397084}
+  _itemNewStampEffects: {fileID: 947397082}
+  _sfxSyncTimings: {fileID: 11400000, guid: acf9d574b9cf3b946a9014bcb25ce3ce, type: 2}
+  _genesisRainSfx: {fileID: 11400000, guid: cb2162fda8233f04f9cb8105259c720f, type: 2}
 --- !u!4 &2130430164
 Transform:
   m_ObjectHideFlags: 0
@@ -48160,109 +48706,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2145338023}
   m_CullTransparentMesh: 1
---- !u!1 &2060000100
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2060000101}
-  - component: {fileID: 2060000102}
-  - component: {fileID: 2060000103}
-  - component: {fileID: 2060000104}
-  - component: {fileID: 2060000105}
-  m_Layer: 0
-  m_Name: GameSceneSfx
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2060000101
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2060000100}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2060000102
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2060000100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 06c651df9c224fc98f827b37b5060529, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.RollSfxPresenter
-  _shakeRattleSfx: {fileID: 11400000, guid: 3bb486680c4344439cafb4962cec6d09, type: 2}
-  _shakeIntensity: {fileID: 11400000, guid: 5c145fa2e0a045fca0432b9ae7f8f074, type: 2}
-  _quickShakeIntensity: 0.4
-  _tossSfx: {fileID: 11400000, guid: a47d8bdabacd4ec9b676d91ea88168c4, type: 2}
-  _landSfx: {fileID: 11400000, guid: e2843815fecd41b8881565562669620d, type: 2}
-  _landIntensity: {fileID: 11400000, guid: f101850f2eaf43fdba71b9480ac7d353, type: 2}
-  _revealTickSfx: {fileID: 11400000, guid: fd4528ad6acd4891b92c98b3f608b919, type: 2}
-  _faceLadder: {fileID: 11400000, guid: 2c4e7de730304c27ac873bedc01fa4ac, type: 2}
---- !u!114 &2060000103
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2060000100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6b6ba980930640aca23c8ab2759d0659, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.RollScoreSfxPresenter
-  _pipSfx: {fileID: 11400000, guid: 7aa466e9a84b49f493c9d24b063c976a, type: 2}
-  _comboLineSfx: {fileID: 11400000, guid: 763e08cebeb140258493be41460dd271, type: 2}
-  _scoreJumpSfx: {fileID: 11400000, guid: 052c0683f4f04d4c980d1745660c80fe, type: 2}
-  _coinSfx: {fileID: 11400000, guid: 966acac71f7d4313a0947936290a0e5d, type: 2}
-  _scoreLadder: {fileID: 11400000, guid: e706a80e179949c497d89c15b35b47e1, type: 2}
-  _coinLadder: {fileID: 11400000, guid: ee64a3779d974431b86bbac22b2df255, type: 2}
-  _maxPipNotes: 8
-  _maxCoinNotes: 5
---- !u!114 &2060000104
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2060000100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 845b5e291480485b80c8ca01c54d095e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.PurchaseSfxPresenter
-  _buySfx: {fileID: 11400000, guid: c900d96b1c664735b5e04363253b3620, type: 2}
---- !u!114 &2060000105
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2060000100}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 11e8427ca6534daf87f573d330cc6cfa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ButtonSfxPresenter
-  _clickSfx: {fileID: 11400000, guid: c9e15a5a6dfc6964785cd91952e14e79, type: 2}
-  _silentButtons:
-  - {fileID: 507393127}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

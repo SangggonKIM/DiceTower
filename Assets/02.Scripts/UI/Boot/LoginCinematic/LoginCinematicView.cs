@@ -1,5 +1,6 @@
 using System;
 using DG.Tweening;
+using Game.Common;
 using Game.Network;
 using UnityEngine;
 
@@ -20,6 +21,8 @@ namespace Game.UI
         [SerializeField] private DiceCupView _diceCup;
         [SerializeField] private DiceResultView _diceResult;
         [SerializeField] private IrisWipeView _irisWipe;
+        [SerializeField] private SfxData _smokeSfx;
+        [SerializeField] private SfxSyncTimings _syncTimings;
         [SerializeField] private float _beforeLidSeconds = 0.25f;
         [SerializeField] private float _beforeShakeSeconds = 0.15f;
         [SerializeField] private float _afterShakeSeconds = 0.2f;
@@ -32,8 +35,19 @@ namespace Game.UI
         private int _shakeCount;
         private int _requiredShakes;
         private Action _pendingReveal;
+        private ISfxPlayer _sfxPlayer;
 
         public event Action OnFinished;
+
+        public event Action OnErrorNumberShown;
+
+        public void Construct(ISfxPlayer sfxPlayer)
+        {
+            _sfxPlayer = sfxPlayer;
+            _diceCup.Construct(sfxPlayer);
+            _diceResult.Construct(sfxPlayer);
+            _irisWipe.Construct(sfxPlayer);
+        }
 
         private void OnDestroy()
         {
@@ -51,8 +65,7 @@ namespace Game.UI
             if (_phase == Phase.Form)
             {
                 _sequence
-                    .Append(_formDice.CreateTransformSequence())
-                    .Join(_title.CreateVanishSequence())
+                    .Append(CreateSmokeSequence(_formDice.CreateTransformSequence(), _title.CreateVanishSequence()))
                     .AppendInterval(_beforeLidSeconds);
             }
 
@@ -80,13 +93,22 @@ namespace Game.UI
         public void ReturnToForm(Action onReturned)
         {
             _sequence = DOTween.Sequence()
-                .Append(_formDice.CreateRestoreSequence())
-                .Join(_title.CreateAppearSequence())
+                .Append(CreateSmokeSequence(_formDice.CreateRestoreSequence(), _title.CreateAppearSequence()))
                 .OnComplete(() =>
                 {
                     _phase = Phase.Form;
                     onReturned();
                 });
+        }
+
+        // 연기 소리의 타격에 맞춰 입력칸과 제목이 한꺼번에 사라지거나 나타난다.
+        private Sequence CreateSmokeSequence(Sequence formSequence, Sequence titleSequence)
+        {
+            float hitTime = SfxData.HitSecondsOf(_smokeSfx);
+            return DOTween.Sequence()
+                .InsertSfx(hitTime, _sfxPlayer, _smokeSfx)
+                .Insert(hitTime, formSequence)
+                .Insert(hitTime, titleSequence);
         }
 
         private void ShakeUntilRevealed()
@@ -103,13 +125,13 @@ namespace Game.UI
 
         private void PlayConnected()
         {
-            _diceResult.RollLuckySevens();
+            float firstSevenTime = _diceCup.LidOpenSoundSeconds + _syncTimings.LuckySeven.FirstStopSecondsAfterLidSound;
             _sequence = DOTween.Sequence()
                 .AppendInterval(_afterShakeSeconds)
                 .Append(_diceCup.CreateOpenSequence())
-                .Append(_diceResult.CreateCelebrateSequence())
+                .Insert(_afterShakeSeconds, _diceResult.CreateLuckySevenSequence(firstSevenTime))
                 .AppendInterval(_showSevensSeconds)
-                .Append(_irisWipe.CreateCloseTween())
+                .Append(_irisWipe.CreateCloseSequence())
                 .OnComplete(Finish);
         }
 
@@ -119,6 +141,7 @@ namespace Game.UI
             _sequence = DOTween.Sequence()
                 .AppendInterval(_afterShakeSeconds)
                 .Append(_diceCup.CreateOpenSequence())
+                .AppendCallback(() => OnErrorNumberShown?.Invoke())
                 .Append(_diceResult.CreateFailureSequence())
                 .AppendInterval(_showErrorSeconds)
                 .OnComplete(() =>

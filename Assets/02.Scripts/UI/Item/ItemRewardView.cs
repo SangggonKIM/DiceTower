@@ -1,6 +1,6 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
-using DG.Tweening;
 using Game.Common;
 using Game.Data;
 using Game.Ingame;
@@ -15,12 +15,10 @@ namespace Game.UI
     // 기획서 19-2절 아이템 획득 카드. 선물 상자가 열린 굴림이 끝나 IDLE이 되면 뜨고, 고를 때까지 굴림을 막는다.
     // 인벤토리가 가득 차면 카드를 고른 뒤 바꿀 칸을 고르거나 포기한다.
     // 이벤트를 계속 받아야 해서 이 오브젝트는 켜 두고 _popupRoot만 켜고 끈다.
-    public sealed class ItemRewardView : ViewBase, IModalScreen
+    public sealed class ItemRewardView : ViewBase, IModalScreen, IItemRewardEvents
     {
         private const int NoChoice = -1;
         private const float CardPopIntervalSeconds = 0.12f;
-        private const float SelectPunchScale = 0.08f;
-        private const float SelectPunchSeconds = 0.2f;
         private const string PickHint = "아이템을 고르세요";
         private const string FullPickHint = "인벤토리가 가득 찼습니다. 바꿀 아이템을 고르세요";
         private const string ReplaceHint = "버릴 아이템을 고르세요";
@@ -31,6 +29,8 @@ namespace Game.UI
         [SerializeField] private ItemReplaceRowView _replaceRow;
         [SerializeField] private Button _discardButton;
         [SerializeField] private TimedStatusText _statusText;
+        [SerializeField] private ItemSwapEffects _swapEffects;
+        [SerializeField] private ItemNewStampEffects _newStampEffects;
 
         private ItemManager _itemManager;
         private ClaimItemUseCase _claimItemUseCase;
@@ -40,8 +40,12 @@ namespace Game.UI
         private IEndingScreen _endingScreen;
         private ItemReward _shownReward;
         private int _selectedChoice = NoChoice;
+        private bool _isClaiming;
+        private bool _isNewStamped;
 
         public event Action OnClosed;
+
+        public event Action OnRewardShown;
 
         public bool IsRollBlocked
         {
@@ -116,6 +120,7 @@ namespace Game.UI
             if (!isOpen)
             {
                 _shownReward = null;
+                _newStampEffects.CancelStamp();
                 if (wasOpen)
                 {
                     OnClosed?.Invoke();
@@ -130,10 +135,47 @@ namespace Game.UI
             {
                 _shownReward = reward;
                 _selectedChoice = NoChoice;
+                _isNewStamped = false;
+                OnRewardShown?.Invoke();
+                ScheduleNewStamp(reward);
             }
 
             RenderCards(reward, isNewReward);
             RenderReplaceSlots();
+        }
+
+        private void ScheduleNewStamp(ItemReward reward)
+        {
+            _newStampEffects.CancelStamp();
+            if (HasNewChoice(reward))
+            {
+                _newStampEffects.ScheduleStamp(() => StampNewCards(reward));
+            }
+        }
+
+        private static bool HasNewChoice(ItemReward reward)
+        {
+            foreach (bool isNew in reward.IsNewByChoice)
+            {
+                if (isNew)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void StampNewCards(ItemReward reward)
+        {
+            _isNewStamped = true;
+            for (int cardIndex = 0; cardIndex < _cards.Length && cardIndex < reward.Choices.Count; cardIndex++)
+            {
+                if (reward.IsNewByChoice[cardIndex])
+                {
+                    _cards[cardIndex].StampNew();
+                }
+            }
         }
 
         private void RenderCards(ItemReward reward, bool isNewReward)
@@ -149,7 +191,7 @@ namespace Game.UI
                 }
 
                 ItemRow item = reward.Choices[cardIndex];
-                _cards[cardIndex].Render(item, _iconLookup.FindIcon(item), reward.IsNewByChoice[cardIndex], cardIndex == _selectedChoice, isPickable);
+                _cards[cardIndex].Render(item, _iconLookup.FindIcon(item), _isNewStamped && reward.IsNewByChoice[cardIndex], cardIndex == _selectedChoice, isPickable);
                 if (isNewReward)
                 {
                     _cards[cardIndex].PlayPop(CardPopIntervalSeconds * cardIndex);
@@ -185,28 +227,59 @@ namespace Game.UI
 
         private void SelectChoice(int choiceIndex)
         {
+            if (_isClaiming)
+            {
+                return;
+            }
+
             if (!_itemManager.IsInventoryFull)
             {
-                ClaimAndReport(new ItemClaim(choiceIndex, ItemClaim.NoSlot));
+                _isClaiming = true;
+                ClaimAfterPulseAsync(new ItemClaim(choiceIndex, ItemClaim.NoSlot)).Forget();
                 return;
             }
 
             _selectedChoice = choiceIndex;
-            _cards[choiceIndex].transform.DOPunchScale(Vector3.one * SelectPunchScale, SelectPunchSeconds);
             RenderPopup();
         }
 
         private void ReplaceSlot(int slot)
         {
-            if (_selectedChoice != NoChoice)
+            if (_selectedChoice == NoChoice || _isClaiming)
             {
-                ClaimAndReport(new ItemClaim(_selectedChoice, slot));
+                return;
             }
+
+            _isClaiming = true;
+            var claim = new ItemClaim(_selectedChoice, slot);
+            Sprite newIcon = _iconLookup.FindIcon(_shownReward.Choices[_selectedChoice]);
+            _swapEffects.PlaySwap(_replaceRow.GetSlot(slot), _cards[_selectedChoice].IconRect, newIcon, () => ClaimAndReportAsync(claim).Forget());
         }
 
         private void DiscardReward()
         {
-            ClaimAndReport(new ItemClaim(ItemClaim.Discard, ItemClaim.NoSlot));
+            if (_isClaiming)
+            {
+                return;
+            }
+
+            _isClaiming = true;
+            var claim = new ItemClaim(ItemClaim.Discard, ItemClaim.NoSlot);
+            _swapEffects.PlayDiscard(ListShownCards(), () => ClaimAndReportAsync(claim).Forget());
+        }
+
+        private List<ItemCardView> ListShownCards()
+        {
+            var shownCards = new List<ItemCardView>(_cards.Length);
+            foreach (ItemCardView card in _cards)
+            {
+                if (card.gameObject.activeSelf)
+                {
+                    shownCards.Add(card);
+                }
+            }
+
+            return shownCards;
         }
 
         private void ShowReplaceSlotDescription(int slot, bool isHovered)
@@ -220,18 +293,34 @@ namespace Game.UI
             _hintText.text = isHovered ? owned.Name + " : " + owned.Description : ChooseHint();
         }
 
-        private void ClaimAndReport(ItemClaim claim)
+        // 고르면 창이 바로 닫히므로, 누른 버튼이 커졌다 돌아올 시간을 준 뒤에 처리한다.
+        private async Task ClaimAfterPulseAsync(ItemClaim claim)
         {
-            ClaimAndReportAsync(claim).Forget();
+            await Awaitable.WaitForSecondsAsync(ConfirmButton.PulseSeconds, destroyCancellationToken);
+            await ClaimAndReportAsync(claim);
         }
 
         private async Task ClaimAndReportAsync(ItemClaim claim)
         {
+            _isClaiming = false;
             ItemClaimResult result = await _claimItemUseCase.ClaimItemAsync(claim, destroyCancellationToken);
             if (result.Status == ItemClaimStatus.ClaimedButSaveFailed)
             {
                 _statusText.Show(StatusMessages.PurchaseSaveFailed);
+                return;
             }
+
+            if (result.Status != ItemClaimStatus.Claimed)
+            {
+                ShowRewardAgain();
+            }
+        }
+
+        // 연출로는 이미 빠지거나 꽂힌 카드를 실제로 바꾸지 못했으면 카드를 처음부터 다시 펼친다.
+        private void ShowRewardAgain()
+        {
+            _shownReward = null;
+            RenderPopup();
         }
 
         private void OnDestroy()

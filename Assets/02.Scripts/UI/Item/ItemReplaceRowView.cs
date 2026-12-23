@@ -28,6 +28,11 @@ namespace Game.UI
             }
         }
 
+        public ItemSlotView GetSlot(int slot)
+        {
+            return _slots[slot];
+        }
+
         public ItemRow FindItem(int slot)
         {
             return _slots[slot].Item;

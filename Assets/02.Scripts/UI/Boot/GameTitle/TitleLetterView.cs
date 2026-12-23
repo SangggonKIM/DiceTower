@@ -18,7 +18,7 @@ namespace Game.UI
         [SerializeField] private float _floatHeight = 12f;
         [SerializeField] private float _floatSeconds = 2.6f;
         [SerializeField, Range(0f, 1f)] private float _floatPhase;
-        [SerializeField] private float _smokeCoverSeconds = 0.12f;
+        [SerializeField] private float _smokeCoverSeconds;
         [SerializeField] private float _popHeight = 78f;
         [SerializeField] private float _popSeconds = 0.8f;
         [SerializeField] private float _starInterval = 0.09f;
@@ -65,7 +65,7 @@ namespace Game.UI
             Sequence sequence = DOTween.Sequence();
             foreach (OneShotFlipbookView puff in _puffs)
             {
-                sequence.Insert(0f, puff.CreatePlayTween());
+                sequence.Insert(0f, puff.CreateBurstTween());
             }
 
             return sequence;

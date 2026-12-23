@@ -11,10 +11,16 @@ namespace Game.UI
     public sealed class ButtonSfxPresenter : ViewBase
     {
         [SerializeField] private SfxData _clickSfx;
+        [Tooltip("ConfirmButton이 붙은 버튼(카드 선택, 확정)이 클릭음 대신 내는 소리.")]
+        [SerializeField] private SfxData _confirmSfx;
+        [Tooltip("골드가 모자란 구매·강화 버튼(UnaffordablePress)을 눌렀을 때.")]
+        [SerializeField] private SfxData _errorSfx;
         [Tooltip("누를 때 자기 소리가 따로 나는 버튼(ROLL).")]
         [SerializeField] private Button[] _silentButtons = Array.Empty<Button>();
 
         private readonly List<Button> _buttons = new List<Button>();
+        private readonly List<ConfirmButton> _confirmButtons = new List<ConfirmButton>();
+        private readonly List<UnaffordablePress> _unaffordablePresses = new List<UnaffordablePress>();
         private readonly List<Toggle> _toggles = new List<Toggle>();
         private ISfxPlayer _sfxPlayer;
 
@@ -32,6 +38,16 @@ namespace Game.UI
                 button.onClick.AddListener(PlayClick);
             }
 
+            foreach (ConfirmButton confirmButton in _confirmButtons)
+            {
+                confirmButton.OnConfirmed += PlayConfirm;
+            }
+
+            foreach (UnaffordablePress unaffordablePress in _unaffordablePresses)
+            {
+                unaffordablePress.OnUnaffordablePressed += PlayError;
+            }
+
             foreach (Toggle toggle in _toggles)
             {
                 toggle.onValueChanged.AddListener(PlayToggleClick);
@@ -45,6 +61,16 @@ namespace Game.UI
                 button.onClick.RemoveListener(PlayClick);
             }
 
+            foreach (ConfirmButton confirmButton in _confirmButtons)
+            {
+                confirmButton.OnConfirmed -= PlayConfirm;
+            }
+
+            foreach (UnaffordablePress unaffordablePress in _unaffordablePresses)
+            {
+                unaffordablePress.OnUnaffordablePressed -= PlayError;
+            }
+
             foreach (Toggle toggle in _toggles)
             {
                 toggle.onValueChanged.RemoveListener(PlayToggleClick);
@@ -54,19 +80,33 @@ namespace Game.UI
         private void CollectButtons()
         {
             _buttons.Clear();
+            _confirmButtons.Clear();
+            _unaffordablePresses.Clear();
             _toggles.Clear();
             foreach (GameObject rootObject in gameObject.scene.GetRootGameObjects())
             {
                 _buttons.AddRange(rootObject.GetComponentsInChildren<Button>(true));
+                _confirmButtons.AddRange(rootObject.GetComponentsInChildren<ConfirmButton>(true));
+                _unaffordablePresses.AddRange(rootObject.GetComponentsInChildren<UnaffordablePress>(true));
                 _toggles.AddRange(rootObject.GetComponentsInChildren<Toggle>(true));
             }
 
-            _buttons.RemoveAll(button => Array.IndexOf(_silentButtons, button) >= 0);
+            _buttons.RemoveAll(button => Array.IndexOf(_silentButtons, button) >= 0 || button.TryGetComponent(out ConfirmButton _));
         }
 
         private void PlayClick()
         {
             _sfxPlayer.PlaySfx(_clickSfx);
+        }
+
+        private void PlayConfirm()
+        {
+            _sfxPlayer.PlaySfx(_confirmSfx);
+        }
+
+        private void PlayError()
+        {
+            _sfxPlayer.PlaySfx(_errorSfx);
         }
 
         private void PlayToggleClick(bool isOn)

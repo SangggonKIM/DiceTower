@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Game.Common;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,9 +10,16 @@ namespace Game.UI
         private static readonly int OpennessId = Shader.PropertyToID("_Openness");
 
         [SerializeField] private RawImage _curtain;
-        [SerializeField] private float _closeSeconds = 1.3f;
+        [SerializeField] private SfxData _irisSfx;
+        [SerializeField] private SfxSyncTimings _syncTimings;
 
         private Material _curtainMaterial;
+        private ISfxPlayer _sfxPlayer;
+
+        public void Construct(ISfxPlayer sfxPlayer)
+        {
+            _sfxPlayer = sfxPlayer;
+        }
 
         private void Awake()
         {
@@ -25,11 +33,15 @@ namespace Game.UI
             Destroy(_curtainMaterial); // allow-instantiate
         }
 
-        public Tween CreateCloseTween()
+        public Sequence CreateCloseSequence()
         {
-            return ValueTween.Create(1f, 0f, _closeSeconds, openness => _curtainMaterial.SetFloat(OpennessId, openness))
+            Tween closing = ValueTween.Create(1f, 0f, _syncTimings.LoginIris.CloseSeconds, openness => _curtainMaterial.SetFloat(OpennessId, openness))
                 .SetEase(Ease.InOutSine)
                 .OnStart(() => _curtain.enabled = true);
+            return DOTween.Sequence()
+                .Append(closing)
+                .InsertSfx(0f, _sfxPlayer, _irisSfx)
+                .AppendInterval(_syncTimings.LoginIris.SilentSeconds);
         }
     }
 }

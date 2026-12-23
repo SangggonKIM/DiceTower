@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Game.Common;
 using Game.Core;
 using Game.Data;
 using Game.Effects;
@@ -19,7 +20,7 @@ namespace Game.App
     {
         // 입장·승급·폭죽 연출이 주사위 수(최대 694)만큼 한꺼번에 생길 수 있어서 기본 용량(200)보다 크게 잡는다.
         private const int TweenerCapacity = 1500;
-        // 점수 연출이 점·동전마다 시퀀스를 하나씩 만든다(최대 30 + 10).
+        // 점수 연출이 스텝마다 숫자 펄스를, 동전마다 비행 시퀀스를 만든다.
         private const int SequenceCapacity = 100;
 
         [SerializeField] private Camera _worldCamera;
@@ -47,6 +48,7 @@ namespace Game.App
         [SerializeField] private DropRatesView _dropRatesView;
         [SerializeField] private RollStatsView _rollStatsView;
         [SerializeField] private GameFeelService _gameFeelService;
+        [SerializeField] private PerfectHitEffects _perfectHitEffects;
         [SerializeField] private ParticleBurstSpawner _particleBurstSpawner;
         [SerializeField] private ScreenBannerView _screenBannerView;
         [SerializeField] private RarityRevealEffects _rarityRevealEffects;
@@ -74,6 +76,16 @@ namespace Game.App
         [SerializeField] private RollScoreSfxPresenter _rollScoreSfxPresenter;
         [SerializeField] private PurchaseSfxPresenter _purchaseSfxPresenter;
         [SerializeField] private ButtonSfxPresenter _buttonSfxPresenter;
+        [SerializeField] private MilestoneSfxPresenter _milestoneSfxPresenter;
+        [SerializeField] private AugmentSfxPresenter _augmentSfxPresenter;
+        [SerializeField] private ItemSfxPresenter _itemSfxPresenter;
+        [SerializeField] private EndingSfxPresenter _endingSfxPresenter;
+        [SerializeField] private ChuteSfxPresenter _chuteSfxPresenter;
+        [SerializeField] private LightSweepSpawner _lightSweepSpawner;
+        [SerializeField] private ItemSwapEffects _itemSwapEffects;
+        [SerializeField] private ItemNewStampEffects _itemNewStampEffects;
+        [SerializeField] private SfxSyncTimings _sfxSyncTimings;
+        [SerializeField] private SfxData _genesisRainSfx;
 
         private DiceShopManager _diceShopManager;
         private DiceRankUpManager _diceRankUpManager;
@@ -96,7 +108,7 @@ namespace Game.App
             var diceGrantPlanner = new DiceGrantPlanner(session.Tables.Dice, balance, diceKindRoller);
             RollService rollService = CreateRollService(session.Tables, session.State, upgradeModifiers, augmentModifiers, itemModifiers, diceGrantPlanner);
             _giftBoxService = new GiftBoxService(session.State, session.Tables.Item, itemModifiers);
-            var chuteEntry = new DiceChuteEntry(_diceTubSettings);
+            var chuteEntry = new DiceChuteEntry(_diceTubSettings, new FreeDiceRain(_sfxSyncTimings.GenesisRain, SfxData.HitSecondsOf(_genesisRainSfx)));
             var impactSensor = new DiceImpactSensor(_diceTubSettings);
             var diceTub = new DiceTubPhysics(_diceTubSettings, chuteEntry, impactSensor, balance.MaxDiceCount);
             var rollFlow = new RollFlow(
@@ -135,13 +147,28 @@ namespace Game.App
             _rollButtonView.Construct(rollFlow, chuteEntry);
             _autoRollToggleView.Construct(autoRollTimer);
             _shakeGaugeView.Construct(rollFlow, balance.Gauge);
-            _rollScorePresenter.Construct(rollService, diceTub, session.Tables.Combo, _flyingIconSpawner, _rollResultView, _worldCamera);
+            _perfectHitEffects.Construct(session.SfxPlayer, session.BgmDucker, _gameFeelService);
+            _rollScorePresenter.Construct(
+                rollService,
+                diceTub,
+                _diceTubRenderer,
+                session.Tables.Combo,
+                _recordGoalManager,
+                _flyingIconSpawner,
+                _floatingTextSpawner,
+                _gameFeelService,
+                _perfectHitEffects,
+                _rollResultView);
             _diceShopView.Construct(_diceShopManager, purchaseDiceUseCase, saveAfterPurchaseUseCase);
             _diceRankUpView.Construct(_diceRankUpManager, purchaseRankUpUseCase, saveAfterPurchaseUseCase);
             _shopPanelSwitchView.Construct(_diceRankUpManager);
             _upgradePanelView.Construct(_upgradeManager, purchaseUpgradeUseCase, saveAfterPurchaseUseCase);
             // 증강 선택창은 열릴 때 획득 카드가 열려 있는지 묻는다. 저장 기록에 남은 증강 선택이 있으면 연결 즉시 열리므로 획득 카드를 먼저 연결한다.
+            _itemSwapEffects.Construct(session.SfxPlayer);
+            _itemNewStampEffects.Construct(session.SfxPlayer);
             _itemRewardView.Construct(_itemManager, claimItemUseCase, saveAfterPurchaseUseCase, _itemIconLibrary, rollFlow, _clearView);
+            // 연결 즉시 열리는 선택창의 소리도 나도록 소리를 먼저 연결한다.
+            _augmentSfxPresenter.Construct(session.SfxPlayer, _augmentChoiceView, session.State);
             _augmentChoiceView.Construct(_augmentManager, pickAugmentUseCase, saveAfterPurchaseUseCase, rollFlow, new IModalScreen[] { _clearView, _itemRewardView });
             _itemInventoryView.Construct(_itemManager, _itemIconLibrary, rollService, session.State, potOfGoldTimer);
             _itemTriggerEffects.Construct(rollService, potOfGoldTimer, _itemInventoryView, _screenBannerView, _gameFeelService, _flyingIconSpawner);
@@ -156,7 +183,7 @@ namespace Game.App
             _settingsView.Construct(session.SettingsManager, session.ChangeVolumeUseCase, session.SfxPlayer, session.BgmMuffler);
             _augmentProgressView.Construct(_augmentManager);
             _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);
-            _fireworkLauncher.Construct(_particleBurstSpawner);
+            _fireworkLauncher.Construct(_particleBurstSpawner, session.SfxPlayer);
             _celebration.Construct(_screenBannerView, _fireworkLauncher, _worldCamera);
             _endingFireworks.Construct(rollFlow, diceTub, _diceTubRenderer, _fireworkLauncher, _particleBurstSpawner, _gameFeelService, _screenBannerView);
             _clearView.Construct(rollService, rollFlow, _gameFeelService, _endingFireworks);
@@ -165,16 +192,20 @@ namespace Game.App
             _dropRatesView.Construct(session.State, diceKindRoller, balance.Milestone, balance.MaxDiceCount);
             _rollStatsView.Construct(session.State, rollService, _recordGoalManager);
             _recordGoalCelebrationView.Construct(_recordGoalManager, rollFlow, _celebration);
-            _rarityRevealEffects.Construct(rollFlow, chuteEntry, diceTub, _gameFeelService, _particleBurstSpawner, _floatingTextSpawner, _screenBannerView);
-            _shakeGradeEffects.Construct(rollFlow, _gameFeelService, _particleBurstSpawner);
+            _rarityRevealEffects.Construct(rollFlow, chuteEntry, diceTub, _gameFeelService, _particleBurstSpawner, _floatingTextSpawner, _screenBannerView, session.SfxPlayer, _lightSweepSpawner);
+            _shakeGradeEffects.Construct(rollFlow, session.SfxPlayer, _perfectHitEffects, _gameFeelService, _particleBurstSpawner);
             _payoutArrowView.Construct(_rollScorePresenter);
             _chuteLidView.Construct(chuteEntry, _diceTubSettings.Chute.LidSeconds);
-            _rankUpEffects.Construct(rollFlow, diceTub, _beamSpawner, _particleBurstSpawner, _floatingTextSpawner);
+            _rankUpEffects.Construct(rollFlow, diceTub, _diceTubRenderer, _diceTubRenderer, _beamSpawner, _particleBurstSpawner, _floatingTextSpawner, session.SfxPlayer);
             _gameSpeedToggleView.Construct(new GameSpeedCycle(balance.SpeedOptions, _gameFeelService));
-            _rollSfxPresenter.Construct(session.SfxPlayer, session.SfxLoopPlayer, rollFlow, rollFlow, impactSensor, balance.Gauge.MaxValue);
-            _rollScoreSfxPresenter.Construct(session.SfxPlayer, _rollScorePresenter);
+            _rollSfxPresenter.Construct(session.SfxPlayer, session.SfxLoopPlayer, rollFlow, rollFlow, impactSensor, chuteEntry, balance.Gauge.MaxValue);
+            _chuteSfxPresenter.Construct(session.SfxPlayer, chuteEntry);
+            _rollScoreSfxPresenter.Construct(session.SfxPlayer, _rollScorePresenter, session.Tables.Combo);
             _purchaseSfxPresenter.Construct(session.SfxPlayer, session.State);
             _buttonSfxPresenter.Construct(session.SfxPlayer);
+            _milestoneSfxPresenter.Construct(session.SfxPlayer, session.State, balance.Milestone);
+            _itemSfxPresenter.Construct(session.SfxPlayer, chuteEntry, _giftBoxService, _itemRewardView, _itemTriggerEffects, session.State);
+            _endingSfxPresenter.Construct(session.SfxPlayer, _clearView);
         }
 
         private void OnDestroy()

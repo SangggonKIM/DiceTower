@@ -27,6 +27,7 @@ namespace Game.Ingame
         private bool[] _isRevealedByDie;
         private float _phaseElapsedSeconds;
         private bool _isLineupDirty = true;
+        private DiceArrival _nextArrival = DiceArrival.Purchase;
         private bool _isAllSettled;
 
         public RollFlow(
@@ -56,6 +57,7 @@ namespace Game.Ingame
             _settleTimeoutSeconds = (float)balance.SettleTimeoutSeconds;
 
             _state.OnDiceCountChanged += MarkLineupDirty;
+            _state.OnFreeDiceAdded += MarkFreeDiceArriving;
             _tub.OnDieSettled += RevealDie;
             _tub.OnAllSettled += MarkAllSettled;
         }
@@ -86,12 +88,11 @@ namespace Game.Ingame
 
         public bool TryBeginCharge()
         {
-            if (!CanStartRoll())
+            if (!TryPrepareRoll())
             {
                 return false;
             }
 
-            SyncLineupIfDirty();
             _shakeGauge.Restart();
             _tub.StartChargeShake();
             ChangePhase(RollPhase.Charging);
@@ -155,23 +156,30 @@ namespace Game.Ingame
         public void Dispose()
         {
             _state.OnDiceCountChanged -= MarkLineupDirty;
+            _state.OnFreeDiceAdded -= MarkFreeDiceArriving;
             _tub.OnDieSettled -= RevealDie;
             _tub.OnAllSettled -= MarkAllSettled;
         }
 
-        private bool CanStartRoll()
+        // 기다리던 주사위를 먼저 넣어야 입구가 열려 굴림이 막힌다. 순서가 바뀌면 입장 연출이 통째로 건너뛰어진다.
+        private bool TryPrepareRoll()
         {
-            return Phase == RollPhase.Idle && !_rollGate.IsRollBlocked;
-        }
-
-        private bool TryStartQuickShake(bool isAutoRoll)
-        {
-            if (!CanStartRoll())
+            if (Phase != RollPhase.Idle)
             {
                 return false;
             }
 
             SyncLineupIfDirty();
+            return !_rollGate.IsRollBlocked;
+        }
+
+        private bool TryStartQuickShake(bool isAutoRoll)
+        {
+            if (!TryPrepareRoll())
+            {
+                return false;
+            }
+
             BeginQuickShake(isAutoRoll);
             return true;
         }
@@ -201,6 +209,11 @@ namespace Game.Ingame
             _isLineupDirty = true;
         }
 
+        private void MarkFreeDiceArriving()
+        {
+            _nextArrival = DiceArrival.FreeDiceRain;
+        }
+
         // 굴리는 도중에 늘어난 주사위는 이번 굴림이 끝난 뒤(IDLE) 통에 넣는다.
         private void SyncLineupIfDirty()
         {
@@ -211,7 +224,8 @@ namespace Game.Ingame
 
             _isLineupDirty = false;
             _lineup.Apply(_rollService.ListOwnedDice());
-            _tub.SetDieCount(_lineup.Dice.Count);
+            _tub.SetDieCount(_lineup.Dice.Count, _nextArrival);
+            _nextArrival = DiceArrival.Purchase;
             OnDiceLineupChanged?.Invoke(new List<DiceRow>(_lineup.Dice));
             foreach (int dieIndex in _lineup.RankedUpIndices)
             {

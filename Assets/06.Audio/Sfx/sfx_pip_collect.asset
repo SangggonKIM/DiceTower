@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: sfx_pip_collect
   m_EditorClassIdentifier: Assembly-CSharp::Game.Common.SfxData
   _clips:
-  - {fileID: 8300000, guid: f5e7760e575342fa847b6afb3adcbb5a, type: 3}
-  _volume: 0.9
+  - {fileID: 8300000, guid: ad526967663783449bacafdc394d7321, type: 3}
+  _volume: 0.5
   _pitch: 1
   _useRandomVolume: 0
   _minVolume: 0.8

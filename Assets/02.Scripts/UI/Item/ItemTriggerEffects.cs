@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text;
 using Game.Common;
@@ -10,7 +11,7 @@ namespace Game.UI
 {
     // 기획서 19-5절 아이템 발동 연출. 굴림 전체 배율(LUCKY 7, SUPERSTAR, DOUBLE UP)은 배너·플래시·히트스톱으로 크게,
     // POT OF GOLD 이자는 인벤토리 칸에서 총 재화로 동전을 날린다.
-    public sealed class ItemTriggerEffects : ViewBase
+    public sealed class ItemTriggerEffects : ViewBase, IItemTriggerEvents
     {
         private const float TriggerHitstopSeconds = 0.1f;
         private const float TriggerScreenShake = 0.15f;
@@ -32,6 +33,8 @@ namespace Game.UI
         private IGameFeel _gameFeel;
         private IFlyingIconSpawner _flyingIconSpawner;
         private int _tossTriggerCount;
+
+        public event Action<ItemTrigger> OnItemTriggered;
 
         public void Construct(
             RollService rollService,
@@ -67,14 +70,24 @@ namespace Game.UI
         private void CelebrateTossTriggers(ItemRollBonus bonus)
         {
             _tossTriggerCount = bonus.RollTriggers.Count;
+            NotifyTriggers(bonus.RollTriggers, 0);
             CelebrateRollMultipliers(bonus.RollTriggers, 0);
         }
 
         // 결과의 앞쪽은 던질 때 이미 알린 배율이라, 굴림이 끝날 때 새로 생긴 것(DOUBLE UP)만 알린다.
         private void CelebrateCompletionTriggers(RollResult result)
         {
+            NotifyTriggers(result.ItemTriggers, _tossTriggerCount);
             CelebrateRollMultipliers(result.ItemTriggers, _tossTriggerCount);
             _tossTriggerCount = 0;
+        }
+
+        private void NotifyTriggers(IReadOnlyList<ItemTrigger> triggers, int firstNewIndex)
+        {
+            for (int triggerIndex = firstNewIndex; triggerIndex < triggers.Count; triggerIndex++)
+            {
+                OnItemTriggered?.Invoke(triggers[triggerIndex]);
+            }
         }
 
         private void CelebrateRollMultipliers(IReadOnlyList<ItemTrigger> triggers, int firstNewIndex)
@@ -109,6 +122,7 @@ namespace Game.UI
 
         private void FlyInterestCoins(ItemRow item, double interest)
         {
+            OnItemTriggered?.Invoke(new ItemTrigger(item));
             if (!_slotPositions.TryFindSlotPosition(item, out Vector3 slotPosition))
             {
                 return;

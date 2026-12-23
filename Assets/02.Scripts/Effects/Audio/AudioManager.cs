@@ -6,8 +6,8 @@ using UnityEngine.Audio;
 namespace Game.Effects
 {
     // 모든 사운드 재생과 사용자 볼륨의 입구. LoginScene 루트에 하나 두면 씬이 바뀌어도 남는다.
-    // 쓰는 쪽은 ISfxPlayer / ISfxLoopPlayer / IBgmPlayer / IBgmMuffler / IAudioVolume으로 주입받는다.
-    public sealed class AudioManager : SingletonBehaviour<AudioManager>, ISfxPlayer, ISfxLoopPlayer, IBgmPlayer, IBgmMuffler, IAudioVolume
+    // 쓰는 쪽은 ISfxPlayer / ISfxLoopPlayer / IBgmPlayer / IBgmMuffler / IBgmDucker / IAudioVolume으로 주입받는다.
+    public sealed class AudioManager : SingletonBehaviour<AudioManager>, ISfxPlayer, ISfxLoopPlayer, IBgmPlayer, IBgmMuffler, IBgmDucker, IAudioVolume
     {
         private const string MasterVolumeParameter = "MasterVolume";
         private const string BgmVolumeParameter = "BGMVolume";
@@ -23,11 +23,13 @@ namespace Game.Effects
         [SerializeField, Range(0f, 1f)] private float _bgmVolume = 1f;
         [SerializeField, Range(0f, 1f)] private float _sfxVolume = 1f;
         [SerializeField] private BgmMuffleSettings _bgmMuffleSettings = new BgmMuffleSettings();
+        [SerializeField] private BgmDuckSettings _bgmDuckSettings = new BgmDuckSettings();
 
         private SfxVoicePool _sfxVoices;
         private SfxLoopChannel _sfxLoop;
         private BgmChannel _bgmChannel;
         private BgmMuffler _bgmMuffler;
+        private BgmDucker _bgmDucker;
         private bool _canApplyVolume;
 
         public int PlayingSfxCount
@@ -41,17 +43,32 @@ namespace Game.Effects
             return Mathf.Log10(Mathf.Max(volume, MinLinearVolume)) * DecibelsPerDecade;
         }
 
+        public static float ConvertToLinearVolume(float decibels)
+        {
+            return Mathf.Pow(10f, decibels / DecibelsPerDecade);
+        }
+
         public void PlaySfx(SfxData sfx)
         {
-            PlaySfx(sfx, SfxShape.Original);
+            PlaySfx(sfx, SfxShape.Original, SfxSpan.Whole);
         }
 
         public void PlaySfx(SfxData sfx, SfxShape shape)
         {
+            PlaySfx(sfx, shape, SfxSpan.Whole);
+        }
+
+        public void PlaySfx(SfxData sfx, SfxShape shape, SfxSpan span)
+        {
             if (TryPickSfxClip(sfx, out AudioClip clip))
             {
-                _sfxVoices.Play(sfx, clip, shape);
+                _sfxVoices.Play(sfx, clip, shape, span);
             }
+        }
+
+        public void StopSfx(SfxData sfx)
+        {
+            _sfxVoices.Stop(sfx);
         }
 
         public void PlaySfxLoop(SfxData sfx)
@@ -92,6 +109,11 @@ namespace Game.Effects
             _bgmMuffler.SetMuffled(isMuffled);
         }
 
+        public void DuckBgm()
+        {
+            _bgmDucker.Duck();
+        }
+
         public void SetMasterVolume(float volume)
         {
             _masterVolume = Mathf.Clamp01(volume);
@@ -123,6 +145,7 @@ namespace Game.Effects
             _sfxLoop = new SfxLoopChannel(transform, _sfxGroup, this);
             _bgmChannel = new BgmChannel(transform, _bgmGroup, CreateBgmLoopPoint(), this);
             _bgmMuffler = new BgmMuffler(_bgmMuffleSettings, _bgmChannel, CreateBgmLowPass(_bgmChannel), this);
+            _bgmDucker = new BgmDucker(_bgmDuckSettings, _bgmChannel, this);
         }
 
         private static IBgmLoopPoint CreateBgmLoopPoint()
@@ -155,6 +178,11 @@ namespace Game.Effects
             ApplyVolume(MasterVolumeParameter, _masterVolume);
             ApplyVolume(BgmVolumeParameter, _bgmVolume);
             ApplyVolume(SfxVolumeParameter, _sfxVolume);
+        }
+
+        private void Update()
+        {
+            _sfxVoices?.AdvanceFades();
         }
 
         private bool TryPickSfxClip(SfxData sfx, out AudioClip clip)

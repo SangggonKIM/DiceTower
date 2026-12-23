@@ -59,6 +59,9 @@ namespace Game.Core
 
         public event Action<int> OnDiceCountChanged;
 
+        // 사지 않고 얻은(Genesis) 주사위가 더해졌을 때. OnDiceCountChanged보다 먼저 부른다.
+        public event Action OnFreeDiceAdded;
+
         public event Action<string, int> OnUpgradeLevelChanged;
 
         public event Action<string> OnAugmentAdded;
@@ -156,19 +159,6 @@ namespace Game.Core
             OnStateChanged?.Invoke();
         }
 
-        public void AddDice(string diceId, int count)
-        {
-            if (count <= 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(count), count, "추가할 주사위 수는 1 이상이어야 한다.");
-            }
-
-            _diceCountsById[diceId] = GetDiceCount(diceId) + count;
-
-            OnDiceCountChanged?.Invoke(TotalDiceCount);
-            OnStateChanged?.Invoke();
-        }
-
         public void ApplyDicePurchase(double totalPrice, IReadOnlyList<string> purchasedDiceIds)
         {
             if (totalPrice > Gold)
@@ -201,6 +191,11 @@ namespace Game.Core
             }
 
             PromoteDice(grant.Promotions);
+
+            if (grant.AddedDiceIds.Count > 0)
+            {
+                OnFreeDiceAdded?.Invoke();
+            }
 
             OnDiceCountChanged?.Invoke(TotalDiceCount);
             OnStateChanged?.Invoke();

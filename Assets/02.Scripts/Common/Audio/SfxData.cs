@@ -10,6 +10,8 @@ namespace Game.Common
         [SerializeField] private AudioClip[] _clips;
         [SerializeField, Range(0f, 1f)] private float _volume = 1f;
         [SerializeField, Range(0.1f, 3f)] private float _pitch = 1f;
+        [Tooltip("타격: 클립 시작부터 핵심 소리가 나는 시점까지의 시간(초). 화면의 핵심 프레임을 여기에 맞춘다.")]
+        [SerializeField, Min(0f)] private float _hitSeconds;
 
         [SerializeField] private bool _useRandomVolume;
         [SerializeField, Range(0f, 1f), ToggledBy(nameof(_useRandomVolume))] private float _minVolume = 0.8f;
@@ -21,6 +23,8 @@ namespace Game.Common
 
         [SerializeField] private bool _useVoiceLimit;
         [SerializeField, Min(1), ToggledBy(nameof(_useVoiceLimit))] private int _maxVoices = 4;
+        [Tooltip("동시 재생 수가 찼을 때, 가장 오래된 소리도 이만큼 울리지 않았으면 끊지 않고 새 소리를 버린다. 엔딩 폭죽처럼 쉴 새 없이 몰리는 소리가 잘게 끊기지 않게 한다.")]
+        [SerializeField, Range(0f, 1f), ToggledBy(nameof(_useVoiceLimit))] private float _minHeardSeconds;
 
         [Tooltip("주사위 수백 개처럼 한꺼번에 몰리는 소리가 뭉개지지 않게, 이 간격 안에 다시 요청하면 재생하지 않는다.")]
         [SerializeField] private bool _useMinInterval;
@@ -41,9 +45,27 @@ namespace Game.Common
             get { return _maxVoices; }
         }
 
+        public float MinHeardSeconds
+        {
+            get { return _minHeardSeconds; }
+        }
+
         public float MinIntervalSeconds
         {
             get { return _useMinInterval ? _minIntervalSeconds : 0f; }
+        }
+
+        // SO를 연결하지 않은 자리도 연출은 그대로 흘러야 해서 null을 받는다.
+        public static float HitSecondsOf(SfxData sfx)
+        {
+            return sfx == null ? 0f : sfx._hitSeconds;
+        }
+
+        // 이 SO의 볼륨 대신 정해진 볼륨으로 낼 때 쓴다.
+        public static SfxShape ShapeAtVolume(SfxData sfx, float volume, float pitchScale)
+        {
+            float baseVolume = sfx == null ? 0f : sfx._volume;
+            return new SfxShape(baseVolume > 0f ? volume / baseVolume : 0f, pitchScale);
         }
 
         // 비어 있는 칸은 건너뛰고 고른다. HasClip이 false면 null.

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Game.Common;
@@ -13,7 +14,7 @@ namespace Game.UI
     // 기획서 11절 증강 선택창. 굴림이 끝나 IDLE일 때 선택지가 있으면 열리고, 열려 있는 동안 굴림을 막는다.
     // 엔딩·아이템 획득처럼 순위가 높은 화면이 떠 있으면 닫힐 때까지 기다린다.
     // 이벤트를 계속 받아야 해서 이 오브젝트는 켜 두고 _popupRoot만 켜고 끈다.
-    public sealed class AugmentChoiceView : ViewBase, IRollGate
+    public sealed class AugmentChoiceView : ViewBase, IRollGate, IAugmentChoiceEvents
     {
         private const string TitleLabel = "증강 선택";
         private const string PendingCountPrefix = "  남은 선택 ";
@@ -30,6 +31,9 @@ namespace Game.UI
         private SaveAfterPurchaseUseCase _saveAfterPurchaseUseCase;
         private IRollFlowEvents _rollEvents;
         private IReadOnlyList<IModalScreen> _screensAbove;
+        private bool _isPicking;
+
+        public event Action OnOpened;
 
         public bool IsRollBlocked { get; private set; }
 
@@ -85,12 +89,18 @@ namespace Game.UI
 
         private void RenderPopup()
         {
+            bool wasOpen = IsRollBlocked;
             AugmentOffer offer = _augmentManager.CurrentOffer;
             IsRollBlocked = offer != null && _rollEvents.Phase == RollPhase.Idle && !IsAnyScreenAboveOpen();
             _popupRoot.SetActive(IsRollBlocked);
             if (!IsRollBlocked)
             {
                 return;
+            }
+
+            if (!wasOpen)
+            {
+                OnOpened?.Invoke();
             }
 
             _titleText.text = TitleLabel + PendingCountPrefix + _augmentManager.CalculateProgress().PendingPickCount;
@@ -136,8 +146,17 @@ namespace Game.UI
             PickAndReportAsync(choiceIndex).Forget();
         }
 
+        // 고르면 창이 바로 닫히므로, 고른 카드가 커졌다 돌아올 시간을 준 뒤에 처리한다.
         private async Task PickAndReportAsync(int choiceIndex)
         {
+            if (_isPicking)
+            {
+                return;
+            }
+
+            _isPicking = true;
+            await Awaitable.WaitForSecondsAsync(ConfirmButton.PulseSeconds, destroyCancellationToken);
+            _isPicking = false;
             AugmentPickResult result = await _pickAugmentUseCase.PickAugmentAsync(choiceIndex, destroyCancellationToken);
             if (result.Status == AugmentPickStatus.PickedButSaveFailed)
             {

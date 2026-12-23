@@ -286,6 +286,7 @@ GameObject:
   - component: {fileID: 6104957878999559001}
   - component: {fileID: 6704594040271819478}
   - component: {fileID: 5217505205839466592}
+  - component: {fileID: 1444589755875188628}
   m_Layer: 0
   m_Name: BuyButton
   m_TagString: Untagged
@@ -395,6 +396,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1444589755875188628
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3017654814523621871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aab87d0d40005e44698325558e1ca16e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.UnaffordablePress
 --- !u!1 &6096216884321501616
 GameObject:
   m_ObjectHideFlags: 0
@@ -513,6 +526,7 @@ MonoBehaviour:
   _descriptionText: {fileID: 7528058699684929196}
   _costText: {fileID: 8350305486513285372}
   _buyButton: {fileID: 5217505205839466592}
+  _unaffordablePress: {fileID: 1444589755875188628}
   _affordableCostColor: {r: 1, g: 0.9, b: 0, a: 1}
   _unaffordableCostColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   _maxLevelCostColor: {r: 0, g: 0.94, b: 1, a: 1}

@@ -10,7 +10,7 @@ namespace Game.Ingame
 
         event Action OnAllSettled;
 
-        void SetDieCount(int dieCount);
+        void SetDieCount(int dieCount, DiceArrival arrival);
 
         void StartShake();
 

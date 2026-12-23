@@ -15,22 +15,34 @@ namespace Game.Ingame
         private readonly DiceChuteSettings _chute;
         private readonly Queue<int> _waitingIndices = new Queue<int>();
         private readonly List<ChuteRide> _rides = new List<ChuteRide>();
+        private readonly FreeDiceRain _rain;
+        private readonly FirstLandingSensor _landingSensor = new FirstLandingSensor();
 
         private float _spawnTimer;
         private float _closeTimer;
         private bool _isNextRideLeft = true;
+        private bool _isAwaitingLanding;
+        private float _fallGameSeconds;
+        private float _realSecondsPerGameSecond = 1f;
 
-        public DiceChuteEntry(DiceTubSettings settings)
+        public DiceChuteEntry(DiceTubSettings settings, FreeDiceRain rain)
         {
+            _rain = rain;
             _settings = settings;
             _chute = settings.Chute;
         }
 
         public event Action<bool> OnEntranceOpenChanged;
 
+        public event Action<DiceArrival> OnRideStarted;
+
+        public event Action<bool> OnFreeDiceLanded;
+
         public event Action<int> OnDieEntered;
 
         public bool IsEntranceOpen { get; private set; }
+
+        public bool IsFreeDiceEntering { get; private set; }
 
         public bool IsRollBlocked
         {
@@ -50,6 +62,25 @@ namespace Game.Ingame
             {
                 _spawnTimer = -_chute.LidSeconds;
                 SetEntranceOpen(true);
+            }
+        }
+
+        // 방금 Enqueue한 주사위 diceCount개를 간격 규칙 대신 두 묶음으로 쏟아지게 한다.
+        public void BeginFreeDiceRain(int diceCount)
+        {
+            _rain.Begin(diceCount);
+            IsFreeDiceEntering = true;
+            _landingSensor.Clear();
+            _isAwaitingLanding = true;
+            _fallGameSeconds = 0f;
+        }
+
+        public void AdvanceRealTime(float gameDeltaTime, float realDeltaTime)
+        {
+            _rain.AdvanceClock(realDeltaTime);
+            if (gameDeltaTime > 0f)
+            {
+                _realSecondsPerGameSecond = realDeltaTime / gameDeltaTime;
             }
         }
 
@@ -74,6 +105,7 @@ namespace Game.Ingame
                 return;
             }
 
+            SenseFreeDiceLanding(deltaTime, bodies);
             AdvanceRides(deltaTime, bodies, dieSize);
             SpawnDueRides(deltaTime, bodies, dieSize);
             CloseWhenEmpty(deltaTime);
@@ -114,6 +146,11 @@ namespace Game.Ingame
 
                 _rides.RemoveAt(rideIndex);
                 ReleaseIntoTub(bodies[ride.DieIndex], ride, dieSize);
+                if (_isAwaitingLanding)
+                {
+                    _landingSensor.Watch(ride.DieIndex, bodies[ride.DieIndex]);
+                }
+
                 OnDieEntered?.Invoke(ride.DieIndex);
             }
         }
@@ -121,14 +158,51 @@ namespace Game.Ingame
         private void SpawnDueRides(float deltaTime, IReadOnlyList<PhysicsBody> bodies, float dieSize)
         {
             _spawnTimer += deltaTime;
+            while (_rain.IsRaining && _waitingIndices.Count > 0 && _spawnTimer >= 0f && _rain.IsNextDieDue())
+            {
+                StartNextRide(DiceArrival.FreeDiceRain, bodies, dieSize);
+                _rain.MarkDieStarted();
+            }
+
+            if (_rain.IsRaining)
+            {
+                _spawnTimer = Mathf.Min(_spawnTimer, 0f);
+                return;
+            }
+
             while (_waitingIndices.Count > 0 && _spawnTimer >= 0f)
             {
-                var ride = new ChuteRide(_waitingIndices.Dequeue(), _isNextRideLeft);
-                _isNextRideLeft = !_isNextRideLeft;
-                _rides.Add(ride);
-                PlaceOnChute(bodies[ride.DieIndex], ride, dieSize);
+                StartNextRide(DiceArrival.Purchase, bodies, dieSize);
                 _spawnTimer -= CalculateSpawnInterval();
             }
+        }
+
+        private void StartNextRide(DiceArrival arrival, IReadOnlyList<PhysicsBody> bodies, float dieSize)
+        {
+            var ride = new ChuteRide(_waitingIndices.Dequeue(), _isNextRideLeft);
+            _isNextRideLeft = !_isNextRideLeft;
+            _rides.Add(ride);
+            PlaceOnChute(bodies[ride.DieIndex], ride, dieSize);
+            OnRideStarted?.Invoke(arrival);
+        }
+
+        private void SenseFreeDiceLanding(float deltaTime, IReadOnlyList<PhysicsBody> bodies)
+        {
+            if (!_isAwaitingLanding || _spawnTimer < 0f)
+            {
+                return;
+            }
+
+            _fallGameSeconds += deltaTime;
+            if (!_landingSensor.SenseLanding(bodies) && !_rain.IsLandingOverdue)
+            {
+                return;
+            }
+
+            _isAwaitingLanding = false;
+            _landingSensor.Clear();
+            _rain.MarkLanded(_fallGameSeconds * _realSecondsPerGameSecond);
+            OnFreeDiceLanded?.Invoke(_rain.HasSecondWave);
         }
 
         private float CalculateSpawnInterval()
@@ -139,7 +213,7 @@ namespace Game.Ingame
 
         private void CloseWhenEmpty(float deltaTime)
         {
-            if (_waitingIndices.Count > 0 || _rides.Count > 0)
+            if (_waitingIndices.Count > 0 || _rides.Count > 0 || _isAwaitingLanding)
             {
                 _closeTimer = 0f;
                 return;
@@ -155,6 +229,13 @@ namespace Game.Ingame
         private void SetEntranceOpen(bool isOpen)
         {
             IsEntranceOpen = isOpen;
+            if (!isOpen)
+            {
+                _rain.Cancel();
+                IsFreeDiceEntering = false;
+                _isAwaitingLanding = false;
+            }
+
             OnEntranceOpenChanged?.Invoke(isOpen);
         }
 

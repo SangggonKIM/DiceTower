@@ -7,7 +7,8 @@ namespace Game.UI
     public sealed class GameTitleView : MonoBehaviour
     {
         [SerializeField] private TitleLetterView[] _letters;
-        [SerializeField] private float _letterInterval = 0.03f;
+        [Tooltip("0이면 모든 글자가 연기 소리의 타격에 한꺼번에 사라지거나 나타난다.")]
+        [SerializeField] private float _letterInterval;
 
         public Sequence CreateVanishSequence()
         {

@@ -25,6 +25,7 @@ namespace Game.UI
         private IRollFlowEvents _rollEvents;
         private IChargeRollInput _chargeRollInput;
         private IDiceImpactEvents _impactEvents;
+        private IDiceTubEntrance _entrance;
         private double _maxGaugeValue;
 
         public void Construct(
@@ -33,8 +34,10 @@ namespace Game.UI
             IRollFlowEvents rollEvents,
             IChargeRollInput chargeRollInput,
             IDiceImpactEvents impactEvents,
+            IDiceTubEntrance entrance,
             double maxGaugeValue)
         {
+            _entrance = entrance;
             _sfxPlayer = sfxPlayer;
             _sfxLoopPlayer = sfxLoopPlayer;
             _rollEvents = rollEvents;
@@ -93,10 +96,10 @@ namespace Game.UI
             _sfxLoopPlayer.ShapeSfxLoop(_shakeIntensity.ShapeAtIntensity(intensity));
         }
 
-        // 흔드는 동안의 부딪힘은 덜그럭 루프가 이미 들려준다.
+        // 흔드는 동안의 부딪힘은 덜그럭 루프가, 공짜 주사위의 부딪힘은 쏟아지는 소리가 이미 들려준다.
         private void PlayLanding(float strength)
         {
-            if (!IsShaking)
+            if (!IsShaking && !_entrance.IsFreeDiceEntering)
             {
                 _sfxPlayer.PlaySfx(_landSfx, _landIntensity.ShapeAtIntensity(strength));
             }

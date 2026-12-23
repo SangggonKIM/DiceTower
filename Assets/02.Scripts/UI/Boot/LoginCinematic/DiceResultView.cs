@@ -1,5 +1,6 @@
 using System;
 using DG.Tweening;
+using Game.Common;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -34,30 +35,36 @@ namespace Game.UI
 
         [SerializeField] private NumberDie[] _numberDice;
         [SerializeField] private LoginDieView[] _otherDice;
-        [SerializeField] private float _hopHeight = 42f;
+        [SerializeField] private ScreenShakeView _screenShake;
+        [SerializeField] private SfxData _sevenSfx;
+        [SerializeField] private SfxData _chordSfx;
+        [SerializeField] private SfxSyncTimings _syncTimings;
+        [SerializeField] private float _hopHeight = 30f;
         [SerializeField] private float _hopSeconds = 0.3f;
-        [SerializeField] private float _hopInterval = 0.16f;
+        [SerializeField] private float _flashSeconds = 0.32f;
         [SerializeField] private float _starInterval = 0.12f;
         [SerializeField] private float _shudderWidth = 12f;
         [SerializeField] private float _shudderSwings = 4f;
         [SerializeField] private float _shudderSeconds = 0.5f;
 
+        private ISfxPlayer _sfxPlayer;
+
+        public void Construct(ISfxPlayer sfxPlayer)
+        {
+            _sfxPlayer = sfxPlayer;
+        }
+
         private void Awake()
+        {
+            HideHalos();
+        }
+
+        public void HideHalos()
         {
             foreach (NumberDie numberDie in _numberDice)
             {
                 SetHaloAlpha(numberDie.Halo, 0f);
             }
-        }
-
-        public void RollLuckySevens()
-        {
-            foreach (NumberDie numberDie in _numberDice)
-            {
-                numberDie.Die.ShowLuckySeven();
-            }
-
-            RollOtherDice();
         }
 
         public void RollNumber(int number)
@@ -91,22 +98,45 @@ namespace Game.UI
             }
         }
 
-        public Sequence CreateCelebrateSequence()
+        // 뚜껑이 열리는 동안 돌던 주사위가 하나씩 7로 멈추고, 마지막 7에서 화음·화면 흔들림·번쩍임이 함께 터진다.
+        public Sequence CreateLuckySevenSequence(float firstStopTime)
         {
+            LuckySevenTimings timings = _syncTimings.LuckySeven;
             Sequence sequence = DOTween.Sequence();
-            for (int dieIndex = 0; dieIndex < _numberDice.Length; dieIndex++)
+            sequence.InsertCallback(0f, RollOtherDice);
+            float lastStopTime = firstStopTime;
+            for (int sevenIndex = 0; sevenIndex < _numberDice.Length; sevenIndex++)
             {
-                NumberDie numberDie = _numberDice[dieIndex];
-                float hopTime = dieIndex * _hopInterval;
-                sequence.Insert(hopTime, numberDie.Die.CreateHopTween(_hopHeight, _hopSeconds));
-                sequence.Insert(hopTime, ValueTween.Create(0f, 1f, _hopSeconds * HaloFadeRatio, alpha => SetHaloAlpha(numberDie.Halo, alpha)));
-                for (int starIndex = 0; starIndex < numberDie.Stars.Length; starIndex++)
-                {
-                    sequence.Insert(hopTime + _hopSeconds + starIndex * _starInterval, numberDie.Stars[starIndex].CreatePlayTween());
-                }
+                SfxCue stop = timings.StopAt(sevenIndex);
+                lastStopTime = firstStopTime + stop.Seconds;
+                InsertSevenStop(sequence, _numberDice[sevenIndex], lastStopTime);
+                sequence.InsertSfx(lastStopTime, _sfxPlayer, _sevenSfx, stop.ShapeOf(_sevenSfx));
             }
 
+            InsertJackpotHit(sequence, lastStopTime);
             return sequence;
+        }
+
+        private void InsertSevenStop(Sequence sequence, NumberDie numberDie, float stopTime)
+        {
+            sequence.Insert(0f, numberDie.Die.CreateTumbleTween(stopTime));
+            sequence.InsertCallback(stopTime, numberDie.Die.ShowLuckySeven);
+            sequence.Insert(stopTime, numberDie.Die.CreateStopBounceTween(_hopHeight, _hopSeconds));
+            sequence.Insert(stopTime, ValueTween.Create(0f, 1f, _hopSeconds * HaloFadeRatio, alpha => SetHaloAlpha(numberDie.Halo, alpha)));
+        }
+
+        private void InsertJackpotHit(Sequence sequence, float hitTime)
+        {
+            sequence.InsertSfx(hitTime, _sfxPlayer, _chordSfx, _syncTimings.LuckySeven.ChordShapeOf(_chordSfx));
+            sequence.Insert(hitTime, _screenShake.CreateShakeTween());
+            foreach (NumberDie numberDie in _numberDice)
+            {
+                sequence.Insert(hitTime, numberDie.Die.CreateFlashTween(_flashSeconds));
+                for (int starIndex = 0; starIndex < numberDie.Stars.Length; starIndex++)
+                {
+                    sequence.Insert(hitTime + (starIndex * _starInterval), numberDie.Stars[starIndex].CreatePlayTween());
+                }
+            }
         }
 
         private static void SetHaloAlpha(Image halo, float alpha)

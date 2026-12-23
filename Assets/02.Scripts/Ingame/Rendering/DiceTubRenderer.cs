@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Game.Ingame
 {
     // 물리 바디마다 GameObject를 두지 않고, 풀링한 스프라이트를 매 프레임 바디 위치로 옮긴다.
-    public sealed class DiceTubRenderer : ViewBase, IDieVisibility
+    public sealed class DiceTubRenderer : ViewBase, IDieVisibility, IDiePopper, IRankUpLook
     {
         private const int HiddenFaceIndex = 0;
         private const int LowestFace = 1;
@@ -27,10 +27,10 @@ namespace Game.Ingame
         [SerializeField] private Sprite _giftBoxSprite;
 
         private readonly List<DiceSpriteView> _dieViews = new List<DiceSpriteView>();
-        private readonly Dictionary<string, Color> _tintByDiceId = new Dictionary<string, Color>();
         private readonly List<PendingFaceFlip> _pendingFlips = new List<PendingFaceFlip>();
-        private readonly List<Color> _lineupTints = new List<Color>();
+        private readonly DiceLineupTints _lineupTints = new DiceLineupTints();
         private readonly HashSet<int> _wrappedDieIndices = new HashSet<int>();
+        private readonly DiePopMotion _popMotion = new DiePopMotion();
 
         private ComponentPool<DiceSpriteView> _dieViewPool;
         private IDiceTubPoses _poses;
@@ -66,6 +66,23 @@ namespace Game.Ingame
             }
         }
 
+        public void PopDie(int dieIndex, float strength)
+        {
+            _popMotion.Pop(dieIndex, strength);
+        }
+
+        public void HoldPreviousLook(int dieIndex)
+        {
+            _lineupTints.HoldPrevious(dieIndex);
+            ApplyTint(dieIndex);
+        }
+
+        public void ShowCurrentLook(int dieIndex)
+        {
+            _lineupTints.Release(dieIndex);
+            ApplyTint(dieIndex);
+        }
+
         protected override void Subscribe()
         {
             _rollEvents.OnDiceLineupChanged += ApplyLineup;
@@ -92,16 +109,18 @@ namespace Game.Ingame
             }
 
             AdvanceFaceFlips(Time.deltaTime);
+            _popMotion.Advance(Time.deltaTime);
             int visibleCount = Mathf.Min(_dieViews.Count, _poses.DieCount);
             for (int dieIndex = 0; dieIndex < visibleCount; dieIndex++)
             {
-                _dieViews[dieIndex].SetPose(_poses.GetDiePose(dieIndex), _spriteWorldSize);
+                _dieViews[dieIndex].SetPose(_popMotion.ApplyTo(dieIndex, _poses.GetDiePose(dieIndex)), _spriteWorldSize);
             }
         }
 
         private void ApplyLineup(IReadOnlyList<DiceRow> lineup)
         {
             _pendingFlips.Clear();
+            _popMotion.Clear();
             while (_dieViews.Count > lineup.Count)
             {
                 int lastIndex = _dieViews.Count - 1;
@@ -116,16 +135,22 @@ namespace Game.Ingame
                 _dieViews.Add(dieView);
             }
 
-            _lineupTints.Clear();
+            _lineupTints.Apply(lineup);
+            _wrappedDieIndices.Clear();
             for (int dieIndex = 0; dieIndex < lineup.Count; dieIndex++)
             {
-                Color tint = FindTint(lineup[dieIndex]);
-                _lineupTints.Add(tint);
-                _dieViews[dieIndex].SetTint(tint);
+                ApplyTint(dieIndex);
             }
 
-            _wrappedDieIndices.Clear();
             RefreshGiftWraps();
+        }
+
+        private void ApplyTint(int dieIndex)
+        {
+            if (dieIndex < _dieViews.Count && !_wrappedDieIndices.Contains(dieIndex))
+            {
+                _dieViews[dieIndex].SetTint(_lineupTints.TintOf(dieIndex));
+            }
         }
 
         // 포장이 풀린 주사위(상자가 열림)는 원래 색으로 돌려 놓고, 눈은 공개될 때 보인다.
@@ -135,7 +160,7 @@ namespace Game.Ingame
             {
                 if (!Contains(_giftBoxes.WrappedDieIndices, dieIndex) && dieIndex < _dieViews.Count)
                 {
-                    _dieViews[dieIndex].SetTint(_lineupTints[dieIndex]);
+                    _dieViews[dieIndex].SetTint(_lineupTints.TintOf(dieIndex));
                     _dieViews[dieIndex].ShowFace(_faceSprites[HiddenFaceIndex]);
                 }
             }
@@ -243,17 +268,6 @@ namespace Game.Ingame
         private static int PickArrivalFace()
         {
             return Random.Range(LowestFace, HighestFace + 1);
-        }
-
-        private Color FindTint(DiceRow dice)
-        {
-            if (!_tintByDiceId.TryGetValue(dice.Id, out Color tint))
-            {
-                tint = ColorUtility.TryParseHtmlString(dice.Color, out Color parsed) ? parsed : Color.white;
-                _tintByDiceId[dice.Id] = tint;
-            }
-
-            return tint;
         }
     }
 }

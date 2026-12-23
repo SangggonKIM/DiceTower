@@ -37,10 +37,13 @@ namespace Game.Core
             var itemTriggers = new List<ItemTrigger>(itemBonus.RollTriggers);
 
             double diceScoreSum = 0;
+            var dieScores = new List<double>(rolledDice.Count);
             var faces = new List<int>(rolledDice.Count);
             foreach (RolledDie rolledDie in rolledDice)
             {
-                diceScoreSum += CalculateDieScore(rolledDie, upgrades, augments, items, itemBonus);
+                double dieScore = CalculateDieScore(rolledDie, upgrades, augments, items, itemBonus);
+                dieScores.Add(dieScore);
+                diceScoreSum += dieScore;
                 faces.Add(rolledDie.Face);
             }
 
@@ -57,7 +60,7 @@ namespace Game.Core
 
             double gold = Math.Floor(diceScoreSum * comboMultiplier * upgrades.GoldMultiplier * milestoneMultiplier * shake.GoldMultiplier * itemBonus.RollMultiplier);
             var multipliers = new RollMultipliers(comboMultiplier, upgrades.GoldMultiplier, milestoneMultiplier, itemBonus.RollMultiplier);
-            return new RollResult(rolledDice, diceScoreSum, combos, multipliers, shake, diceGrant, itemTriggers, gold);
+            return new RollResult(rolledDice, dieScores, diceScoreSum, combos, multipliers, shake, diceGrant, itemTriggers, gold);
         }
 
         private double CalculateDieScore(RolledDie rolledDie, UpgradeModifiers upgrades, AugmentModifiers augments, ItemModifiers items, ItemRollBonus itemBonus)

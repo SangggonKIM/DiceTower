@@ -1,28 +1,35 @@
+using System;
 using Game.Common;
+using Game.Data;
 using UnityEngine;
 
 namespace Game.UI
 {
-    // 점수가 붙을 때마다 음이 한 칸씩 올라간다. 점 → 내역 줄 → 최종값까지 같은 사다리를 이어 오르고, 다음 굴림에서 처음 음으로 돌아간다.
+    // 점수가 한 스텝 붙을 때마다 틱이 한 음씩 올라가고, 짧은 정적 뒤 확인음으로 끝난다. 다음 굴림은 처음 음부터 다시 오른다.
+    // 목표를 넘긴 굴림의 마지막 소리는 IPerfectHit이 낸다.
     public sealed class RollScoreSfxPresenter : ViewBase
     {
-        [SerializeField] private SfxData _pipSfx;
-        [SerializeField] private SfxData _comboLineSfx;
-        [SerializeField] private SfxData _scoreJumpSfx;
+        [SerializeField] private SfxData _tickSfx;
+        [Tooltip("족보 스텝에서 틱 밑에 깔리는 화음.")]
+        [SerializeField] private SfxData _comboSfx;
+        [SerializeField] private SfxData _finalSfx;
+        [Tooltip("목표를 넘기지 못한 최종 점수에서 확인음 밑에 깔린다.")]
+        [SerializeField] private SfxData _finalJumpSfx;
         [SerializeField] private SfxData _coinSfx;
         [SerializeField] private PitchLadderData _scoreLadder;
+        [Tooltip("ComboTable의 연출 단계(시안 → 초록 → 마젠타 → 노랑)마다 화음을 올린다.")]
+        [SerializeField] private PitchLadderData _comboTierLadder;
         [SerializeField] private PitchLadderData _coinLadder;
-        [Tooltip("점은 최대 30개가 0.45초에 몰려 오므로, 이 수만큼만 소리를 내야 음이 하나씩 들린다.")]
-        [SerializeField, Min(1)] private int _maxPipNotes = 8;
         [SerializeField, Min(1)] private int _maxCoinNotes = 5;
 
         private ISfxPlayer _sfxPlayer;
         private IRollScoreEvents _scoreEvents;
-        private int _scoreStep;
+        private ComboTable _comboTable;
         private int _coinStep;
 
-        public void Construct(ISfxPlayer sfxPlayer, IRollScoreEvents scoreEvents)
+        public void Construct(ISfxPlayer sfxPlayer, IRollScoreEvents scoreEvents, ComboTable comboTable)
         {
+            _comboTable = comboTable;
             _sfxPlayer = sfxPlayer;
             _scoreEvents = scoreEvents;
             CompleteBinding();
@@ -30,19 +37,19 @@ namespace Game.UI
 
         protected override void Subscribe()
         {
-            _scoreEvents.OnScoreStarted += RestartLadders;
-            _scoreEvents.OnPipArrived += PlayPip;
-            _scoreEvents.OnLineShown += PlayLine;
-            _scoreEvents.OnFinalGoldShown += PlayScoreJump;
+            _scoreEvents.OnScoreStarted += RestartCoinLadder;
+            _scoreEvents.OnScoreStepShown += PlayTick;
+            _scoreEvents.OnComboLineShown += PlayCombo;
+            _scoreEvents.OnFinalGoldShown += PlayFinal;
             _scoreEvents.OnCoinArrived += PlayCoin;
         }
 
         protected override void Unsubscribe()
         {
-            _scoreEvents.OnScoreStarted -= RestartLadders;
-            _scoreEvents.OnPipArrived -= PlayPip;
-            _scoreEvents.OnLineShown -= PlayLine;
-            _scoreEvents.OnFinalGoldShown -= PlayScoreJump;
+            _scoreEvents.OnScoreStarted -= RestartCoinLadder;
+            _scoreEvents.OnScoreStepShown -= PlayTick;
+            _scoreEvents.OnComboLineShown -= PlayCombo;
+            _scoreEvents.OnFinalGoldShown -= PlayFinal;
             _scoreEvents.OnCoinArrived -= PlayCoin;
         }
 
@@ -52,28 +59,28 @@ namespace Game.UI
             return arrivedCount * noteCount / totalCount > (arrivedCount - 1) * noteCount / totalCount;
         }
 
-        private void RestartLadders()
+        private void RestartCoinLadder()
         {
-            _scoreStep = 0;
             _coinStep = 0;
         }
 
-        private void PlayPip(int arrivedCount, int totalCount)
+        private void PlayTick(int stepIndex)
         {
-            if (IsNoteDue(arrivedCount, totalCount, _maxPipNotes))
+            _sfxPlayer.PlaySfx(_tickSfx, _scoreLadder.ShapeAtStep(stepIndex));
+        }
+
+        private void PlayCombo(ComboTier tier)
+        {
+            _sfxPlayer.PlaySfx(_comboSfx, _comboTierLadder.ShapeAtStep(Array.IndexOf(_comboTable.Tiers, tier)));
+        }
+
+        private void PlayFinal(bool isGoalReached)
+        {
+            if (!isGoalReached)
             {
-                PlayNextScoreNote(_pipSfx);
+                _sfxPlayer.PlaySfx(_finalSfx);
+                _sfxPlayer.PlaySfx(_finalJumpSfx);
             }
-        }
-
-        private void PlayLine(BreakdownLine line)
-        {
-            PlayNextScoreNote(line.Tier != null ? _comboLineSfx : _pipSfx);
-        }
-
-        private void PlayScoreJump()
-        {
-            PlayNextScoreNote(_scoreJumpSfx);
         }
 
         private void PlayCoin(int arrivedCount, int totalCount)
@@ -82,11 +89,6 @@ namespace Game.UI
             {
                 _sfxPlayer.PlaySfx(_coinSfx, _coinLadder.ShapeAtStep(_coinStep++));
             }
-        }
-
-        private void PlayNextScoreNote(SfxData sfx)
-        {
-            _sfxPlayer.PlaySfx(sfx, _scoreLadder.ShapeAtStep(_scoreStep++));
         }
     }
 }

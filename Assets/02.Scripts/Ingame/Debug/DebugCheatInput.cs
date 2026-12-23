@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using Game.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -74,7 +76,8 @@ namespace Game.Ingame
             int grantCount = Mathf.Min(FreeDiceCount, _maxDiceCount - _state.TotalDiceCount);
             if (grantCount > 0)
             {
-                _state.AddDice(_freeDiceId, grantCount);
+                List<string> addedDiceIds = Enumerable.Repeat(_freeDiceId, grantCount).ToList();
+                _state.ApplyDiceGrant(new DiceGrant(addedDiceIds, new List<DicePromotion>()));
             }
         }
 

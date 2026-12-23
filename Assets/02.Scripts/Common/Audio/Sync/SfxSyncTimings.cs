@@ -1,0 +1,53 @@
+using UnityEngine;
+
+namespace Game.Common
+{
+    // 소리와 화면을 맞추는 시각·간격·음높이를 한 곳에 모은 에셋. 소리 하나의 타격·볼륨·피치는 각 SfxData에 있다.
+    // 둘을 한 화면에서 고치려면 메뉴 DiceTower > SFX 테스트를 연다.
+    [CreateAssetMenu(fileName = "sfx_sync_timings", menuName = "DiceTower/Audio/SFX Sync Timings")]
+    public sealed class SfxSyncTimings : ScriptableObject
+    {
+        [SerializeField] private LuckySevenTimings _luckySeven = new LuckySevenTimings();
+        [SerializeField] private LoginIrisTimings _loginIris = new LoginIrisTimings();
+        [SerializeField] private RankUpTimings _rankUp = new RankUpTimings();
+        [SerializeField] private FireworkTimings _firework = new FireworkTimings();
+        [SerializeField] private GenesisRainTimings _genesisRain = new GenesisRainTimings();
+        [SerializeField] private ItemSwapTimings _itemSwap = new ItemSwapTimings();
+        [SerializeField] private CodexNewTimings _codexNew = new CodexNewTimings();
+
+        public LuckySevenTimings LuckySeven
+        {
+            get { return _luckySeven; }
+        }
+
+        public LoginIrisTimings LoginIris
+        {
+            get { return _loginIris; }
+        }
+
+        public RankUpTimings RankUp
+        {
+            get { return _rankUp; }
+        }
+
+        public FireworkTimings Firework
+        {
+            get { return _firework; }
+        }
+
+        public GenesisRainTimings GenesisRain
+        {
+            get { return _genesisRain; }
+        }
+
+        public ItemSwapTimings ItemSwap
+        {
+            get { return _itemSwap; }
+        }
+
+        public CodexNewTimings CodexNew
+        {
+            get { return _codexNew; }
+        }
+    }
+}

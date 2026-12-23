@@ -5,49 +5,59 @@ using Game.Common;
 using Game.Core;
 using Game.Data;
 using Game.Ingame;
+using Game.Outgame.Record;
 using UnityEngine;
 
 namespace Game.UI
 {
-    // 기획서 4절 SCORING → PAYOUT 연출 순서:
-    // 점(pip)이 주사위에서 이번 굴림 숫자로 날아가며 SUM이 오른다 → 내역 줄이 한 줄씩 펼쳐진다(족보는 단계 색·흔들림·플래시)
-    // → 최종값 점프 → 동전이 총 재화로 날아간다. 끝날 때까지 IsPresenting이 true라 RollFlow가 IDLE로 가지 않는다.
+    // 기획서 4절 SCORING → PAYOUT 연출 순서: 주사위 → 족보 → 배수가 한 스텝씩 빨라지며 붙는다 → 짧은 정적 → 최종값 → 동전이 총 재화로 날아간다.
+    // 끝날 때까지 IsPresenting이 true라 RollFlow가 IDLE로 가지 않는다.
     public sealed class RollScorePresenter : ViewBase, IRollPresentation, IPayoutEvents, IRollScoreEvents
     {
-        private const int MaxPipCount = 30;
-        private const float PipSpreadSeconds = 0.45f;
-        private const float PipFlightSeconds = 0.3f;
-        private const float LineIntervalSeconds = 0.08f;
+        // 마지막 주사위의 눈 공개 틱과 첫 점수 틱이 겹쳐 들리지 않게 띄운다.
+        private const float LeadSeconds = 0.1f;
         private const float FinalHoldSeconds = 0.25f;
         private const int CoinCount = 10;
         private const float CoinSpreadSeconds = 0.25f;
         private const float CoinFlightSeconds = 0.45f;
+        private const float PayoutSeconds = CoinSpreadSeconds + CoinFlightSeconds;
+        private const float ReservedSeconds = LeadSeconds + FinalHoldSeconds + PayoutSeconds;
+        private const float StepPanelShake = 0.5f;
+        private const float FinalPanelShake = 2f;
+        private const float FinalScreenShake = 0.08f;
+        private const float MinDiePopStrength = 0.8f;
+        private const float MaxDiePopStrength = 1.6f;
+        private const string AddedPointsPrefix = "+";
 
-        [SerializeField] private Canvas _hudCanvas;
         [SerializeField] private RectTransform _coinTarget;
         [SerializeField] private Color _lineColor = new Color(0f, 0.94f, 1f);
         [SerializeField] private Color _itemLineColor = new Color(1f, 0.84f, 0.2f);
+        [SerializeField] private Color _addedPointsColor = new Color(1f, 0.95f, 0.6f);
+        [SerializeField] private ScoreStepTiming _timing = new ScoreStepTiming();
 
-        private readonly List<BreakdownLine> _lines = new List<BreakdownLine>();
         private RollService _rollService;
         private IDiceTubPoses _poses;
-        private ComboTable _comboTable;
+        private IDiePopper _diePopper;
+        private IFloatingTextSpawner _floatingTextSpawner;
         private IFlyingIconSpawner _flyingIconSpawner;
+        private IGameFeel _gameFeel;
+        private IPerfectHit _perfectHit;
+        private RecordGoalManager _recordGoalManager;
         private RollResultView _rollResultView;
-        private Camera _worldCamera;
+        private ScoreStepBuilder _stepBuilder;
         private Sequence _presentationSequence;
-        private int _arrivedPipCount;
+        private double _goalScore;
         private int _arrivedCoinCount;
 
         public event Action<double, float> OnPayoutStarted;
 
         public event Action OnScoreStarted;
 
-        public event Action<int, int> OnPipArrived;
+        public event Action<int> OnScoreStepShown;
 
-        public event Action<BreakdownLine> OnLineShown;
+        public event Action<ComboTier> OnComboLineShown;
 
-        public event Action OnFinalGoldShown;
+        public event Action<bool> OnFinalGoldShown;
 
         public event Action<int, int> OnCoinArrived;
 
@@ -56,22 +66,31 @@ namespace Game.UI
         public void Construct(
             RollService rollService,
             IDiceTubPoses poses,
+            IDiePopper diePopper,
             ComboTable comboTable,
+            RecordGoalManager recordGoalManager,
             IFlyingIconSpawner flyingIconSpawner,
-            RollResultView rollResultView,
-            Camera worldCamera)
+            IFloatingTextSpawner floatingTextSpawner,
+            IGameFeel gameFeel,
+            IPerfectHit perfectHit,
+            RollResultView rollResultView)
         {
             _rollService = rollService;
             _poses = poses;
-            _comboTable = comboTable;
+            _diePopper = diePopper;
+            _recordGoalManager = recordGoalManager;
             _flyingIconSpawner = flyingIconSpawner;
+            _floatingTextSpawner = floatingTextSpawner;
+            _gameFeel = gameFeel;
+            _perfectHit = perfectHit;
             _rollResultView = rollResultView;
-            _worldCamera = worldCamera;
+            _stepBuilder = new ScoreStepBuilder(comboTable, _lineColor, _itemLineColor);
             CompleteBinding();
         }
 
         protected override void Subscribe()
         {
+            _goalScore = _recordGoalManager.NextGoal;
             _rollService.OnRollCompleted += PresentRoll;
         }
 
@@ -89,132 +108,108 @@ namespace Game.UI
             _rollResultView.BeginRoll();
             OnScoreStarted?.Invoke();
 
-            int pipCount = FlyPips(result);
-            BuildBreakdownLines(result);
+            List<ScoreStep> steps = _stepBuilder.BuildSteps(result, OrderDiceFromLeft(result.RolledDice.Count), _timing.CountStepsThatFit(ReservedSeconds));
+            float[] intervals = _timing.CalculateIntervals(steps.Count, ReservedSeconds);
 
-            _presentationSequence = DOTween.Sequence().AppendInterval(pipCount > 0 ? PipSpreadSeconds + PipFlightSeconds : 0f);
-            foreach (BreakdownLine line in _lines)
+            _presentationSequence = DOTween.Sequence().AppendInterval(LeadSeconds);
+            for (int stepIndex = 0; stepIndex < steps.Count; stepIndex++)
             {
-                _presentationSequence.AppendCallback(() => ShowLine(line)).AppendInterval(LineIntervalSeconds);
+                int shownIndex = stepIndex;
+                bool isLastStep = stepIndex == steps.Count - 1;
+                _presentationSequence
+                    .AppendCallback(() => ShowStep(steps[shownIndex], shownIndex))
+                    .AppendInterval(isLastStep ? _timing.SilenceSeconds : intervals[stepIndex]);
             }
 
             _presentationSequence
                 .AppendCallback(() => ShowFinalGold(result.Gold))
                 .AppendInterval(FinalHoldSeconds)
                 .AppendCallback(() => FlyCoins(result.Gold))
-                .AppendInterval(CoinSpreadSeconds + CoinFlightSeconds)
+                .AppendInterval(PayoutSeconds)
                 .AppendCallback(FinishPresentation);
         }
 
-        // 주사위마다 눈 개수만큼 점을 내되, 전체를 MaxPipCount개로 고르게 줄여 뽑는다.
-        private int FlyPips(RollResult result)
+        private List<int> OrderDiceFromLeft(int diceCount)
         {
-            IReadOnlyList<RolledDie> rolledDice = result.RolledDice;
-            int totalFaces = 0;
-            foreach (RolledDie rolledDie in rolledDice)
+            var dieOrder = new List<int>(diceCount);
+            for (int dieIndex = 0; dieIndex < diceCount; dieIndex++)
             {
-                totalFaces += rolledDie.Face;
+                dieOrder.Add(dieIndex);
             }
 
-            int pipCount = Math.Min(MaxPipCount, totalFaces);
-            _arrivedPipCount = 0;
-            int dieIndex = 0;
-            int facesBeforeDie = 0;
-            for (int pipIndex = 0; pipIndex < pipCount; pipIndex++)
+            dieOrder.Sort((left, right) => _poses.GetDiePose(left).Position.x.CompareTo(_poses.GetDiePose(right).Position.x));
+            return dieOrder;
+        }
+
+        private void ShowStep(ScoreStep step, int stepIndex)
+        {
+            float intensity = ScoreIntensity.Calculate(step.RunningScore, _goalScore);
+            OnScoreStepShown?.Invoke(stepIndex);
+            _rollResultView.ShowStep(step.ScoreSum, step.Multiplier, intensity);
+            PopDice(step, intensity);
+
+            float panelShake = StepPanelShake * intensity;
+            foreach (BreakdownLine line in step.Lines)
             {
-                int faceOrder = pipIndex * totalFaces / pipCount;
-                while (faceOrder >= facesBeforeDie + rolledDice[dieIndex].Face)
+                _rollResultView.AppendLine(line.Text, line.Color);
+                if (line.Tier == null)
                 {
-                    facesBeforeDie += rolledDice[dieIndex].Face;
-                    dieIndex++;
+                    continue;
                 }
 
-                float delaySeconds = PipSpreadSeconds * pipIndex / pipCount;
-                Vector3 from = ConvertDieToCanvas(dieIndex);
-                _flyingIconSpawner.FlyIcon(FlyingIconKind.Pip, from, _rollResultView.RollGoldPosition, delaySeconds, PipFlightSeconds, () => ShowPipArrived(result.DiceScoreSum, pipCount));
-            }
-
-            return pipCount;
-        }
-
-        private void ShowPipArrived(double diceScoreSum, int pipCount)
-        {
-            _arrivedPipCount++;
-            _rollResultView.ShowRunningGold(Math.Floor(diceScoreSum * _arrivedPipCount / pipCount));
-            OnPipArrived?.Invoke(_arrivedPipCount, pipCount);
-        }
-
-        private void BuildBreakdownLines(RollResult result)
-        {
-            _lines.Clear();
-            AddLine("SUM " + NumberFormatter.Format(result.DiceScoreSum));
-            foreach (ComboHit combo in result.Combos)
-            {
-                string hitCountSuffix = combo.HitCount > 1 ? " x" + combo.HitCount : string.Empty;
-                ComboTier tier = _comboTable.FindTier(combo.Bonus);
-                string line = combo.Combo.Name + hitCountSuffix + " +" + NumberFormatter.FormatMultiplier(combo.Bonus);
-                _lines.Add(new BreakdownLine(line, ParseColor(tier.Color), tier));
-            }
-
-            AddLine("COMBO x" + NumberFormatter.FormatMultiplier(result.ComboMultiplier));
-            AddLine("GOLD x" + NumberFormatter.FormatMultiplier(result.GoldMultiplier));
-            AddLine("MILESTONE x" + NumberFormatter.FormatMultiplier(result.MilestoneMultiplier));
-            if (result.Shake.IsCharged)
-            {
-                AddLine("SHAKE x" + NumberFormatter.FormatMultiplier(result.Shake.GoldMultiplier));
-            }
-
-            foreach (ItemTrigger trigger in result.ItemTriggers)
-            {
-                if (trigger.IsRollMultiplier)
+                OnComboLineShown?.Invoke(line.Tier);
+                panelShake = Mathf.Max(panelShake, line.Tier.Shake);
+                if (line.Tier.Flash)
                 {
-                    string line = trigger.Item.Name + " x" + NumberFormatter.FormatMultiplier(trigger.RollMultiplier);
-                    _lines.Add(new BreakdownLine(line, _itemLineColor, null));
+                    _rollResultView.Flash();
                 }
             }
 
-            if (result.DiceGrant.AddedDiceIds.Count > 0)
-            {
-                AddLine("GENESIS +" + result.DiceGrant.AddedDiceIds.Count + " DICE");
-            }
-
-            if (result.DiceGrant.Promotions.Count > 0)
-            {
-                AddLine("RANK UP " + result.DiceGrant.Promotions.Count);
-            }
+            _rollResultView.Shake(panelShake);
         }
 
-        private void AddLine(string text)
+        private void PopDice(ScoreStep step, float intensity)
         {
-            _lines.Add(new BreakdownLine(text, _lineColor, null));
-        }
-
-        private void ShowLine(BreakdownLine line)
-        {
-            _rollResultView.AppendLine(line.Text, line.Color);
-            OnLineShown?.Invoke(line);
-            if (line.Tier == null)
+            if (step.DieIndices.Count == 0)
             {
                 return;
             }
 
-            _rollResultView.Shake(line.Tier.Shake);
-            if (line.Tier.Flash)
+            float popStrength = Mathf.Lerp(MinDiePopStrength, MaxDiePopStrength, intensity);
+            float positionSumX = 0f;
+            float topY = float.MinValue;
+            foreach (int dieIndex in step.DieIndices)
             {
-                _rollResultView.Flash();
+                _diePopper.PopDie(dieIndex, popStrength);
+                DiePose pose = _poses.GetDiePose(dieIndex);
+                positionSumX += pose.Position.x;
+                topY = Mathf.Max(topY, pose.Position.y + pose.Size);
             }
+
+            // 여러 개를 묶은 스텝에서 가운데에 띄우면 흰 주사위에 묻혀서 묶음의 맨 위에 띄운다.
+            string addedPoints = AddedPointsPrefix + NumberFormatter.Format(step.AddedPoints);
+            _floatingTextSpawner.ShowText(addedPoints, _addedPointsColor, new Vector2(positionSumX / step.DieIndices.Count, topY));
         }
 
         private void ShowFinalGold(double gold)
         {
-            _rollResultView.ShowFinalGold(gold);
-            OnFinalGoldShown?.Invoke();
+            float intensity = ScoreIntensity.Calculate(gold, _goalScore);
+            bool isGoalReached = gold >= _goalScore;
+            OnFinalGoldShown?.Invoke(isGoalReached);
+            _rollResultView.ShowFinalGold(gold, intensity);
+            _rollResultView.Shake(FinalPanelShake * intensity);
+            if (isGoalReached)
+            {
+                _perfectHit.PlayPerfectHit();
+                return;
+            }
+
+            _gameFeel.AddScreenShake(FinalScreenShake * intensity);
         }
 
         private void FlyCoins(double gold)
         {
-            float payoutSeconds = CoinSpreadSeconds + CoinFlightSeconds;
-            OnPayoutStarted?.Invoke(gold, payoutSeconds);
+            OnPayoutStarted?.Invoke(gold, PayoutSeconds);
             if (gold <= 0)
             {
                 return;
@@ -234,23 +229,11 @@ namespace Game.UI
             OnCoinArrived?.Invoke(_arrivedCoinCount, CoinCount);
         }
 
+        // 이번 굴림으로 목표를 넘겼으면 다음 굴림부터 새 목표로 센다. 그래서 돌파 연출은 한 번만 나온다.
         private void FinishPresentation()
         {
+            _goalScore = _recordGoalManager.NextGoal;
             IsPresenting = false;
-        }
-
-        // 주사위 포즈는 원점에 놓인 통 기준 좌표라 월드 좌표로 그대로 쓴다.
-        private Vector3 ConvertDieToCanvas(int dieIndex)
-        {
-            Vector3 screenPoint = _worldCamera.WorldToScreenPoint(_poses.GetDiePose(dieIndex).Position);
-            var canvasRect = (RectTransform)_hudCanvas.transform;
-            RectTransformUtility.ScreenPointToWorldPointInRectangle(canvasRect, screenPoint, _hudCanvas.worldCamera, out Vector3 canvasPoint);
-            return canvasPoint;
-        }
-
-        private static Color ParseColor(string htmlColor)
-        {
-            return ColorUtility.TryParseHtmlString(htmlColor, out Color color) ? color : Color.white;
         }
 
         private void OnDestroy()

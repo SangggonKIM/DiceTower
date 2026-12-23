@@ -44,6 +44,8 @@ namespace Game.Ingame
         private IParticleBurstSpawner _particleBurstSpawner;
         private IFloatingTextSpawner _floatingTextSpawner;
         private IScreenBanner _screenBanner;
+        private ISfxPlayer _sfxPlayer;
+        private ILightSweepSpawner _lightSweepSpawner;
 
         public void Construct(
             IRollFlowEvents rollEvents,
@@ -52,8 +54,12 @@ namespace Game.Ingame
             IGameFeel gameFeel,
             IParticleBurstSpawner particleBurstSpawner,
             IFloatingTextSpawner floatingTextSpawner,
-            IScreenBanner screenBanner)
+            IScreenBanner screenBanner,
+            ISfxPlayer sfxPlayer,
+            ILightSweepSpawner lightSweepSpawner)
         {
+            _lightSweepSpawner = lightSweepSpawner;
+            _sfxPlayer = sfxPlayer;
             _rollEvents = rollEvents;
             _entrance = entrance;
             _poses = poses;
@@ -109,6 +115,11 @@ namespace Game.Ingame
             PlayRarityPulse(dieIndex, rolledDie.Dice);
         }
 
+        private Vector2 FindDiePosition(int dieIndex, Vector2 revealedPosition)
+        {
+            return dieIndex < _poses.DieCount ? _poses.GetDiePose(dieIndex).Position : revealedPosition;
+        }
+
         private void PlayRarityPulse(int dieIndex, DiceRow dice)
         {
             RarityReveal reveal = FindReveal(dice.Rarity);
@@ -117,9 +128,19 @@ namespace Game.Ingame
                 return;
             }
 
+            if (reveal.Sfx != null)
+            {
+                _sfxPlayer.PlaySfxFromHit(reveal.Sfx);
+            }
+
             DiePose pose = _poses.GetDiePose(dieIndex);
             Color diceColor = ColorUtility.TryParseHtmlString(dice.Color, out Color parsedColor) ? parsedColor : Color.white;
             reveal.Pulse.Play(_gameFeel, _particleBurstSpawner, pose.Position, diceColor);
+            if (reveal.HasLightSweep)
+            {
+                _lightSweepSpawner.ShowSweep(() => FindDiePosition(dieIndex, pose.Position), pose.Size);
+            }
+
             if (reveal.ShowsDiceName)
             {
                 Vector2 namePosition = pose.Position + (Vector2.up * pose.Size * NameHeightAboveDieFactor);

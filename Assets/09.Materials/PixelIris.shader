@@ -53,7 +53,7 @@ Shader "DiceTower/UI/PixelIris"
 
                 float checker = fmod(cell.x + cell.y, 2) * 0.5;
                 float closed = 1 - _Openness;
-                float radius = MaxRadius * _Openness - ShadeStep * ShadeSteps * closed;
+                float radius = MaxRadius * _Openness - ShadeStep * (ShadeSteps - 1) * closed;
                 float outside = floor((length(fromCenter) - radius) / ShadeStep + 1 + checker);
                 float edge = saturate(outside / ShadeSteps);
                 float dim = floor(closed * 6 + checker) / 12;

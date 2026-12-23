@@ -18,6 +18,7 @@ namespace Game.UI
         [SerializeField] private TMP_Text _descriptionText;
         [SerializeField] private TMP_Text _costText;
         [SerializeField] private Button _buyButton;
+        [SerializeField] private UnaffordablePress _unaffordablePress;
         [SerializeField] private Color _affordableCostColor = new Color(1f, 0.9f, 0f);
         [SerializeField] private Color _unaffordableCostColor = new Color(1f, 0.25f, 0.25f);
         [SerializeField] private Color _maxLevelCostColor = new Color(0f, 0.94f, 1f);
@@ -40,6 +41,7 @@ namespace Game.UI
             _costText.text = quote.IsMaxLevel ? MaxLevelLabel : NumberFormatter.Format(quote.Cost);
             _costText.color = quote.IsMaxLevel ? _maxLevelCostColor : quote.CanAfford ? _affordableCostColor : _unaffordableCostColor;
             _buyButton.interactable = quote.CanPurchase && !isSaving;
+            _unaffordablePress.IsUnaffordable = !quote.IsMaxLevel && !quote.CanAfford;
         }
 
         private void PurchaseUpgrade()

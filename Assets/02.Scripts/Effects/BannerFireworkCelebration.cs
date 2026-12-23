@@ -33,7 +33,7 @@ namespace Game.Effects
                 float viewportX = FireworkViewportXs[fireworkIndex];
                 Vector2 from = _worldCamera.ViewportToWorldPoint(new Vector3(viewportX, FireworkStartViewportY, 0f));
                 Vector2 apex = _worldCamera.ViewportToWorldPoint(new Vector3(viewportX, FireworkApexViewportY, 0f));
-                _fireworkLauncher.Launch(from, apex, _fireworkColors[fireworkIndex % _fireworkColors.Length], FireworkBurstCount);
+                _fireworkLauncher.LaunchInTurn(from, apex, _fireworkColors[fireworkIndex % _fireworkColors.Length], FireworkBurstCount);
             }
         }
     }

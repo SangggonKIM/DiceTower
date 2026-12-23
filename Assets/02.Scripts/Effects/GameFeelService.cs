@@ -16,14 +16,38 @@ namespace Game.Effects
         [SerializeField] private Image _flashImage;
 
         private Vector3 _shakeRestPosition;
-        private float _shakeStrength;
+        private float _decayingShakeStrength;
+        private float _timedShakeStrength;
+        private float _timedShakeSeconds;
+        private float _timedShakeRemainingSeconds;
+        private bool _isShaking;
+        private Color _flashColor;
         private float _flashAlpha;
+        private int _blinkEndFrame;
+        private bool _isBlinking;
         private float _hitstopRemainingSeconds;
         private float _gameTimeScale = 1f;
 
+        private float TimedShakeStrength
+        {
+            get { return _timedShakeRemainingSeconds > 0f ? _timedShakeStrength * _timedShakeRemainingSeconds / _timedShakeSeconds : 0f; }
+        }
+
         public void AddScreenShake(float strength)
         {
-            _shakeStrength = Mathf.Max(_shakeStrength, strength);
+            _decayingShakeStrength = Mathf.Max(_decayingShakeStrength, strength);
+        }
+
+        public void ShakeScreenFor(float strength, float seconds)
+        {
+            if (seconds <= 0f || strength < TimedShakeStrength)
+            {
+                return;
+            }
+
+            _timedShakeStrength = strength;
+            _timedShakeSeconds = seconds;
+            _timedShakeRemainingSeconds = seconds;
         }
 
         public void Hitstop(float seconds)
@@ -39,8 +63,19 @@ namespace Game.Effects
                 return;
             }
 
+            _flashColor = color;
             _flashAlpha = alpha;
-            _flashImage.color = new Color(color.r, color.g, color.b, alpha);
+            if (!_isBlinking)
+            {
+                DrawFlash(color, alpha);
+            }
+        }
+
+        public void BlinkScreen(Color color, float alpha, int frameCount)
+        {
+            _isBlinking = true;
+            _blinkEndFrame = Time.frameCount + frameCount;
+            DrawFlash(color, alpha);
         }
 
         // 배속(SPEED)은 히트스톱이 끝난 뒤 돌아갈 게임 시간 배율이다.
@@ -83,34 +118,53 @@ namespace Game.Effects
 
         private void AdvanceShake(float realDeltaTime)
         {
-            if (_shakeStrength <= 0f)
+            float strength = Mathf.Max(_decayingShakeStrength, TimedShakeStrength);
+            if (strength < ShakeStopStrength)
             {
+                StopShake();
                 return;
             }
 
-            if (_shakeStrength < ShakeStopStrength)
-            {
-                _shakeStrength = 0f;
-                _shakeTarget.localPosition = _shakeRestPosition;
-                return;
-            }
-
-            var offset = new Vector3(Random.Range(-_shakeStrength, _shakeStrength), Random.Range(-_shakeStrength, _shakeStrength), 0f);
+            _isShaking = true;
+            var offset = new Vector3(Random.Range(-strength, strength), Random.Range(-strength, strength), 0f);
             _shakeTarget.localPosition = _shakeRestPosition + offset;
-            _shakeStrength *= Mathf.Exp(-realDeltaTime * ShakeDecayPerSecond);
+            _decayingShakeStrength *= Mathf.Exp(-realDeltaTime * ShakeDecayPerSecond);
+            _timedShakeRemainingSeconds -= realDeltaTime;
+        }
+
+        private void StopShake()
+        {
+            if (!_isShaking)
+            {
+                return;
+            }
+
+            _isShaking = false;
+            _decayingShakeStrength = 0f;
+            _timedShakeRemainingSeconds = 0f;
+            _shakeTarget.localPosition = _shakeRestPosition;
         }
 
         private void AdvanceFlash(float realDeltaTime)
         {
-            if (_flashAlpha <= 0f)
+            if (_isBlinking && Time.frameCount < _blinkEndFrame)
             {
                 return;
             }
 
+            if (!_isBlinking && _flashAlpha <= 0f)
+            {
+                return;
+            }
+
+            _isBlinking = false;
             _flashAlpha = _flashAlpha < FlashStopAlpha ? 0f : _flashAlpha * Mathf.Exp(-realDeltaTime * FlashDecayPerSecond);
-            Color color = _flashImage.color;
-            color.a = _flashAlpha;
-            _flashImage.color = color;
+            DrawFlash(_flashColor, _flashAlpha);
+        }
+
+        private void DrawFlash(Color color, float alpha)
+        {
+            _flashImage.color = new Color(color.r, color.g, color.b, alpha);
         }
 
         private void OnDestroy()

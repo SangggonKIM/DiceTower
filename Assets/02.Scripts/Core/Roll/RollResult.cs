@@ -8,6 +8,7 @@ namespace Game.Core
 
         public RollResult(
             IReadOnlyList<RolledDie> rolledDice,
+            IReadOnlyList<double> dieScores,
             double diceScoreSum,
             IReadOnlyList<ComboHit> combos,
             RollMultipliers multipliers,
@@ -17,6 +18,7 @@ namespace Game.Core
             double gold)
         {
             RolledDice = rolledDice;
+            DieScores = dieScores;
             DiceScoreSum = diceScoreSum;
             Combos = combos;
             _multipliers = multipliers;
@@ -27,6 +29,9 @@ namespace Game.Core
         }
 
         public IReadOnlyList<RolledDie> RolledDice { get; }
+
+        // RolledDice와 같은 순서. 합이 DiceScoreSum이다.
+        public IReadOnlyList<double> DieScores { get; }
 
         public double DiceScoreSum { get; }
 

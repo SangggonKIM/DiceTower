@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: sfx_score_jump
   m_EditorClassIdentifier: Assembly-CSharp::Game.Common.SfxData
   _clips:
-  - {fileID: 8300000, guid: 3a9db05a9e8a4eb584b8e85ed07b1842, type: 3}
-  _volume: 0.6
-  _pitch: 0.5
+  - {fileID: 8300000, guid: 9a19d7ea80a229646854b01640a484c0, type: 3}
+  _volume: 0.35
+  _pitch: 1
   _useRandomVolume: 0
   _minVolume: 0.8
   _maxVolume: 1

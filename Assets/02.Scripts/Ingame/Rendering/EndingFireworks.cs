@@ -223,7 +223,7 @@ namespace Game.Ingame
             var position = new Vector2(
                 Random.Range(_finaleArea.xMin, _finaleArea.xMax),
                 Random.Range(_finaleArea.yMin, _finaleArea.yMax));
-            _particleBurstSpawner.Burst(position, color, _finaleParticleCount, _finaleParticleMaxSpeed);
+            _fireworkLauncher.Explode(position, color, _finaleParticleCount, _finaleParticleMaxSpeed);
         }
 
         private void OnDestroy()

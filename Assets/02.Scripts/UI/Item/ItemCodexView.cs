@@ -27,6 +27,7 @@ namespace Game.UI
         [SerializeField] private ItemCodexCellView[] _cells;
         [SerializeField] private ItemReplaceRowView _replaceRow;
         [SerializeField] private TimedStatusText _statusText;
+        [SerializeField] private ItemSwapEffects _swapEffects;
         [SerializeField] private Color _completeColor = new Color(1f, 0.84f, 0.2f);
 
         private ItemManager _itemManager;
@@ -65,6 +66,7 @@ namespace Game.UI
             _itemManager.OnRewardChanged += RenderCodex;
             _saveAfterPurchaseUseCase.OnSavingChanged += RenderCodexBySaving;
             _popupToggle.OnOpened += ResetSelectionAndRender;
+            _popupToggle.OnClosed += _swapEffects.Skip;
             RenderCodex();
         }
 
@@ -74,6 +76,7 @@ namespace Game.UI
             _itemManager.OnRewardChanged -= RenderCodex;
             _saveAfterPurchaseUseCase.OnSavingChanged -= RenderCodexBySaving;
             _popupToggle.OnOpened -= ResetSelectionAndRender;
+            _popupToggle.OnClosed -= _swapEffects.Skip;
         }
 
         private void RefreshCodex()
@@ -149,6 +152,11 @@ namespace Game.UI
 
         private void PickCell(int cellIndex)
         {
+            if (_swapEffects.IsPlaying)
+            {
+                return;
+            }
+
             if (cellIndex == _selectedCell)
             {
                 _selectedCell = NoSelection;
@@ -168,10 +176,14 @@ namespace Game.UI
 
         private void ReplaceSlot(int slot)
         {
-            if (_selectedCell != NoSelection)
+            if (_selectedCell == NoSelection || _swapEffects.IsPlaying)
             {
-                EquipAndReport(_selectedCell, slot);
+                return;
             }
+
+            int pickedCell = _selectedCell;
+            Sprite newIcon = _iconLookup.FindIcon(_itemManager.AllItems[pickedCell]);
+            _swapEffects.PlaySwap(_replaceRow.GetSlot(slot), _cells[pickedCell].IconRect, newIcon, () => EquipAndReport(pickedCell, slot));
         }
 
         private void ShowReplaceSlotDescription(int slot, bool isHovered)
@@ -188,12 +200,24 @@ namespace Game.UI
             EquipAndReportAsync(_itemManager.AllItems[cellIndex].Id, replacedSlot).Forget();
         }
 
+        // 도감은 상점을 가리지 않아서, 교체 연출 중에 산 것이 저장되는 중일 수 있다. 끝난 뒤에 바꿔야 거절되지 않는다.
         private async Task EquipAndReportAsync(string itemId, int replacedSlot)
         {
+            while (_saveAfterPurchaseUseCase.IsSaving)
+            {
+                await Awaitable.NextFrameAsync(destroyCancellationToken);
+            }
+
             ItemClaimResult result = await _equipCodexItemUseCase.EquipItemAsync(itemId, replacedSlot, destroyCancellationToken);
             if (result.Status == ItemClaimStatus.ClaimedButSaveFailed)
             {
                 _statusText.Show(StatusMessages.PurchaseSaveFailed);
+                return;
+            }
+
+            if (result.Status != ItemClaimStatus.Claimed)
+            {
+                RenderCodex();
             }
         }
 

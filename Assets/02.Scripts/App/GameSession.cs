@@ -17,7 +17,8 @@ namespace Game.App
             ISfxPlayer sfxPlayer,
             ISfxLoopPlayer sfxLoopPlayer,
             IBgmPlayer bgmPlayer,
-            IBgmMuffler bgmMuffler)
+            IBgmMuffler bgmMuffler,
+            IBgmDucker bgmDucker)
         {
             SettingsManager = settingsManager;
             ChangeVolumeUseCase = changeVolumeUseCase;
@@ -25,6 +26,7 @@ namespace Game.App
             SfxLoopPlayer = sfxLoopPlayer;
             BgmPlayer = bgmPlayer;
             BgmMuffler = bgmMuffler;
+            BgmDucker = bgmDucker;
             Tables = tables;
             State = state;
             SaveGameUseCase = saveGameUseCase;
@@ -47,5 +49,7 @@ namespace Game.App
         public IBgmPlayer BgmPlayer { get; }
 
         public IBgmMuffler BgmMuffler { get; }
+
+        public IBgmDucker BgmDucker { get; }
     }
 }

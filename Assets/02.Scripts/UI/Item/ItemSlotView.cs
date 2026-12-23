@@ -14,6 +14,7 @@ namespace Game.UI
         private const float PulseScale = 0.35f;
         private const float PulseSeconds = 0.35f;
         private const int PulseVibrato = 6;
+        private const float LeaveDropRatio = 0.8f;
 
         [SerializeField] private Image _iconImage;
         [SerializeField] private Image _frameImage;
@@ -29,6 +30,11 @@ namespace Game.UI
 
         public ItemRow Item { get; private set; }
 
+        public RectTransform IconRect
+        {
+            get { return _iconImage.rectTransform; }
+        }
+
         public void Bind(int slotIndex, Action<int> slotClicked, Action<int, bool> slotHovered)
         {
             _slotIndex = slotIndex;
@@ -42,10 +48,22 @@ namespace Game.UI
             Item = item;
             bool hasItem = item != null;
             _iconImage.enabled = hasItem;
-            _iconImage.sprite = icon;
+            ShowIcon(icon);
             _frameImage.color = hasItem ? _filledFrameColor : _emptyFrameColor;
             ShowCounter(string.Empty);
             ShowProgress(false, 0f);
+        }
+
+        public void ShowIcon(Sprite icon)
+        {
+            _iconImage.sprite = icon;
+            PlaceIcon(0f);
+        }
+
+        // 아래로 떨어지며 사라진다. 다음 ShowIcon에서 제자리로 돌아온다.
+        public Tween CreateIconLeaveTween(float seconds)
+        {
+            return ValueTween.Create(0f, 1f, seconds, PlaceIcon).SetEase(Ease.InQuad);
         }
 
         public void ShowCounter(string counter)
@@ -80,9 +98,22 @@ namespace Game.UI
             _slotHovered?.Invoke(_slotIndex, false);
         }
 
+        private void PlaceIcon(float leftRatio)
+        {
+            _iconImage.rectTransform.anchoredPosition = Vector2.down * (_iconImage.rectTransform.rect.height * LeaveDropRatio * leftRatio);
+            _iconImage.color = new Color(1f, 1f, 1f, 1f - leftRatio);
+        }
+
         private void ClickSlot()
         {
             _slotClicked?.Invoke(_slotIndex);
+        }
+
+        // 창이 닫히며 연출이 끊겨도 다음에 열릴 때 제 크기로 보이게 한다.
+        private void OnDisable()
+        {
+            transform.DOKill();
+            transform.localScale = Vector3.one;
         }
 
         private void OnDestroy()

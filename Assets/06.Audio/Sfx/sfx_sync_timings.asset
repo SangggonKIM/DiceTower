@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8096aa64e9195d74ca1b30be75e60d0c, type: 3}
+  m_Name: sfx_sync_timings
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Common.SfxSyncTimings
+  _luckySeven:
+    _stops:
+    - _seconds: 0
+      _volume: 0.6
+      _pitch: 1.122
+    - _seconds: 0.2
+      _volume: 0.65
+      _pitch: 1.414
+    - _seconds: 0.55
+      _volume: 0.75
+      _pitch: 1.682
+    _chordVolume: 1
+    _lidOpenMainSeconds: 0.27
+    _gapAfterLidSeconds: 0.2
+  _loginIris:
+    _closeSeconds: 0.8
+    _silentSeconds: 0.3
+  _rankUp:
+    _stepSeconds: 0.1
+    _lookChangeSeconds: 0.13
+    _maxSteps: 10
+    _pitchLadder: {fileID: 11400000, guid: eefe6ea32cbc5274aaca3223a383b606, type: 2}
+  _firework:
+    _minLaunchGapSeconds: 0.08
+    _maxLaunchGapSeconds: 0.15
+    _burstPitches:
+    - 0.749
+    - 1
+    - 1.498
+  _genesisRain:
+    _secondLandingSeconds: 1.17
+    _firstWaveSeconds: 0.35
+    _secondWaveSeconds: 0.65
+    _singleWaveFadeStartSeconds: 0.5
+    _singleWaveEndSeconds: 0.6
+  _itemSwap:
+    _oldCardLeaveSeconds: 0.2
+    _seatedHoldSeconds: 0.2
+    _discardFadeStartSeconds: 0.45
+    _discardEndSeconds: 0.485
+  _codexNew:
+    _secondsAfterRevealHit: 0.3
+    _volumeWithReveal: 0.6

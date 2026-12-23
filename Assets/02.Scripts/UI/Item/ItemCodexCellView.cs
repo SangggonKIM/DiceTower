@@ -25,6 +25,11 @@ namespace Game.UI
         private int _cellIndex;
         private Action<int> _cellPicked;
 
+        public RectTransform IconRect
+        {
+            get { return _iconImage.rectTransform; }
+        }
+
         public void Bind(int cellIndex, Action<int> cellPicked)
         {
             _cellIndex = cellIndex;

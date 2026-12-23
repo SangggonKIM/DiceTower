@@ -80,7 +80,7 @@ namespace Game.Ingame
             return new DiePose(body.position, angleDegrees, _dieSize);
         }
 
-        public void SetDieCount(int dieCount)
+        public void SetDieCount(int dieCount, DiceArrival arrival)
         {
             if (_motion != TubMotion.Resting)
             {
@@ -108,6 +108,12 @@ namespace Game.Ingame
                 }
 
                 AddDie(CalculateSpawnPosition(_dieBodies.Count - spawnStartCount), PhysicsBody.BodyType.Dynamic);
+            }
+
+            int arrivedCount = _dieBodies.Count - spawnStartCount;
+            if (isEnteringByChute && arrival == DiceArrival.FreeDiceRain && arrivedCount > 0)
+            {
+                _chuteEntry.BeginFreeDiceRain(arrivedCount);
             }
         }
 
@@ -177,6 +183,7 @@ namespace Game.Ingame
 
         public void Step(float gameDeltaTime, float realDeltaTime)
         {
+            _chuteEntry.AdvanceRealTime(gameDeltaTime, realDeltaTime);
             float fixedTimeStep = _settings.FixedTimeStep;
             _stepAccumulator += gameDeltaTime;
             int maxStepCount = _settings.MaxStepsPerFrame * CalculateSpeedFactor(gameDeltaTime, realDeltaTime);

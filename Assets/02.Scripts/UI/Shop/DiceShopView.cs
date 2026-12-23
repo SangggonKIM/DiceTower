@@ -22,6 +22,7 @@ namespace Game.UI
         [SerializeField] private Button _tenButton;
         [SerializeField] private Button _maxButton;
         [SerializeField] private Button _buyButton;
+        [SerializeField] private UnaffordablePress _unaffordablePress;
         [SerializeField] private TMP_Text _quantityText;
         [SerializeField] private TMP_Text _priceText;
         [SerializeField] private TimedStatusText _statusText;
@@ -116,6 +117,7 @@ namespace Game.UI
             _quantityText.text = isSoldOut ? _soldOutLabel : "x" + quote.Quantity;
             _priceText.text = isSoldOut ? "-" : NumberFormatter.Format(quote.TotalPrice);
             _priceText.color = quote.CanAfford ? _affordablePriceColor : _unaffordablePriceColor;
+            _unaffordablePress.IsUnaffordable = !isSoldOut && !quote.CanAfford;
             RenderPurchasing(_saveAfterPurchaseUseCase.IsSaving);
         }
 
