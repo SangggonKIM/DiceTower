@@ -13,11 +13,15 @@ namespace Game.Core
         private readonly IAugmentModifierSource _augmentModifierSource;
         private readonly DiceEffectRegistry _diceEffectRegistry;
         private readonly DiceGrantPlanner _diceGrantPlanner;
+        private readonly IItemModifierSource _itemModifierSource;
+        private readonly ItemRollPlanner _itemRollPlanner;
         private readonly Dictionary<string, DiceRow> _diceById = new Dictionary<string, DiceRow>();
         private readonly double _clearGold;
 
         private List<RolledDie> _pendingRolledDice;
         private RollShake _pendingShake;
+        private ItemModifiers _pendingItems;
+        private ItemRollBonus _pendingItemBonus;
 
         public RollService(
             GameState state,
@@ -27,8 +31,12 @@ namespace Game.Core
             RollScoreCalculator scoreCalculator,
             IAugmentModifierSource augmentModifierSource,
             DiceEffectRegistry diceEffectRegistry,
-            DiceGrantPlanner diceGrantPlanner)
+            DiceGrantPlanner diceGrantPlanner,
+            IItemModifierSource itemModifierSource,
+            ItemRollPlanner itemRollPlanner)
         {
+            _itemModifierSource = itemModifierSource;
+            _itemRollPlanner = itemRollPlanner;
             _state = state;
             _faceRoller = faceRoller;
             _scoreCalculator = scoreCalculator;
@@ -43,6 +51,9 @@ namespace Game.Core
         }
 
         public event Action<RollResult> OnRollCompleted;
+
+        // 토스할 때 아이템이 정한 값(룰렛 눈 등). 연출이 이번 굴림의 아이템 발동을 미리 보여 줄 때 쓴다.
+        public event Action<ItemRollBonus> OnRollItemsPlanned;
 
         // 한 번의 굴림으로 처음 ClearGold 이상을 벌었을 때 한 번만 낸다(기획서 14절, 엔딩은 1회).
         public event Action<ClearSummary> OnGameCleared;
@@ -68,7 +79,7 @@ namespace Game.Core
         }
 
         // lineup은 통 안 주사위 순서. 돌려주는 눈 목록도 같은 순서다.
-        public IReadOnlyList<RolledDie> BeginRoll(RollShake shake, IReadOnlyList<DiceRow> lineup)
+        public IReadOnlyList<RolledDie> BeginRoll(RollShake shake, IReadOnlyList<DiceRow> lineup, bool isAutoRoll)
         {
             if (IsRollInProgress)
             {
@@ -77,12 +88,16 @@ namespace Game.Core
 
             double luckySixBonusPoints = _augmentModifierSource.CalculateModifiers().LuckySixBonusPoints;
             _pendingShake = shake;
+            _pendingItems = _itemModifierSource.CalculateModifiers();
+            _pendingItemBonus = _itemRollPlanner.PlanRollAtToss(_pendingItems, _state.RollCount + 1, isAutoRoll);
             _pendingRolledDice = new List<RolledDie>(lineup.Count);
             foreach (DiceRow dice in lineup)
             {
                 _pendingRolledDice.Add(RollDie(dice, luckySixBonusPoints));
             }
 
+            _itemRollPlanner.ApplyToRolledDice(_pendingRolledDice, _pendingItems);
+            OnRollItemsPlanned?.Invoke(_pendingItemBonus);
             return _pendingRolledDice;
         }
 
@@ -116,7 +131,8 @@ namespace Game.Core
             _pendingRolledDice = null;
 
             DiceGrant diceGrant = PlanDiceGrant(rolledDice);
-            RollResult result = _scoreCalculator.CalculateRollResult(rolledDice, rolledDice.Count, _pendingShake, diceGrant);
+            _itemRollPlanner.PlanRollAtCompletion(_pendingItemBonus, _pendingItems);
+            RollResult result = _scoreCalculator.CalculateRollResult(rolledDice, rolledDice.Count, _pendingShake, diceGrant, _pendingItems, _pendingItemBonus);
             bool isClearReached = result.Gold >= _clearGold;
             bool isFirstClear = isClearReached && !_state.IsCleared;
             _state.ApplyRollGold(result.Gold, isClearReached);
@@ -146,15 +162,17 @@ namespace Game.Core
         }
 
         // 기획서 11절 LUCKY SIX: 실제 눈 6이면 적립하고 그 주사위만 1회 다시 굴린다. 다시 나온 6은 적립하지 않는다.
+        // HORSESHOE는 처음 나온 눈과 다시 굴린 눈 모두에 적용한다(뒤집혀 나온 6도 LUCKY SIX 대상).
         private RolledDie RollDie(DiceRow dice, double luckySixBonusPoints)
         {
-            var rolledDie = new RolledDie(dice, _faceRoller.RollFace(dice));
+            RolledDie rolledDie = _itemRollPlanner.FlipFace(new RolledDie(dice, _faceRoller.RollFace(dice)), _pendingItems);
             if (luckySixBonusPoints <= 0 || rolledDie.Face != DiceFaceCounts.MaxFace)
             {
                 return rolledDie;
             }
 
-            return rolledDie.RerollWithBonus(_faceRoller.RollFace(dice), luckySixBonusPoints);
+            RolledDie rerolled = rolledDie.RerollWithBonus(_faceRoller.RollFace(dice), luckySixBonusPoints);
+            return _itemRollPlanner.FlipFace(rerolled, _pendingItems);
         }
 
         private DiceRow FindDice(string diceId)

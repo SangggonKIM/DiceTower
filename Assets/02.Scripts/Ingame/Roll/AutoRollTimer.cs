@@ -56,7 +56,7 @@ namespace Game.Ingame
             _idleElapsedSeconds += realDeltaTime;
             if (_idleElapsedSeconds >= IntervalSeconds)
             {
-                _quickRollInput.TryStartQuickRoll();
+                _quickRollInput.TryStartAutoRoll();
             }
         }
 
@@ -75,6 +75,8 @@ namespace Game.Ingame
                 IsEnabled = true;
             }
 
+            // AUTO LEVER를 버려서 다시 잠길 수 있다.
+            IsEnabled &= IsUnlocked;
             OnAutoRollChanged?.Invoke();
         }
 

@@ -6,8 +6,9 @@ namespace Game.Data
 {
     public sealed class GameTables
     {
-        private GameTables(DiceTable dice, UpgradeTable upgrade, ComboTable combo, AugmentTable augment, BalanceTable balance)
+        private GameTables(DiceTable dice, UpgradeTable upgrade, ComboTable combo, AugmentTable augment, BalanceTable balance, ItemTable item)
         {
+            Item = item;
             Dice = dice;
             Upgrade = upgrade;
             Combo = combo;
@@ -24,6 +25,8 @@ namespace Game.Data
         public AugmentTable Augment { get; }
 
         public BalanceTable Balance { get; }
+
+        public ItemTable Item { get; }
 
         public static bool TryCreate(IReadOnlyDictionary<string, string> jsonByKey, out GameTables tables, out IReadOnlyList<string> errors)
         {
@@ -42,6 +45,7 @@ namespace Game.Data
             ComboTable combo = Parse<ComboTable>(jsonByKey, TableKeys.Combo, collectedErrors);
             AugmentTable augment = Parse<AugmentTable>(jsonByKey, TableKeys.Augment, collectedErrors);
             BalanceTable balance = Parse<BalanceTable>(jsonByKey, TableKeys.Balance, collectedErrors);
+            ItemTable item = Parse<ItemTable>(jsonByKey, TableKeys.Item, collectedErrors);
             if (collectedErrors.Count > 0)
             {
                 return false;
@@ -52,6 +56,7 @@ namespace Game.Data
             collectedErrors.AddRange(combo.Validate());
             collectedErrors.AddRange(augment.Validate());
             collectedErrors.AddRange(balance.Validate());
+            collectedErrors.AddRange(item.Validate());
             if (collectedErrors.Count > 0)
             {
                 return false;
@@ -63,7 +68,7 @@ namespace Game.Data
                 return false;
             }
 
-            tables = new GameTables(dice, upgrade, combo, augment, balance);
+            tables = new GameTables(dice, upgrade, combo, augment, balance, item);
             return true;
         }
 

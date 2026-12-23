@@ -6,7 +6,7 @@ namespace Game.Data
     [Serializable]
     public sealed class SaveData
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
 
         public int Version;
         public double Gold;
@@ -18,6 +18,11 @@ namespace Game.Data
         public DiceCountEntry[] DiceCounts;
         public UpgradeLevelEntry[] UpgradeLevels;
         public string[] AugmentIds;
+
+        // version 2부터. 인벤토리 슬롯 순서 그대로의 보유 아이템, 도감에 등록된 아이템, 받은 선물 상자 수.
+        public string[] ItemIds;
+        public string[] DiscoveredItemIds;
+        public int ClaimedGiftCount;
     }
 
     [Serializable]

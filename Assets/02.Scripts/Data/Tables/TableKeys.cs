@@ -10,7 +10,8 @@ namespace Game.Data
         public const string Combo = "ComboTable";
         public const string Augment = "AugmentTable";
         public const string Balance = "BalanceTable";
+        public const string Item = "ItemTable";
 
-        public static readonly IReadOnlyList<string> All = new[] { Dice, Upgrade, Combo, Augment, Balance };
+        public static readonly IReadOnlyList<string> All = new[] { Dice, Upgrade, Combo, Augment, Balance, Item };
     }
 }

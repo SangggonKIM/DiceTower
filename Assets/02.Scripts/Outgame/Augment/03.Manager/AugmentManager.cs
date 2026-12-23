@@ -15,17 +15,20 @@ namespace Game.Outgame.Augment
         private readonly GameState _state;
         private readonly AugmentTable _table;
         private readonly IRandomSource _randomSource;
+        private readonly IItemModifierSource _itemModifierSource;
 
         private AugmentOffer _currentOffer;
 
-        public AugmentManager(GameState state, AugmentTable table, IRandomSource randomSource)
+        public AugmentManager(GameState state, AugmentTable table, IRandomSource randomSource, IItemModifierSource itemModifierSource)
         {
+            _itemModifierSource = itemModifierSource;
             _state = state;
             _table = table;
             _randomSource = randomSource;
 
             _state.OnGoldChanged += RefreshByGold;
             _state.OnAugmentAdded += RefreshByAugment;
+            _state.OnItemsChanged += RefreshByItems;
             RefreshOffer();
         }
 
@@ -101,12 +104,15 @@ namespace Game.Outgame.Augment
         {
             _state.OnGoldChanged -= RefreshByGold;
             _state.OnAugmentAdded -= RefreshByAugment;
+            _state.OnItemsChanged -= RefreshByItems;
         }
 
-        // k번째(0부터) 기준 = FirstThreshold × ThresholdGrowth^k
+        // k번째(0부터) 기준 = FirstThreshold × ThresholdGrowth^k. GOLDEN TICKET이 있으면 증가율을 아이템 값으로 바꾼다.
         private double CalculateThreshold(int thresholdIndex)
         {
-            return _table.FirstThreshold * Math.Pow(_table.ThresholdGrowth, thresholdIndex);
+            double itemGrowth = _itemModifierSource.CalculateModifiers().AugmentThresholdGrowth;
+            double growth = itemGrowth > 0 ? itemGrowth : _table.ThresholdGrowth;
+            return _table.FirstThreshold * Math.Pow(growth, thresholdIndex);
         }
 
         private int CountReachedThresholds(double earnedGold)
@@ -135,6 +141,12 @@ namespace Game.Outgame.Augment
         }
 
         private void RefreshByAugment(string augmentId)
+        {
+            RefreshOffer();
+            OnProgressChanged?.Invoke();
+        }
+
+        private void RefreshByItems()
         {
             RefreshOffer();
             OnProgressChanged?.Invoke();

@@ -68,7 +68,7 @@ namespace Game.App
             IApiClient apiClient = ApiClientFactory.Create();
             var authManager = new AuthManager(new ServerAuthRepository(apiClient));
             TableManager = new TableManager(new ServerTableRepository(apiClient));
-            UserDataManager = new UserDataManager(new ServerUserDataRepository(apiClient, new SaveMigrator(new ISaveMigrationStep[0])));
+            UserDataManager = new UserDataManager(new ServerUserDataRepository(apiClient, new SaveMigrator(new ISaveMigrationStep[] { new SaveMigrationV1ToV2() })));
 
             _saveGameUseCase = new SaveGameUseCase(UserDataManager);
 

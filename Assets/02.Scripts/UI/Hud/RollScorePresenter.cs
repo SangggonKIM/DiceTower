@@ -26,6 +26,7 @@ namespace Game.UI
         [SerializeField] private Canvas _hudCanvas;
         [SerializeField] private RectTransform _coinTarget;
         [SerializeField] private Color _lineColor = new Color(0f, 0.94f, 1f);
+        [SerializeField] private Color _itemLineColor = new Color(1f, 0.84f, 0.2f);
 
         private readonly List<BreakdownLine> _lines = new List<BreakdownLine>();
         private RollService _rollService;
@@ -148,6 +149,15 @@ namespace Game.UI
             if (result.Shake.IsCharged)
             {
                 AddLine("SHAKE x" + NumberFormatter.FormatMultiplier(result.Shake.GoldMultiplier));
+            }
+
+            foreach (ItemTrigger trigger in result.ItemTriggers)
+            {
+                if (trigger.IsRollMultiplier)
+                {
+                    string line = trigger.Item.Name + " x" + NumberFormatter.FormatMultiplier(trigger.RollMultiplier);
+                    _lines.Add(new BreakdownLine(line, _itemLineColor, null));
+                }
             }
 
             if (result.DiceGrant.AddedDiceIds.Count > 0)

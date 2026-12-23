@@ -1,0 +1,23 @@
+{
+  "InventorySize": 4,
+  "GiftBaseDice": 4,
+  "GiftExponent": 1.8,
+  "Items": [
+    { "Id": "lucky_seven",     "Name": "LUCKY 7",         "Description": "7번째 굴림마다 골드 x77",                              "Icon": "LuckySeven",     "Effect": "EveryNthRollGoldMult",  "Value": 77,  "Ratio": 0,    "Count": 7, "Seconds": 0,  "MinSeconds": 0 },
+    { "Id": "superstar",       "Name": "SUPERSTAR",       "Description": "굴림마다 12% 확률로 골드 x12",                         "Icon": "Star",           "Effect": "ChanceRollGoldMult",    "Value": 12,  "Ratio": 0.12, "Count": 0, "Seconds": 0,  "MinSeconds": 0 },
+    { "Id": "double_up",       "Name": "DOUBLE UP",       "Description": "50% 확률로 x2, 성공하면 또 도전 (최대 x64)",           "Icon": "MultiplierX2",   "Effect": "DoubleUpChain",         "Value": 2,   "Ratio": 0.5,  "Count": 6, "Seconds": 0,  "MinSeconds": 0 },
+    { "Id": "kings_combo",     "Name": "KING'S COMBO",    "Description": "가장 큰 족보 보너스 x10",                              "Icon": "Crown",          "Effect": "TopComboMult",          "Value": 10,  "Ratio": 0,    "Count": 0, "Seconds": 0,  "MinSeconds": 0 },
+    { "Id": "rainbow",         "Name": "RAINBOW",         "Description": "1~6이 모두 나오면 모든 족보 보너스 x3",                "Icon": "Rainbow",        "Effect": "AllFacesComboMult",     "Value": 3,   "Ratio": 0,    "Count": 0, "Seconds": 0,  "MinSeconds": 0 },
+    { "Id": "horseshoe",       "Name": "HORSESHOE",       "Description": "눈 1이 나오면 6으로 뒤집힌다",                         "Icon": "Horseshoe",      "Effect": "FaceFlip",              "Value": 6,   "Ratio": 0,    "Count": 1, "Seconds": 0,  "MinSeconds": 0 },
+    { "Id": "diamond_dice",    "Name": "DIAMOND DICE",    "Description": "굴림마다 주사위 10%가 골드 x10",                       "Icon": "Diamond",        "Effect": "RandomDiceGoldMult",    "Value": 10,  "Ratio": 0.1,  "Count": 0, "Seconds": 0,  "MinSeconds": 0 },
+    { "Id": "roulette",        "Name": "ROULETTE",        "Description": "룰렛이 고른 눈의 주사위 골드 x6",                      "Icon": "RouletteWheel",  "Effect": "RouletteFaceGoldMult",  "Value": 6,   "Ratio": 0,    "Count": 0, "Seconds": 0,  "MinSeconds": 0 },
+    { "Id": "wild",            "Name": "WILD",            "Description": "주사위 15%가 가장 많이 나온 눈으로 바뀐다",            "Icon": "WildBadge",      "Effect": "WildFace",              "Value": 0,   "Ratio": 0.15, "Count": 0, "Seconds": 0,  "MinSeconds": 0 },
+    { "Id": "gold_reserve",    "Name": "GOLD RESERVE",    "Description": "마일스톤 배율마다 +1",                                 "Icon": "GoldBarStack",   "Effect": "MilestoneBonus",        "Value": 1,   "Ratio": 0,    "Count": 0, "Seconds": 0,  "MinSeconds": 0 },
+    { "Id": "big_spender",     "Name": "BIG SPENDER",     "Description": "주사위 가격 -60%",                                     "Icon": "MoneyBag",       "Effect": "DicePriceMult",         "Value": 0.4, "Ratio": 0,    "Count": 0, "Seconds": 0,  "MinSeconds": 0 },
+    { "Id": "pot_of_gold",     "Name": "POT OF GOLD",     "Description": "대기 중 10초마다 최고 굴림 골드의 25%",                "Icon": "PotOfGold",      "Effect": "IdleGoldInterest",      "Value": 0,   "Ratio": 0.25, "Count": 0, "Seconds": 10, "MinSeconds": 0 },
+    { "Id": "auto_lever",      "Name": "AUTO LEVER",      "Description": "자동 굴림 해금, 간격 절반, 자동 굴림 골드 x2",         "Icon": "SlotLever",      "Effect": "AutoRollBoost",         "Value": 2,   "Ratio": 0.5,  "Count": 0, "Seconds": 8,  "MinSeconds": 1 },
+    { "Id": "four_leaf",       "Name": "FOUR-LEAF",       "Description": "희귀 이상 주사위 등장 가중치 x3",                      "Icon": "Clover",         "Effect": "RareWeightMult",        "Value": 3,   "Ratio": 0,    "Count": 0, "Seconds": 0,  "MinSeconds": 0 },
+    { "Id": "treasure_hunter", "Name": "TREASURE HUNTER", "Description": "선물 상자가 더 빨리, 열면 아이템 2개 중 선택",          "Icon": "TreasureChest",  "Effect": "GiftBoost",             "Value": 0,   "Ratio": 0.7,  "Count": 2, "Seconds": 0,  "MinSeconds": 0 },
+    { "Id": "golden_ticket",   "Name": "GOLDEN TICKET",   "Description": "증강을 더 자주 얻는다 (필요 골드 증가 x20 → x8)",      "Icon": "GoldenTicket",   "Effect": "AugmentThresholdGrowth", "Value": 8,  "Ratio": 0,    "Count": 0, "Seconds": 0,  "MinSeconds": 0 }
+  ]
+}

@@ -40,7 +40,7 @@ namespace Game.UI
 
         public event Action OnEndingOpened;
 
-        public event Action OnEndingClosed;
+        public event Action OnClosed;
 
         public bool IsRollBlocked { get; private set; }
 
@@ -144,7 +144,7 @@ namespace Game.UI
             _showSequence?.Kill();
             _popupRoot.SetActive(false);
             IsRollBlocked = false;
-            OnEndingClosed?.Invoke();
+            OnClosed?.Invoke();
         }
 
         private void OnDestroy()

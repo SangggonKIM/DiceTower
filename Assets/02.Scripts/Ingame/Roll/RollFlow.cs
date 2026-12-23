@@ -18,6 +18,7 @@ namespace Game.Ingame
         private readonly IRollGate _rollGate;
         private readonly NearestDiceFinder _nearestDiceFinder;
         private readonly IRollPresentation _rollPresentation;
+        private readonly IGiftBoxOpener _giftBoxOpener;
         private readonly DiceLineup _lineup = new DiceLineup();
         private readonly float _quickShakeSeconds;
         private readonly float _settleTimeoutSeconds;
@@ -37,8 +38,10 @@ namespace Game.Ingame
             ShakeGradeCalculator shakeGradeCalculator,
             IRollGate rollGate,
             NearestDiceFinder nearestDiceFinder,
-            IRollPresentation rollPresentation)
+            IRollPresentation rollPresentation,
+            IGiftBoxOpener giftBoxOpener)
         {
+            _giftBoxOpener = giftBoxOpener;
             _tub = tub;
             _rollService = rollService;
             _state = state;
@@ -74,16 +77,9 @@ namespace Game.Ingame
             get { return _shakeGauge.Value; }
         }
 
-        public bool TryStartQuickRoll()
+        public bool TryStartAutoRoll()
         {
-            if (!CanStartRoll())
-            {
-                return false;
-            }
-
-            SyncLineupIfDirty();
-            BeginQuickShake();
-            return true;
+            return TryStartQuickShake(isAutoRoll: true);
         }
 
         public bool TryBeginCharge()
@@ -109,7 +105,7 @@ namespace Game.Ingame
 
             if (_shakeGauge.IsTap)
             {
-                BeginQuickShake();
+                BeginQuickShake(isAutoRoll: false);
                 return;
             }
 
@@ -122,7 +118,7 @@ namespace Game.Ingame
             }
 
             RollShake shake = _shakeGradeCalculator.GradeShake(gaugeValue);
-            BeginRoll(shake);
+            BeginRoll(shake, isAutoRoll: false);
             OnShakeGraded?.Invoke(shake);
             Toss(_shakeGradeCalculator.CalculateTossPower(gaugeValue));
         }
@@ -166,16 +162,28 @@ namespace Game.Ingame
             return Phase == RollPhase.Idle && !_rollGate.IsRollBlocked;
         }
 
-        private void BeginQuickShake()
+        private bool TryStartQuickShake(bool isAutoRoll)
+        {
+            if (!CanStartRoll())
+            {
+                return false;
+            }
+
+            SyncLineupIfDirty();
+            BeginQuickShake(isAutoRoll);
+            return true;
+        }
+
+        private void BeginQuickShake(bool isAutoRoll)
         {
             _tub.StartShake();
-            BeginRoll(RollShake.Quick);
+            BeginRoll(RollShake.Quick, isAutoRoll);
             ChangePhase(RollPhase.Shaking);
         }
 
-        private void BeginRoll(RollShake shake)
+        private void BeginRoll(RollShake shake, bool isAutoRoll)
         {
-            _rolledDice = _rollService.BeginRoll(shake, _lineup.Dice);
+            _rolledDice = _rollService.BeginRoll(shake, _lineup.Dice, isAutoRoll);
             _isRevealedByDie = new bool[_rolledDice.Count];
             _isAllSettled = false;
         }
@@ -212,6 +220,7 @@ namespace Game.Ingame
         private void RevealDie(int dieIndex)
         {
             _isRevealedByDie[dieIndex] = true;
+            _giftBoxOpener.TryOpenGift(dieIndex);
             IReadOnlyList<DieFaceRaise> raises = ApplySettleEffect(dieIndex);
             OnDieRevealed?.Invoke(dieIndex, _rolledDice[dieIndex]);
             foreach (DieFaceRaise raise in raises)

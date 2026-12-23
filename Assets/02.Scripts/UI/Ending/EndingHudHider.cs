@@ -24,13 +24,13 @@ namespace Game.UI
         protected override void Subscribe()
         {
             _endingScreen.OnEndingOpened += HideHud;
-            _endingScreen.OnEndingClosed += ShowHud;
+            _endingScreen.OnClosed += ShowHud;
         }
 
         protected override void Unsubscribe()
         {
             _endingScreen.OnEndingOpened -= HideHud;
-            _endingScreen.OnEndingClosed -= ShowHud;
+            _endingScreen.OnClosed -= ShowHud;
         }
 
         private void HideHud()

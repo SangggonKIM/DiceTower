@@ -14,12 +14,14 @@ namespace Game.Outgame.Shop
         private readonly DicePriceSettings _price;
         private readonly int _maxDiceCount;
         private readonly DiceKindRoller _kindRoller;
+        private readonly IItemModifierSource _itemModifierSource;
 
         private int _selectedQuantity = MinQuantity;
         private bool _isMaxSelected;
 
-        public DiceShopManager(GameState state, BalanceTable balance, DiceKindRoller kindRoller)
+        public DiceShopManager(GameState state, BalanceTable balance, DiceKindRoller kindRoller, IItemModifierSource itemModifierSource)
         {
+            _itemModifierSource = itemModifierSource;
             _state = state;
             _price = balance.DicePrice;
             _maxDiceCount = balance.MaxDiceCount;
@@ -27,6 +29,7 @@ namespace Game.Outgame.Shop
 
             _state.OnGoldChanged += NotifyQuoteChangedByGold;
             _state.OnDiceCountChanged += NotifyQuoteChangedByDiceCount;
+            _state.OnItemsChanged += NotifyQuoteChanged;
         }
 
         public event Action<DicePurchaseQuote> OnQuoteChanged;
@@ -40,10 +43,11 @@ namespace Game.Outgame.Shop
                 return new DicePurchaseQuote(0, 0, canAfford: false);
             }
 
+            double priceMultiplier = _itemModifierSource.CalculateModifiers().DicePriceMultiplier;
             int quantity = _isMaxSelected
-                ? Math.Max(MinQuantity, EconomyCalculator.CalculateAffordableDiceCount(ownedDiceCount, _state.Gold, remainingRoom, _price))
+                ? Math.Max(MinQuantity, EconomyCalculator.CalculateAffordableDiceCount(ownedDiceCount, _state.Gold, remainingRoom, _price, priceMultiplier))
                 : Math.Min(_selectedQuantity, remainingRoom);
-            double totalPrice = EconomyCalculator.CalculateDiceBatchPrice(ownedDiceCount, quantity, _price);
+            double totalPrice = EconomyCalculator.CalculateDiceBatchPrice(ownedDiceCount, quantity, _price, priceMultiplier);
             return new DicePurchaseQuote(quantity, totalPrice, totalPrice <= _state.Gold);
         }
 
@@ -76,6 +80,7 @@ namespace Game.Outgame.Shop
         {
             _state.OnGoldChanged -= NotifyQuoteChangedByGold;
             _state.OnDiceCountChanged -= NotifyQuoteChangedByDiceCount;
+            _state.OnItemsChanged -= NotifyQuoteChanged;
         }
 
         private void NotifyQuoteChangedByGold(double gold)

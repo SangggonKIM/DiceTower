@@ -23,18 +23,25 @@ namespace Game.Ingame
         [SerializeField] private Sprite[] _faceSprites;
         [SerializeField] private Color _luckySixTextColor = new Color(0.22f, 1f, 0.08f);
 
+        // 선물 상자로 포장된 주사위 모습. 주사위 면보다 픽셀 단위가 커서(Pixels Per Unit) 같은 크기 비율로 그리면 약 1.3배로 보인다.
+        [SerializeField] private Sprite _giftBoxSprite;
+
         private readonly List<DiceSpriteView> _dieViews = new List<DiceSpriteView>();
         private readonly Dictionary<string, Color> _tintByDiceId = new Dictionary<string, Color>();
         private readonly List<PendingFaceFlip> _pendingFlips = new List<PendingFaceFlip>();
+        private readonly List<Color> _lineupTints = new List<Color>();
+        private readonly HashSet<int> _wrappedDieIndices = new HashSet<int>();
 
         private ComponentPool<DiceSpriteView> _dieViewPool;
         private IDiceTubPoses _poses;
         private IRollFlowEvents _rollEvents;
         private IFloatingTextSpawner _floatingTextSpawner;
+        private IGiftBoxEvents _giftBoxes;
         private float _spriteWorldSize;
 
-        public void Construct(IDiceTubPoses poses, IRollFlowEvents rollEvents, IFloatingTextSpawner floatingTextSpawner)
+        public void Construct(IDiceTubPoses poses, IRollFlowEvents rollEvents, IFloatingTextSpawner floatingTextSpawner, IGiftBoxEvents giftBoxes)
         {
+            _giftBoxes = giftBoxes;
             _poses = poses;
             _rollEvents = rollEvents;
             _floatingTextSpawner = floatingTextSpawner;
@@ -49,6 +56,7 @@ namespace Game.Ingame
             _rollEvents.OnDieRevealed += RevealFace;
             _rollEvents.OnDieFaceRaised += ShowRaisedFace;
             _rollEvents.OnPhaseChanged += HideFacesWhileShaking;
+            _giftBoxes.OnWrappedDiceChanged += RefreshGiftWraps;
         }
 
         protected override void Unsubscribe()
@@ -57,6 +65,7 @@ namespace Game.Ingame
             _rollEvents.OnDieRevealed -= RevealFace;
             _rollEvents.OnDieFaceRaised -= ShowRaisedFace;
             _rollEvents.OnPhaseChanged -= HideFacesWhileShaking;
+            _giftBoxes.OnWrappedDiceChanged -= RefreshGiftWraps;
         }
 
         private void LateUpdate()
@@ -91,10 +100,53 @@ namespace Game.Ingame
                 _dieViews.Add(dieView);
             }
 
+            _lineupTints.Clear();
             for (int dieIndex = 0; dieIndex < lineup.Count; dieIndex++)
             {
-                _dieViews[dieIndex].SetTint(FindTint(lineup[dieIndex]));
+                Color tint = FindTint(lineup[dieIndex]);
+                _lineupTints.Add(tint);
+                _dieViews[dieIndex].SetTint(tint);
             }
+
+            _wrappedDieIndices.Clear();
+            RefreshGiftWraps();
+        }
+
+        // 포장이 풀린 주사위(상자가 열림)는 원래 색으로 돌려 놓고, 눈은 공개될 때 보인다.
+        private void RefreshGiftWraps()
+        {
+            foreach (int dieIndex in _wrappedDieIndices)
+            {
+                if (!Contains(_giftBoxes.WrappedDieIndices, dieIndex) && dieIndex < _dieViews.Count)
+                {
+                    _dieViews[dieIndex].SetTint(_lineupTints[dieIndex]);
+                    _dieViews[dieIndex].ShowFace(_faceSprites[HiddenFaceIndex]);
+                }
+            }
+
+            _wrappedDieIndices.Clear();
+            foreach (int dieIndex in _giftBoxes.WrappedDieIndices)
+            {
+                if (dieIndex < _dieViews.Count)
+                {
+                    _wrappedDieIndices.Add(dieIndex);
+                    _dieViews[dieIndex].SetTint(Color.white);
+                    _dieViews[dieIndex].ShowFace(_giftBoxSprite);
+                }
+            }
+        }
+
+        private static bool Contains(IReadOnlyList<int> dieIndices, int dieIndex)
+        {
+            foreach (int candidate in dieIndices)
+            {
+                if (candidate == dieIndex)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         // LUCKY SIX로 다시 굴린 주사위는 먼저 6을 보여 주고, 잠깐 뒤 적립 점수를 띄우며 다시 굴린 눈으로 바꾼다.
@@ -162,9 +214,12 @@ namespace Game.Ingame
             }
 
             _pendingFlips.Clear();
-            foreach (DiceSpriteView dieView in _dieViews)
+            for (int dieIndex = 0; dieIndex < _dieViews.Count; dieIndex++)
             {
-                dieView.ShowFace(_faceSprites[HiddenFaceIndex]);
+                if (!_wrappedDieIndices.Contains(dieIndex))
+                {
+                    _dieViews[dieIndex].ShowFace(_faceSprites[HiddenFaceIndex]);
+                }
             }
         }
 

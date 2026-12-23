@@ -9,6 +9,8 @@ namespace Game.Core
         private readonly Dictionary<string, int> _diceCountsById;
         private readonly Dictionary<string, int> _upgradeLevelsById;
         private readonly List<string> _augmentIds;
+        private readonly List<string> _itemIds;
+        private readonly List<string> _discoveredItemIds;
 
         private GameState(
             double gold,
@@ -19,8 +21,12 @@ namespace Game.Core
             bool isCleared,
             Dictionary<string, int> diceCountsById,
             Dictionary<string, int> upgradeLevelsById,
-            List<string> augmentIds)
+            List<string> augmentIds,
+            ItemOwnership items)
         {
+            _itemIds = items.ItemIds;
+            _discoveredItemIds = items.DiscoveredItemIds;
+            ClaimedGiftCount = items.ClaimedGiftCount;
             Gold = gold;
             TotalEarnedGold = totalEarnedGold;
             BestRollGold = bestRollGold;
@@ -44,7 +50,12 @@ namespace Game.Core
 
         public bool IsCleared { get; private set; }
 
+        public int ClaimedGiftCount { get; private set; }
+
         public event Action<double> OnGoldChanged;
+
+        // 보유 아이템(인벤토리)이나 도감이 바뀌었을 때.
+        public event Action OnItemsChanged;
 
         public event Action<int> OnDiceCountChanged;
 
@@ -63,6 +74,17 @@ namespace Game.Core
         public IReadOnlyDictionary<string, int> DiceCountsById
         {
             get { return _diceCountsById; }
+        }
+
+        // 인벤토리 슬롯 순서.
+        public IReadOnlyList<string> ItemIds
+        {
+            get { return _itemIds; }
+        }
+
+        public IReadOnlyList<string> DiscoveredItemIds
+        {
+            get { return _discoveredItemIds; }
         }
 
         public int TotalDiceCount
@@ -91,7 +113,8 @@ namespace Game.Core
                 isCleared: false,
                 diceCountsById,
                 new Dictionary<string, int>(),
-                new List<string>());
+                new List<string>(),
+                ItemOwnership.Empty());
         }
 
         public static GameState FromSaveData(SaveData saveData)
@@ -117,7 +140,8 @@ namespace Game.Core
                 saveData.IsCleared,
                 diceCountsById,
                 upgradeLevelsById,
-                new List<string>(saveData.AugmentIds ?? new string[0]));
+                new List<string>(saveData.AugmentIds ?? new string[0]),
+                ItemOwnership.FromSaveData(saveData));
         }
 
         public void ApplyRollGold(double rollGold, bool isClearReached)
@@ -210,7 +234,28 @@ namespace Game.Core
             OnStateChanged?.Invoke();
         }
 
-        // 디버그 치트용. 굴림으로 번 골드가 아니라서 누적 획득 골드(증강 조건)에는 넣지 않는다.
+        // 선물 상자 하나를 받았다(아이템을 가졌든 포기했든). 받은 아이템은 모두 도감에 남는다.
+        public void ClaimGift(IReadOnlyList<string> shownItemIds, string keptItemId, int replacedSlot)
+        {
+            foreach (string itemId in shownItemIds)
+            {
+                if (!_discoveredItemIds.Contains(itemId))
+                {
+                    _discoveredItemIds.Add(itemId);
+                }
+            }
+
+            if (keptItemId != null)
+            {
+                PutItemInSlot(keptItemId, replacedSlot);
+            }
+
+            ClaimedGiftCount++;
+            OnItemsChanged?.Invoke();
+            OnStateChanged?.Invoke();
+        }
+
+        // 굴림 밖에서 받는 골드(디버그 치트, POT OF GOLD). 굴림으로 번 골드가 아니라서 누적 획득 골드(증강 조건)에는 넣지 않는다.
         public void GrantGold(double amount)
         {
             if (amount <= 0)
@@ -222,6 +267,22 @@ namespace Game.Core
 
             OnGoldChanged?.Invoke(Gold);
             OnStateChanged?.Invoke();
+        }
+
+        private void PutItemInSlot(string itemId, int replacedSlot)
+        {
+            if (replacedSlot < 0)
+            {
+                _itemIds.Add(itemId);
+                return;
+            }
+
+            if (replacedSlot >= _itemIds.Count)
+            {
+                throw new ArgumentOutOfRangeException(nameof(replacedSlot), replacedSlot, "없는 인벤토리 슬롯을 바꾸려고 했다.");
+            }
+
+            _itemIds[replacedSlot] = itemId;
         }
 
         public int GetDiceCount(string diceId)
@@ -260,6 +321,9 @@ namespace Game.Core
                 DiceCounts = diceCounts.ToArray(),
                 UpgradeLevels = upgradeLevels.ToArray(),
                 AugmentIds = _augmentIds.ToArray(),
+                ItemIds = _itemIds.ToArray(),
+                DiscoveredItemIds = _discoveredItemIds.ToArray(),
+                ClaimedGiftCount = ClaimedGiftCount,
             };
         }
     }

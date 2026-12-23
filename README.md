@@ -19,7 +19,7 @@
 
 - Unity 6.3 (2D), C#, DOTween, TextMeshPro
 - 주사위 물리: `UnityEngine.LowLevelPhysics2D` (Box2D v3). 주사위마다 GameObject를 만들지 않고, 풀링한 스프라이트를 바디 위치에 맞춘다. 최대 694개.
-- 서버: PlayFab Unity SDK 직접 연동 (이메일 로그인, Player Data `SaveData`, Title Data 기획 테이블 5종)
+- 서버: PlayFab Unity SDK 직접 연동 (이메일 로그인, Player Data `SaveData`, Title Data 기획 테이블 6종)
 
 ## 구조
 
@@ -29,7 +29,7 @@ Assets/02.Scripts/
   Core/     순수 C# 게임 계산 (굴림, 족보, 경제, 숫자 표기). UnityEngine을 참조하지 않는다
   Data/     테이블 스키마·검증, SaveData와 버전 변환
   Network/  IApiClient, PlayFabApiClient, MockApiClient
-  Outgame/  기능별 UseCase / Manager / Domain / Repository (로그인, 테이블, 저장, 상점, 강화, 증강)
+  Outgame/  기능별 UseCase / Manager / Domain / Repository (로그인, 테이블, 저장, 상점, 강화, 증강, 아이템)
   Ingame/   굴림 상태 머신(RollFlow), 통 물리, 입력, 통 안 연출
   Effects/  풀링 연출 (플로팅 텍스트, 날아가는 점·동전, 파티클, 빛기둥, 폭죽, 화면 흔들림·히트스톱)
   UI/       화면(View). 이벤트를 구독해 그리고 입력은 UseCase로 넘긴다
@@ -51,7 +51,10 @@ Assets/02.Scripts/
 서버 검증은 PlayFab CloudScript(Azure Functions)로 저장·정산 로직을 옮기는 방식으로 확장할 수 있다.
 서버 시크릿 키는 저장소에 두지 않는다.
 
+PlayFab Title Data에는 Mock JSON 6종(`DiceTable`, `UpgradeTable`, `ComboTable`, `AugmentTable`, `BalanceTable`, `ItemTable`)을 같은 키로 붙여 넣어야 한다. 하나라도 없으면 부팅이 테이블 단계에서 멈춘다.
+
 ## 크레딧
 
 - 폰트: Press Start 2P, Neo둥근모, ANIS FontPack (모두 SIL Open Font License 1.1)
+- 아이템 아이콘: Pixel Jackpot Items (CC0 1.0)
 - 트윈: DOTween (Demigiant)
