@@ -1,0 +1,58 @@
+using System.Collections.Generic;
+using Game.Common;
+using UnityEditor;
+
+namespace Game.App
+{
+    public sealed class SfxTestAssets
+    {
+        public static readonly string[] SfxIds =
+        {
+            "sfx_login_smoke",
+            "sfx_login_lid_close",
+            "sfx_login_lid_open",
+            "sfx_login_777",
+            "sfx_login_iris",
+            "sfx_rarity_uncommon",
+            "sfx_rarity_rare",
+            "sfx_genesis_rain",
+            "sfx_rank_up",
+            "sfx_firework_launch",
+            "sfx_firework_burst",
+            "sfx_item_swap",
+            "sfx_codex_new",
+            "sfx_chute_roll",
+            "sfx_hatch",
+        };
+
+        private const string SfxFolder = "Assets/06.Audio/Sfx/";
+        private const string AssetExtension = ".asset";
+
+        private readonly Dictionary<string, SfxData> _sfxById = new Dictionary<string, SfxData>();
+        private SfxSyncTimings _syncTimings;
+
+        public SfxSyncTimings SyncTimings
+        {
+            get
+            {
+                if (_syncTimings == null)
+                {
+                    _syncTimings = AssetDatabase.LoadAssetAtPath<SfxSyncTimings>(SfxFolder + "sfx_sync_timings" + AssetExtension);
+                }
+
+                return _syncTimings;
+            }
+        }
+
+        public SfxData FindSfx(string sfxId)
+        {
+            if (!_sfxById.TryGetValue(sfxId, out SfxData sfx) || sfx == null)
+            {
+                sfx = AssetDatabase.LoadAssetAtPath<SfxData>(SfxFolder + sfxId + AssetExtension);
+                _sfxById[sfxId] = sfx;
+            }
+
+            return sfx;
+        }
+    }
+}
