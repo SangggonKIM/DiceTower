@@ -19,7 +19,7 @@ namespace Game.Ingame
         private readonly NearestDiceFinder _nearestDiceFinder;
         private readonly IRollPresentation _rollPresentation;
         private readonly IGiftBoxOpener _giftBoxOpener;
-        private readonly DiceLineup _lineup = new DiceLineup();
+        private readonly DiceLineup _lineup;
         private readonly float _quickShakeSeconds;
         private readonly float _settleTimeoutSeconds;
 
@@ -39,8 +39,10 @@ namespace Game.Ingame
             IRollGate rollGate,
             NearestDiceFinder nearestDiceFinder,
             IRollPresentation rollPresentation,
-            IGiftBoxOpener giftBoxOpener)
+            IGiftBoxOpener giftBoxOpener,
+            DiceLineup lineup)
         {
+            _lineup = lineup;
             _giftBoxOpener = giftBoxOpener;
             _tub = tub;
             _rollService = rollService;

@@ -109,7 +109,8 @@ namespace Game.App
                 new CompositeRollGate(new IRollGate[] { _settingsView, _itemRewardView, _augmentChoiceView, _clearView, chuteEntry }),
                 new NearestDiceFinder(diceTub),
                 _rollScorePresenter,
-                _giftBoxService);
+                _giftBoxService,
+                new DiceLineup(new SystemRandomSource()));
             var autoRollTimer = new AutoRollTimer(rollFlow, session.State, upgradeModifiers);
             var potOfGoldTimer = new PotOfGoldTimer(rollFlow, session.State, itemModifiers);
 
