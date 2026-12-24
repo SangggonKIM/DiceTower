@@ -39,6 +39,8 @@ namespace Game.App
         [SerializeField] private FlyingIconSpawner _flyingIconSpawner;
         [SerializeField] private DiceShopView _diceShopView;
         [SerializeField] private DiceShopView _diceRankUpView;
+        [SerializeField] private CoinBuyButtonView _purchaseCoinButton;
+        [SerializeField] private CoinBuyButtonView _rankUpCoinButton;
         [SerializeField] private QuantityRaiseEffects _purchaseQuantityRaiseEffects;
         [SerializeField] private QuantityRaiseEffects _rankUpQuantityRaiseEffects;
         [SerializeField] private ShopPanelSwitchView _shopPanelSwitchView;
@@ -186,7 +188,7 @@ namespace Game.App
             _goldGainEffects.Construct(_payoutPresenter, _gameFeelService, _particleBurstSpawner);
             _rollButtonView.Construct(rollFlow, hatchEntry, session.GameCursor);
             _rollSlotPresenter.Construct(rollFlow, hatchEntry, session.SfxPlayer, balance.Gauge.MaxValue);
-            _autoRollToggleView.Construct(autoRollTimer);
+            _autoRollToggleView.Construct(autoRollTimer, session.SfxPlayer);
             _shakeGaugeView.Construct(rollFlow, balance.Gauge);
             _perfectHitEffects.Construct(session.SfxPlayer, session.BgmDucker, _gameFeelService);
             _diceScoreEffects.Construct(diceTub, _diceTubRenderer, _floatingTextSpawner, _flyingIconSpawner, _gameFeelService, _particleBurstSpawner, _rollResultView);
@@ -202,10 +204,12 @@ namespace Game.App
                 _perfectHitEffects,
                 _rollResultView,
                 _clearView);
+            _purchaseCoinButton.Construct(session.SfxPlayer);
+            _rankUpCoinButton.Construct(session.SfxPlayer);
             _diceShopView.Construct(_diceShopManager, purchaseDiceUseCase, saveAfterPurchaseUseCase);
             _diceRankUpView.Construct(_diceRankUpManager, purchaseRankUpUseCase, saveAfterPurchaseUseCase);
             _shopPanelSwitchView.Construct(_diceRankUpManager);
-            _upgradePanelView.Construct(_upgradeManager, purchaseUpgradeUseCase, saveAfterPurchaseUseCase);
+            _upgradePanelView.Construct(_upgradeManager, purchaseUpgradeUseCase, saveAfterPurchaseUseCase, session.SfxPlayer);
             // 증강 선택창은 열릴 때 획득 카드가 열려 있는지 묻는다. 저장 기록에 남은 증강 선택이 있으면 연결 즉시 열리므로 획득 카드를 먼저 연결한다.
             _purchaseQuantityRaiseEffects.Construct(session.SfxPlayer);
             _rankUpQuantityRaiseEffects.Construct(session.SfxPlayer);

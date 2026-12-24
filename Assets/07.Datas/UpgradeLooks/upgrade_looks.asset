@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a50f61c9de335654d81b928d823aa6db, type: 3}
+  m_Name: upgrade_looks
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.UpgradeLookTable
+  _looks:
+  - _upgradeId: pip_plus
+    _shortDescriptionFormat: "\uB208 \uC810\uC218 +{0:0.##}"
+    _propPrefab: {fileID: 1798874032395555412, guid: f5a4f2aa190c25141a2b943cc14176ca, type: 3}
+    _reactionSfx: {fileID: 11400000, guid: fd4528ad6acd4891b92c98b3f608b919, type: 2}
+    _reactionVolume: 0.7
+  - _upgradeId: gold_mult
+    _shortDescriptionFormat: "\uACE8\uB4DC x{0:0.##}"
+    _propPrefab: {fileID: 515385885724721549, guid: 52e1bb2121ec6c747af14ce88a3e6bbd, type: 3}
+    _reactionSfx: {fileID: 11400000, guid: 966acac71f7d4313a0947936290a0e5d, type: 2}
+    _reactionVolume: 0.8
+  - _upgradeId: luck
+    _shortDescriptionFormat: "\uD76C\uADC0\uB3C4 +{0:0%}"
+    _propPrefab: {fileID: 4676829235509561468, guid: e0d606077810189498b90dd065f88092, type: 3}
+    _reactionSfx: {fileID: 11400000, guid: 979004ff4bc4576478aaf7df814a2dbe, type: 2}
+    _reactionVolume: 0.6
+  - _upgradeId: combo_plus
+    _shortDescriptionFormat: "\uC871\uBCF4 +{0:0%}"
+    _propPrefab: {fileID: 6167381305788890637, guid: 08f94ca365a52ea419d2309696211cf2, type: 3}
+    _reactionSfx: {fileID: 11400000, guid: fd4528ad6acd4891b92c98b3f608b919, type: 2}
+    _reactionVolume: 0.7
+  - _upgradeId: auto_roll
+    _shortDescriptionFormat: "\uC790\uB3D9 \uAD74\uB9AC\uAE30"
+    _propPrefab: {fileID: 8171801438784495912, guid: 6dbe25e4658a24d49bf1bfae55d741dd, type: 3}
+    _reactionSfx: {fileID: 11400000, guid: fd4528ad6acd4891b92c98b3f608b919, type: 2}
+    _reactionVolume: 0.7

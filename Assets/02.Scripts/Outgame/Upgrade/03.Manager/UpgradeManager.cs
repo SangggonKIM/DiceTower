@@ -33,7 +33,31 @@ namespace Game.Outgame.Upgrade
             int level = _state.GetUpgradeLevel(upgradeId);
             bool isMaxLevel = level >= upgrade.MaxLevel;
             double cost = isMaxLevel ? 0 : CalculateUpgradeCost(upgrade, level);
-            return new UpgradeQuote(upgrade, level, cost, isMaxLevel, !isMaxLevel && cost <= _state.Gold);
+            return new UpgradeQuote(upgrade, level, isMaxLevel ? 0 : 1, cost, isMaxLevel, !isMaxLevel && cost <= _state.Gold);
+        }
+
+        // 지금 골드로 올릴 수 있는 만큼 한 번에 올리는 견적. 한 레벨도 못 올리면 다음 레벨 견적과 같다.
+        public UpgradeQuote CreateMaxQuote(string upgradeId)
+        {
+            UpgradeRow upgrade = FindUpgrade(upgradeId);
+            int level = _state.GetUpgradeLevel(upgradeId);
+            int levelCount = 0;
+            double totalCost = 0;
+            while (level + levelCount < upgrade.MaxLevel)
+            {
+                double nextTotalCost = totalCost + CalculateUpgradeCost(upgrade, level + levelCount);
+                if (nextTotalCost > _state.Gold)
+                {
+                    break;
+                }
+
+                totalCost = nextTotalCost;
+                levelCount++;
+            }
+
+            return levelCount == 0
+                ? CreateQuote(upgradeId)
+                : new UpgradeQuote(upgrade, level, levelCount, totalCost, isMaxLevel: false, canAfford: true);
         }
 
         public void PurchaseUpgrade(UpgradeQuote quote)
@@ -43,7 +67,7 @@ namespace Game.Outgame.Upgrade
                 throw new InvalidOperationException($"구매할 수 없는 강화: {quote.Upgrade.Id} (Lv{quote.Level})");
             }
 
-            _state.ApplyUpgradePurchase(quote.Upgrade.Id, quote.Cost);
+            _state.ApplyUpgradePurchase(quote.Upgrade.Id, quote.Cost, quote.LevelCount);
         }
 
         public void Dispose()

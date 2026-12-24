@@ -17,14 +17,24 @@ namespace Game.Outgame.Upgrade
             _saveAfterPurchaseUseCase = saveAfterPurchaseUseCase;
         }
 
-        public async Task<UpgradePurchaseResult> PurchaseUpgradeAsync(string upgradeId, CancellationToken cancellationToken)
+        public Task<UpgradePurchaseResult> PurchaseUpgradeAsync(string upgradeId, CancellationToken cancellationToken)
+        {
+            return PurchaseAsync(_upgradeManager.CreateQuote(upgradeId), cancellationToken);
+        }
+
+        // 살 수 있는 만큼 한 번에 올리고 한 번만 저장한다.
+        public Task<UpgradePurchaseResult> PurchaseMaxUpgradeAsync(string upgradeId, CancellationToken cancellationToken)
+        {
+            return PurchaseAsync(_upgradeManager.CreateMaxQuote(upgradeId), cancellationToken);
+        }
+
+        private async Task<UpgradePurchaseResult> PurchaseAsync(UpgradeQuote quote, CancellationToken cancellationToken)
         {
             if (_saveAfterPurchaseUseCase.IsSaving)
             {
                 return new UpgradePurchaseResult(UpgradePurchaseStatus.AlreadyPurchasing);
             }
 
-            UpgradeQuote quote = _upgradeManager.CreateQuote(upgradeId);
             if (quote.IsMaxLevel)
             {
                 return new UpgradePurchaseResult(UpgradePurchaseStatus.MaxLevel);

@@ -16,6 +16,7 @@ namespace Game.UI
         private const int InitialQuantity = 1;
         private const int QuantityStep = 1;
         private const int LargeQuantityStep = 10;
+        private const string SoldOutPrice = "-";
 
         [SerializeField] private Button _decreaseButton;
         [SerializeField] private Button _increaseButton;
@@ -23,20 +24,18 @@ namespace Game.UI
         [SerializeField] private Button _addTenButton;
         [SerializeField] private Button _maxButton;
         [SerializeField] private Button _buyButton;
-        [SerializeField] private UnaffordablePress _unaffordablePress;
+        [SerializeField] private CoinBuyButtonView _coinButton;
         [SerializeField] private DiceQuantityView _quantityDominoes;
         [SerializeField] private QuantityRaiseEffects _quantityRaiseEffects;
         [SerializeField] private TMP_Text _soldOutText;
-        [SerializeField] private TMP_Text _priceText;
         [SerializeField] private TimedStatusText _statusText;
         [SerializeField] private string _soldOutLabel = "FULL";
-        [SerializeField] private Color _affordablePriceColor = new Color(1f, 0.9f, 0f);
-        [SerializeField] private Color _unaffordablePriceColor = new Color(1f, 0.25f, 0.25f);
 
         private IQuantityShop _shop;
         private PurchaseFromShopUseCase _purchaseUseCase;
         private SaveAfterPurchaseUseCase _saveAfterPurchaseUseCase;
         private ShopQuote _shownQuote;
+        private int _waitingPurchaseCount;
 
         public void Construct(
             IQuantityShop shop,
@@ -56,9 +55,8 @@ namespace Game.UI
             _resetButton.onClick.AddListener(ResetQuantity);
             _addTenButton.onClick.AddListener(AddTen);
             _maxButton.onClick.AddListener(SelectMax);
-            _buyButton.onClick.AddListener(PurchaseSelected);
+            _buyButton.onClick.AddListener(RequestPurchase);
             _shop.OnQuoteChanged += RenderQuote;
-            _saveAfterPurchaseUseCase.OnSavingChanged += RenderPurchasing;
             RenderQuote(_shop.CreateQuote());
         }
 
@@ -69,9 +67,9 @@ namespace Game.UI
             _resetButton.onClick.RemoveListener(ResetQuantity);
             _addTenButton.onClick.RemoveListener(AddTen);
             _maxButton.onClick.RemoveListener(SelectMax);
-            _buyButton.onClick.RemoveListener(PurchaseSelected);
+            _buyButton.onClick.RemoveListener(RequestPurchase);
             _shop.OnQuoteChanged -= RenderQuote;
-            _saveAfterPurchaseUseCase.OnSavingChanged -= RenderPurchasing;
+            _waitingPurchaseCount = 0;
         }
 
         private void DecreaseQuantity()
@@ -110,14 +108,59 @@ namespace Game.UI
             }
         }
 
-        private void PurchaseSelected()
+        // 산 직후 저장하는 동안에는 UseCase가 구매를 받지 않는다. 그 사이에 누른 횟수를 세어 두었다가 저장이 끝나는 대로 이어서 산다.
+        private void RequestPurchase()
         {
-            PurchaseAndReportAsync().Forget();
+            _waitingPurchaseCount++;
+            PurchaseWaiting();
         }
 
-        private async Task PurchaseAndReportAsync()
+        private void Update()
         {
-            ShopPurchaseResult result = await _purchaseUseCase.PurchaseSelectedQuantityAsync(destroyCancellationToken);
+            PurchaseWaiting();
+        }
+
+        private void PurchaseWaiting()
+        {
+            if (_waitingPurchaseCount == 0 || _saveAfterPurchaseUseCase.IsSaving)
+            {
+                return;
+            }
+
+            _waitingPurchaseCount--;
+            if (_shownQuote.CanAfford)
+            {
+                PurchaseSelected();
+            }
+            else
+            {
+                _waitingPurchaseCount = 0;
+            }
+        }
+
+        // 지급은 저장을 기다리기 전에 끝나므로, 돌아온 작업이 거절로 끝나 있지 않으면 산 것이다.
+        private void PurchaseSelected()
+        {
+            int quantity = _shownQuote.Quantity;
+            string previousPrice = _coinButton.PriceText;
+            Task<ShopPurchaseResult> purchasing = _purchaseUseCase.PurchaseSelectedQuantityAsync(destroyCancellationToken);
+            if (!IsRejected(purchasing))
+            {
+                _coinButton.PlayPurchase(quantity, previousPrice);
+            }
+
+            ReportSaveFailureAsync(purchasing).Forget();
+        }
+
+        private static bool IsRejected(Task<ShopPurchaseResult> purchasing)
+        {
+            return purchasing.Status == TaskStatus.RanToCompletion
+                && (purchasing.Result.Status == ShopPurchaseStatus.AlreadyPurchasing || purchasing.Result.Status == ShopPurchaseStatus.NotAffordable);
+        }
+
+        private async Task ReportSaveFailureAsync(Task<ShopPurchaseResult> purchasing)
+        {
+            ShopPurchaseResult result = await purchasing;
             if (result.Status == ShopPurchaseStatus.PurchasedButSaveFailed)
             {
                 _statusText.Show(StatusMessages.PurchaseSaveFailed);
@@ -131,15 +174,10 @@ namespace Game.UI
             _quantityDominoes.gameObject.SetActive(!isSoldOut);
             _quantityDominoes.ShowQuantity(quote.Quantity);
             _soldOutText.text = isSoldOut ? _soldOutLabel : string.Empty;
-            _priceText.text = isSoldOut ? "-" : NumberFormatter.Format(quote.TotalPrice);
-            _priceText.color = quote.CanAfford ? _affordablePriceColor : _unaffordablePriceColor;
-            _unaffordablePress.IsUnaffordable = !isSoldOut && !quote.CanAfford;
-            RenderPurchasing(_saveAfterPurchaseUseCase.IsSaving);
-        }
-
-        private void RenderPurchasing(bool isPurchasing)
-        {
-            _buyButton.interactable = _shownQuote.CanAfford && !isPurchasing;
+            _buyButton.interactable = quote.CanAfford;
+            _coinButton.Render(
+                isSoldOut ? CoinButtonState.SoldOut : quote.CanAfford ? CoinButtonState.Affordable : CoinButtonState.Unaffordable,
+                isSoldOut ? SoldOutPrice : NumberFormatter.Format(quote.TotalPrice));
         }
     }
 }

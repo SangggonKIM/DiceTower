@@ -27,7 +27,7 @@ namespace Game.UI
             {
                 foreach (Button button in rootObject.GetComponentsInChildren<Button>(true))
                 {
-                    if (Array.IndexOf(_selfMovingButtons, button) < 0)
+                    if (Array.IndexOf(_selfMovingButtons, button) < 0 && !button.TryGetComponent(out SelfMovingButton _))
                     {
                         MoveButton(button);
                     }

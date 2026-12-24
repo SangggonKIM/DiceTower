@@ -34,6 +34,16 @@ namespace Game.Ingame
 
         public float IntervalSeconds { get; private set; }
 
+        public float RemainingSeconds
+        {
+            get { return Math.Max(0f, IntervalSeconds - _idleElapsedSeconds); }
+        }
+
+        public bool IsCountingDown
+        {
+            get { return IsEnabled && _quickRollInput.Phase == RollPhase.Idle; }
+        }
+
         public void ToggleEnabled()
         {
             if (!IsUnlocked)
@@ -48,7 +58,7 @@ namespace Game.Ingame
 
         public void Tick(float gameDeltaTime, float realDeltaTime)
         {
-            if (!IsEnabled || _quickRollInput.Phase != RollPhase.Idle)
+            if (!IsCountingDown)
             {
                 return;
             }

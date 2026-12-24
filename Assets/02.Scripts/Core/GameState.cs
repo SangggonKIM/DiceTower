@@ -216,7 +216,7 @@ namespace Game.Core
             OnStateChanged?.Invoke();
         }
 
-        public void ApplyUpgradePurchase(string upgradeId, double cost)
+        public void ApplyUpgradePurchase(string upgradeId, double cost, int levelCount = 1)
         {
             if (cost > Gold)
             {
@@ -224,7 +224,7 @@ namespace Game.Core
             }
 
             Gold -= cost;
-            int level = GetUpgradeLevel(upgradeId) + 1;
+            int level = GetUpgradeLevel(upgradeId) + levelCount;
             _upgradeLevelsById[upgradeId] = level;
 
             OnGoldChanged?.Invoke(Gold);

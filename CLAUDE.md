@@ -62,7 +62,18 @@ Assets/02.Scripts/
 - 씬의 모든 버튼·토글에는 `ButtonMotionPresenter`(`UI/Common/Motion`)가 올림·눌림·출렁임을 자동으로 붙인다. 새 버튼도 따로 연결하지 않는다. 자기 연출이 있는 버튼(ROLL, LOGIN)만 인스펙터 `_selfMovingButtons`에 넣는다.
 - 세기는 `Assets/07.Datas/button_feel.asset`에서 정한다(긴 변의 길이에 따라 작은 버튼·큰 버튼의 느낌을 섞는다). `UnaffordablePress`를 붙인 구매 버튼은 골드가 모자랄 때 누르면 좌우로 흔들린다.
 - 버튼마다 다른 연출은 `ButtonReactionView`를 상속해 그 위에 겹친다: 빛 `ButtonGlowView`, 칩 회전 `ChipSpinView`, 스페이드 튐 `SpadeHopView`(수량 버튼 RESET·+10·MAX는 칩, 줄이기·늘리기는 스페이드). 버튼 자신은 투명한 클릭 영역이고 자식 그림만 움직인다. 그림은 `Tools/Art/shop-buttons.mjs`로 다시 만든다.
+- 프리팹 안의 버튼이나 실행 중에 만드는 버튼이 자기 연출을 가지면 `SelfMovingButton`을 붙여 공통 출렁임에서 뺀다(강화 줄).
+- 주사위 구매 버튼은 `UI/Shop/CoinButton`(프리팹 `CoinBuyButton`, 그림 `Tools/Art/coin-button.mjs`)이고, 연출은 구매를 기다리게 하지 않는다. 다시 누르면 연출만 처음부터 돈다.
 - 버튼 자신의 크기를 바꾸는 다른 연출은 `DOPunchScale`처럼 지금 크기에서 시작하지 말고 목표 크기를 정해서 쓴다(`ScalePulse`). 마우스가 올라가 커진 크기가 원래 크기로 굳는다.
+
+## 강화 패널
+- 줄 전체가 버튼이다(`UpgradeRowView`, 프리팹 `UpgradeRow`). 가격 칩 `UpgradeChipView`, 레벨 숫자판 `LevelBoardView`, MAX 도장 `MaxStampView`, 날아가는 칩 `ChipFlightView`(미리 만든 3개를 돌려 쓴다)로 나뉜다. 저장 중에 누른 구매는 `UpgradePanelView`가 기억했다가 저장이 끝나면 처리한다.
+- 강화마다 다른 소품·짧은 설명·반응 소리는 `07.Datas/UpgradeLooks/upgrade_looks.asset`에서 정한다. 새 강화는 `UpgradePropView`를 상속한 소품 프리팹(`03.Prefabs/UI/UpgradeProps`)과 여기에 한 줄을 더한다. 짧은 설명의 숫자는 `UpgradeTable`과 맞춘다.
+- MAX 명패(`MaxUpgradeButtonView`)는 지금 골드로 살 수 있는 만큼 한 번에 올리고 저장은 한 번만 한다(`UpgradeManager.CreateMaxQuote`). 마우스를 올리면 최대 레벨 자리에 오를 레벨 수, 칩에 총비용을 보인다.
+- 불러온 레벨과 MAX는 연출 없이 끝난 모습으로 보인다. 그림은 `Tools/Art/upgrade-board.mjs`로 다시 만든다.
+
+## AUTO 버튼
+- `UI/Hud/AutoRoll`: 칩(`AutoRollChipView`)에 남은 시간, 옆에 7칸 게이지(`AutoRollGaugeView`), 해금 전에는 자물쇠(`AutoRollLockView`). 남은 시간은 `IAutoRollToggle.RemainingSeconds`만 읽고 화면에서 따로 세지 않는다. 그림은 `Tools/Art/auto-button.mjs`로 다시 만들고, SPEED 버튼도 같은 판을 쓴다.
 
 ## 오디오
 - 구조: `Effects/Audio/AudioManager`가 모든 재생과 사용자 볼륨의 입구다. LoginScene 루트에 하나 있고(`SingletonBehaviour`, `DontDestroyOnLoad`) 씬이 바뀌어도 남는다.
