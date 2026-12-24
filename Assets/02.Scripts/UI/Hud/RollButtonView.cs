@@ -9,8 +9,8 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     // 기획서 5-1: ROLL 버튼 또는 SPACE를 누르면 충전, 떼면 토스. 짧게 누르면 빠른 굴림.
-    // 기획서 8절: 주사위가 슈트로 들어오는 동안은 LOAD로 잠근다.
-    public sealed class RollButtonView : ViewBase, IPointerDownHandler, IPointerUpHandler
+    // 기획서 8절: 주사위가 들어오는 동안은 LOAD로 잠근다.
+    public sealed class RollButtonView : ViewBase, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
     {
         private const string RollLabel = "ROLL";
         private const string ChargingLabel = "SHAKE";
@@ -22,12 +22,24 @@ namespace Game.UI
 
         private IChargeRollInput _chargeRollInput;
         private IDiceTubEntrance _entrance;
+        private IGameCursor _gameCursor;
 
-        public void Construct(IChargeRollInput chargeRollInput, IDiceTubEntrance entrance)
+        public void Construct(IChargeRollInput chargeRollInput, IDiceTubEntrance entrance, IGameCursor gameCursor)
         {
             _chargeRollInput = chargeRollInput;
             _entrance = entrance;
+            _gameCursor = gameCursor;
             CompleteBinding();
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            _gameCursor?.ShowRoulette();
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            _gameCursor?.ShowPointer();
         }
 
         public void OnPointerDown(PointerEventData eventData)
@@ -57,6 +69,7 @@ namespace Game.UI
         {
             _chargeRollInput.OnPhaseChanged -= RenderOnPhaseChanged;
             _entrance.OnEntranceOpenChanged -= RenderOnEntranceChanged;
+            _gameCursor.ShowPointer();
         }
 
         private void Update()

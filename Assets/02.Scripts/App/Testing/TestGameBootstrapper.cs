@@ -8,6 +8,7 @@ using Game.Network;
 using Game.Outgame.Settings;
 using Game.Outgame.Tables;
 using Game.Outgame.UserData;
+using Game.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -18,6 +19,7 @@ namespace Game.App
     public sealed class TestGameBootstrapper : MonoBehaviour, ITestGameSession
     {
         [SerializeField] private AudioManager _audioManager;
+        [SerializeField] private GameCursorView _gameCursorView;
         [SerializeField] private TestCheatPanel _cheatPanel;
 
         private TableManager _tableManager;
@@ -109,7 +111,8 @@ namespace Game.App
                 _audioManager,
                 _audioManager,
                 _audioManager,
-                _audioManager));
+                _audioManager,
+                _gameCursorView));
         }
 
         private void GrantRequestedGold(double gold)

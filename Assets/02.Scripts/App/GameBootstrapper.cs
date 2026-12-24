@@ -27,6 +27,7 @@ namespace Game.App
         [SerializeField] private LoginCinematicView _loginCinematicView;
         [SerializeField] private AutoSaveDriver _autoSaveDriver;
         [SerializeField] private AudioManager _audioManager;
+        [SerializeField] private GameCursorView _gameCursorView;
         [SerializeField] private BgmData _titleBgm;
         [SerializeField] private ButtonSfxPresenter _buttonSfxPresenter;
         [SerializeField] private LoginSfxPresenter _loginSfxPresenter;
@@ -152,7 +153,8 @@ namespace Game.App
                 _audioManager,
                 _audioManager,
                 _audioManager,
-                _audioManager));
+                _audioManager,
+                _gameCursorView));
         }
     }
 }

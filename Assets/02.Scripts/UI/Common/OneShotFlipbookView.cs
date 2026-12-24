@@ -23,12 +23,17 @@ namespace Game.UI
             return CreatePlayTween(CoveringFrame);
         }
 
+        public void Hide()
+        {
+            _image.enabled = false;
+        }
+
         private Tween CreatePlayTween(int firstFrame)
         {
             float duration = (_frames.Length - firstFrame) / _framesPerSecond;
             return ValueTween.Create(firstFrame, _frames.Length, duration, ShowFrame)
                 .OnStart(() => _image.enabled = true)
-                .OnComplete(() => _image.enabled = false);
+                .OnComplete(Hide);
         }
 
         private void ShowFrame(float playedFrames)

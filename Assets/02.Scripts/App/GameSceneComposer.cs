@@ -163,7 +163,7 @@ namespace Game.App
             _diceTubWobbleView.Construct(rollFlow, _diceTubSettings, (float)balance.QuickShakeSeconds);
             _debugCheatInput.Construct(session.State, diceTub, balance.StartDiceId, balance.MaxDiceCount);
             _goldView.Construct(session.State, rollService, _rollScorePresenter, balance.MaxDiceCount);
-            _rollButtonView.Construct(rollFlow, chuteEntry);
+            _rollButtonView.Construct(rollFlow, chuteEntry, session.GameCursor);
             _autoRollToggleView.Construct(autoRollTimer);
             _shakeGaugeView.Construct(rollFlow, balance.Gauge);
             _perfectHitEffects.Construct(session.SfxPlayer, session.BgmDucker, _gameFeelService);
