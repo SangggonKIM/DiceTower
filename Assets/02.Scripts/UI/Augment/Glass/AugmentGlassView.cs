@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using Game.Common;
 using Game.Core;
@@ -9,7 +10,7 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     // 기획서 11절: 다음 증강까지의 게이지(로그 스케일)를 술잔에 찬 술로 보인다. 가득 차면 넘칠 듯 번쩍이고 바닥으로 빠진 뒤 다시 찬다.
-    public sealed class AugmentGlassView : ViewBase, ILiquorSurface
+    public sealed class AugmentGlassView : ViewBase, ILiquorSurface, ILiquorEvents
     {
         private const string NextThresholdPrefix = "다음 ";
         private const float SameFillTolerance = 0.0005f;
@@ -48,10 +49,21 @@ namespace Game.UI
         private Tween _spilling;
         private float _fill;
         private float _targetFill;
+        private float _restoredFill;
         private float _flash;
         private float _glassScale;
         private int _shownReachedCount;
         private bool _isDraining;
+
+        public event Action<float> OnRiseStarted;
+
+        public event Action OnRiseEnded;
+
+        public event Action OnBrimmed;
+
+        public event Action OnDrainStarted;
+
+        public event Action OnInterrupted;
 
         public GlassShape Shape { get; private set; }
 
@@ -78,6 +90,7 @@ namespace Game.UI
         {
             _livingGlass.Wake(_glassFront.sprite);
             _augmentManager.OnProgressChanged += RenderProgress;
+            _restoredFill = (float)_augmentManager.CalculateProgress().ProgressRatio;
             RenderProgress();
         }
 
@@ -91,6 +104,7 @@ namespace Game.UI
             _isDraining = false;
             _targetFill = _fill;
             _flash = 0f;
+            OnInterrupted?.Invoke();
         }
 
         private void Update()
@@ -139,7 +153,26 @@ namespace Game.UI
         {
             _filling?.Kill();
             _slosh.Kick(Mathf.Clamp01(Mathf.Abs(_targetFill - _fill) / _fullKickFill));
-            _filling = FillTo(_targetFill, _pourSeconds, Ease.OutBack);
+            _filling = FillTo(_targetFill, _pourSeconds, Ease.OutBack).OnComplete(EndRise);
+            if (_targetFill > _fill)
+            {
+                AnnounceRise(_targetFill);
+            }
+            else
+            {
+                OnRiseEnded?.Invoke();
+            }
+        }
+
+        private void AnnounceRise(float fill)
+        {
+            OnRiseStarted?.Invoke(fill - Mathf.Max(_fill, _restoredFill));
+        }
+
+        private void EndRise()
+        {
+            _restoredFill = 0f;
+            OnRiseEnded?.Invoke();
         }
 
         private void FillUpAndDrain()
@@ -155,6 +188,8 @@ namespace Game.UI
                 .Append(FillTo(0f, _drainSeconds, Ease.InQuad))
                 .AppendInterval(_emptyHoldSeconds)
                 .AppendCallback(PourAgain);
+            AnnounceRise(1f);
+            _restoredFill = 0f;
         }
 
         private void Overflow()
@@ -163,6 +198,7 @@ namespace Game.UI
             _livingGlass.Flare();
             Punch(1f);
             BurstDrops(1f, _overflowDropDistance);
+            OnBrimmed?.Invoke();
         }
 
         private void PourAgain()
@@ -198,6 +234,7 @@ namespace Game.UI
         {
             _spilling?.Kill();
             _spilling = ValueTween.Create(0f, 1f, _drainSeconds + _emptyHoldSeconds, RenderPuddle).SetUpdate(true);
+            OnDrainStarted?.Invoke();
         }
 
         private void RenderPuddle(float progress)

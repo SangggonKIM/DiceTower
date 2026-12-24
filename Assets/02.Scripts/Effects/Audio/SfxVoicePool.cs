@@ -20,6 +20,7 @@ namespace Game.Effects
         private readonly long[] _playOrder;
         private readonly float[] _fullVolumes;
         private readonly SfxSpan[] _spans;
+        private readonly bool[] _isStopping;
         private readonly Dictionary<SfxData, float> _lastPlayTimes = new Dictionary<SfxData, float>();
         private long _playCount;
 
@@ -30,6 +31,7 @@ namespace Game.Effects
             _playOrder = new long[voiceCount];
             _fullVolumes = new float[voiceCount];
             _spans = new SfxSpan[voiceCount];
+            _isStopping = new bool[voiceCount];
             for (int voice = 0; voice < voiceCount; voice++)
             {
                 _sources[voice] = CreateSource(parent, output, voice);
@@ -75,20 +77,27 @@ namespace Game.Effects
             EndEarly(source, span);
             _fullVolumes[voice] = source.volume;
             _spans[voice] = span;
+            _isStopping[voice] = false;
             _playingSfx[voice] = sfx;
             _playOrder[voice] = ++_playCount;
         }
 
-        // 게임을 끌 때는 AudioManager가 먼저 사라진 뒤에 불릴 수 있다.
         public void Stop(SfxData sfx)
+        {
+            Stop(sfx, StopFadeSeconds);
+        }
+
+        // 게임을 끌 때는 AudioManager가 먼저 사라진 뒤에 불릴 수 있다.
+        public void Stop(SfxData sfx, float fadeSeconds)
         {
             for (int voice = 0; voice < _sources.Length; voice++)
             {
-                if (_sources[voice] != null && _sources[voice].isPlaying && _playingSfx[voice] == sfx)
+                if (_sources[voice] != null && IsSounding(voice, sfx))
                 {
                     float playedSeconds = _sources[voice].time;
                     _fullVolumes[voice] = _sources[voice].volume;
-                    _spans[voice] = new SfxSpan(0f, playedSeconds, playedSeconds + (StopFadeSeconds * _sources[voice].pitch));
+                    _spans[voice] = new SfxSpan(0f, playedSeconds, playedSeconds + (fadeSeconds * _sources[voice].pitch));
+                    _isStopping[voice] = true;
                 }
             }
         }
@@ -142,12 +151,18 @@ namespace Game.Effects
             return (_sources[voice].time - _spans[voice].StartSeconds) / _sources[voice].pitch;
         }
 
+        // 줄어들며 꺼지는 중인 소리는 이미 끝난 것으로 본다. 그 사이에 다시 낸 소리가 재생 제한에 걸려 사라지지 않는다.
+        private bool IsSounding(int voice, SfxData sfx)
+        {
+            return _sources[voice].isPlaying && _playingSfx[voice] == sfx && !_isStopping[voice];
+        }
+
         private int CountPlayingVoicesOf(SfxData sfx)
         {
             int playingCount = 0;
             for (int voice = 0; voice < _sources.Length; voice++)
             {
-                if (_sources[voice].isPlaying && _playingSfx[voice] == sfx)
+                if (IsSounding(voice, sfx))
                 {
                     playingCount++;
                 }
@@ -175,7 +190,7 @@ namespace Game.Effects
             int oldestVoice = NoVoice;
             for (int voice = 0; voice < _sources.Length; voice++)
             {
-                bool isCandidate = _sources[voice].isPlaying && (sfx == null || _playingSfx[voice] == sfx);
+                bool isCandidate = sfx == null ? _sources[voice].isPlaying : IsSounding(voice, sfx);
                 if (isCandidate && (oldestVoice == NoVoice || _playOrder[voice] < _playOrder[oldestVoice]))
                 {
                     oldestVoice = voice;

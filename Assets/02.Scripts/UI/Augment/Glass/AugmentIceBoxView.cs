@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Game.Common;
 using Game.Core;
@@ -8,7 +9,7 @@ using UnityEngine;
 namespace Game.UI
 {
     // 기획서 11절 보유 증강. 얻은 순서대로 술잔에 얼음처럼 띄우고, 같은 증강을 또 얻으면 개수를 올린다.
-    public sealed class AugmentIceBoxView : ViewBase
+    public sealed class AugmentIceBoxView : ViewBase, IAugmentIceEvents
     {
         [SerializeField] private AugmentIceView _icePrefab;
         [SerializeField] private RectTransform _iceParent;
@@ -24,6 +25,12 @@ namespace Game.UI
         private IAugmentIconLookup _iconLookup;
         private GameState _state;
         private ILiquorSurface _surface;
+
+        public event Action OnIceSplashed;
+
+        public event Action OnIceHitFloor;
+
+        public event Action<int> OnIceStacked;
 
         public void Construct(AugmentManager augmentManager, IAugmentIconLookup iconLookup, GameState state, ILiquorSurface surface)
         {
@@ -60,16 +67,36 @@ namespace Game.UI
         private void AddIce(string augmentId)
         {
             AugmentIceView ice = FindOrCreateIce(augmentId, out bool isNew);
-            ice.RenderStack(_augmentManager.CountStacks(augmentId));
+            int stackCount = _augmentManager.CountStacks(augmentId);
+            ice.RenderStack(stackCount);
             _tooltip.Refresh();
             if (isNew)
             {
-                ice.DropIn(() => _surface.Splash(_dropSplash));
+                ice.DropIn(() => LandIce(ice));
                 return;
             }
 
             ice.PopStack();
             _surface.Splash(_stackSplash);
+            OnIceStacked?.Invoke(stackCount);
+        }
+
+        private void LandIce(AugmentIceView ice)
+        {
+            _surface.Splash(_dropSplash);
+            if (ice.IsOnFloor)
+            {
+                AnnounceFloorHit();
+            }
+            else
+            {
+                OnIceSplashed?.Invoke();
+            }
+        }
+
+        private void AnnounceFloorHit()
+        {
+            OnIceHitFloor?.Invoke();
         }
 
         private AugmentIceView FindOrCreateIce(string augmentId, out bool isNew)
@@ -87,7 +114,7 @@ namespace Game.UI
             AugmentRow augment = _augmentManager.FindAugment(augmentId);
             Vector2 spot = _spots[_ices.Count % _spots.Length];
             AugmentIceView created = Instantiate(_icePrefab, _iceParent); // allow-instantiate: 증강 종류마다 한 번만 만든다
-            created.Bind(augment, _iconLookup.FindIcon(augment), spot, _stackParent, _tooltip.Show);
+            created.Bind(augment, _iconLookup.FindIcon(augment), spot, _stackParent, _tooltip.Show, AnnounceFloorHit);
             if (spot.y > 0f)
             {
                 created.transform.SetAsFirstSibling();

@@ -74,6 +74,11 @@ namespace Game.Effects
             _sfxVoices.Stop(sfx);
         }
 
+        public void StopSfx(SfxData sfx, float fadeSeconds)
+        {
+            _sfxVoices.Stop(sfx, fadeSeconds);
+        }
+
         public void PlaySfxLoop(SfxData sfx)
         {
             if (TryPickSfxClip(sfx, out AudioClip clip))

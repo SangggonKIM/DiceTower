@@ -33,6 +33,12 @@ namespace Game.UI
         [SerializeField, Min(0f)] private float _landingTurnDegrees = 11f;
         [SerializeField, Min(0f)] private float _turnFollowSpeed = 9f;
 
+        [Header("바닥에 닿음을 알리기")]
+        [Tooltip("수면이 바닥 자리보다 이만큼 높아져야 다시 뜬 것으로 본다. 바닥에서 튀거나 떨리는 동안 또 알리지 않게 한다.")]
+        [SerializeField, Min(0f)] private float _refloatClearance = 3f;
+        [Tooltip("이보다 느리게(초당 픽셀) 닿으면 떨림으로 보고 알리지 않는다.")]
+        [SerializeField, Min(0f)] private float _slowestFloorHit = 12f;
+
         [Header("떨어져 들어오기 · 쌓이기")]
         [SerializeField, Min(0f)] private float _dropHeight = 46f;
         [SerializeField, Min(0.05f)] private float _dropSeconds = 0.42f;
@@ -41,6 +47,7 @@ namespace Game.UI
         [SerializeField, Min(0.05f)] private float _stackPopSeconds = 0.7f;
 
         private Action<AugmentRow, bool> _hovered;
+        private Action _hitFloor;
         private Tween _dropping;
         private Vector2 _spot;
         private float _bobPhase;
@@ -53,8 +60,10 @@ namespace Game.UI
 
         public AugmentRow Augment { get; private set; }
 
+        public bool IsOnFloor { get; private set; }
+
         // 개수 글자는 술과 유리에 가리지 않도록 맨 앞 층(stackParent)으로 옮긴다.
-        public void Bind(AugmentRow augment, Sprite icon, Vector2 spot, RectTransform stackParent, Action<AugmentRow, bool> hovered)
+        public void Bind(AugmentRow augment, Sprite icon, Vector2 spot, RectTransform stackParent, Action<AugmentRow, bool> hovered, Action hitFloor)
         {
             _stackText.rectTransform.SetParent(stackParent, false);
             Augment = augment;
@@ -62,6 +71,7 @@ namespace Game.UI
             _livingIcon.Wake(icon);
             _spot = spot;
             _hovered = hovered;
+            _hitFloor = hitFloor;
             _bobPhase = UnityEngine.Random.Range(0f, LongestBobPhase);
             _landingTurn = UnityEngine.Random.Range(-_landingTurnDegrees, _landingTurnDegrees);
         }
@@ -101,6 +111,15 @@ namespace Game.UI
             float floating = waterline + _centerAboveWaterline + _spot.y;
             float resting = surface.Shape.FloorAt(_spot.x) + _centerAboveFloor + _spot.y;
             bool isAground = floating <= resting;
+            if (!_isPlaced)
+            {
+                IsOnFloor = isAground;
+            }
+            else if (floating > resting + _refloatClearance)
+            {
+                IsOnFloor = false;
+            }
+
             MoveToward(Mathf.Max(floating, resting), resting, step);
 
             float bob = Mathf.Sin(pose.Phase + _bobPhase) * _bobDegrees;
@@ -137,8 +156,24 @@ namespace Game.UI
             _height += _velocity * step;
             if (_height < resting)
             {
+                TouchFloor(target <= resting, -_velocity);
                 _height = resting;
                 _velocity = Mathf.Abs(_velocity) * _floorBounce;
+            }
+        }
+
+        // 술에 뜬 채 깊이 잠겼다가 바닥을 스치는 것은 닿은 것으로 치지 않는다. 떨어져 들어오는 중이면 DropIn이 끝날 때 닿는다.
+        private void TouchFloor(bool isAground, float hitSpeed)
+        {
+            if (IsOnFloor || !isAground)
+            {
+                return;
+            }
+
+            IsOnFloor = true;
+            if (_dropOffset <= 0f && hitSpeed >= _slowestFloorHit)
+            {
+                _hitFloor();
             }
         }
 

@@ -100,6 +100,7 @@ namespace Game.App
         [SerializeField] private ButtonMotionPresenter _buttonMotionPresenter;
         [SerializeField] private MilestoneSfxPresenter _milestoneSfxPresenter;
         [SerializeField] private AugmentSfxPresenter _augmentSfxPresenter;
+        [SerializeField] private AugmentGlassSfxPresenter _augmentGlassSfxPresenter;
         [SerializeField] private ItemSfxPresenter _itemSfxPresenter;
         [SerializeField] private EndingSfxPresenter _endingSfxPresenter;
         [SerializeField] private HatchSfxPresenter _hatchSfxPresenter;
@@ -227,6 +228,7 @@ namespace Game.App
             _settingsView.Construct(session.SettingsManager, session.ChangeVolumeUseCase, session.SfxPlayer, session.BgmMuffler);
             _augmentGlassView.Construct(_augmentManager);
             _augmentIceBoxView.Construct(_augmentManager, _augmentIconLibrary, session.State, _augmentGlassView);
+            _augmentGlassSfxPresenter.Construct(session.SfxPlayer, _augmentGlassView, _augmentIceBoxView);
             _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);
             _fireworkLauncher.Construct(_particleBurstSpawner, session.SfxPlayer);
             _celebration.Construct(_screenBannerView, _fireworkLauncher, _worldCamera);
