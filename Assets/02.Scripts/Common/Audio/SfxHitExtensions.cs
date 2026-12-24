@@ -8,7 +8,12 @@ namespace Game.Common
         // 언제 일어날지 미리 알 수 없는 순간(물리 착지, 버튼)에 쓴다. 타격 앞부분을 건너뛰고 바로 낸다.
         public static void PlaySfxFromHit(this ISfxPlayer sfxPlayer, SfxData sfx)
         {
-            sfxPlayer.PlaySfx(sfx, SfxShape.Original, SfxSpan.From(SfxData.HitSecondsOf(sfx)));
+            sfxPlayer.PlaySfxFromHit(sfx, SfxShape.Original);
+        }
+
+        public static void PlaySfxFromHit(this ISfxPlayer sfxPlayer, SfxData sfx, SfxShape shape)
+        {
+            sfxPlayer.PlaySfx(sfx, shape, SfxSpan.From(SfxData.HitSecondsOf(sfx)));
         }
 
         // 시퀀스의 hitTime에 타격이 오도록 그만큼 먼저 재생을 예약한다. 시퀀스를 끊으면 예약도 함께 사라진다.

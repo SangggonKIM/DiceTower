@@ -12,16 +12,16 @@ namespace Game.UI
         private const string GoldPrefix = "+";
         private const float DicePeakRatio = 1.12f;
         private const float DicePulseSeconds = 0.12f;
-        private const float WeakBonusPeakRatio = 1.2f;
-        private const float StrongBonusPeakRatio = 1.55f;
+        private const float WeakBonusPeakRatio = 1.28f;
+        private const float StrongBonusPeakRatio = 1.8f;
         private const float BonusBounceSeconds = 0.5f;
-        private const float WeakTiltDegrees = 2f;
-        private const float StrongTiltDegrees = 9f;
+        private const float WeakTiltDegrees = 4f;
+        private const float StrongTiltDegrees = 15f;
         private const float TiltSeconds = 0.35f;
         private const int TiltVibrato = 8;
         private const float TiltElasticity = 0.8f;
-        private const float WeakFinalPeakRatio = 1.35f;
-        private const float StrongFinalPeakRatio = 1.7f;
+        private const float WeakFinalPeakRatio = 1.45f;
+        private const float StrongFinalPeakRatio = 1.9f;
         private const float FinalBounceSeconds = 0.6f;
         private const float HotGoldScale = 1.15f;
         private const float DrainedGoldScale = 0.55f;
@@ -34,15 +34,21 @@ namespace Game.UI
         private const float FlashFadeSeconds = 0.35f;
 
         [SerializeField] private TMP_Text _rollGoldText;
+        [SerializeField] private JigglingText _rollGoldJiggle;
+        [Tooltip("불덩어리 위에서 읽히도록 글로우를 어두운 불색으로 바꾼 글자 재질.")]
+        [SerializeField] private Material _burningGoldMaterial;
         [SerializeField] private RectTransform _shakeRoot;
         [SerializeField] private Image _flashImage;
         [Tooltip("점수가 목표에 가까울수록 숫자가 원래 색에서 이 색으로 달아오른다.")]
         [SerializeField] private Color _hotGoldColor = new Color(1f, 0.17f, 0.84f);
         [Tooltip("전광판에 불이 붙은 동안의 숫자 색. 불꽃 위에서도 읽혀야 한다.")]
         [SerializeField] private Color _burningGoldColor = Color.white;
+        [SerializeField] private Color _burningFlashColor = new Color(1f, 0.62f, 0.22f);
 
         private Vector2 _shakeRootRestPosition;
         private Color _calmGoldColor;
+        private Material _calmGoldMaterial;
+        private float _tiltDirection = 1f;
         private double _shownGold;
         private bool _isBurning;
         private Tween _rollUpTween;
@@ -64,6 +70,7 @@ namespace Game.UI
             _isBurning = false;
             _rollGoldText.rectTransform.localScale = Vector3.one;
             _rollGoldText.color = _calmGoldColor;
+            _rollGoldText.fontSharedMaterial = _calmGoldMaterial;
         }
 
         public void AddDiceScore(double score, float intensity, float rollUpSeconds)
@@ -78,6 +85,7 @@ namespace Game.UI
         {
             _isBurning = true;
             _rollGoldText.color = _burningGoldColor;
+            _rollGoldText.fontSharedMaterial = _burningGoldMaterial;
         }
 
         // strength: 이 보너스로 점수가 크게 뛸수록 1에 가깝다.
@@ -92,6 +100,7 @@ namespace Game.UI
         {
             BounceGold(intensity, Mathf.Lerp(WeakBonusPeakRatio, StrongBonusPeakRatio, strength), BonusBounceSeconds);
             TiltGold(Mathf.Lerp(WeakTiltDegrees, StrongTiltDegrees, strength));
+            _rollGoldJiggle.Jiggle(strength);
         }
 
         public void ShowFinalGold(double gold, float intensity)
@@ -100,6 +109,8 @@ namespace Game.UI
             RenderGold(gold);
             HeatGold(intensity);
             BounceGold(intensity, Mathf.Lerp(WeakFinalPeakRatio, StrongFinalPeakRatio, intensity), FinalBounceSeconds);
+            TiltGold(Mathf.Lerp(WeakTiltDegrees, StrongTiltDegrees, intensity));
+            _rollGoldJiggle.Jiggle(1f);
         }
 
         // 동전이 빠져나갈 때마다 숫자가 줄고 작아진다. drainedRatio: 지금까지 빠져나간 비율(0~1).
@@ -135,7 +146,9 @@ namespace Game.UI
         public void Flash()
         {
             _flashTween?.Kill();
-            _flashImage.color = new Color(1f, 1f, 1f, FlashAlpha);
+            Color flashColor = _isBurning ? _burningFlashColor : Color.white;
+            flashColor.a = FlashAlpha;
+            _flashImage.color = flashColor;
             _flashTween = _flashImage.DOFade(0f, FlashFadeSeconds);
         }
 
@@ -143,6 +156,7 @@ namespace Game.UI
         {
             _shakeRootRestPosition = _shakeRoot.anchoredPosition;
             _calmGoldColor = _rollGoldText.color;
+            _calmGoldMaterial = _rollGoldText.fontSharedMaterial;
         }
 
         private static float CalculateRestScale(float intensity)
@@ -173,11 +187,13 @@ namespace Game.UI
             _goldPulse = ScalePulse.PlayBounce(_rollGoldText.rectTransform, CalculateRestScale(intensity), peakRatio, seconds);
         }
 
+        // 같은 쪽으로만 기울면 기계처럼 보여서 번갈아 기울인다.
         private void TiltGold(float degrees)
         {
+            _tiltDirection = -_tiltDirection;
             _tiltTween?.Kill();
             _rollGoldText.rectTransform.localRotation = Quaternion.identity;
-            _tiltTween = _rollGoldText.rectTransform.DOPunchRotation(new Vector3(0f, 0f, degrees), TiltSeconds, TiltVibrato, TiltElasticity);
+            _tiltTween = _rollGoldText.rectTransform.DOPunchRotation(new Vector3(0f, 0f, degrees * _tiltDirection), TiltSeconds, TiltVibrato, TiltElasticity);
         }
 
         private void OnDestroy()

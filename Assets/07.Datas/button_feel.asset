@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52f41509a2ab95c4eac42c5190e7c820, type: 3}
+  m_Name: button_feel
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ButtonFeelData
+  _smallLength: 64
+  _smallFeel:
+    _raisedScale: 0.12
+    _raiseSeconds: 0.22
+    _wobbleSeconds: 0.45
+    _wobbleScale: 0.1
+    _wobbleDegrees: 8
+    _wobbleSwings: 2.5
+    _leanDegrees: 4
+    _leanSharpness: 14
+    _swayDegrees: 1.6
+    _swayHeight: 2
+    _swaySeconds: 1.7
+    _pressSeconds: 0.06
+    _releaseSeconds: 0.55
+    _pressWiden: 0.06
+    _pressFlatten: 0.2
+    _refusePixels: 6
+    _refuseSeconds: 0.35
+    _refuseSwings: 3
+  _largeLength: 350
+  _largeFeel:
+    _raisedScale: 0.045
+    _raiseSeconds: 0.22
+    _wobbleSeconds: 0.45
+    _wobbleScale: 0.045
+    _wobbleDegrees: 2
+    _wobbleSwings: 2.5
+    _leanDegrees: 0.9
+    _leanSharpness: 14
+    _swayDegrees: 0.45
+    _swayHeight: 2
+    _swaySeconds: 1.7
+    _pressSeconds: 0.06
+    _releaseSeconds: 0.55
+    _pressWiden: 0.03
+    _pressFlatten: 0.12
+    _refusePixels: 10
+    _refuseSeconds: 0.35
+    _refuseSwings: 3

@@ -27,6 +27,7 @@ namespace Game.App
         [SerializeField] private GameCursorView _gameCursorView;
         [SerializeField] private BgmData _titleBgm;
         [SerializeField] private ButtonSfxPresenter _buttonSfxPresenter;
+        [SerializeField] private ButtonMotionPresenter _buttonMotionPresenter;
         [SerializeField] private LoginSfxPresenter _loginSfxPresenter;
         [SerializeField] private SceneOpeningView _sceneOpeningView;
 
@@ -99,6 +100,7 @@ namespace Game.App
             _loginView.Construct(new LoginOrRegisterUseCase(authManager, accountRules), _loginCinematicView);
             _bootScreenView.Construct(_bootFlow, _runBootUseCase, _errorPopupView, _loginCinematicView);
             _buttonSfxPresenter.Construct(_audioManager);
+            _buttonMotionPresenter.Construct();
             _loginSfxPresenter.Construct(_audioManager, _loginCinematicView);
             _sceneOpeningView.Construct(_audioManager);
             _mainSceneTransition = new MainSceneTransition(_audioManager, _titleBgm, _sceneOpeningView);
@@ -115,7 +117,9 @@ namespace Game.App
         {
             if (scene.name == LoadingSceneName)
             {
-                StartCoroutine(_mainSceneTransition.OpenMainScene(FindLoadingScreen(scene)));
+                LoadingScreenView loadingScreen = FindLoadingScreen(scene);
+                loadingScreen.Construct(_audioManager, _audioManager);
+                StartCoroutine(_mainSceneTransition.OpenMainScene(loadingScreen));
                 return;
             }
 

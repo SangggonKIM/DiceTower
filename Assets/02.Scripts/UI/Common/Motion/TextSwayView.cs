@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -18,9 +19,14 @@ namespace Game.UI
         [SerializeField] private float _waveLength = 340f;
 
         private Tween _swaying;
+        private float _passedWaves;
+
+        // 글자가 제자리를 지나 위로 솟는 순간에 글자 순번으로 알린다.
+        public event Action<int> OnCharacterRising;
 
         private void OnEnable()
         {
+            _passedWaves = 0f;
             _swaying = _characterMover.MoveRepeatedly(_swaySeconds, SwayAt);
         }
 
@@ -29,11 +35,40 @@ namespace Game.UI
             _swaying.Kill();
         }
 
-        private Vector2 SwayAt(int characterIndex, float progress)
+        private void LateUpdate()
+        {
+            float previousWaves = _passedWaves;
+            _passedWaves = _swaying.Elapsed() / _swaySeconds;
+            if (OnCharacterRising == null)
+            {
+                return;
+            }
+
+            TMP_TextInfo textInfo = _text.textInfo;
+            for (int characterIndex = 0; characterIndex < textInfo.characterCount; characterIndex++)
+            {
+                if (textInfo.characterInfo[characterIndex].isVisible
+                    && CountRises(characterIndex, _passedWaves) > CountRises(characterIndex, previousWaves))
+                {
+                    OnCharacterRising.Invoke(characterIndex);
+                }
+            }
+        }
+
+        private int CountRises(int characterIndex, float passedWaves)
+        {
+            return Mathf.FloorToInt(passedWaves - WaveDelayOf(characterIndex));
+        }
+
+        private float WaveDelayOf(int characterIndex)
         {
             // 글자 순번으로 늦추면 줄마다 박자가 달라 위아래 줄이 서로 부딪친다. 가로 위치로 늦춰 여러 줄이 함께 움직이게 한다.
-            float horizontalPosition = _text.textInfo.characterInfo[characterIndex].origin;
-            float angle = (progress - (horizontalPosition / _waveLength)) * Mathf.PI * 2f;
+            return _text.textInfo.characterInfo[characterIndex].origin / _waveLength;
+        }
+
+        private Vector2 SwayAt(int characterIndex, float progress)
+        {
+            float angle = (progress - WaveDelayOf(characterIndex)) * Mathf.PI * 2f;
             return new Vector2(Mathf.Cos(angle) * _width, Mathf.Sin(angle) * _height);
         }
     }

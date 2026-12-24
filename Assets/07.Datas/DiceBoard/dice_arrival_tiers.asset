@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72144ceadbc561f4da15e863e3218e16, type: 3}
+  m_Name: dice_arrival_tiers
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.DiceArrivalTierTable
+  _tiers:
+  - _minAddedCount: 1
+    _flipCount: 1
+    _flipSeconds: 0.2
+    _peakScale: 1.14
+    _bounceSeconds: 0.55
+    _flashAlpha: 0.3
+    _boardShakePixels: 0
+    _pieceCount: 0
+    _pieceDistance: 60
+    _screenShake: 0
+    _standPower: 0.3
+  - _minAddedCount: 5
+    _flipCount: 4
+    _flipSeconds: 0.1
+    _peakScale: 1.22
+    _bounceSeconds: 0.6
+    _flashAlpha: 0.45
+    _boardShakePixels: 3
+    _pieceCount: 5
+    _pieceDistance: 80
+    _screenShake: 0
+    _standPower: 0.5
+  - _minAddedCount: 10
+    _flipCount: 6
+    _flipSeconds: 0.08
+    _peakScale: 1.32
+    _bounceSeconds: 0.7
+    _flashAlpha: 0.6
+    _boardShakePixels: 5
+    _pieceCount: 8
+    _pieceDistance: 100
+    _screenShake: 0.02
+    _standPower: 0.7
+  - _minAddedCount: 30
+    _flipCount: 10
+    _flipSeconds: 0.06
+    _peakScale: 1.42
+    _bounceSeconds: 0.8
+    _flashAlpha: 0.8
+    _boardShakePixels: 9
+    _pieceCount: 12
+    _pieceDistance: 130
+    _screenShake: 0.05
+    _standPower: 0.85
+  - _minAddedCount: 100
+    _flipCount: 14
+    _flipSeconds: 0.05
+    _peakScale: 1.6
+    _bounceSeconds: 1
+    _flashAlpha: 1
+    _boardShakePixels: 14
+    _pieceCount: 16
+    _pieceDistance: 160
+    _screenShake: 0.09
+    _standPower: 1

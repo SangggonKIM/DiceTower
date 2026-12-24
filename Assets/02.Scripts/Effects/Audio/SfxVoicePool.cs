@@ -69,7 +69,7 @@ namespace Game.Effects
             source.Stop();
             source.clip = clip;
             source.volume = Mathf.Clamp01(sfx.PickVolume() * shape.VolumeScale);
-            source.pitch = sfx.PickPitch() * shape.PitchScale;
+            source.pitch = sfx.PickPitch(shape.IsPitchExact) * shape.PitchScale;
             source.time = Mathf.Min(span.StartSeconds, clip.length * LatestStartRatio);
             source.Play();
             EndEarly(source, span);

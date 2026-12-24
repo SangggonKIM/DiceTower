@@ -58,7 +58,9 @@ namespace Game.App
         [SerializeField] private AugmentProgressView _augmentProgressView;
         [SerializeField] private DiceEffectTextRenderer _diceEffectTextRenderer;
         [SerializeField] private ClearView _clearView;
-        [SerializeField] private DropRatesView _dropRatesView;
+        [SerializeField] private DiceScoreboardView _diceScoreboardView;
+        [SerializeField] private DiceShowcaseView _diceShowcaseView;
+        [SerializeField] private MilestoneBeltView _milestoneBeltView;
         [SerializeField] private RollStatsView _rollStatsView;
         [SerializeField] private GameFeelService _gameFeelService;
         [SerializeField] private PerfectHitEffects _perfectHitEffects;
@@ -91,6 +93,7 @@ namespace Game.App
         [SerializeField] private RollScoreSfxPresenter _rollScoreSfxPresenter;
         [SerializeField] private PurchaseSfxPresenter _purchaseSfxPresenter;
         [SerializeField] private ButtonSfxPresenter _buttonSfxPresenter;
+        [SerializeField] private ButtonMotionPresenter _buttonMotionPresenter;
         [SerializeField] private MilestoneSfxPresenter _milestoneSfxPresenter;
         [SerializeField] private AugmentSfxPresenter _augmentSfxPresenter;
         [SerializeField] private ItemSfxPresenter _itemSfxPresenter;
@@ -174,7 +177,7 @@ namespace Game.App
             _diceTubRenderer.Construct(diceTub, rollFlow, _giftBoxService);
             ConstructTubShake(rollFlow, (float)balance.Gauge.MaxValue, session);
             _debugCheatInput.Construct(session.State, diceTub, balance.StartDiceId, balance.MaxDiceCount);
-            _goldView.Construct(session.State, rollService, _payoutPresenter, balance.MaxDiceCount);
+            _goldView.Construct(session.State, rollService, _payoutPresenter);
             _goldGainEffects.Construct(_payoutPresenter, _gameFeelService, _particleBurstSpawner);
             _rollButtonView.Construct(rollFlow, hatchEntry, session.GameCursor);
             _autoRollToggleView.Construct(autoRollTimer);
@@ -226,7 +229,9 @@ namespace Game.App
             _endingHudHider.Construct(_clearView);
             _endingTubHider.Construct(_clearView);
             _gameSceneBgmPresenter.Construct(session.BgmPlayer, _clearView);
-            _dropRatesView.Construct(session.State, diceKindRoller, balance.Milestone, balance.MaxDiceCount);
+            _diceScoreboardView.Construct(session.State, balance.Milestone, balance.MaxDiceCount, session.SfxPlayer, _gameFeelService);
+            _diceShowcaseView.Construct(session.State, diceKindRoller);
+            _milestoneBeltView.Construct(_diceScoreboardView, session.State, balance.Milestone, balance.MaxDiceCount, _gameFeelService);
             _rollStatsView.Construct(session.State, rollService, _recordGoalManager);
             _recordGoalCelebrationView.Construct(_recordGoalManager, rollFlow, _celebration);
             _rarityRevealEffects.Construct(rollFlow, hatchEntry, diceTub, _gameFeelService, _particleBurstSpawner, _floatingTextSpawner, _screenBannerView, session.SfxPlayer, _lightSweepSpawner);
@@ -241,7 +246,8 @@ namespace Game.App
             _rollScoreSfxPresenter.Construct(session.SfxPlayer, _rollScorePresenter, _payoutPresenter, session.Tables.Combo);
             _purchaseSfxPresenter.Construct(session.SfxPlayer, session.State);
             _buttonSfxPresenter.Construct(session.SfxPlayer);
-            _milestoneSfxPresenter.Construct(session.SfxPlayer, session.State, balance.Milestone);
+            _buttonMotionPresenter.Construct();
+            _milestoneSfxPresenter.Construct(session.SfxPlayer, _milestoneBeltView);
             _itemSfxPresenter.Construct(session.SfxPlayer, hatchEntry, _giftBoxService, _itemRewardView, _itemTriggerEffects, session.State);
             _endingSfxPresenter.Construct(session.SfxPlayer, _clearView);
         }

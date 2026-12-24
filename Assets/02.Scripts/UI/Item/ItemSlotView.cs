@@ -13,7 +13,6 @@ namespace Game.UI
     {
         private const float PulseScale = 0.35f;
         private const float PulseSeconds = 0.35f;
-        private const int PulseVibrato = 6;
         private const float LeaveDropRatio = 0.8f;
 
         [SerializeField] private Image _iconImage;
@@ -85,7 +84,7 @@ namespace Game.UI
         public void Pulse()
         {
             transform.DOKill(true);
-            transform.DOPunchScale(Vector3.one * PulseScale, PulseSeconds, PulseVibrato);
+            ScalePulse.PlayBounce(transform, 1f, 1f + PulseScale, PulseSeconds).SetTarget(transform);
         }
 
         public void OnPointerEnter(PointerEventData eventData)

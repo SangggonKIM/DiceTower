@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 001076b6487cf654fafb243fb766eea3, type: 3}
+  m_Name: dice_stand_looks
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.DiceStandLookTable
+  _looks:
+  - _rarity: Common
+    _floatHeight: 2
+    _floatSeconds: 3
+    _swayDegrees: 2
+    _lightAlpha: 0.4
+    _haloAlpha: 0.12
+    _raysAlpha: 0
+    _pulseSeconds: 3
+    _sheenRestSeconds: 5
+    _sparkleGapSeconds: 0
+    _letterWaveHeight: 0
+    _glitterStrength: 0
+    _hueRange: 0
+    _arrivalPower: 0.7
+  - _rarity: Uncommon
+    _floatHeight: 3
+    _floatSeconds: 2.7
+    _swayDegrees: 4
+    _lightAlpha: 0.55
+    _haloAlpha: 0.3
+    _raysAlpha: 0
+    _pulseSeconds: 2.4
+    _sheenRestSeconds: 3.6
+    _sparkleGapSeconds: 0
+    _letterWaveHeight: 0.8
+    _glitterStrength: 0.35
+    _hueRange: 0
+    _arrivalPower: 0.85
+  - _rarity: Rare
+    _floatHeight: 3.5
+    _floatSeconds: 2.4
+    _swayDegrees: 6
+    _lightAlpha: 0.7
+    _haloAlpha: 0.45
+    _raysAlpha: 0.25
+    _pulseSeconds: 2
+    _sheenRestSeconds: 2.6
+    _sparkleGapSeconds: 2
+    _letterWaveHeight: 1.4
+    _glitterStrength: 0.6
+    _hueRange: 0
+    _arrivalPower: 1
+  - _rarity: Epic
+    _floatHeight: 4.5
+    _floatSeconds: 2.1
+    _swayDegrees: 9
+    _lightAlpha: 0.85
+    _haloAlpha: 0.65
+    _raysAlpha: 0.5
+    _pulseSeconds: 1.5
+    _sheenRestSeconds: 1.8
+    _sparkleGapSeconds: 1.1
+    _letterWaveHeight: 2
+    _glitterStrength: 0.8
+    _hueRange: 0.18
+    _arrivalPower: 1.2
+  - _rarity: Legendary
+    _floatHeight: 5
+    _floatSeconds: 1.8
+    _swayDegrees: 12
+    _lightAlpha: 1
+    _haloAlpha: 0.9
+    _raysAlpha: 0.85
+    _pulseSeconds: 1.1
+    _sheenRestSeconds: 1
+    _sparkleGapSeconds: 0.55
+    _letterWaveHeight: 2.6
+    _glitterStrength: 0.9
+    _hueRange: 1
+    _arrivalPower: 1.5

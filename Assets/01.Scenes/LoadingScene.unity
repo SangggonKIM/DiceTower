@@ -217,6 +217,7 @@ GameObject:
   - component: {fileID: 250990632}
   - component: {fileID: 250990631}
   - component: {fileID: 250990630}
+  - component: {fileID: 250990633}
   m_Layer: 0
   m_Name: LoadingScreen
   m_TagString: Untagged
@@ -238,7 +239,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.LoadingScreenView
   _crtScreen: {fileID: 250990631}
   _showView: {fileID: 1702265028}
-  _totalSeconds: 3
+  _sfxPresenter: {fileID: 250990633}
+  _content: {fileID: 2082764982}
+  _totalSeconds: 3.5
 --- !u!114 &250990631
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -252,8 +255,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.CrtScreenView
   _screen: {fileID: 83076209}
-  _turnOnSeconds: 0.35
+  _turnOnSeconds: 0.5
   _turnOffSeconds: 0.3
+  _turnOnSfx: {fileID: 11400000, guid: 134ad4e4613666e419164f3f0e9cff4f, type: 2}
+  _turnOffSfx: {fileID: 11400000, guid: c616611a918733a4a93d53d3d545d931, type: 2}
 --- !u!4 &250990632
 Transform:
   m_ObjectHideFlags: 0
@@ -272,6 +277,23 @@ Transform:
   - {fileID: 1479438386}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &250990633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250990629}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1691b0ecd487fa64ba439e535e4834c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.LoadingSfxPresenter
+  _showView: {fileID: 1702265028}
+  _loadingText: {fileID: 346625308}
+  _repeatVolumeScale: 0.5
+  _maxLateFrames: 6
+  _cancelFadeSeconds: 0.1
 --- !u!1 &346625306
 GameObject:
   m_ObjectHideFlags: 0
@@ -1094,6 +1116,7 @@ MonoBehaviour:
     - {fileID: 1813344815537760205, guid: eeb1278182a1282458dab53969c95d58, type: 3}
     - {fileID: 1291462593659150326, guid: eeb1278182a1282458dab53969c95d58, type: 3}
     _loopStartFrame: 0
+    _sfx: {fileID: 11400000, guid: a1dbdb761a739a244b446ac007f6561a, type: 2}
   - _frames:
     - {fileID: 4487655729606033585, guid: 9feaf5baabfedcd43b1ad59c113be019, type: 3}
     - {fileID: 2835831026634522309, guid: 9feaf5baabfedcd43b1ad59c113be019, type: 3}
@@ -1148,6 +1171,7 @@ MonoBehaviour:
     - {fileID: -1173099082089496004, guid: 9feaf5baabfedcd43b1ad59c113be019, type: 3}
     - {fileID: 8684834938183294549, guid: 9feaf5baabfedcd43b1ad59c113be019, type: 3}
     _loopStartFrame: 34
+    _sfx: {fileID: 11400000, guid: 22c736bc59af3c24dbef5e08efbc94a1, type: 2}
   - _frames:
     - {fileID: -5739861774840331463, guid: 7def80bef1c0ae247bda907e1483331d, type: 3}
     - {fileID: 6586955028161538749, guid: 7def80bef1c0ae247bda907e1483331d, type: 3}
@@ -1210,6 +1234,7 @@ MonoBehaviour:
     - {fileID: -5745784260859454443, guid: 7def80bef1c0ae247bda907e1483331d, type: 3}
     - {fileID: -3207772874828166357, guid: 7def80bef1c0ae247bda907e1483331d, type: 3}
     _loopStartFrame: 44
+    _sfx: {fileID: 11400000, guid: 1babfeaeaee43114b8ada8453421248d, type: 2}
   - _frames:
     - {fileID: -6129463890744929320, guid: 7d0ab81fd71a46c48984f62150939f68, type: 3}
     - {fileID: 563893320372104713, guid: 7d0ab81fd71a46c48984f62150939f68, type: 3}
@@ -1264,6 +1289,7 @@ MonoBehaviour:
     - {fileID: -5759711116126914319, guid: 7d0ab81fd71a46c48984f62150939f68, type: 3}
     - {fileID: -7568960872099599921, guid: 7d0ab81fd71a46c48984f62150939f68, type: 3}
     _loopStartFrame: 0
+    _sfx: {fileID: 11400000, guid: 93cfa9ae800f8aa498b7610946629502, type: 2}
   _framesPerSecond: 20
 --- !u!114 &1702265029
 MonoBehaviour:

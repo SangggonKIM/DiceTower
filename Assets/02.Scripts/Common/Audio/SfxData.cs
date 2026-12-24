@@ -91,9 +91,21 @@ namespace Game.Common
             return _useRandomVolume ? Random.Range(_minVolume, _maxVolume) : _volume;
         }
 
-        public float PickPitch()
+        public float PickPitch(bool isExact)
         {
-            return _useRandomPitch ? Random.Range(_minPitch, _maxPitch) : _pitch;
+            return _useRandomPitch && !isExact ? Random.Range(_minPitch, _maxPitch) : _pitch;
+        }
+
+        // Preload Audio Data가 꺼진 클립도 첫 재생 전에 풀어 두게 한다.
+        public void LoadClips()
+        {
+            foreach (AudioClip clip in _clips)
+            {
+                if (clip != null && clip.loadState == AudioDataLoadState.Unloaded)
+                {
+                    clip.LoadAudioData();
+                }
+            }
         }
 
         private void OnValidate()

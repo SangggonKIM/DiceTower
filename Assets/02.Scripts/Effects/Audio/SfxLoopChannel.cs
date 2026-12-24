@@ -1,31 +1,21 @@
-using System.Collections;
 using Game.Common;
 using UnityEngine;
-using UnityEngine.Audio;
 
 namespace Game.Effects
 {
+    // 한 번에 하나만 이어지는 소리(ISfxLoopPlayer). 새 소리를 틀면 앞의 소리는 줄어들며 멈춘다.
     public sealed class SfxLoopChannel
     {
         // 파형 중간에서 뚝 끊으면 "틱" 잡음이 나므로 아주 짧게 줄인다.
         private const float StopFadeSeconds = 0.06f;
 
-        private readonly AudioSource _source;
-        private readonly MonoBehaviour _coroutineHost;
+        private readonly SfxLoopVoicePool _loopVoices;
         private SfxData _playingSfx;
-        private float _baseVolume;
-        private float _basePitch;
-        private Coroutine _stopFade;
+        private SfxLoopHandle _loop;
 
-        public SfxLoopChannel(Transform parent, AudioMixerGroup output, MonoBehaviour coroutineHost)
+        public SfxLoopChannel(SfxLoopVoicePool loopVoices)
         {
-            _coroutineHost = coroutineHost;
-            var loopObject = new GameObject("SfxLoop");
-            loopObject.transform.SetParent(parent, false);
-            _source = loopObject.AddComponent<AudioSource>();
-            _source.playOnAwake = false;
-            _source.loop = true;
-            _source.outputAudioMixerGroup = output;
+            _loopVoices = loopVoices;
         }
 
         public void Play(SfxData sfx, AudioClip clip)
@@ -35,59 +25,20 @@ namespace Game.Effects
                 return;
             }
 
-            CancelStopFade();
+            Stop();
             _playingSfx = sfx;
-            _baseVolume = sfx.PickVolume();
-            _basePitch = sfx.PickPitch();
-            _source.Stop();
-            _source.clip = clip;
-            SetShape(SfxShape.Original);
-            _source.Play();
+            _loop = _loopVoices.Start(sfx, clip, SfxShape.Original);
         }
 
         public void SetShape(SfxShape shape)
         {
-            if (_playingSfx == null)
-            {
-                return;
-            }
-
-            _source.volume = _baseVolume * shape.VolumeScale;
-            _source.pitch = _basePitch * shape.PitchScale;
+            _loopVoices.SetShape(_loop, shape);
         }
 
         public void Stop()
         {
-            // 게임을 끌 때는 AudioManager가 먼저 사라져 있을 수 있다.
-            if (_playingSfx == null || _source == null)
-            {
-                return;
-            }
-
             _playingSfx = null;
-            _stopFade = _coroutineHost.StartCoroutine(FadeOutAndStop());
-        }
-
-        private IEnumerator FadeOutAndStop()
-        {
-            float startVolume = _source.volume;
-            for (float elapsed = 0f; elapsed < StopFadeSeconds; elapsed += Time.unscaledDeltaTime)
-            {
-                _source.volume = startVolume * (1f - (elapsed / StopFadeSeconds));
-                yield return null;
-            }
-
-            _source.Stop();
-            _stopFade = null;
-        }
-
-        private void CancelStopFade()
-        {
-            if (_stopFade != null)
-            {
-                _coroutineHost.StopCoroutine(_stopFade);
-                _stopFade = null;
-            }
+            _loopVoices.Stop(_loop, StopFadeSeconds);
         }
     }
 }

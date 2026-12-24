@@ -1,47 +1,79 @@
 using Game.Common;
-using Game.Core;
-using Game.Data;
 using UnityEngine;
 
 namespace Game.UI
 {
-    // 보유 주사위가 다음 마일스톤 개수에 닿는 순간 낸다. 한 번에 여러 개를 넘겨도 한 번만 낸다.
+    // 마일스톤 벨트의 연출 순서대로 소리를 낸다: 이전 보상이 연기로 사라짐 → 빛이 날아감 → 상자가 덜컹 → 벨트 → 상자 열림 → 코인 착지.
     public sealed class MilestoneSfxPresenter : ViewBase
     {
+        [SerializeField] private SfxData _vanishSfx;
+        [SerializeField] private SfxData _energySfx;
+        [SerializeField] private SfxData _chargeSfx;
+        [SerializeField] private SfxData _beltSfx;
+        [SerializeField] private SfxData _openSfx;
+        [Tooltip("상자가 열리는 순간 함께 울리는 마일스톤 팡파르.")]
         [SerializeField] private SfxData _milestoneSfx;
+        [SerializeField] private SfxData _coinLandSfx;
 
         private ISfxPlayer _sfxPlayer;
-        private GameState _state;
-        private MilestoneSettings _milestone;
-        private int _nextMilestoneDiceCount;
+        private MilestoneBeltView _belt;
 
-        public void Construct(ISfxPlayer sfxPlayer, GameState state, MilestoneSettings milestone)
+        public void Construct(ISfxPlayer sfxPlayer, MilestoneBeltView belt)
         {
             _sfxPlayer = sfxPlayer;
-            _state = state;
-            _milestone = milestone;
+            _belt = belt;
             CompleteBinding();
         }
 
         protected override void Subscribe()
         {
-            _nextMilestoneDiceCount = EconomyCalculator.CalculateNextMilestoneDiceCount(_state.TotalDiceCount, _milestone);
-            _state.OnDiceCountChanged += PlayWhenMilestoneReached;
+            _belt.OnRewardVanished += PlayVanish;
+            _belt.OnEnergyLaunched += PlayEnergy;
+            _belt.OnChestCharged += PlayCharge;
+            _belt.OnBeltStarted += PlayBelt;
+            _belt.OnChestOpened += PlayOpen;
+            _belt.OnCoinLanded += PlayCoinLand;
         }
 
         protected override void Unsubscribe()
         {
-            _state.OnDiceCountChanged -= PlayWhenMilestoneReached;
+            _belt.OnRewardVanished -= PlayVanish;
+            _belt.OnEnergyLaunched -= PlayEnergy;
+            _belt.OnChestCharged -= PlayCharge;
+            _belt.OnBeltStarted -= PlayBelt;
+            _belt.OnChestOpened -= PlayOpen;
+            _belt.OnCoinLanded -= PlayCoinLand;
         }
 
-        private void PlayWhenMilestoneReached(int totalDiceCount)
+        private void PlayVanish()
         {
-            if (totalDiceCount >= _nextMilestoneDiceCount)
-            {
-                _sfxPlayer.PlaySfx(_milestoneSfx);
-            }
+            _sfxPlayer.PlaySfxFromHit(_vanishSfx);
+        }
 
-            _nextMilestoneDiceCount = EconomyCalculator.CalculateNextMilestoneDiceCount(totalDiceCount, _milestone);
+        private void PlayEnergy()
+        {
+            _sfxPlayer.PlaySfxFromHit(_energySfx);
+        }
+
+        private void PlayCharge()
+        {
+            _sfxPlayer.PlaySfxFromHit(_chargeSfx);
+        }
+
+        private void PlayBelt()
+        {
+            _sfxPlayer.PlaySfxFromHit(_beltSfx);
+        }
+
+        private void PlayOpen()
+        {
+            _sfxPlayer.PlaySfxFromHit(_openSfx);
+            _sfxPlayer.PlaySfxFromHit(_milestoneSfx);
+        }
+
+        private void PlayCoinLand()
+        {
+            _sfxPlayer.PlaySfxFromHit(_coinLandSfx);
         }
     }
 }

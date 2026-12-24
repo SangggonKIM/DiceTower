@@ -16,7 +16,9 @@ namespace Game.Common
         [SerializeField] private ItemSwapTimings _itemSwap = new ItemSwapTimings();
         [SerializeField] private CodexNewTimings _codexNew = new CodexNewTimings();
         [SerializeField] private ScoreBonusTimings _scoreBonus = new ScoreBonusTimings();
-        [SerializeField] private GiftShineTimings _giftShine = new GiftShineTimings();
+        [Header("선물 상자")]
+        [Tooltip("상자 여는 소리가 난 뒤 빛나는 소리가 날 때까지.")]
+        [SerializeField, Min(0f)] private float _giftShineDelaySeconds = 0.1f;
 
         public LuckySevenTimings LuckySeven
         {
@@ -63,9 +65,9 @@ namespace Game.Common
             get { return _scoreBonus; }
         }
 
-        public GiftShineTimings GiftShine
+        public float GiftShineDelaySeconds
         {
-            get { return _giftShine; }
+            get { return _giftShineDelaySeconds; }
         }
     }
 }

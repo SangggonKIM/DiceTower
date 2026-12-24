@@ -14,7 +14,6 @@ namespace Game.UI
         private const float LeaveSeconds = 0.18f;
         private const float SeatPunchScale = 0.35f;
         private const float SeatPunchSeconds = 0.2f;
-        private const int SeatPunchVibrato = 6;
 
         [SerializeField] private SfxData _swapSfx;
         [SerializeField] private SfxSyncTimings _syncTimings;
@@ -46,7 +45,7 @@ namespace Game.UI
             sequence.InsertCallback(leaveTime, () => ShowFlyingIcon(newIcon, newIconSprite));
             sequence.Insert(leaveTime, CreateFlightTween(newIcon, slot.IconRect, seatTime - leaveTime));
             sequence.InsertCallback(seatTime, () => SeatNewIcon(slot, newIconSprite));
-            sequence.Insert(seatTime, slot.transform.DOPunchScale(Vector3.one * SeatPunchScale, SeatPunchSeconds, SeatPunchVibrato));
+            sequence.Insert(seatTime, ScalePulse.PlayBounce(slot.transform, 1f, 1f + SeatPunchScale, SeatPunchSeconds));
             sequence.InsertCallback(seatTime + timings.SeatedHoldSeconds, Finish);
         }
 

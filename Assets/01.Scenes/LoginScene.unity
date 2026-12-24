@@ -4048,6 +4048,7 @@ MonoBehaviour:
   _gameCursorView: {fileID: 977558248}
   _titleBgm: {fileID: 11400000, guid: 85dff2e23ddb846d0668c6e766799825, type: 2}
   _buttonSfxPresenter: {fileID: 2060000102}
+  _buttonMotionPresenter: {fileID: 774745807}
   _loginSfxPresenter: {fileID: 2060000103}
   _sceneOpeningView: {fileID: 1400933691}
 --- !u!4 &576084929
@@ -5155,6 +5156,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 771888232}
   m_CullTransparentMesh: 1
+--- !u!1 &774745806
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 774745808}
+  - component: {fileID: 774745807}
+  m_Layer: 0
+  m_Name: ButtonMotion
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &774745807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 774745806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52ae7d04c86a89742b693620d2b89616, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ButtonMotionPresenter
+  _feelData: {fileID: 11400000, guid: 8a43ba90c826d0a43b1e658b632c796f, type: 2}
+  _selfMovingButtons:
+  - {fileID: 1584757607}
+--- !u!4 &774745808
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 774745806}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &777857462
 GameObject:
   m_ObjectHideFlags: 0
@@ -6715,6 +6763,7 @@ MonoBehaviour:
   _bgmGroup: {fileID: -3770421624642269500, guid: 19cf1df637adcf746b1e14a0fbbbaff6, type: 2}
   _sfxGroup: {fileID: -3730719392592688966, guid: 19cf1df637adcf746b1e14a0fbbbaff6, type: 2}
   _maxSfxVoices: 16
+  _maxSfxLoops: 4
   _masterVolume: 1
   _bgmVolume: 1
   _sfxVolume: 1
@@ -8198,6 +8247,7 @@ GameObject:
   - component: {fileID: 1178008422}
   - component: {fileID: 1178008421}
   - component: {fileID: 1178008425}
+  - component: {fileID: 1178008426}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -8303,6 +8353,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d128ee4bc375884faf7f0218c7730ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.BootScreenView
+--- !u!114 &1178008426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1178008420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52b06914f52efc647a396b4e94063dc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.LoadingSfxPreloader
+  _showSfx:
+  - {fileID: 11400000, guid: a1dbdb761a739a244b446ac007f6561a, type: 2}
+  - {fileID: 11400000, guid: 22c736bc59af3c24dbef5e08efbc94a1, type: 2}
+  - {fileID: 11400000, guid: 1babfeaeaee43114b8ada8453421248d, type: 2}
+  - {fileID: 11400000, guid: 93cfa9ae800f8aa498b7610946629502, type: 2}
+  _screenSfx:
+  - {fileID: 11400000, guid: 134ad4e4613666e419164f3f0e9cff4f, type: 2}
+  - {fileID: 11400000, guid: c616611a918733a4a93d53d3d545d931, type: 2}
 --- !u!1 &1205003271
 GameObject:
   m_ObjectHideFlags: 0
@@ -16984,21 +17054,25 @@ MonoBehaviour:
   _button: {fileID: 1584757607}
   _body: {fileID: 1205003272}
   _shadow: {fileID: 1205003273}
-  _raisedScale: 0.045
-  _raiseSeconds: 0.22
-  _wobbleSeconds: 0.45
-  _wobbleScale: 0.045
-  _wobbleDegrees: 2.4
-  _wobbleSwings: 2.5
-  _leanDegrees: 1.1
-  _leanSharpness: 14
-  _swayDegrees: 0.45
-  _swayHeight: 2
-  _swaySeconds: 1.7
-  _pressSeconds: 0.06
-  _releaseSeconds: 0.55
-  _pressWiden: 0.03
-  _pressFlatten: 0.1
+  _feel:
+    _raisedScale: 0.045
+    _raiseSeconds: 0.22
+    _wobbleSeconds: 0.45
+    _wobbleScale: 0.045
+    _wobbleDegrees: 2.4
+    _wobbleSwings: 2.5
+    _leanDegrees: 1.1
+    _leanSharpness: 14
+    _swayDegrees: 0.45
+    _swayHeight: 2
+    _swaySeconds: 1.7
+    _pressSeconds: 0.06
+    _releaseSeconds: 0.55
+    _pressWiden: 0.03
+    _pressFlatten: 0.1
+    _refusePixels: 9
+    _refuseSeconds: 0.35
+    _refuseSwings: 3
   _restShadow: {x: 6, y: -9}
   _raisedShadow: {x: 9, y: -15}
   _pressedShadow: {x: 3, y: -3}
@@ -17980,3 +18054,4 @@ SceneRoots:
   - {fileID: 933919779}
   - {fileID: 2060000101}
   - {fileID: 977558247}
+  - {fileID: 774745808}

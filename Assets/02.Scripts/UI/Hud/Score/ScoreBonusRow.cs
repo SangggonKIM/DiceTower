@@ -16,8 +16,8 @@ namespace Game.UI
         private const float DropSeconds = 0.18f;
         private const float DropOvershoot = 2.2f;
         private const float BounceSeconds = 0.45f;
-        private const float WeakBouncePeak = 1.12f;
-        private const float StrongBouncePeak = 1.32f;
+        private const float WeakBouncePeak = 1.14f;
+        private const float StrongBouncePeak = 1.4f;
         private const float ShakeSeconds = 0.4f;
         private const float WeakShakeDegrees = 4f;
         private const float StrongShakeDegrees = 12f;
@@ -31,9 +31,11 @@ namespace Game.UI
 
         [SerializeField] private RectTransform _slot;
         [SerializeField] private RectTransform _panel;
-        [SerializeField] private Outline[] _borders;
+        [Tooltip("패널 가장자리에서 바깥으로 번지는 네온 빛. 줄 색으로 물든다.")]
+        [SerializeField] private Image _neonGlow;
         [SerializeField] private TMP_Text _labelText;
         [SerializeField] private TMP_Text _valueText;
+        [SerializeField] private JigglingText _valueJiggle;
         [SerializeField] private Image _flashImage;
 
         private Tween _moveTween;
@@ -50,11 +52,7 @@ namespace Game.UI
         {
             _labelText.text = line.Label;
             _labelText.color = line.Color;
-            foreach (Outline border in _borders)
-            {
-                border.effectColor = line.Color;
-            }
-
+            _neonGlow.color = line.Color;
             RenderValue(line.Value);
         }
 
@@ -82,6 +80,7 @@ namespace Game.UI
             _bounceTween?.Kill();
             _bounceTween = ScalePulse.PlayBounce(_panel, 1f, Mathf.Lerp(WeakBouncePeak, StrongBouncePeak, strength), BounceSeconds);
             Shake(Mathf.Lerp(WeakShakeDegrees, StrongShakeDegrees, strength));
+            _valueJiggle.Jiggle(strength);
         }
 
         public void FoldUp(float toY, Action<ScoreBonusRow> onFinished)

@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: sfx_gift_shine
   m_EditorClassIdentifier: Assembly-CSharp::Game.Common.SfxData
   _clips:
-  - {fileID: 8300000, guid: 08570375c3a386843b9a6bf20ec0f008, type: 3}
-  _volume: 0.3
-  _pitch: 0.95
+  - {fileID: 8300000, guid: 60846f61f85b05a4b8cbaa2bc3388377, type: 3}
+  _volume: 0.6
+  _pitch: 1
   _hitSeconds: 0
   _useRandomVolume: 0
   _minVolume: 0.8
   _maxVolume: 1
   _useRandomPitch: 0
-  _minPitch: 0.97
-  _maxPitch: 1.03
+  _minPitch: 1
+  _maxPitch: 1
   _useVoiceLimit: 1
-  _maxVoices: 6
+  _maxVoices: 1
   _minHeardSeconds: 0
   _useMinInterval: 0
   _minIntervalSeconds: 0.04

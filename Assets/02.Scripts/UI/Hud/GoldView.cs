@@ -11,7 +11,6 @@ namespace Game.UI
     public sealed class GoldView : ViewBase
     {
         [SerializeField] private TMP_Text _goldText;
-        [SerializeField] private TMP_Text _diceCountText;
         [Tooltip("동전 한 무리가 들어올 때 숫자가 굴러 올라가는 시간.")]
         [SerializeField, Min(0.01f)] private float _rollUpSeconds = 0.16f;
 
@@ -21,12 +20,10 @@ namespace Game.UI
         private double _unpaidGold;
         private double _unpaidBeforePayout;
         private double _payoutGold;
-        private int _maxDiceCount;
         private Tween _payoutTween;
 
-        public void Construct(GameState state, RollService rollService, IPayoutEvents payoutEvents, int maxDiceCount)
+        public void Construct(GameState state, RollService rollService, IPayoutEvents payoutEvents)
         {
-            _maxDiceCount = maxDiceCount;
             _state = state;
             _rollService = rollService;
             _payoutEvents = payoutEvents;
@@ -36,19 +33,16 @@ namespace Game.UI
         protected override void Subscribe()
         {
             _state.OnGoldChanged += RenderGold;
-            _state.OnDiceCountChanged += RenderDiceCount;
             _rollService.OnRollCompleted += HoldRollGold;
             _payoutEvents.OnPayoutStarted += BeginPayout;
             _payoutEvents.OnCoinWaveArrived += PayArrivedCoins;
             _payoutEvents.OnPayoutSkipped += PayAllAtOnce;
             RenderGold(_state.Gold);
-            RenderDiceCount(_state.TotalDiceCount);
         }
 
         protected override void Unsubscribe()
         {
             _state.OnGoldChanged -= RenderGold;
-            _state.OnDiceCountChanged -= RenderDiceCount;
             _rollService.OnRollCompleted -= HoldRollGold;
             _payoutEvents.OnPayoutStarted -= BeginPayout;
             _payoutEvents.OnCoinWaveArrived -= PayArrivedCoins;
@@ -89,11 +83,6 @@ namespace Game.UI
         {
             _unpaidGold = unpaidGold;
             RenderGold(_state.Gold);
-        }
-
-        private void RenderDiceCount(int totalDiceCount)
-        {
-            _diceCountText.text = totalDiceCount + "/" + _maxDiceCount;
         }
 
         // 연출 중 상점에서 골드를 쓰면 미지급분보다 잔액이 작아질 수 있어 0 아래로 내리지 않는다.

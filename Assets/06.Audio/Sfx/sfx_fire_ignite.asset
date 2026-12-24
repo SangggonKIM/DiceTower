@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Common.SfxData
   _clips:
   - {fileID: 8300000, guid: 1cd59366e09c64f49a84597ba41d275a, type: 3}
-  _volume: 0.6
+  _volume: 0.65
   _pitch: 1
   _hitSeconds: 0
   _useRandomVolume: 0
