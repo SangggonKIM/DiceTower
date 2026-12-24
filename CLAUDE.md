@@ -104,6 +104,11 @@ Assets/02.Scripts/
 - 움직임과 빛은 아이콘 Image에 붙은 `LivingIconView`(`UI/Common/Icon`)와 `PixelIcon` 셰이더가 낸다. 가진 것은 `Wake`, 없는 것은 `Sleep`, 발동·획득·마우스 올림은 `Flare`. Transform은 칸 튐·카드 뒤집기가 쓰므로 메시만 움직인다.
 - 아이콘별 움직임·빛 색·반짝임 간격은 `07.Datas/IconLooks/icon_looks.asset`, 움직임 자체는 `icon_motion_*.asset`(곡선)에서 조절한다. 새 아이콘은 라이브러리와 `icon_looks`에 한 줄씩 더한다. `icon_looks`에 없으면 멈춘 그림으로 보인다.
 
+## 증강 술잔(게이지)
+- 왼쪽 패널의 증강 게이지는 위스키 잔이다(`UI/Augment/Glass`). `AugmentGlassView`가 게이지를 술의 높이로 바꾸고(차오름, 가득 참 → 바닥으로 빠짐), `AugmentIceBoxView`가 보유 증강을 `AugmentIceView`로 띄운다. 얼음은 `ILiquorSurface`로만 수면을 읽고 출렁임을 일으킨다.
+- 잔 안쪽 모양은 `09.Materials/WhiskyLiquor.mat` 값 하나로 셰이더와 `GlassShape`가 같이 쓴다. 잔 그림(`Tools/Art/augment-glass.mjs`)을 바꾸면 이 값도 맞춘다. 수면 식은 셰이더의 `surface`와 `LiquorPose.SurfaceAt`이 같아야 한다.
+- 술잔 아래 좌표와 크기는 모두 술잔 그림의 픽셀 단위다(`Glass` 오브젝트가 3배 확대). 출렁임·시간·물방울은 `AugmentGlassView`, 떠 있는 느낌은 `AugmentIce` 프리팹 인스펙터에서 조절한다.
+
 ## 작업 방식
 - 큰 변경 전에는 접근 방식을 3~5줄로 먼저 설명하고 시작한다.
 - 한 번에 한 기능. 파일 여러 개를 건드리면 어떤 파일을 왜 바꾸는지 먼저 말한다.

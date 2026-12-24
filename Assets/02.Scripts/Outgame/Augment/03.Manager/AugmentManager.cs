@@ -51,11 +51,6 @@ namespace Game.Outgame.Augment
             get { return _currentOffer != null; }
         }
 
-        public IReadOnlyList<AugmentRow> AllAugments
-        {
-            get { return _table.Augments; }
-        }
-
         public AugmentProgress CalculateProgress()
         {
             int reachedCount = CountReachedThresholds(_state.TotalEarnedGold);
@@ -63,6 +58,19 @@ namespace Game.Outgame.Augment
             double nextThreshold = CalculateThreshold(reachedCount);
             double ratio = CalculateProgressRatio(reachedCount, nextThreshold);
             return new AugmentProgress(ownedCount, Math.Max(0, reachedCount - ownedCount), nextThreshold, ratio);
+        }
+
+        public AugmentRow FindAugment(string augmentId)
+        {
+            foreach (AugmentRow augment in _table.Augments)
+            {
+                if (augment.Id == augmentId)
+                {
+                    return augment;
+                }
+            }
+
+            throw new ArgumentException($"AugmentTable에 없는 증강: {augmentId}");
         }
 
         public int CountStacks(string augmentId)
