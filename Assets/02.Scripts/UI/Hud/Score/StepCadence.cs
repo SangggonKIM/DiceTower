@@ -24,17 +24,16 @@ namespace Game.UI
             return Mathf.Max(_minIntervalSeconds, _firstIntervalSeconds * Mathf.Pow(_intervalRatio, stepIndex));
         }
 
-        public int CountStepsThatFit(float budgetSeconds)
+        // 간격을 모두 더해도 budgetSeconds를 넘지 않게 간격마다 곱할 비율.
+        public float CalculateScaleToFit(int intervalCount, float budgetSeconds)
         {
-            float remainingSeconds = budgetSeconds;
-            int stepCount = 1;
-            while (remainingSeconds >= CalculateInterval(stepCount - 1))
+            float totalSeconds = 0f;
+            for (int stepIndex = 0; stepIndex < intervalCount; stepIndex++)
             {
-                remainingSeconds -= CalculateInterval(stepCount - 1);
-                stepCount++;
+                totalSeconds += CalculateInterval(stepIndex);
             }
 
-            return stepCount;
+            return totalSeconds <= budgetSeconds ? 1f : budgetSeconds / totalSeconds;
         }
     }
 }

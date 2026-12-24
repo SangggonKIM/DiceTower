@@ -8,12 +8,11 @@ namespace Game.UI
     {
         private const double NoGrowth = 1;
 
-        private ScoreStep(double runningScore, double growth, IReadOnlyList<int> dieIndices, double addedPoints, ScoreBonus bonus)
+        private ScoreStep(double runningScore, double growth, IReadOnlyList<int> dieIndices, ScoreBonus bonus)
         {
             RunningScore = runningScore;
             Growth = growth;
             DieIndices = dieIndices;
-            AddedPoints = addedPoints;
             Bonus = bonus;
         }
 
@@ -23,22 +22,20 @@ namespace Game.UI
         // 이 스텝에서 점수가 몇 배가 됐는지. 주사위 스텝은 1이다.
         public double Growth { get; }
 
-        // 이 스텝에서 튀는 주사위. 보너스 스텝은 비어 있다.
+        // 이 스텝에서 점수가 붙는 주사위. 왼쪽에서 오른쪽 순서. 보너스 스텝은 비어 있다.
         public IReadOnlyList<int> DieIndices { get; }
-
-        public double AddedPoints { get; }
 
         // 주사위 스텝이면 null.
         public ScoreBonus Bonus { get; }
 
-        public static ScoreStep AddDice(double runningScore, IReadOnlyList<int> dieIndices, double addedPoints)
+        public static ScoreStep AddDice(double runningScore, IReadOnlyList<int> dieIndices)
         {
-            return new ScoreStep(runningScore, NoGrowth, dieIndices, addedPoints, null);
+            return new ScoreStep(runningScore, NoGrowth, dieIndices, null);
         }
 
         public static ScoreStep ApplyBonus(double runningScore, double growth, ScoreBonus bonus)
         {
-            return new ScoreStep(runningScore, growth, Array.Empty<int>(), 0, bonus);
+            return new ScoreStep(runningScore, growth, Array.Empty<int>(), bonus);
         }
     }
 }

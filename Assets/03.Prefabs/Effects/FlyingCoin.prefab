@@ -88,3 +88,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea22d19f1be793049845278ea0a47f16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Effects.FlyingIcon
+  _image: {fileID: 3814497912902507954}

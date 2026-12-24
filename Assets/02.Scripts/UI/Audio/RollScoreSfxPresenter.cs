@@ -25,56 +25,43 @@ namespace Game.UI
         [Tooltip("ComboTable의 연출 단계(시안 → 초록 → 마젠타 → 노랑)마다 화음을 올린다.")]
         [SerializeField] private PitchLadderData _comboTierLadder;
         [SerializeField] private PitchLadderData _coinLadder;
-        [SerializeField, Min(1)] private int _maxCoinNotes = 5;
         [SerializeField] private SfxSyncTimings _syncTimings;
 
         private ISfxPlayer _sfxPlayer;
         private IRollScoreEvents _scoreEvents;
+        private IPayoutEvents _payoutEvents;
         private ComboTable _comboTable;
         private Sequence _riseSequence;
-        private int _coinStep;
 
-        public void Construct(ISfxPlayer sfxPlayer, IRollScoreEvents scoreEvents, ComboTable comboTable)
+        public void Construct(ISfxPlayer sfxPlayer, IRollScoreEvents scoreEvents, IPayoutEvents payoutEvents, ComboTable comboTable)
         {
             _comboTable = comboTable;
             _sfxPlayer = sfxPlayer;
             _scoreEvents = scoreEvents;
+            _payoutEvents = payoutEvents;
             CompleteBinding();
         }
 
         protected override void Subscribe()
         {
-            _scoreEvents.OnScoreStarted += RestartCoinLadder;
             _scoreEvents.OnDiceStepShown += PlayTick;
             _scoreEvents.OnBonusShown += PlayBonus;
             _scoreEvents.OnFinalGoldShown += PlayFinal;
-            _scoreEvents.OnCoinArrived += PlayCoin;
+            _payoutEvents.OnCoinWaveArrived += PlayCoin;
         }
 
         protected override void Unsubscribe()
         {
-            _scoreEvents.OnScoreStarted -= RestartCoinLadder;
             _scoreEvents.OnDiceStepShown -= PlayTick;
             _scoreEvents.OnBonusShown -= PlayBonus;
             _scoreEvents.OnFinalGoldShown -= PlayFinal;
-            _scoreEvents.OnCoinArrived -= PlayCoin;
+            _payoutEvents.OnCoinWaveArrived -= PlayCoin;
             _riseSequence?.Kill();
         }
 
-        private static bool IsNoteDue(int arrivedCount, int totalCount, int maxNotes)
+        private void PlayTick(int diceStepIndex, int diceStepCount)
         {
-            int noteCount = Mathf.Min(maxNotes, totalCount);
-            return arrivedCount * noteCount / totalCount > (arrivedCount - 1) * noteCount / totalCount;
-        }
-
-        private void RestartCoinLadder()
-        {
-            _coinStep = 0;
-        }
-
-        private void PlayTick(int diceStepIndex)
-        {
-            _sfxPlayer.PlaySfx(_tickSfx, _scoreLadder.ShapeAtStep(diceStepIndex));
+            _sfxPlayer.PlaySfx(_tickSfx, _scoreLadder.ShapeAtStep(diceStepIndex, diceStepCount));
         }
 
         private void PlayBonus(int bonusIndex, ScoreBonus bonus, float secondsUntilNext)
@@ -123,12 +110,9 @@ namespace Game.UI
             }
         }
 
-        private void PlayCoin(int arrivedCount, int totalCount)
+        private void PlayCoin(int arrivedWaveCount, int waveCount)
         {
-            if (IsNoteDue(arrivedCount, totalCount, _maxCoinNotes))
-            {
-                _sfxPlayer.PlaySfx(_coinSfx, _coinLadder.ShapeAtStep(_coinStep++));
-            }
+            _sfxPlayer.PlaySfx(_coinSfx, _coinLadder.ShapeAtStep(arrivedWaveCount - 1, waveCount));
         }
     }
 }

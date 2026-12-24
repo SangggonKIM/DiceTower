@@ -2,7 +2,7 @@ namespace Game.Common
 {
     public enum FlyingIconKind
     {
-        Pip,
+        Gem,
         Coin,
     }
 }

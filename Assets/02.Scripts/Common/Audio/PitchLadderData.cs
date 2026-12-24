@@ -19,5 +19,13 @@ namespace Game.Common
             float semitones = Mathf.Min(_startSemitones + (_semitonesPerStep * step), _maxSemitones);
             return new SfxShape(1f, Semitones.ConvertToPitchScale(semitones));
         }
+
+        // 단계가 많아서 도중에 가장 높은 음에 닿으면, 마지막 단계에서 닿도록 음을 나눠 올린다.
+        public SfxShape ShapeAtStep(int step, int stepCount)
+        {
+            float stepsToTop = (_maxSemitones - _startSemitones) / _semitonesPerStep;
+            int lastStep = stepCount - 1;
+            return ShapeAtStep(lastStep > stepsToTop ? Mathf.FloorToInt(step * stepsToTop / lastStep) : step);
+        }
     }
 }

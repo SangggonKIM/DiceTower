@@ -7242,6 +7242,8 @@ GameObject:
   - component: {fileID: 392914755}
   - component: {fileID: 392914757}
   - component: {fileID: 392914758}
+  - component: {fileID: 392914759}
+  - component: {fileID: 392914760}
   m_Layer: 0
   m_Name: RollResultView
   m_TagString: Untagged
@@ -7300,24 +7302,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88d65bc67db793148a14c5d03be4f2a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.RollScorePresenter
-  _coinTarget: {fileID: 448603938}
   _bonusStack: {fileID: 1284293136}
+  _diceScoreEffects: {fileID: 392914759}
+  _payoutPresenter: {fileID: 392914760}
   _lineColor: {r: 0, g: 0.94, b: 1, a: 1}
   _itemLineColor: {r: 1, g: 0.84, b: 0.2, a: 1}
-  _addedPointsColor: {r: 1, g: 0.95, b: 0.6, a: 1}
+  _diceGrouping:
+    _sweepsBeforeMoreRows: 2
+    _maxRowsAtOnce: 3
+    _pairDiceCount: 13
+    _tripleDiceCount: 31
+    _maxStepCount: 48
   _timing:
     _diceCadence:
       _firstIntervalSeconds: 0.12
-      _intervalRatio: 0.9
-      _minIntervalSeconds: 0.05
+      _intervalRatio: 0.93
+      _minIntervalSeconds: 0.025
     _bonusCadence:
       _firstIntervalSeconds: 0.39
       _intervalRatio: 0.944
       _minIntervalSeconds: 0.1
-    _maxDiceSeconds: 0.55
+    _maxDiceSeconds: 1.2
     _lastBonusHoldSeconds: 0.37
-    _silenceSeconds: 0.15
-    _maxTotalSeconds: 2.9
+    _silenceSeconds: 0.36
+    _maxTotalSeconds: 4
   _syncTimings: {fileID: 11400000, guid: acf9d574b9cf3b946a9014bcb25ce3ce, type: 2}
 --- !u!225 &392914758
 CanvasGroup:
@@ -7331,6 +7339,141 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &392914759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 392914754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fe46e067cffaf7419d9f27a2a8c3e30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.DiceScoreEffects
+  _pointsColor: {r: 1, g: 0.86, b: 0.2, a: 1}
+  _textScalePerDieSize: 2.8
+  _characterWidth: 0.22
+  _maxTextsPerRoll: 260
+  _commonGemColor: {r: 0.35, g: 0.95, b: 1, a: 1}
+  _maxGemsAtOnce: 3
+  _gemFlightSeconds: 0.28
+  _gemDelaySeconds: 0.03
+  _maxPileShake: 0.06
+  _diceForMaxPileShake: 60
+  _minFlashGapSeconds: 0.4
+  _rarityHits:
+  - _rarity: Uncommon
+    _emphasis: 1.15
+    _hitPulse:
+      _screenShake: 0.04
+      _flashAlpha: 0
+      _flashUsesSourceColor: 1
+      _flashColor: {r: 1, g: 1, b: 1, a: 1}
+      _hitstopSeconds: 0
+      _bursts:
+      - _usesSourceColor: 1
+        _color: {r: 1, g: 1, b: 1, a: 1}
+        _count: 5
+        _maxSpeed: 1.6
+    _flashPulse:
+      _screenShake: 0
+      _flashAlpha: 0
+      _flashUsesSourceColor: 1
+      _flashColor: {r: 1, g: 1, b: 1, a: 1}
+      _hitstopSeconds: 0
+      _bursts: []
+  - _rarity: Rare
+    _emphasis: 1.4
+    _hitPulse:
+      _screenShake: 0.09
+      _flashAlpha: 0
+      _flashUsesSourceColor: 1
+      _flashColor: {r: 1, g: 1, b: 1, a: 1}
+      _hitstopSeconds: 0
+      _bursts:
+      - _usesSourceColor: 1
+        _color: {r: 1, g: 1, b: 1, a: 1}
+        _count: 14
+        _maxSpeed: 2.6
+    _flashPulse:
+      _screenShake: 0
+      _flashAlpha: 0.07
+      _flashUsesSourceColor: 1
+      _flashColor: {r: 1, g: 1, b: 1, a: 1}
+      _hitstopSeconds: 0
+      _bursts: []
+  - _rarity: Epic
+    _emphasis: 1.8
+    _hitPulse:
+      _screenShake: 0.16
+      _flashAlpha: 0
+      _flashUsesSourceColor: 1
+      _flashColor: {r: 1, g: 1, b: 1, a: 1}
+      _hitstopSeconds: 0
+      _bursts:
+      - _usesSourceColor: 1
+        _color: {r: 1, g: 1, b: 1, a: 1}
+        _count: 28
+        _maxSpeed: 3.6
+      - _usesSourceColor: 0
+        _color: {r: 1, g: 1, b: 1, a: 1}
+        _count: 10
+        _maxSpeed: 2.6
+    _flashPulse:
+      _screenShake: 0
+      _flashAlpha: 0.2
+      _flashUsesSourceColor: 1
+      _flashColor: {r: 1, g: 1, b: 1, a: 1}
+      _hitstopSeconds: 0.05
+      _bursts: []
+  - _rarity: Legendary
+    _emphasis: 2.3
+    _hitPulse:
+      _screenShake: 0.26
+      _flashAlpha: 0
+      _flashUsesSourceColor: 1
+      _flashColor: {r: 1, g: 1, b: 1, a: 1}
+      _hitstopSeconds: 0
+      _bursts:
+      - _usesSourceColor: 1
+        _color: {r: 1, g: 1, b: 1, a: 1}
+        _count: 50
+        _maxSpeed: 4.6
+      - _usesSourceColor: 0
+        _color: {r: 1, g: 1, b: 1, a: 1}
+        _count: 20
+        _maxSpeed: 3.4
+    _flashPulse:
+      _screenShake: 0
+      _flashAlpha: 0.36
+      _flashUsesSourceColor: 1
+      _flashColor: {r: 1, g: 1, b: 1, a: 1}
+      _hitstopSeconds: 0.09
+      _bursts: []
+--- !u!114 &392914760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 392914754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b66fb40585616b44bd56bc903769866, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.PayoutPresenter
+  _coinTarget: {fileID: 448603938}
+  _ledLeadSeconds: 0.16
+  _minWaveCount: 5
+  _maxWaveCount: 8
+  _waveSeconds: 0.09
+  _minCoinsPerWave: 1
+  _maxCoinsPerWave: 5
+  _coinFlightSeconds: 0.34
+  _coinScatter: 0.24
+  _coinScatterSeconds: 0.06
+  _settleSeconds: 0.12
 --- !u!1 &402135137
 GameObject:
   m_ObjectHideFlags: 0
@@ -8047,9 +8190,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -46}
+  m_AnchoredPosition: {x: 342, y: -78}
   m_SizeDelta: {x: 292, y: 64}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &448603939
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -9527,6 +9670,7 @@ GameObject:
   m_Component:
   - component: {fileID: 518941871}
   - component: {fileID: 518941870}
+  - component: {fileID: 518941872}
   m_Layer: 0
   m_Name: GoldView
   m_TagString: Untagged
@@ -9548,6 +9692,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.GoldView
   _goldText: {fileID: 448603940}
   _diceCountText: {fileID: 1672013910}
+  _rollUpSeconds: 0.16
 --- !u!224 &518941871
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9570,6 +9715,36 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 360, y: 125}
   m_Pivot: {x: 0, y: 1}
+--- !u!114 &518941872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 518941869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03c6384de641c184d8caf5d3a0c53a70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.GoldGainEffects
+  _goldText: {fileID: 448603940}
+  _panel: {fileID: 492769140}
+  _firstWaveRatio: 0.45
+  _stretch: {x: 0.16, y: 0.42}
+  _lastStretch: {x: 0.3, y: 0.85}
+  _tiltDegrees: {x: 2, y: 8}
+  _panelPush: {x: 3, y: 14}
+  _lastPanelPush: {x: 6, y: 34}
+  _particleCount: {x: 3, y: 16}
+  _lastParticleCount: {x: 8, y: 90}
+  _particleSpeed: {x: 1.4, y: 4.2}
+  _screenShake: {x: 0, y: 0.05}
+  _lastScreenShake: {x: 0.01, y: 0.2}
+  _lastFlashAlpha: {x: 0, y: 0.1}
+  _ringSeconds: 0.45
+  _lastRingSeconds: 0.8
+  _hitColor: {r: 1, g: 1, b: 1, a: 1}
+  _particleColor: {r: 1, g: 0.82, b: 0.15, a: 1}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -19189,9 +19364,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 14, y: 0}
+  m_AnchoredPosition: {x: 40.5, y: -29}
   m_SizeDelta: {x: 53, y: 58}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &962386394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19783,9 +19958,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 144, y: 0}
+  m_AnchoredPosition: {x: 170.5, y: -29}
   m_SizeDelta: {x: 53, y: 58}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &991427965
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25012,9 +25187,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 79, y: 0}
+  m_AnchoredPosition: {x: 105.5, y: -29}
   m_SizeDelta: {x: 53, y: 58}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1205101975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41083,7 +41258,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 526ba9f16030ab946a6ef8f0893199ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Effects.FlyingIconSpawner
-  _pipPrefab: {fileID: 8978171384493134323, guid: 0e42fbe38e008644896b88aa3d08f3a0, type: 3}
+  _gemPrefab: {fileID: 8978171384493134323, guid: 0e42fbe38e008644896b88aa3d08f3a0, type: 3}
   _coinPrefab: {fileID: 7905969901451045493, guid: ab98e86c9ffd43b4fb0087f3ce864409, type: 3}
   _iconRoot: {fileID: 1861582547}
 --- !u!1 &1864141554
@@ -46575,7 +46750,6 @@ MonoBehaviour:
   _scoreLadder: {fileID: 11400000, guid: e706a80e179949c497d89c15b35b47e1, type: 2}
   _comboTierLadder: {fileID: 11400000, guid: 1ed4119871e105f4fa55f011ced5fcfa, type: 2}
   _coinLadder: {fileID: 11400000, guid: ee64a3779d974431b86bbac22b2df255, type: 2}
-  _maxCoinNotes: 5
   _syncTimings: {fileID: 11400000, guid: acf9d574b9cf3b946a9014bcb25ce3ce, type: 2}
 --- !u!114 &2060000104
 MonoBehaviour:
@@ -47346,6 +47520,9 @@ MonoBehaviour:
   - {fileID: 991427965}
   _litColor: {r: 1, g: 0.9, b: 0, a: 1}
   _dimColor: {r: 0.11, g: 0.11, b: 0.23, a: 1}
+  _hotColor: {r: 1, g: 0.17, b: 0.84, a: 1}
+  _turnOnPeakRatio: {x: 1.25, y: 1.7}
+  _flowLowRatio: 0.35
 --- !u!225 &2101081085
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -48068,6 +48245,9 @@ MonoBehaviour:
   _rollButtonView: {fileID: 507393130}
   _rollResultView: {fileID: 392914755}
   _rollScorePresenter: {fileID: 392914757}
+  _diceScoreEffects: {fileID: 392914759}
+  _payoutPresenter: {fileID: 392914760}
+  _goldGainEffects: {fileID: 518941872}
   _flyingIconSpawner: {fileID: 1861582548}
   _diceShopView: {fileID: 246576719}
   _diceRankUpView: {fileID: 311081251}

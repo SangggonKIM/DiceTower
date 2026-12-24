@@ -24,6 +24,10 @@ namespace Game.UI
         private const float StrongFinalPeakRatio = 1.7f;
         private const float FinalBounceSeconds = 0.6f;
         private const float HotGoldScale = 1.15f;
+        private const float DrainedGoldScale = 0.55f;
+        private const float DrainWideRatio = 1.25f;
+        private const float DrainFlatRatio = 0.75f;
+        private const float VanishSeconds = 0.14f;
         private const float ShakeSecondsPerStrength = 0.15f;
         private const float ShakePixelsPerStrength = 10f;
         private const float FlashAlpha = 0.6f;
@@ -86,6 +90,24 @@ namespace Game.UI
             RenderGold(gold);
             HeatGold(intensity);
             BounceGold(intensity, Mathf.Lerp(WeakFinalPeakRatio, StrongFinalPeakRatio, intensity), FinalBounceSeconds);
+        }
+
+        // 동전이 빠져나갈 때마다 숫자가 줄고 작아진다. drainedRatio: 지금까지 빠져나간 비율(0~1).
+        public void DrainGold(double leftGold, float drainedRatio, float seconds)
+        {
+            RollUpTo(leftGold, seconds);
+            _rollGoldText.color = Color.Lerp(_rollGoldText.color, _calmGoldColor, drainedRatio);
+            float leftScale = Mathf.Lerp(1f, DrainedGoldScale, drainedRatio);
+            _goldPulse?.Kill();
+            _rollGoldText.rectTransform.localScale = new Vector3(leftScale * DrainWideRatio, leftScale * DrainFlatRatio, 1f);
+            _goldPulse = _rollGoldText.rectTransform.DOScale(leftScale, seconds).SetEase(Ease.OutBack);
+        }
+
+        // 다음 굴림의 BeginRoll에서 다시 나타난다.
+        public void VanishGold()
+        {
+            _goldPulse?.Kill();
+            _goldPulse = _rollGoldText.rectTransform.DOScale(0f, VanishSeconds).SetEase(Ease.InBack);
         }
 
         public void Shake(float strength)

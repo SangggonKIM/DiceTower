@@ -22,15 +22,18 @@ namespace Game.App
         public const string SceneName = "GameScene";
 
         // 입장·승급·폭죽 연출이 주사위 수(최대 694)만큼 한꺼번에 생길 수 있어서 기본 용량(200)보다 크게 잡는다.
-        private const int TweenerCapacity = 1500;
-        // 점수 연출이 스텝마다 숫자 펄스를, 동전마다 비행 시퀀스를 만든다.
-        private const int SequenceCapacity = 100;
+        private const int TweenerCapacity = 3000;
+        // 점수 연출이 스텝마다 숫자 펄스를, 젬·동전마다 비행 시퀀스를 만든다.
+        private const int SequenceCapacity = 250;
 
         [SerializeField] private Camera _worldCamera;
         [SerializeField] private GoldView _goldView;
         [SerializeField] private RollButtonView _rollButtonView;
         [SerializeField] private RollResultView _rollResultView;
         [SerializeField] private RollScorePresenter _rollScorePresenter;
+        [SerializeField] private DiceScoreEffects _diceScoreEffects;
+        [SerializeField] private PayoutPresenter _payoutPresenter;
+        [SerializeField] private GoldGainEffects _goldGainEffects;
         [SerializeField] private FlyingIconSpawner _flyingIconSpawner;
         [SerializeField] private DiceShopView _diceShopView;
         [SerializeField] private DiceShopView _diceRankUpView;
@@ -166,20 +169,20 @@ namespace Game.App
             _diceTubRenderer.Construct(diceTub, rollFlow, _giftBoxService);
             ConstructTubShake(rollFlow, (float)balance.Gauge.MaxValue, session);
             _debugCheatInput.Construct(session.State, diceTub, balance.StartDiceId, balance.MaxDiceCount);
-            _goldView.Construct(session.State, rollService, _rollScorePresenter, balance.MaxDiceCount);
+            _goldView.Construct(session.State, rollService, _payoutPresenter, balance.MaxDiceCount);
+            _goldGainEffects.Construct(_payoutPresenter, _gameFeelService, _particleBurstSpawner);
             _rollButtonView.Construct(rollFlow, hatchEntry, session.GameCursor);
             _autoRollToggleView.Construct(autoRollTimer);
             _shakeGaugeView.Construct(rollFlow, balance.Gauge);
             _perfectHitEffects.Construct(session.SfxPlayer, session.BgmDucker, _gameFeelService);
+            _diceScoreEffects.Construct(diceTub, _diceTubRenderer, _floatingTextSpawner, _flyingIconSpawner, _gameFeelService, _particleBurstSpawner, _rollResultView);
+            _payoutPresenter.Construct(_flyingIconSpawner, _rollResultView);
             _rollScorePresenter.Construct(
                 rollService,
                 rollFlow,
                 diceTub,
-                _diceTubRenderer,
                 session.Tables.Combo,
                 _recordGoalManager,
-                _flyingIconSpawner,
-                _floatingTextSpawner,
                 _gameFeelService,
                 _perfectHitEffects,
                 _rollResultView);
@@ -219,13 +222,13 @@ namespace Game.App
             _rarityRevealEffects.Construct(rollFlow, hatchEntry, diceTub, _gameFeelService, _particleBurstSpawner, _floatingTextSpawner, _screenBannerView, session.SfxPlayer, _lightSweepSpawner);
             _luckySixEffects.Construct(rollFlow, diceTub, _diceTubRenderer, _gameFeelService, _particleBurstSpawner, _floatingTextSpawner, session.SfxPlayer);
             _shakeGradeEffects.Construct(rollFlow, session.SfxPlayer, _perfectHitEffects, _gameFeelService, _particleBurstSpawner);
-            _payoutArrowView.Construct(_rollScorePresenter);
+            _payoutArrowView.Construct(_payoutPresenter);
             _panelHatchView.Construct(hatchEntry, _diceTubSettings.Hatch.HatchSeconds);
             _rankUpEffects.Construct(rollFlow, diceTub, _diceTubRenderer, _diceTubRenderer, _beamSpawner, _particleBurstSpawner, _floatingTextSpawner, session.SfxPlayer);
             _gameSpeedToggleView.Construct(new GameSpeedCycle(balance.SpeedOptions, _gameFeelService));
             _rollSfxPresenter.Construct(session.SfxPlayer, session.SfxLoopPlayer, rollFlow, rollFlow, impactSensor, hatchEntry, balance.Gauge.MaxValue);
             _hatchSfxPresenter.Construct(session.SfxPlayer, hatchEntry);
-            _rollScoreSfxPresenter.Construct(session.SfxPlayer, _rollScorePresenter, session.Tables.Combo);
+            _rollScoreSfxPresenter.Construct(session.SfxPlayer, _rollScorePresenter, _payoutPresenter, session.Tables.Combo);
             _purchaseSfxPresenter.Construct(session.SfxPlayer, session.State);
             _buttonSfxPresenter.Construct(session.SfxPlayer);
             _milestoneSfxPresenter.Construct(session.SfxPlayer, session.State, balance.Milestone);

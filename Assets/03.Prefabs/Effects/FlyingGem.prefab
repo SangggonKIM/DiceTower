@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2870080346207901425}
   - component: {fileID: 8978171384493134323}
   m_Layer: 5
-  m_Name: FlyingPip
+  m_Name: FlyingGem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36,7 +36,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 18, y: 18}
+  m_SizeDelta: {x: 36, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5363184199644821208
 CanvasRenderer:
@@ -88,3 +88,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea22d19f1be793049845278ea0a47f16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Effects.FlyingIcon
+  _image: {fileID: 2870080346207901425}

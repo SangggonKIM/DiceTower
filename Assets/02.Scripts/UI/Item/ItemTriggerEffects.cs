@@ -131,7 +131,7 @@ namespace Game.UI
             for (int coinIndex = 0; coinIndex < InterestCoinCount; coinIndex++)
             {
                 float delaySeconds = InterestCoinSpreadSeconds * coinIndex / InterestCoinCount;
-                _flyingIconSpawner.FlyIcon(FlyingIconKind.Coin, slotPosition, _coinTarget.position, delaySeconds, InterestCoinFlightSeconds, null);
+                _flyingIconSpawner.FlyIcon(FlyingIconKind.Coin, Color.white, slotPosition, _coinTarget.position, delaySeconds, InterestCoinFlightSeconds, null);
             }
         }
     }

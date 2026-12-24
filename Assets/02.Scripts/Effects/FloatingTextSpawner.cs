@@ -12,8 +12,13 @@ namespace Game.Effects
 
         public void ShowText(string text, Color color, Vector2 worldPosition)
         {
+            ShowText(text, color, worldPosition, 1f);
+        }
+
+        public void ShowText(string text, Color color, Vector2 worldPosition, float scale)
+        {
             _textPool ??= new ComponentPool<FloatingText>(_textPrefab, _textRoot);
-            _textPool.Rent().Play(text, color, worldPosition, _textPool.Return);
+            _textPool.Rent().Play(text, color, worldPosition, scale, _textPool.Return);
         }
     }
 }
