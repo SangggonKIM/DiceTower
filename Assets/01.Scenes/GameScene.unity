@@ -700,7 +700,7 @@ GameObject:
   - component: {fileID: 17102659}
   - component: {fileID: 17102658}
   m_Layer: 0
-  m_Name: OnesDie
+  m_Name: OnesDomino
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -722,8 +722,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 39, y: 0}
-  m_SizeDelta: {x: 66, y: 66}
+  m_AnchoredPosition: {x: 30, y: 0}
+  m_SizeDelta: {x: 52, y: 76}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &17102658
 MonoBehaviour:
@@ -745,7 +745,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4300783955267193156, guid: 23b09da6ae05b7441828665b43104293, type: 3}
+  m_Sprite: {fileID: 2349316637851348009, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2426,7 +2426,7 @@ GameObject:
   - component: {fileID: 141956241}
   - component: {fileID: 141956240}
   m_Layer: 0
-  m_Name: TensDie
+  m_Name: TensDomino
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2448,8 +2448,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -39, y: 0}
-  m_SizeDelta: {x: 66, y: 66}
+  m_AnchoredPosition: {x: -30, y: 0}
+  m_SizeDelta: {x: 52, y: 76}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &141956240
 MonoBehaviour:
@@ -2471,7 +2471,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2697786931245557986, guid: 23b09da6ae05b7441828665b43104293, type: 3}
+  m_Sprite: {fileID: 2271892836893656114, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4901,7 +4901,7 @@ MonoBehaviour:
   _maxButton: {fileID: 678183520}
   _buyButton: {fileID: 1990346884}
   _unaffordablePress: {fileID: 1990346885}
-  _quantityDice: {fileID: 1032905444}
+  _quantityDominoes: {fileID: 1032905444}
   _soldOutText: {fileID: 481517742}
   _priceText: {fileID: 1262714848}
   _statusText: {fileID: 699207376}
@@ -5059,7 +5059,7 @@ GameObject:
   - component: {fileID: 255373097}
   - component: {fileID: 255373098}
   m_Layer: 0
-  m_Name: Dice
+  m_Name: Dominoes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5098,20 +5098,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffe9d9ba9e77aa14c92ad3175b3db8e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.DiceQuantityView
-  _digitDice:
+  _digitDominoes:
   - {fileID: 494208216}
   - {fileID: 1824303352}
-  _pipSprites:
-  - {fileID: -2697786931245557986, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: -4300783955267193156, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: -4148221077190667397, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: 1495794356793448497, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: -5693516516126027804, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: -6699509258178126343, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: -1193613724209101795, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: 5848539371977856237, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: -3740165651635345305, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: -8716265593981968498, guid: 23b09da6ae05b7441828665b43104293, type: 3}
+  _digitSprites:
+  - {fileID: 2271892836893656114, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 2349316637851348009, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 7996744820177570968, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 1995418688785006783, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 4927769613158932768, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 4154429927215874611, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 9195052283766054144, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 8532701173597279970, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 4452186418987676472, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 4237064727157450445, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
 --- !u!1 &255664297
 GameObject:
   m_ObjectHideFlags: 0
@@ -6578,7 +6578,7 @@ MonoBehaviour:
   _maxButton: {fileID: 8845877}
   _buyButton: {fileID: 168337327}
   _unaffordablePress: {fileID: 168337330}
-  _quantityDice: {fileID: 255373098}
+  _quantityDominoes: {fileID: 255373098}
   _soldOutText: {fileID: 1655860932}
   _priceText: {fileID: 1820702857}
   _statusText: {fileID: 1660664243}
@@ -8872,7 +8872,7 @@ GameObject:
   - component: {fileID: 494208217}
   - component: {fileID: 494208216}
   m_Layer: 0
-  m_Name: TensDie
+  m_Name: TensDomino
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8894,8 +8894,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -39, y: 0}
-  m_SizeDelta: {x: 66, y: 66}
+  m_AnchoredPosition: {x: -30, y: 0}
+  m_SizeDelta: {x: 52, y: 76}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &494208216
 MonoBehaviour:
@@ -8917,7 +8917,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2697786931245557986, guid: 23b09da6ae05b7441828665b43104293, type: 3}
+  m_Sprite: {fileID: 2271892836893656114, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -21086,7 +21086,7 @@ GameObject:
   - component: {fileID: 1032905443}
   - component: {fileID: 1032905444}
   m_Layer: 0
-  m_Name: Dice
+  m_Name: Dominoes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21125,20 +21125,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffe9d9ba9e77aa14c92ad3175b3db8e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.DiceQuantityView
-  _digitDice:
+  _digitDominoes:
   - {fileID: 141956240}
   - {fileID: 17102658}
-  _pipSprites:
-  - {fileID: -2697786931245557986, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: -4300783955267193156, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: -4148221077190667397, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: 1495794356793448497, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: -5693516516126027804, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: -6699509258178126343, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: -1193613724209101795, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: 5848539371977856237, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: -3740165651635345305, guid: 23b09da6ae05b7441828665b43104293, type: 3}
-  - {fileID: -8716265593981968498, guid: 23b09da6ae05b7441828665b43104293, type: 3}
+  _digitSprites:
+  - {fileID: 2271892836893656114, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 2349316637851348009, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 7996744820177570968, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 1995418688785006783, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 4927769613158932768, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 4154429927215874611, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 9195052283766054144, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 8532701173597279970, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 4452186418987676472, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
+  - {fileID: 4237064727157450445, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
 --- !u!21 &1040049036
 Material:
   serializedVersion: 8
@@ -40470,7 +40470,7 @@ GameObject:
   - component: {fileID: 1824303353}
   - component: {fileID: 1824303352}
   m_Layer: 0
-  m_Name: OnesDie
+  m_Name: OnesDomino
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -40492,8 +40492,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 39, y: 0}
-  m_SizeDelta: {x: 66, y: 66}
+  m_AnchoredPosition: {x: 30, y: 0}
+  m_SizeDelta: {x: 52, y: 76}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1824303352
 MonoBehaviour:
@@ -40515,7 +40515,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4300783955267193156, guid: 23b09da6ae05b7441828665b43104293, type: 3}
+  m_Sprite: {fileID: 2349316637851348009, guid: 286ef250fb13fb8438a2ef8606550afa, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

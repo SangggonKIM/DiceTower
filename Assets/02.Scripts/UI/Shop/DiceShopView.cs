@@ -23,7 +23,7 @@ namespace Game.UI
         [SerializeField] private Button _maxButton;
         [SerializeField] private Button _buyButton;
         [SerializeField] private UnaffordablePress _unaffordablePress;
-        [SerializeField] private DiceQuantityView _quantityDice;
+        [SerializeField] private DiceQuantityView _quantityDominoes;
         [SerializeField] private TMP_Text _soldOutText;
         [SerializeField] private TMP_Text _priceText;
         [SerializeField] private TimedStatusText _statusText;
@@ -115,8 +115,8 @@ namespace Game.UI
         {
             _shownQuote = quote;
             bool isSoldOut = quote.Quantity <= 0;
-            _quantityDice.gameObject.SetActive(!isSoldOut);
-            _quantityDice.ShowQuantity(quote.Quantity);
+            _quantityDominoes.gameObject.SetActive(!isSoldOut);
+            _quantityDominoes.ShowQuantity(quote.Quantity);
             _soldOutText.text = isSoldOut ? _soldOutLabel : string.Empty;
             _priceText.text = isSoldOut ? "-" : NumberFormatter.Format(quote.TotalPrice);
             _priceText.color = quote.CanAfford ? _affordablePriceColor : _unaffordablePriceColor;

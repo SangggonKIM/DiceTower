@@ -6,7 +6,7 @@ namespace Game.Outgame.Shop
     public sealed class ShopQuantitySelection
     {
         private const int MinQuantity = 1;
-        // 화면이 수량을 주사위 두 개(자리마다 눈 0~9개)로 보여 줘서 99개가 한 번에 살 수 있는 끝이다.
+        // 화면이 수량을 도미노 패 두 장(자리마다 숫자 하나)으로 보여 줘서 99개가 한 번에 살 수 있는 끝이다.
         private const int MaxQuantity = 99;
 
         private int _selectedQuantity = MinQuantity;
