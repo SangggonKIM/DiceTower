@@ -32,6 +32,7 @@ namespace Game.UI
         [SerializeField] private ScoreBonusStackView _bonusStack;
         [SerializeField] private DiceScoreEffects _diceScoreEffects;
         [SerializeField] private PayoutPresenter _payoutPresenter;
+        [SerializeField] private ScoreFireEffects _scoreFireEffects;
         [SerializeField] private Color _lineColor = new Color(0f, 0.94f, 1f);
         [SerializeField] private Color _itemLineColor = new Color(1f, 0.84f, 0.2f);
         [SerializeField] private DiceScoreGrouping _diceGrouping = new DiceScoreGrouping();
@@ -45,6 +46,7 @@ namespace Game.UI
         private IPerfectHit _perfectHit;
         private RecordGoalManager _recordGoalManager;
         private RollResultView _rollResultView;
+        private IEndingScreen _endingScreen;
         private ScoreBonusCollector _bonusCollector;
         private Sequence _presentationSequence;
         private double _goalScore;
@@ -65,7 +67,8 @@ namespace Game.UI
             RecordGoalManager recordGoalManager,
             IGameFeel gameFeel,
             IPerfectHit perfectHit,
-            RollResultView rollResultView)
+            RollResultView rollResultView,
+            IEndingScreen endingScreen)
         {
             _rollService = rollService;
             _rollFlow = rollFlow;
@@ -74,6 +77,7 @@ namespace Game.UI
             _gameFeel = gameFeel;
             _perfectHit = perfectHit;
             _rollResultView = rollResultView;
+            _endingScreen = endingScreen;
             _bonusCollector = new ScoreBonusCollector(comboTable, _itemLineColor);
             CompleteBinding();
         }
@@ -83,12 +87,14 @@ namespace Game.UI
             _goalScore = _recordGoalManager.NextGoal;
             _rollService.OnRollCompleted += PresentRoll;
             _rollFlow.OnPhaseChanged += FoldBonusStackOnToss;
+            _scoreFireEffects.OnIgnited += _rollResultView.BurnGold;
         }
 
         protected override void Unsubscribe()
         {
             _rollService.OnRollCompleted -= PresentRoll;
             _rollFlow.OnPhaseChanged -= FoldBonusStackOnToss;
+            _scoreFireEffects.OnIgnited -= _rollResultView.BurnGold;
             _presentationSequence?.Kill();
             IsPresenting = false;
         }
@@ -130,7 +136,7 @@ namespace Game.UI
             _presentationSequence
                 .AppendCallback(() => ShowFinalGold(result.Gold))
                 .AppendInterval(FinalHoldSeconds)
-                .AppendCallback(() => _payoutPresenter.PayOut(result.Gold, goldIntensity))
+                .AppendCallback(() => PayOutUnlessEnding(result.Gold, goldIntensity))
                 .AppendInterval(payoutSeconds)
                 .AppendCallback(FinishPresentation);
         }
@@ -193,6 +199,7 @@ namespace Game.UI
         private void ShowBonusStep(ScoreStep step, float intensity, float strength, float waitSeconds)
         {
             _bonusStack.AddRow(step.Bonus.Line, strength);
+            _scoreFireEffects.FeedFire(step.RunningScore);
             _rollResultView.RaiseScore(step.RunningScore, intensity, strength, Mathf.Min(waitSeconds, MaxRollUpSeconds));
             _rollResultView.Shake(Mathf.Max(BonusPanelShake * strength, step.Bonus.Tier.Shake));
             _gameFeel.AddScreenShake(BonusScreenShake * strength);
@@ -218,11 +225,22 @@ namespace Game.UI
             _bonusStack.BounceAll(intensity);
             if (isGoalReached)
             {
+                _scoreFireEffects.BlazeUp();
                 _perfectHit.PlayPerfectHit();
                 return;
             }
 
+            _scoreFireEffects.FeedFire(gold);
             _gameFeel.AddScreenShake(FinalScreenShake * intensity);
+        }
+
+        // 클리어한 굴림은 동전을 날리지 않고, 불타는 점수를 그 시간만큼 보여 준 뒤 엔딩으로 넘어간다.
+        private void PayOutUnlessEnding(double gold, float intensity)
+        {
+            if (!_endingScreen.IsRollBlocked)
+            {
+                _payoutPresenter.PayOut(gold, intensity);
+            }
         }
 
         // 던진 주사위가 줄 패널에 가리지 않게 다음 토스 때 접는다.
@@ -238,6 +256,12 @@ namespace Game.UI
         private void FinishPresentation()
         {
             _goalScore = _recordGoalManager.NextGoal;
+            _scoreFireEffects.FinishRoll();
+            if (_endingScreen.IsRollBlocked)
+            {
+                _payoutPresenter.SkipPayout();
+            }
+
             IsPresenting = false;
         }
 

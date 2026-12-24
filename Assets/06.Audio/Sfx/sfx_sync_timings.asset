@@ -72,3 +72,15 @@ MonoBehaviour:
     - 12
     - 16
     _riseNotesPerBeat: 2
+  _giftShine:
+    _startSeconds: 0.1
+    _noteGapSeconds: 0.05
+    _noteSemitones:
+    - 0
+    - 4
+    - 7
+    - 9
+    - 12
+    - 16
+    - 19
+    _lastNoteVolume: 0.6

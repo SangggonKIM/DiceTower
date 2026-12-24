@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DG.Tweening;
 using Game.Common;
 using Game.Core;
 using Game.Data;
@@ -12,6 +13,8 @@ namespace Game.UI
     {
         [SerializeField] private SfxData _giftEnterSfx;
         [SerializeField] private SfxData _giftOpenSfx;
+        [Tooltip("상자에서 빛이 퍼지는 소리의 한 음. 음을 올려 가며 촘촘히 이어 친다.")]
+        [SerializeField] private SfxData _giftShineSfx;
         [SerializeField] private SfxData _itemGetSfx;
         [SerializeField] private SfxData _triggerSfx;
         [Tooltip("인벤토리 칸 순서대로 음을 올려서, 함께 발동한 아이템이 서로 다른 소리로 들리게 한다.")]
@@ -19,6 +22,7 @@ namespace Game.UI
         [SerializeField] private SfxData _jackpotTriggerSfx;
         [Tooltip("굴림 전체 배율이 이 값 이상이면 큰 발동 소리를 낸다(LUCKY 7, SUPERSTAR, DOUBLE UP 3연속).")]
         [SerializeField, Min(1f)] private float _jackpotMultiplier = 8f;
+        [SerializeField] private SfxSyncTimings _syncTimings;
 
         private ISfxPlayer _sfxPlayer;
         private IDiceTubEntrance _entrance;
@@ -26,6 +30,7 @@ namespace Game.UI
         private IItemRewardEvents _rewardEvents;
         private IItemTriggerEvents _triggerEvents;
         private GameState _state;
+        private Sequence _shineSequence;
 
         public void Construct(
             ISfxPlayer sfxPlayer,
@@ -58,6 +63,7 @@ namespace Game.UI
             _giftBoxes.OnGiftOpened -= PlayGiftOpen;
             _rewardEvents.OnRewardShown -= PlayItemGet;
             _triggerEvents.OnItemTriggered -= PlayTrigger;
+            _shineSequence?.Kill();
         }
 
         private void PlayWhenGiftEntered(int dieIndex)
@@ -75,6 +81,20 @@ namespace Game.UI
         private void PlayGiftOpen(int dieIndex)
         {
             _sfxPlayer.PlaySfx(_giftOpenSfx);
+            PlayGiftShine();
+        }
+
+        // 배속과 히트스톱에 음 간격이 뭉개지거나 벌어지지 않게 실제 시간으로 친다.
+        private void PlayGiftShine()
+        {
+            GiftShineTimings timings = _syncTimings.GiftShine;
+            _shineSequence?.Kill();
+            _shineSequence = DOTween.Sequence().SetUpdate(true);
+            for (int noteIndex = 0; noteIndex < timings.NoteCount; noteIndex++)
+            {
+                SfxShape noteShape = timings.ShapeAtNote(noteIndex);
+                _shineSequence.InsertCallback(timings.SecondsAtNote(noteIndex), () => _sfxPlayer.PlaySfx(_giftShineSfx, noteShape));
+            }
         }
 
         private void PlayItemGet()

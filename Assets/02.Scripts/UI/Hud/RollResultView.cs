@@ -38,10 +38,13 @@ namespace Game.UI
         [SerializeField] private Image _flashImage;
         [Tooltip("점수가 목표에 가까울수록 숫자가 원래 색에서 이 색으로 달아오른다.")]
         [SerializeField] private Color _hotGoldColor = new Color(1f, 0.17f, 0.84f);
+        [Tooltip("전광판에 불이 붙은 동안의 숫자 색. 불꽃 위에서도 읽혀야 한다.")]
+        [SerializeField] private Color _burningGoldColor = Color.white;
 
         private Vector2 _shakeRootRestPosition;
         private Color _calmGoldColor;
         private double _shownGold;
+        private bool _isBurning;
         private Tween _rollUpTween;
         private Tween _goldPulse;
         private Tween _tiltTween;
@@ -58,6 +61,7 @@ namespace Game.UI
             _rollUpTween?.Kill();
             _goldPulse?.Kill();
             RenderGold(0);
+            _isBurning = false;
             _rollGoldText.rectTransform.localScale = Vector3.one;
             _rollGoldText.color = _calmGoldColor;
         }
@@ -68,6 +72,12 @@ namespace Game.UI
             HeatGold(intensity);
             _goldPulse?.Kill();
             _goldPulse = ScalePulse.Play(_rollGoldText.rectTransform, CalculateRestScale(intensity), DicePeakRatio, DicePulseSeconds);
+        }
+
+        public void BurnGold()
+        {
+            _isBurning = true;
+            _rollGoldText.color = _burningGoldColor;
         }
 
         // strength: 이 보너스로 점수가 크게 뛸수록 1에 가깝다.
@@ -154,7 +164,7 @@ namespace Game.UI
 
         private void HeatGold(float intensity)
         {
-            _rollGoldText.color = Color.Lerp(_calmGoldColor, _hotGoldColor, intensity);
+            _rollGoldText.color = _isBurning ? _burningGoldColor : Color.Lerp(_calmGoldColor, _hotGoldColor, intensity);
         }
 
         private void BounceGold(float intensity, float peakRatio, float seconds)

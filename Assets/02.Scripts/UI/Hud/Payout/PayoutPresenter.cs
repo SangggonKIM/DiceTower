@@ -34,6 +34,8 @@ namespace Game.UI
 
         public event Action<int, int> OnCoinWaveArrived;
 
+        public event Action OnPayoutSkipped;
+
         public void Construct(IFlyingIconSpawner flyingIconSpawner, RollResultView rollResultView)
         {
             _flyingIconSpawner = flyingIconSpawner;
@@ -61,6 +63,11 @@ namespace Game.UI
             }
 
             _launchSequence.AppendCallback(_rollResultView.VanishGold);
+        }
+
+        public void SkipPayout()
+        {
+            OnPayoutSkipped?.Invoke();
         }
 
         private int CountWaves(float intensity)

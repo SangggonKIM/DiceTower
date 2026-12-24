@@ -40,6 +40,7 @@ namespace Game.UI
             _rollService.OnRollCompleted += HoldRollGold;
             _payoutEvents.OnPayoutStarted += BeginPayout;
             _payoutEvents.OnCoinWaveArrived += PayArrivedCoins;
+            _payoutEvents.OnPayoutSkipped += PayAllAtOnce;
             RenderGold(_state.Gold);
             RenderDiceCount(_state.TotalDiceCount);
         }
@@ -51,6 +52,7 @@ namespace Game.UI
             _rollService.OnRollCompleted -= HoldRollGold;
             _payoutEvents.OnPayoutStarted -= BeginPayout;
             _payoutEvents.OnCoinWaveArrived -= PayArrivedCoins;
+            _payoutEvents.OnPayoutSkipped -= PayAllAtOnce;
             _payoutTween?.Kill();
             _unpaidGold = 0;
         }
@@ -75,6 +77,12 @@ namespace Game.UI
             _payoutTween = DOTween.To(() => 0f, progress => ShowUnpaidGold(shownUnpaidGold + ((leftUnpaidGold - shownUnpaidGold) * progress)), 1f, _rollUpSeconds)
                 .SetEase(Ease.OutCubic)
                 .OnComplete(() => ShowUnpaidGold(leftUnpaidGold));
+        }
+
+        private void PayAllAtOnce()
+        {
+            _payoutTween?.Kill();
+            ShowUnpaidGold(0);
         }
 
         private void ShowUnpaidGold(double unpaidGold)

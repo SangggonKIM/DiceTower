@@ -6,5 +6,8 @@ namespace Game.UI
     public interface IEndingScreen : IModalScreen
     {
         event Action OnEndingOpened;
+
+        // 폭죽이 끝나고 클리어 통계가 뜨는 순간.
+        event Action OnClearStatsShown;
     }
 }

@@ -16,6 +16,7 @@ namespace Game.Ingame
         private readonly ShakeGauge _shakeGauge;
         private readonly ShakeGradeCalculator _shakeGradeCalculator;
         private readonly IRollGate _rollGate;
+        private readonly IRollGate _endingGate;
         private readonly NearestDiceFinder _nearestDiceFinder;
         private readonly IRollPresentation _rollPresentation;
         private readonly IGiftBoxOpener _giftBoxOpener;
@@ -40,6 +41,7 @@ namespace Game.Ingame
             ShakeGauge shakeGauge,
             ShakeGradeCalculator shakeGradeCalculator,
             IRollGate rollGate,
+            IRollGate endingGate,
             NearestDiceFinder nearestDiceFinder,
             IRollPresentation rollPresentation,
             IGiftBoxOpener giftBoxOpener,
@@ -53,6 +55,7 @@ namespace Game.Ingame
             _shakeGauge = shakeGauge;
             _shakeGradeCalculator = shakeGradeCalculator;
             _rollGate = rollGate;
+            _endingGate = endingGate;
             _nearestDiceFinder = nearestDiceFinder;
             _rollPresentation = rollPresentation;
             _quickShakeSeconds = (float)balance.QuickShakeSeconds;
@@ -225,10 +228,10 @@ namespace Game.Ingame
             _nextArrival = DiceArrival.FreeDiceRain;
         }
 
-        // 굴리는 도중에 늘어난 주사위는 이번 굴림이 끝난 뒤(IDLE) 통에 넣는다.
+        // 굴리는 도중에 늘어난 주사위는 이번 굴림이 끝난 뒤(IDLE) 통에 넣는다. 엔딩 중에는 폭죽과 빈 통 위로 쏟아지지 않게 닫힐 때까지 미룬다.
         private void SyncLineupIfDirty()
         {
-            if (!_isLineupDirty)
+            if (!_isLineupDirty || _endingGate.IsRollBlocked)
             {
                 return;
             }

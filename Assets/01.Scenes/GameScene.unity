@@ -7628,6 +7628,7 @@ GameObject:
   - component: {fileID: 392914758}
   - component: {fileID: 392914759}
   - component: {fileID: 392914760}
+  - component: {fileID: 392914761}
   m_Layer: 0
   m_Name: RollResultView
   m_TagString: Untagged
@@ -7651,6 +7652,7 @@ MonoBehaviour:
   _shakeRoot: {fileID: 392914756}
   _flashImage: {fileID: 595023441}
   _hotGoldColor: {r: 1, g: 0.17, b: 0.84, a: 1}
+  _burningGoldColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!224 &392914756
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7666,6 +7668,7 @@ RectTransform:
   - {fileID: 1284293135}
   - {fileID: 2031597192}
   - {fileID: 595023440}
+  - {fileID: 1114211925}
   - {fileID: 2112254600}
   m_Father: {fileID: 1574937465}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7689,6 +7692,7 @@ MonoBehaviour:
   _bonusStack: {fileID: 1284293136}
   _diceScoreEffects: {fileID: 392914759}
   _payoutPresenter: {fileID: 392914760}
+  _scoreFireEffects: {fileID: 392914761}
   _lineColor: {r: 0, g: 0.94, b: 1, a: 1}
   _itemLineColor: {r: 1, g: 0.84, b: 0.2, a: 1}
   _diceGrouping:
@@ -7858,6 +7862,37 @@ MonoBehaviour:
   _coinScatter: 0.24
   _coinScatterSeconds: 0.06
   _settleSeconds: 0.12
+--- !u!114 &392914761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 392914754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b640c82a03cbb046899238edaa578ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ScoreFireEffects
+  _flameImage: {fileID: 1114211926}
+  _heat:
+    _igniteRatio: 2
+    _fullRatio: 50
+    _minGold: 1000
+    _igniteHeat: 0.4
+  _flareHeight: 0.3
+  _burnOutRatio: 0.7
+  _igniteShake: {x: 0.06, y: 0.2}
+  _igniteFlashAlpha: {x: 0.01, y: 0.05}
+  _igniteHitstopSeconds: {x: 0.03, y: 0.08}
+  _igniteSparkCount: {x: 16, y: 60}
+  _burningShake: {x: 0, y: 0.025}
+  _emberCount: {x: 1, y: 4}
+  _emberGapSeconds: 0.08
+  _emberSpeed: 1.8
+  _emberColor: {r: 1, g: 0.55, b: 0.1, a: 1}
+  _igniteSfx: {fileID: 11400000, guid: 759f339f65ee889468da7e5ee01052d3, type: 2}
+  _burningSfx: {fileID: 11400000, guid: c4cbb18ce57654c4f9895bbb9d9eb1f5, type: 2}
 --- !u!1 &397514578
 GameObject:
   m_ObjectHideFlags: 0
@@ -22030,6 +22065,7 @@ GameObject:
   - component: {fileID: 1023613552}
   - component: {fileID: 1023613554}
   - component: {fileID: 1023613555}
+  - component: {fileID: 1023613556}
   m_Layer: 5
   m_Name: ClearScreen
   m_TagString: Untagged
@@ -22116,6 +22152,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.GameSceneBgmPresenter
   _mainBgm: {fileID: 11400000, guid: e5d49fffa5a8a20f25860b3a091cffd8, type: 2}
   _endingBgm: {fileID: 11400000, guid: fa436f515f8f082fc731330a8ba1a2ab, type: 2}
+--- !u!114 &1023613556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023613551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fec030159d2a334b9a3a0887cde715e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.EndingTubHider
+  _glassSprites:
+  - {fileID: 1433610892}
+  - {fileID: 2070244074}
+  _glowSprites:
+  - {fileID: 2069409248}
+  - {fileID: 1248632116}
+  _fadeSeconds: 0.5
 --- !u!1 &1026103573
 GameObject:
   m_ObjectHideFlags: 0
@@ -24673,6 +24728,81 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1114105770}
+  m_CullTransparentMesh: 1
+--- !u!1 &1114211924
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1114211925}
+  - component: {fileID: 1114211927}
+  - component: {fileID: 1114211926}
+  m_Layer: 0
+  m_Name: ScoreFire
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1114211925
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1114211924}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 392914756}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: -14, y: 19}
+  m_SizeDelta: {x: 388, y: 148}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &1114211926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1114211924}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 2100000, guid: f8337013d15cbe849acbf8f79d26e5ac, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1114211927
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1114211924}
   m_CullTransparentMesh: 1
 --- !u!21 &1125844002
 Material:
@@ -49524,11 +49654,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ItemSfxPresenter
   _giftEnterSfx: {fileID: 11400000, guid: 55747e6c8de32e9409a8449d1dc338c8, type: 2}
   _giftOpenSfx: {fileID: 11400000, guid: 3cc2ce5960817984ca11f3df6ca1e87c, type: 2}
+  _giftShineSfx: {fileID: 11400000, guid: 09f22413237e42d4eabd40a2f5b093ab, type: 2}
   _itemGetSfx: {fileID: 11400000, guid: aceeb8b520fea024bb955fb645791124, type: 2}
   _triggerSfx: {fileID: 11400000, guid: ad66d485e5994574da69440e7d73b7ae, type: 2}
   _slotLadder: {fileID: 11400000, guid: b7b5087c4e10dcf4dbff419cc40e2cc4, type: 2}
   _jackpotTriggerSfx: {fileID: 11400000, guid: 8c1632be541664546bfaa3bdbd66861e, type: 2}
   _jackpotMultiplier: 8
+  _syncTimings: {fileID: 11400000, guid: acf9d574b9cf3b946a9014bcb25ce3ce, type: 2}
 --- !u!114 &2060000108
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -50538,7 +50670,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f98ac998ac222fd4699417293528e557, type: 2}
-  m_sharedMaterial: {fileID: -3106164319013054399, guid: f98ac998ac222fd4699417293528e557, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 603b92cd5edea5c4bb93a5347a6cdf60, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -50964,6 +51096,7 @@ MonoBehaviour:
   _diceScoreEffects: {fileID: 392914759}
   _payoutPresenter: {fileID: 392914760}
   _goldGainEffects: {fileID: 518941872}
+  _scoreFireEffects: {fileID: 392914761}
   _flyingIconSpawner: {fileID: 1861582548}
   _diceShopView: {fileID: 246576719}
   _diceRankUpView: {fileID: 311081251}
@@ -51004,6 +51137,7 @@ MonoBehaviour:
   _fireworkLauncher: {fileID: 1383382385}
   _endingFireworks: {fileID: 279806773}
   _endingHudHider: {fileID: 1023613554}
+  _endingTubHider: {fileID: 1023613556}
   _itemIconLibrary: {fileID: 2130430165}
   _itemInventoryView: {fileID: 1390663558}
   _itemRewardView: {fileID: 1916918830}

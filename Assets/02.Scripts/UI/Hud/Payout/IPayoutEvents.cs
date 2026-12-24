@@ -9,5 +9,8 @@ namespace Game.UI
 
         // 동전 한 무리가 총 재화에 들어갔다. (지금까지 들어간 무리 수, 전체 무리 수)
         event Action<int, int> OnCoinWaveArrived;
+
+        // 엔딩으로 이어지는 굴림은 동전 없이 바로 지급한다.
+        event Action OnPayoutSkipped;
     }
 }

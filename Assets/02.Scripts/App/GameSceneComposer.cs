@@ -34,6 +34,7 @@ namespace Game.App
         [SerializeField] private DiceScoreEffects _diceScoreEffects;
         [SerializeField] private PayoutPresenter _payoutPresenter;
         [SerializeField] private GoldGainEffects _goldGainEffects;
+        [SerializeField] private ScoreFireEffects _scoreFireEffects;
         [SerializeField] private FlyingIconSpawner _flyingIconSpawner;
         [SerializeField] private DiceShopView _diceShopView;
         [SerializeField] private DiceShopView _diceRankUpView;
@@ -74,6 +75,7 @@ namespace Game.App
         [SerializeField] private FireworkLauncher _fireworkLauncher;
         [SerializeField] private EndingFireworks _endingFireworks;
         [SerializeField] private EndingHudHider _endingHudHider;
+        [SerializeField] private EndingTubHider _endingTubHider;
         [SerializeField] private ItemIconLibrary _itemIconLibrary;
         [SerializeField] private ItemInventoryView _itemInventoryView;
         [SerializeField] private ItemRewardView _itemRewardView;
@@ -147,12 +149,13 @@ namespace Game.App
                 new ShakeGauge(balance.Gauge),
                 new ShakeGradeCalculator(balance.Gauge),
                 new CompositeRollGate(new IRollGate[] { _settingsView, _itemRewardView, _augmentChoiceView, _clearView, hatchEntry }),
+                _clearView,
                 new NearestDiceFinder(diceTub),
                 _rollScorePresenter,
                 _giftBoxService,
                 new DiceLineup(new SystemRandomSource()));
             var autoRollTimer = new AutoRollTimer(rollFlow, session.State, upgradeModifiers);
-            var potOfGoldTimer = new PotOfGoldTimer(rollFlow, session.State, itemModifiers);
+            var potOfGoldTimer = new PotOfGoldTimer(rollFlow, session.State, itemModifiers, _clearView);
 
             var saveAfterPurchaseUseCase = new SaveAfterPurchaseUseCase(session.SaveGameUseCase);
             _diceShopManager = new DiceShopManager(session.State, balance, diceKindRoller, itemModifiers);
@@ -179,6 +182,7 @@ namespace Game.App
             _perfectHitEffects.Construct(session.SfxPlayer, session.BgmDucker, _gameFeelService);
             _diceScoreEffects.Construct(diceTub, _diceTubRenderer, _floatingTextSpawner, _flyingIconSpawner, _gameFeelService, _particleBurstSpawner, _rollResultView);
             _payoutPresenter.Construct(_flyingIconSpawner, _rollResultView);
+            _scoreFireEffects.Construct(session.State, _payoutPresenter, session.SfxPlayer, session.SfxLoopPlayer, _gameFeelService, _particleBurstSpawner);
             _rollScorePresenter.Construct(
                 rollService,
                 rollFlow,
@@ -187,7 +191,8 @@ namespace Game.App
                 _recordGoalManager,
                 _gameFeelService,
                 _perfectHitEffects,
-                _rollResultView);
+                _rollResultView,
+                _clearView);
             _diceShopView.Construct(_diceShopManager, purchaseDiceUseCase, saveAfterPurchaseUseCase);
             _diceRankUpView.Construct(_diceRankUpManager, purchaseRankUpUseCase, saveAfterPurchaseUseCase);
             _shopPanelSwitchView.Construct(_diceRankUpManager);
@@ -219,6 +224,7 @@ namespace Game.App
             _endingFireworks.Construct(rollFlow, diceTub, _diceTubRenderer, _fireworkLauncher, _particleBurstSpawner, _gameFeelService, _screenBannerView);
             _clearView.Construct(rollService, rollFlow, _gameFeelService, _endingFireworks);
             _endingHudHider.Construct(_clearView);
+            _endingTubHider.Construct(_clearView);
             _gameSceneBgmPresenter.Construct(session.BgmPlayer, _clearView);
             _dropRatesView.Construct(session.State, diceKindRoller, balance.Milestone, balance.MaxDiceCount);
             _rollStatsView.Construct(session.State, rollService, _recordGoalManager);

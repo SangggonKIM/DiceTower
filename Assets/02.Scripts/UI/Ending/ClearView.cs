@@ -41,6 +41,8 @@ namespace Game.UI
 
         public event Action OnEndingOpened;
 
+        public event Action OnClearStatsShown;
+
         public event Action OnClosed;
 
         public bool IsRollBlocked { get; private set; }
@@ -128,6 +130,7 @@ namespace Game.UI
         private void ShowStatsPanel()
         {
             _clearPanel.SetActive(true);
+            OnClearStatsShown?.Invoke();
         }
 
         private string BuildStats(ClearSummary summary)
