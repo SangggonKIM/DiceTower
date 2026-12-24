@@ -61,6 +61,7 @@ Assets/02.Scripts/
 ## 버튼 움직임
 - 씬의 모든 버튼·토글에는 `ButtonMotionPresenter`(`UI/Common/Motion`)가 올림·눌림·출렁임을 자동으로 붙인다. 새 버튼도 따로 연결하지 않는다. 자기 연출이 있는 버튼(ROLL, LOGIN)만 인스펙터 `_selfMovingButtons`에 넣는다.
 - 세기는 `Assets/07.Datas/button_feel.asset`에서 정한다(긴 변의 길이에 따라 작은 버튼·큰 버튼의 느낌을 섞는다). `UnaffordablePress`를 붙인 구매 버튼은 골드가 모자랄 때 누르면 좌우로 흔들린다.
+- 버튼마다 다른 연출은 `ButtonReactionView`를 상속해 그 위에 겹친다: 빛 `ButtonGlowView`, 칩 회전 `ChipSpinView`, 스페이드 튐 `SpadeHopView`(수량 버튼 RESET·+10·MAX는 칩, 줄이기·늘리기는 스페이드). 버튼 자신은 투명한 클릭 영역이고 자식 그림만 움직인다. 그림은 `Tools/Art/shop-buttons.mjs`로 다시 만든다.
 - 버튼 자신의 크기를 바꾸는 다른 연출은 `DOPunchScale`처럼 지금 크기에서 시작하지 말고 목표 크기를 정해서 쓴다(`ScalePulse`). 마우스가 올라가 커진 크기가 원래 크기로 굳는다.
 
 ## 오디오
