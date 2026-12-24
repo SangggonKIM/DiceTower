@@ -6907,12 +6907,14 @@ MonoBehaviour:
       _intervalRatio: 0.9
       _minIntervalSeconds: 0.05
     _bonusCadence:
-      _firstIntervalSeconds: 0.28
-      _intervalRatio: 0.92
-      _minIntervalSeconds: 0.13
+      _firstIntervalSeconds: 0.39
+      _intervalRatio: 0.944
+      _minIntervalSeconds: 0.1
     _maxDiceSeconds: 0.55
+    _lastBonusHoldSeconds: 0.37
     _silenceSeconds: 0.15
     _maxTotalSeconds: 2.9
+  _syncTimings: {fileID: 11400000, guid: acf9d574b9cf3b946a9014bcb25ce3ce, type: 2}
 --- !u!225 &392914758
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -46481,10 +46483,10 @@ MonoBehaviour:
   _finalJumpSfx: {fileID: 11400000, guid: 052c0683f4f04d4c980d1745660c80fe, type: 2}
   _coinSfx: {fileID: 11400000, guid: 966acac71f7d4313a0947936290a0e5d, type: 2}
   _scoreLadder: {fileID: 11400000, guid: e706a80e179949c497d89c15b35b47e1, type: 2}
-  _bonusLadder: {fileID: 11400000, guid: e32f1e163a8a3354ab18e81644605706, type: 2}
   _comboTierLadder: {fileID: 11400000, guid: 1ed4119871e105f4fa55f011ced5fcfa, type: 2}
   _coinLadder: {fileID: 11400000, guid: ee64a3779d974431b86bbac22b2df255, type: 2}
   _maxCoinNotes: 5
+  _syncTimings: {fileID: 11400000, guid: acf9d574b9cf3b946a9014bcb25ce3ce, type: 2}
 --- !u!114 &2060000104
 MonoBehaviour:
   m_ObjectHideFlags: 0

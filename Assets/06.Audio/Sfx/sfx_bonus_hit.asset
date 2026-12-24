@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: sfx_bonus_hit
   m_EditorClassIdentifier: Assembly-CSharp::Game.Common.SfxData
   _clips:
-  - {fileID: 8300000, guid: ad526967663783449bacafdc394d7321, type: 3}
-  _volume: 0.6
+  - {fileID: 8300000, guid: 20277231e19290e4283d9c76d0f2b079, type: 3}
+  _volume: 0.38
   _pitch: 1
   _hitSeconds: 0
   _useRandomVolume: 0
@@ -24,7 +24,7 @@ MonoBehaviour:
   _minPitch: 0.9
   _maxPitch: 1.1
   _useVoiceLimit: 1
-  _maxVoices: 4
+  _maxVoices: 2
   _minHeardSeconds: 0
   _useMinInterval: 1
-  _minIntervalSeconds: 0.03
+  _minIntervalSeconds: 0.02

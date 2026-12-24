@@ -21,11 +21,11 @@ namespace Game.UI
         [SerializeField] private SfxData _finalJumpSfx;
         [SerializeField] private SfxData _coinSfx;
         [SerializeField] private PitchLadderData _scoreLadder;
-        [SerializeField] private PitchLadderData _bonusLadder;
         [Tooltip("ComboTable의 연출 단계(시안 → 초록 → 마젠타 → 노랑)마다 화음을 올린다.")]
         [SerializeField] private PitchLadderData _comboTierLadder;
         [SerializeField] private PitchLadderData _coinLadder;
         [SerializeField, Min(1)] private int _maxCoinNotes = 5;
+        [SerializeField] private SfxSyncTimings _syncTimings;
 
         private ISfxPlayer _sfxPlayer;
         private IRollScoreEvents _scoreEvents;
@@ -74,21 +74,31 @@ namespace Game.UI
             _sfxPlayer.PlaySfx(_tickSfx, _scoreLadder.ShapeAtStep(diceStepIndex));
         }
 
-        private void PlayBonus(int bonusIndex, ScoreBonus bonus)
+        private void PlayBonus(int bonusIndex, ScoreBonus bonus, int beatCount)
         {
-            SfxShape raisedShape = _bonusLadder.ShapeAtStep(bonusIndex);
-            _sfxPlayer.PlaySfx(_bonusSfx, raisedShape);
+            SfxShape raisedShape = _syncTimings.ScoreBonus.ShapeAtRow(bonusIndex);
+            SfxSpan beatSpan = _syncTimings.ScoreBonus.SpanOfBeats(beatCount);
+            StopBonus();
+            _sfxPlayer.PlaySfx(_bonusSfx, raisedShape, beatSpan);
             if (bonus.IsCombo)
             {
                 _sfxPlayer.PlaySfx(_comboSfx, _comboTierLadder.ShapeAtStep(Array.IndexOf(_comboTable.Tiers, bonus.Tier)));
                 return;
             }
 
-            _sfxPlayer.PlaySfx(_multiplierRiseSfx, raisedShape);
+            _sfxPlayer.PlaySfx(_multiplierRiseSfx, raisedShape, beatSpan);
+        }
+
+        // 배속에서는 줄이 소리보다 빨리 나오므로 앞줄 소리를 끊고 새로 낸다.
+        private void StopBonus()
+        {
+            _sfxPlayer.StopSfx(_bonusSfx);
+            _sfxPlayer.StopSfx(_multiplierRiseSfx);
         }
 
         private void PlayFinal(bool isGoalReached)
         {
+            StopBonus();
             if (!isGoalReached)
             {
                 _sfxPlayer.PlaySfx(_finalSfx);

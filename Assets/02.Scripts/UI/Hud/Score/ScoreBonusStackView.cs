@@ -69,6 +69,11 @@ namespace Game.UI
             return row;
         }
 
+        public void BounceLastRow(float strength)
+        {
+            _rows[_rows.Count - 1].Bounce(strength);
+        }
+
         public void BounceAll(float strength)
         {
             foreach (ScoreBonusRow row in _rows)

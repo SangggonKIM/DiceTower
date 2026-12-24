@@ -26,6 +26,8 @@ namespace Game.App
             "sfx_codex_new",
             "sfx_chute_roll",
             "sfx_hatch",
+            "sfx_bonus_hit",
+            "sfx_score_rise",
         };
 
         private const string SfxFolder = "Assets/06.Audio/Sfx/";

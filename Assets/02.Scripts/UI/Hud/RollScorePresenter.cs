@@ -27,6 +27,8 @@ namespace Game.UI
         private const float BonusScreenShake = 0.05f;
         // 배수가 작아도 뒤쪽 줄일수록 이만큼은 세게 튄다.
         private const float LastBonusStrength = 0.6f;
+        // 첫 박보다 작게 튀어야 줄이 새로 나오는 순간이 묻히지 않는다.
+        private const float RepeatedBeatStrength = 0.5f;
         private const float MaxRollUpSeconds = 0.25f;
         private const float FinalPanelShake = 2f;
         private const float FinalScreenShake = 0.08f;
@@ -41,6 +43,7 @@ namespace Game.UI
         [SerializeField] private Color _itemLineColor = new Color(1f, 0.84f, 0.2f);
         [SerializeField] private Color _addedPointsColor = new Color(1f, 0.95f, 0.6f);
         [SerializeField] private ScoreStepTiming _timing = new ScoreStepTiming();
+        [SerializeField] private SfxSyncTimings _syncTimings;
 
         private RollService _rollService;
         private IRollFlowEvents _rollFlow;
@@ -63,7 +66,7 @@ namespace Game.UI
 
         public event Action<int> OnDiceStepShown;
 
-        public event Action<int, ScoreBonus> OnBonusShown;
+        public event Action<int, ScoreBonus, int> OnBonusShown;
 
         public event Action<bool> OnFinalGoldShown;
 
@@ -142,11 +145,7 @@ namespace Game.UI
 
             for (int stepIndex = 0; stepIndex < bonusSteps.Count; stepIndex++)
             {
-                int bonusIndex = stepIndex;
-                float waitSeconds = intervals[diceSteps.Count + stepIndex];
-                _presentationSequence
-                    .AppendCallback(() => ShowBonusStep(bonusSteps[bonusIndex], bonusIndex, bonusSteps.Count, waitSeconds))
-                    .AppendInterval(waitSeconds);
+                AppendBonusStep(bonusSteps[stepIndex], stepIndex, bonusSteps.Count, intervals[diceSteps.Count + stepIndex]);
             }
 
             _presentationSequence
@@ -155,6 +154,26 @@ namespace Game.UI
                 .AppendCallback(() => FlyCoins(result.Gold))
                 .AppendInterval(PayoutSeconds)
                 .AppendCallback(FinishPresentation);
+        }
+
+        // 줄이 나온 뒤에도 드르릉 소리의 남은 박마다 줄과 숫자를 다시 튀긴다.
+        private void AppendBonusStep(ScoreStep step, int bonusIndex, int bonusCount, float waitSeconds)
+        {
+            float intensity = ScoreIntensity.Calculate(step.RunningScore, _goalScore);
+            float strength = Mathf.Max(ScoreIntensity.CalculateGrowth(step.Growth), LastBonusStrength * (bonusIndex + 1) / bonusCount);
+            float firstBeatTime = _presentationSequence.Duration();
+            float beatSeconds = _syncTimings.ScoreBonus.BeatSecondsAtRow(bonusIndex);
+            int beatCount = _syncTimings.ScoreBonus.CountBeatsThatFit(bonusIndex, waitSeconds);
+            _presentationSequence.AppendCallback(() =>
+            {
+                OnBonusShown?.Invoke(bonusIndex, step.Bonus, beatCount);
+                ShowBonusStep(step, intensity, strength, waitSeconds);
+            });
+            _presentationSequence.AppendInterval(waitSeconds);
+            for (int beat = 1; beat < beatCount; beat++)
+            {
+                _presentationSequence.InsertCallback(firstBeatTime + (beat * beatSeconds), () => RepeatBonusBeat(intensity, strength * RepeatedBeatStrength));
+            }
         }
 
         private List<int> OrderDiceFromLeft(int diceCount)
@@ -204,11 +223,8 @@ namespace Game.UI
             }
         }
 
-        private void ShowBonusStep(ScoreStep step, int bonusIndex, int bonusCount, float waitSeconds)
+        private void ShowBonusStep(ScoreStep step, float intensity, float strength, float waitSeconds)
         {
-            float intensity = ScoreIntensity.Calculate(step.RunningScore, _goalScore);
-            float strength = Mathf.Max(ScoreIntensity.CalculateGrowth(step.Growth), LastBonusStrength * (bonusIndex + 1) / bonusCount);
-            OnBonusShown?.Invoke(bonusIndex, step.Bonus);
             _bonusStack.AddRow(step.Bonus.Line, strength);
             _rollResultView.RaiseScore(step.RunningScore, intensity, strength, Mathf.Min(waitSeconds, MaxRollUpSeconds));
             _rollResultView.Shake(Mathf.Max(BonusPanelShake * strength, step.Bonus.Tier.Shake));
@@ -217,6 +233,12 @@ namespace Game.UI
             {
                 _rollResultView.Flash();
             }
+        }
+
+        private void RepeatBonusBeat(float intensity, float strength)
+        {
+            _bonusStack.BounceLastRow(strength);
+            _rollResultView.KickScore(intensity, strength);
         }
 
         private void PopDice(ScoreStep step, float intensity)

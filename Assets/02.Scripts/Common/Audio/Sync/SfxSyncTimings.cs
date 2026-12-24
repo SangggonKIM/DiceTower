@@ -14,6 +14,7 @@ namespace Game.Common
         [SerializeField] private GenesisRainTimings _genesisRain = new GenesisRainTimings();
         [SerializeField] private ItemSwapTimings _itemSwap = new ItemSwapTimings();
         [SerializeField] private CodexNewTimings _codexNew = new CodexNewTimings();
+        [SerializeField] private ScoreBonusTimings _scoreBonus = new ScoreBonusTimings();
 
         public LuckySevenTimings LuckySeven
         {
@@ -48,6 +49,11 @@ namespace Game.Common
         public CodexNewTimings CodexNew
         {
             get { return _codexNew; }
+        }
+
+        public ScoreBonusTimings ScoreBonus
+        {
+            get { return _scoreBonus; }
         }
     }
 }

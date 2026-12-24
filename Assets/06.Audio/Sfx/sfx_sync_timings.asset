@@ -55,3 +55,10 @@ MonoBehaviour:
   _codexNew:
     _secondsAfterRevealHit: 0.3
     _volumeWithReveal: 0.6
+  _scoreBonus:
+    _beatSeconds: 0.122
+    _beatCount: 3
+    _minLastBeatRatio: 0.6
+    _fadeStartBeforeNextBeat: 0.05
+    _endBeforeNextBeat: 0.02
+    _pitchLadder: {fileID: 11400000, guid: e32f1e163a8a3354ab18e81644605706, type: 2}

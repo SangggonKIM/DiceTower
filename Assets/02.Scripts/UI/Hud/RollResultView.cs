@@ -71,6 +71,11 @@ namespace Game.UI
         {
             RollUpTo(score, rollUpSeconds);
             HeatGold(intensity);
+            KickScore(intensity, strength);
+        }
+
+        public void KickScore(float intensity, float strength)
+        {
             BounceGold(intensity, Mathf.Lerp(WeakBonusPeakRatio, StrongBonusPeakRatio, strength), BonusBounceSeconds);
             TiltGold(Mathf.Lerp(WeakTiltDegrees, StrongTiltDegrees, strength));
         }
