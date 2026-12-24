@@ -51,6 +51,9 @@ namespace Game.Ingame
         [SerializeField] private float _tossSideSpeed = 4.08f;
         [SerializeField] private float _tossSpinDegrees = 917f;
 
+        [Header("Toss Again (LUCKY SIX)")]
+        [SerializeField] private DiceRetossSettings _retoss = new DiceRetossSettings();
+
         [Header("Settle")]
         [SerializeField] private float _settleSpeed = 0.53f;
         [SerializeField] private float _settleHoldSeconds = 0.25f;
@@ -223,6 +226,11 @@ namespace Game.Ingame
         public float TossSpinDegrees
         {
             get { return _tossSpinDegrees; }
+        }
+
+        public DiceRetossSettings Retoss
+        {
+            get { return _retoss; }
         }
 
         public float SettleSpeed

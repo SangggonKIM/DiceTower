@@ -5593,6 +5593,7 @@ GameObject:
   - component: {fileID: 279806775}
   - component: {fileID: 279806774}
   - component: {fileID: 279806773}
+  - component: {fileID: 279806776}
   m_Layer: 0
   m_Name: DiceTub
   m_TagString: Untagged
@@ -5634,7 +5635,6 @@ MonoBehaviour:
   - {fileID: 956596073, guid: eb59c923b13954e49b873a1fbd8c0057, type: 3}
   - {fileID: 1265776157, guid: eb59c923b13954e49b873a1fbd8c0057, type: 3}
   - {fileID: -264159025, guid: eb59c923b13954e49b873a1fbd8c0057, type: 3}
-  _luckySixTextColor: {r: 0.22, g: 1, b: 0.08, a: 1}
   _giftBoxSprite: {fileID: 21300000, guid: 0772165fb1a58584cae702df5520f6a7, type: 3}
 --- !u!114 &279806765
 MonoBehaviour:
@@ -5939,6 +5939,79 @@ MonoBehaviour:
   - {fileID: 2113326096}
   _openAngleDegrees: 71.6
   _activeRailColor: {r: 1, g: 0.9, b: 0, a: 1}
+--- !u!114 &279806776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279806762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41062bae4b5c8d64081d900783ee6da1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.LuckySixEffects
+  _color: {r: 0.22, g: 1, b: 0.08, a: 1}
+  _firstSixPulse:
+    _screenShake: 0.09
+    _flashAlpha: 0.05
+    _flashUsesSourceColor: 1
+    _flashColor: {r: 1, g: 1, b: 1, a: 1}
+    _hitstopSeconds: 0.06
+    _bursts:
+    - _usesSourceColor: 1
+      _color: {r: 1, g: 1, b: 1, a: 1}
+      _count: 28
+      _maxSpeed: 2.8
+    - _usesSourceColor: 0
+      _color: {r: 1, g: 0.9, b: 0, a: 1}
+      _count: 14
+      _maxSpeed: 2.2
+  _sixPulse:
+    _screenShake: 0.04
+    _flashAlpha: 0
+    _flashUsesSourceColor: 1
+    _flashColor: {r: 1, g: 1, b: 1, a: 1}
+    _hitstopSeconds: 0
+    _bursts:
+    - _usesSourceColor: 1
+      _color: {r: 1, g: 1, b: 1, a: 1}
+      _count: 8
+      _maxSpeed: 2
+    - _usesSourceColor: 0
+      _color: {r: 1, g: 0.9, b: 0, a: 1}
+      _count: 3
+      _maxSpeed: 1.6
+  _tossPulse:
+    _screenShake: 0
+    _flashAlpha: 0
+    _flashUsesSourceColor: 1
+    _flashColor: {r: 1, g: 1, b: 1, a: 1}
+    _hitstopSeconds: 0
+    _bursts:
+    - _usesSourceColor: 1
+      _color: {r: 1, g: 1, b: 1, a: 1}
+      _count: 4
+      _maxSpeed: 1.2
+  _landPulse:
+    _screenShake: 0.05
+    _flashAlpha: 0
+    _flashUsesSourceColor: 1
+    _flashColor: {r: 1, g: 1, b: 1, a: 1}
+    _hitstopSeconds: 0
+    _bursts:
+    - _usesSourceColor: 1
+      _color: {r: 1, g: 1, b: 1, a: 1}
+      _count: 6
+      _maxSpeed: 1.8
+  _sixPopStrength: 1.6
+  _landPopStrength: 1.1
+  _maxSparklingDicePerRoll: 140
+  _trailIntervalSeconds: 0.06
+  _trailSpeed: 0.35
+  _sixSfx: {fileID: 11400000, guid: f8167eb54a4ae884ea7f302ac7e33760, type: 2}
+  _sixLadder: {fileID: 11400000, guid: feef15869d71a1645b22002f53a9d1a7, type: 2}
+  _tossSfx: {fileID: 11400000, guid: ce484b18b3b623f448ef4835ca1d36c7, type: 2}
 --- !u!1 &280940796
 GameObject:
   m_ObjectHideFlags: 0
@@ -48434,6 +48507,7 @@ MonoBehaviour:
   _particleBurstSpawner: {fileID: 1750375071}
   _screenBannerView: {fileID: 170628259}
   _rarityRevealEffects: {fileID: 279806772}
+  _luckySixEffects: {fileID: 279806776}
   _shakeGradeEffects: {fileID: 279806771}
   _payoutArrowView: {fileID: 2101081084}
   _chuteLidView: {fileID: 279806775}

@@ -55,6 +55,7 @@ namespace Game.App
         [SerializeField] private ParticleBurstSpawner _particleBurstSpawner;
         [SerializeField] private ScreenBannerView _screenBannerView;
         [SerializeField] private RarityRevealEffects _rarityRevealEffects;
+        [SerializeField] private LuckySixEffects _luckySixEffects;
         [SerializeField] private ShakeGradeEffects _shakeGradeEffects;
         [SerializeField] private PayoutArrowView _payoutArrowView;
         [SerializeField] private ChuteLidView _chuteLidView;
@@ -158,7 +159,7 @@ namespace Game.App
             var claimItemUseCase = new ClaimItemUseCase(_itemManager, saveAfterPurchaseUseCase);
 
             _diceTubDriver.Construct(new IRollTicker[] { rollFlow, autoRollTimer, potOfGoldTimer, new PlayTimeTracker(session.State) }, diceTub);
-            _diceTubRenderer.Construct(diceTub, rollFlow, _floatingTextSpawner, _giftBoxService);
+            _diceTubRenderer.Construct(diceTub, rollFlow, _giftBoxService);
             _diceTubWobbleView.Construct(rollFlow, _diceTubSettings, (float)balance.QuickShakeSeconds);
             _debugCheatInput.Construct(session.State, diceTub, balance.StartDiceId, balance.MaxDiceCount);
             _goldView.Construct(session.State, rollService, _rollScorePresenter, balance.MaxDiceCount);
@@ -212,6 +213,7 @@ namespace Game.App
             _rollStatsView.Construct(session.State, rollService, _recordGoalManager);
             _recordGoalCelebrationView.Construct(_recordGoalManager, rollFlow, _celebration);
             _rarityRevealEffects.Construct(rollFlow, chuteEntry, diceTub, _gameFeelService, _particleBurstSpawner, _floatingTextSpawner, _screenBannerView, session.SfxPlayer, _lightSweepSpawner);
+            _luckySixEffects.Construct(rollFlow, diceTub, _diceTubRenderer, _gameFeelService, _particleBurstSpawner, _floatingTextSpawner, session.SfxPlayer);
             _shakeGradeEffects.Construct(rollFlow, session.SfxPlayer, _perfectHitEffects, _gameFeelService, _particleBurstSpawner);
             _payoutArrowView.Construct(_rollScorePresenter);
             _chuteLidView.Construct(chuteEntry, _diceTubSettings.Chute.LidSeconds);

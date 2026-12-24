@@ -13,21 +13,17 @@ namespace Game.Ingame
         private const int LowestFace = 1;
         private const int HighestFace = 6;
         private const int LuckySixFace = 6;
-        private const float LuckySixFlipDelaySeconds = 0.3f;
-        private const string BonusPointsPrefix = "+";
 
         [SerializeField] private DiceSpriteView _dieViewPrefab;
         [SerializeField] private Transform _dieViewRoot;
 
         // 0번은 눈이 보이지 않는 빈 면(공중), 1~6번은 눈 1~6.
         [SerializeField] private Sprite[] _faceSprites;
-        [SerializeField] private Color _luckySixTextColor = new Color(0.22f, 1f, 0.08f);
 
         // 선물 상자로 포장된 주사위 모습. 주사위 면보다 픽셀 단위가 커서(Pixels Per Unit) 같은 크기 비율로 그리면 약 1.3배로 보인다.
         [SerializeField] private Sprite _giftBoxSprite;
 
         private readonly List<DiceSpriteView> _dieViews = new List<DiceSpriteView>();
-        private readonly List<PendingFaceFlip> _pendingFlips = new List<PendingFaceFlip>();
         private readonly DiceLineupTints _lineupTints = new DiceLineupTints();
         private readonly HashSet<int> _wrappedDieIndices = new HashSet<int>();
         private readonly DiePopMotion _popMotion = new DiePopMotion();
@@ -35,16 +31,14 @@ namespace Game.Ingame
         private ComponentPool<DiceSpriteView> _dieViewPool;
         private IDiceTubPoses _poses;
         private IRollFlowEvents _rollEvents;
-        private IFloatingTextSpawner _floatingTextSpawner;
         private IGiftBoxEvents _giftBoxes;
         private float _spriteWorldSize;
 
-        public void Construct(IDiceTubPoses poses, IRollFlowEvents rollEvents, IFloatingTextSpawner floatingTextSpawner, IGiftBoxEvents giftBoxes)
+        public void Construct(IDiceTubPoses poses, IRollFlowEvents rollEvents, IGiftBoxEvents giftBoxes)
         {
             _giftBoxes = giftBoxes;
             _poses = poses;
             _rollEvents = rollEvents;
-            _floatingTextSpawner = floatingTextSpawner;
             _dieViewPool = new ComponentPool<DiceSpriteView>(_dieViewPrefab, _dieViewRoot);
             _spriteWorldSize = _faceSprites[HiddenFaceIndex].bounds.size.x;
             CompleteBinding();
@@ -87,6 +81,8 @@ namespace Game.Ingame
         {
             _rollEvents.OnDiceLineupChanged += ApplyLineup;
             _rollEvents.OnDieRevealed += RevealFace;
+            _rollEvents.OnLuckySixLanded += ShowLuckySix;
+            _rollEvents.OnLuckySixTossed += HideFaceWhileFlying;
             _rollEvents.OnDieFaceRaised += ShowRaisedFace;
             _rollEvents.OnPhaseChanged += HideFacesWhileShaking;
             _giftBoxes.OnWrappedDiceChanged += RefreshGiftWraps;
@@ -96,6 +92,8 @@ namespace Game.Ingame
         {
             _rollEvents.OnDiceLineupChanged -= ApplyLineup;
             _rollEvents.OnDieRevealed -= RevealFace;
+            _rollEvents.OnLuckySixLanded -= ShowLuckySix;
+            _rollEvents.OnLuckySixTossed -= HideFaceWhileFlying;
             _rollEvents.OnDieFaceRaised -= ShowRaisedFace;
             _rollEvents.OnPhaseChanged -= HideFacesWhileShaking;
             _giftBoxes.OnWrappedDiceChanged -= RefreshGiftWraps;
@@ -108,7 +106,6 @@ namespace Game.Ingame
                 return;
             }
 
-            AdvanceFaceFlips(Time.deltaTime);
             _popMotion.Advance(Time.deltaTime);
             int visibleCount = Mathf.Min(_dieViews.Count, _poses.DieCount);
             for (int dieIndex = 0; dieIndex < visibleCount; dieIndex++)
@@ -119,7 +116,6 @@ namespace Game.Ingame
 
         private void ApplyLineup(IReadOnlyList<DiceRow> lineup)
         {
-            _pendingFlips.Clear();
             _popMotion.Clear();
             while (_dieViews.Count > lineup.Count)
             {
@@ -190,61 +186,29 @@ namespace Game.Ingame
             return false;
         }
 
-        // LUCKY SIX로 다시 굴린 주사위는 먼저 6을 보여 주고, 잠깐 뒤 적립 점수를 띄우며 다시 굴린 눈으로 바꾼다.
         private void RevealFace(int dieIndex, RolledDie rolledDie)
         {
-            if (!rolledDie.IsLuckySixRerolled)
-            {
-                _dieViews[dieIndex].ShowFace(_faceSprites[rolledDie.Face]);
-                return;
-            }
-
-            _dieViews[dieIndex].ShowFace(_faceSprites[LuckySixFace]);
-            _pendingFlips.Add(new PendingFaceFlip(dieIndex, rolledDie, LuckySixFlipDelaySeconds));
+            _dieViews[dieIndex].SetRaised(false);
+            _dieViews[dieIndex].ShowFace(_faceSprites[rolledDie.Face]);
         }
 
-        // LUCKY SIX 전환을 기다리는 주사위는 전환할 때 오른 눈을 보이도록 대기 항목만 바꾼다.
+        private void ShowLuckySix(int dieIndex, RolledDie rolledDie)
+        {
+            _dieViews[dieIndex].SetRaised(true);
+            _dieViews[dieIndex].ShowFace(_faceSprites[LuckySixFace]);
+        }
+
+        private void HideFaceWhileFlying(int dieIndex)
+        {
+            _dieViews[dieIndex].ShowFace(_faceSprites[HiddenFaceIndex]);
+        }
+
         private void ShowRaisedFace(DieFaceChange change)
         {
-            if (!change.IsRevealed)
+            if (change.IsRevealed)
             {
-                return;
+                _dieViews[change.DieIndex].ShowFace(_faceSprites[change.RolledDie.Face]);
             }
-
-            for (int flipIndex = 0; flipIndex < _pendingFlips.Count; flipIndex++)
-            {
-                if (_pendingFlips[flipIndex].DieIndex == change.DieIndex)
-                {
-                    _pendingFlips[flipIndex] = _pendingFlips[flipIndex].ReplaceRolledDie(change.RolledDie);
-                    return;
-                }
-            }
-
-            _dieViews[change.DieIndex].ShowFace(_faceSprites[change.RolledDie.Face]);
-        }
-
-        private void AdvanceFaceFlips(float deltaTime)
-        {
-            for (int flipIndex = _pendingFlips.Count - 1; flipIndex >= 0; flipIndex--)
-            {
-                PendingFaceFlip flip = _pendingFlips[flipIndex].Advance(deltaTime);
-                if (!flip.IsDue)
-                {
-                    _pendingFlips[flipIndex] = flip;
-                    continue;
-                }
-
-                _pendingFlips.RemoveAt(flipIndex);
-                ShowLuckySixFlip(flip);
-            }
-        }
-
-        private void ShowLuckySixFlip(PendingFaceFlip flip)
-        {
-            _dieViews[flip.DieIndex].ShowFace(_faceSprites[flip.RolledDie.Face]);
-            DiePose pose = _poses.GetDiePose(flip.DieIndex);
-            string label = BonusPointsPrefix + NumberFormatter.Format(flip.RolledDie.BonusPoints);
-            _floatingTextSpawner.ShowText(label, _luckySixTextColor, pose.Position + (Vector2.up * pose.Size));
         }
 
         private void HideFacesWhileShaking(RollPhase phase)
@@ -254,7 +218,6 @@ namespace Game.Ingame
                 return;
             }
 
-            _pendingFlips.Clear();
             for (int dieIndex = 0; dieIndex < _dieViews.Count; dieIndex++)
             {
                 if (!_wrappedDieIndices.Contains(dieIndex))

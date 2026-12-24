@@ -10,6 +10,8 @@ namespace Game.Ingame
 
         event Action OnAllSettled;
 
+        event Action<int> OnDieTossedAgain;
+
         void SetDieCount(int dieCount, DiceArrival arrival);
 
         void StartShake();
@@ -22,6 +24,9 @@ namespace Game.Ingame
         void StopShake();
 
         void Toss(float tossPower);
+
+        // 정착한 주사위 하나만 잠깐 멈췄다가 다시 던진다. 이 주사위가 다시 정착해야 전부 정착한 것으로 본다.
+        void TossDieAgain(int dieIndex);
 
         void ForceSettleAll();
     }

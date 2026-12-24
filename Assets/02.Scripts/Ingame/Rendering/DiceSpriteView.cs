@@ -6,6 +6,9 @@ namespace Game.Ingame
     [RequireComponent(typeof(SpriteRenderer))]
     public sealed class DiceSpriteView : MonoBehaviour, IPoolable
     {
+        private const int RestingSortingOrder = 0;
+        private const int RaisedSortingOrder = 1;
+
         [SerializeField] private SpriteRenderer _renderer;
 
         public void ShowFace(Sprite faceSprite)
@@ -23,6 +26,12 @@ namespace Game.Ingame
             _renderer.enabled = isVisible;
         }
 
+        // 더미 속에서 튀어 오르는 주사위가 다른 주사위에 가리지 않게 앞으로 꺼낸다.
+        public void SetRaised(bool isRaised)
+        {
+            _renderer.sortingOrder = isRaised ? RaisedSortingOrder : RestingSortingOrder;
+        }
+
         public void SetPose(DiePose pose, float spriteWorldSize)
         {
             Transform viewTransform = transform;
@@ -35,6 +44,7 @@ namespace Game.Ingame
         {
             _renderer.color = Color.white;
             _renderer.enabled = true;
+            SetRaised(false);
         }
 
         public void OnReturnToPool()

@@ -25,10 +25,12 @@ namespace Game.Ingame
 
         private IReadOnlyList<RolledDie> _rolledDice;
         private bool[] _isRevealedByDie;
+        private bool[] _isTossedAgainByDie;
         private float _phaseElapsedSeconds;
         private bool _isLineupDirty = true;
         private DiceArrival _nextArrival = DiceArrival.Purchase;
         private bool _isAllSettled;
+        private bool _isSettleTimedOut;
 
         public RollFlow(
             IDiceTub tub,
@@ -58,7 +60,8 @@ namespace Game.Ingame
 
             _state.OnDiceCountChanged += MarkLineupDirty;
             _state.OnFreeDiceAdded += MarkFreeDiceArriving;
-            _tub.OnDieSettled += RevealDie;
+            _tub.OnDieSettled += SettleDie;
+            _tub.OnDieTossedAgain += AnnounceLuckySixToss;
             _tub.OnAllSettled += MarkAllSettled;
         }
 
@@ -67,6 +70,10 @@ namespace Game.Ingame
         public event Action<IReadOnlyList<DiceRow>> OnDiceLineupChanged;
 
         public event Action<int, RolledDie> OnDieRevealed;
+
+        public event Action<int, RolledDie> OnLuckySixLanded;
+
+        public event Action<int> OnLuckySixTossed;
 
         public event Action<DieFaceChange> OnDieFaceRaised;
 
@@ -145,6 +152,7 @@ namespace Game.Ingame
                     ScoreRoll();
                     break;
                 case RollPhase.Settling when !_isAllSettled && _phaseElapsedSeconds >= _settleTimeoutSeconds:
+                    _isSettleTimedOut = true;
                     _tub.ForceSettleAll();
                     break;
                 case RollPhase.Scoring when !_rollPresentation.IsPresenting:
@@ -157,7 +165,8 @@ namespace Game.Ingame
         {
             _state.OnDiceCountChanged -= MarkLineupDirty;
             _state.OnFreeDiceAdded -= MarkFreeDiceArriving;
-            _tub.OnDieSettled -= RevealDie;
+            _tub.OnDieSettled -= SettleDie;
+            _tub.OnDieTossedAgain -= AnnounceLuckySixToss;
             _tub.OnAllSettled -= MarkAllSettled;
         }
 
@@ -195,7 +204,9 @@ namespace Game.Ingame
         {
             _rolledDice = _rollService.BeginRoll(shake, _lineup.Dice, isAutoRoll);
             _isRevealedByDie = new bool[_rolledDice.Count];
+            _isTossedAgainByDie = new bool[_rolledDice.Count];
             _isAllSettled = false;
+            _isSettleTimedOut = false;
         }
 
         private void Toss(float tossPower)
@@ -233,10 +244,35 @@ namespace Game.Ingame
             }
         }
 
+        private void SettleDie(int dieIndex)
+        {
+            _giftBoxOpener.TryOpenGift(dieIndex);
+            bool isFirstLuckySix = _rolledDice[dieIndex].IsLuckySixRerolled && !_isTossedAgainByDie[dieIndex];
+            if (!isFirstLuckySix)
+            {
+                RevealDie(dieIndex);
+                return;
+            }
+
+            _isTossedAgainByDie[dieIndex] = true;
+            OnLuckySixLanded?.Invoke(dieIndex, _rolledDice[dieIndex]);
+            if (_isSettleTimedOut)
+            {
+                RevealDie(dieIndex);
+                return;
+            }
+
+            _tub.TossDieAgain(dieIndex);
+        }
+
+        private void AnnounceLuckySixToss(int dieIndex)
+        {
+            OnLuckySixTossed?.Invoke(dieIndex);
+        }
+
         private void RevealDie(int dieIndex)
         {
             _isRevealedByDie[dieIndex] = true;
-            _giftBoxOpener.TryOpenGift(dieIndex);
             IReadOnlyList<DieFaceRaise> raises = ApplySettleEffect(dieIndex);
             OnDieRevealed?.Invoke(dieIndex, _rolledDice[dieIndex]);
             foreach (DieFaceRaise raise in raises)

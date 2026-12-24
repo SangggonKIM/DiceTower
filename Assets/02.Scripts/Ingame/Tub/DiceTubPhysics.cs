@@ -24,6 +24,7 @@ namespace Game.Ingame
         private readonly DiceSettleTracker _settleTracker;
         private readonly DiceChuteEntry _chuteEntry;
         private readonly DiceImpactSensor _impactSensor;
+        private readonly DiceRetosser _retosser;
         private readonly List<PhysicsBody> _dieBodies = new List<PhysicsBody>();
         private readonly List<PhysicsShape> _dieShapes = new List<PhysicsShape>();
         private readonly List<float?> _snappedAngles = new List<float?>();
@@ -45,6 +46,7 @@ namespace Game.Ingame
             _fillArea = maxDiceCount * settings.DieMinSize * settings.DieMinSize;
             _dieSize = settings.DieMaxSize;
             _settleTracker = new DiceSettleTracker(settings.SettleSpeed, settings.SettleHoldSeconds);
+            _retosser = new DiceRetosser(settings.Retoss);
             _dieSurfaceDefinition = CreateDieSurfaceDefinition();
             _world = PhysicsWorld.Create(CreateWorldDefinition(settings));
             CreateWalls();
@@ -53,6 +55,8 @@ namespace Game.Ingame
         public event Action<int> OnDieSettled;
 
         public event Action OnAllSettled;
+
+        public event Action<int> OnDieTossedAgain;
 
         private enum TubMotion
         {
@@ -145,6 +149,7 @@ namespace Game.Ingame
             _chuteEntry.FinishAll(_dieBodies, _dieSize);
             _motion = TubMotion.Flying;
             _settleTracker.ResetAll(_dieBodies.Count);
+            _retosser.Clear();
             float spinRadians = _settings.TossSpinDegrees * Mathf.Deg2Rad;
             for (int dieIndex = 0; dieIndex < _dieBodies.Count; dieIndex++)
             {
@@ -160,12 +165,20 @@ namespace Game.Ingame
             FinishIfAllSettled();
         }
 
+        public void TossDieAgain(int dieIndex)
+        {
+            _settleTracker.Unsettle(dieIndex);
+            _retosser.Enqueue(dieIndex);
+        }
+
         public void ForceSettleAll()
         {
             if (_motion != TubMotion.Flying)
             {
                 return;
             }
+
+            _retosser.Clear();
 
             for (int dieIndex = 0; dieIndex < _dieBodies.Count; dieIndex++)
             {
@@ -358,6 +371,7 @@ namespace Game.Ingame
 
             if (_motion == TubMotion.Flying)
             {
+                _retosser.Advance(fixedTimeStep, _dieBodies, ReportTossedAgain);
                 TrackSettling(fixedTimeStep);
             }
         }
@@ -401,6 +415,11 @@ namespace Game.Ingame
         {
             for (int dieIndex = 0; dieIndex < _dieBodies.Count; dieIndex++)
             {
+                if (_retosser.IsWaiting(dieIndex))
+                {
+                    continue;
+                }
+
                 PhysicsBody body = _dieBodies[dieIndex];
                 float speed = body.linearVelocity.magnitude;
                 if (_settleTracker.TrackDie(dieIndex, speed, body.awake, fixedTimeStep))
@@ -417,6 +436,12 @@ namespace Game.Ingame
             float angleDegrees = _dieBodies[dieIndex].rotation.angle * Mathf.Rad2Deg;
             _snappedAngles[dieIndex] = Mathf.Round(angleDegrees / SnapAngleDegrees) * SnapAngleDegrees;
             OnDieSettled?.Invoke(dieIndex);
+        }
+
+        private void ReportTossedAgain(int dieIndex)
+        {
+            _snappedAngles[dieIndex] = null;
+            OnDieTossedAgain?.Invoke(dieIndex);
         }
 
         private void FinishIfAllSettled()

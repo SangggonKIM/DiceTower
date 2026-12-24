@@ -16,6 +16,11 @@ namespace Game.Ingame
 
         event Action<int, RolledDie> OnDieRevealed;
 
+        // LUCKY SIX: 처음 멈춘 눈이 6이라 이 주사위만 한 번 더 굴린다. 다시 나온 눈은 OnDieRevealed로 알린다.
+        event Action<int, RolledDie> OnLuckySixLanded;
+
+        event Action<int> OnLuckySixTossed;
+
         // 정착 효과(Explosive)로 다른 주사위의 눈이 올랐을 때.
         event Action<DieFaceChange> OnDieFaceRaised;
 

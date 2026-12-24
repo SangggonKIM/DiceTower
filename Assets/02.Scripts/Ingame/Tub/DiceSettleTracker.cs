@@ -65,6 +65,18 @@ namespace Game.Ingame
             return true;
         }
 
+        public void Unsettle(int dieIndex)
+        {
+            if (!_isSettled[dieIndex])
+            {
+                return;
+            }
+
+            _isSettled[dieIndex] = false;
+            _slowSeconds[dieIndex] = 0f;
+            SettledCount--;
+        }
+
         private void MarkSettled(int dieIndex)
         {
             _isSettled[dieIndex] = true;
