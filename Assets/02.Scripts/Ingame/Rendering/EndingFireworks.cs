@@ -203,6 +203,11 @@ namespace Game.Ingame
         // Common 주사위는 흰색이라 폭죽 색을 무작위로 섞는다.
         private Color PickDiceColor(DiceRow dice)
         {
+            if (dice.Rarity == Rarities.Legendary)
+            {
+                return PrismPalette.PickRandom();
+            }
+
             if (dice.Rarity != Rarities.Common && ColorUtility.TryParseHtmlString(dice.Color, out Color diceColor))
             {
                 return diceColor;

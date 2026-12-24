@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24f12231475444f478baf08b67ca0221, type: 3}
+  m_Name: dice_glows
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.DiceGlowTable
+  _glows:
+  - _rarity: Common
+    _diceMaterial: {fileID: 2100000, guid: 1c9bf086ed9f1a84cb549cd2e3c6483a, type: 2}
+    _haloMaterial: {fileID: 2100000, guid: 935a9cf558bd9604ea64c3e4597076c2, type: 2}
+    _haloAlpha: 0
+  - _rarity: Uncommon
+    _diceMaterial: {fileID: 2100000, guid: 1c9bf086ed9f1a84cb549cd2e3c6483a, type: 2}
+    _haloMaterial: {fileID: 2100000, guid: 935a9cf558bd9604ea64c3e4597076c2, type: 2}
+    _haloAlpha: 0.4
+  - _rarity: Rare
+    _diceMaterial: {fileID: 2100000, guid: 1c9bf086ed9f1a84cb549cd2e3c6483a, type: 2}
+    _haloMaterial: {fileID: 2100000, guid: 935a9cf558bd9604ea64c3e4597076c2, type: 2}
+    _haloAlpha: 0.55
+  - _rarity: Epic
+    _diceMaterial: {fileID: 2100000, guid: 1c9bf086ed9f1a84cb549cd2e3c6483a, type: 2}
+    _haloMaterial: {fileID: 2100000, guid: 935a9cf558bd9604ea64c3e4597076c2, type: 2}
+    _haloAlpha: 0.75
+  - _rarity: Legendary
+    _diceMaterial: {fileID: 2100000, guid: ea03b3c6cb882244caf705dadd15e714, type: 2}
+    _haloMaterial: {fileID: 2100000, guid: d5786422c05b96f4ea52599172ff0ec7, type: 2}
+    _haloAlpha: 1

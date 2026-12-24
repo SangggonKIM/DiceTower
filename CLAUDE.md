@@ -109,6 +109,10 @@ Assets/02.Scripts/
 - 잔 안쪽 모양은 `09.Materials/WhiskyLiquor.mat` 값 하나로 셰이더와 `GlassShape`가 같이 쓴다. 잔 그림(`Tools/Art/augment-glass.mjs`)을 바꾸면 이 값도 맞춘다. 수면 식은 셰이더의 `surface`와 `LiquorPose.SurfaceAt`이 같아야 한다.
 - 술잔 아래 좌표와 크기는 모두 술잔 그림의 픽셀 단위다(`Glass` 오브젝트가 3배 확대). 출렁임·시간·물방울은 `AugmentGlassView`, 떠 있는 느낌은 `AugmentIce` 프리팹 인스펙터에서 조절한다.
 
+## 주사위 셰이더
+- 통 안 주사위와 전시대 주사위는 `PixelDice` 셰이더(CRT 주사선, RGB 번짐, 네온 가장자리)로 그린다. 희귀도별 재질과 후광 세기는 `07.Datas/DiceLooks/dice_glows.asset`, 전시대 재질은 `dice_stand_looks.asset`에서 고른다. 효과 세기는 `DiceCrt`·`DicePrism` 머티리얼에서 조절한다.
+- Legendary(GENESIS)는 `DicePrism` 재질이라 테이블의 `Color` 대신 무지갯빛으로 칠한다. 셰이더를 못 쓰는 폭죽과 글자는 `PrismPalette`에서 색을 뽑는다.
+
 ## 작업 방식
 - 큰 변경 전에는 접근 방식을 3~5줄로 먼저 설명하고 시작한다.
 - 한 번에 한 기능. 파일 여러 개를 건드리면 어떤 파일을 왜 바꾸는지 먼저 말한다.
