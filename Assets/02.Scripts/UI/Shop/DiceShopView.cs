@@ -12,18 +12,19 @@ namespace Game.UI
     // 수량을 골라 사는 상점 화면. 주사위 구매 패널과 승급 패널이 같은 화면을 쓰고, 다 산 뒤 문구만 다르다(FULL / MAX RANK).
     public sealed class DiceShopView : ViewBase
     {
+        private const int InitialQuantity = 1;
         private const int QuantityStep = 1;
-        private const int SingleQuantity = 1;
-        private const int TenQuantity = 10;
+        private const int LargeQuantityStep = 10;
 
         [SerializeField] private Button _decreaseButton;
         [SerializeField] private Button _increaseButton;
-        [SerializeField] private Button _singleButton;
-        [SerializeField] private Button _tenButton;
+        [SerializeField] private Button _resetButton;
+        [SerializeField] private Button _addTenButton;
         [SerializeField] private Button _maxButton;
         [SerializeField] private Button _buyButton;
         [SerializeField] private UnaffordablePress _unaffordablePress;
-        [SerializeField] private TMP_Text _quantityText;
+        [SerializeField] private DiceQuantityView _quantityDice;
+        [SerializeField] private TMP_Text _soldOutText;
         [SerializeField] private TMP_Text _priceText;
         [SerializeField] private TimedStatusText _statusText;
         [SerializeField] private string _soldOutLabel = "FULL";
@@ -50,8 +51,8 @@ namespace Game.UI
         {
             _decreaseButton.onClick.AddListener(DecreaseQuantity);
             _increaseButton.onClick.AddListener(IncreaseQuantity);
-            _singleButton.onClick.AddListener(SelectSingle);
-            _tenButton.onClick.AddListener(SelectTen);
+            _resetButton.onClick.AddListener(ResetQuantity);
+            _addTenButton.onClick.AddListener(AddTen);
             _maxButton.onClick.AddListener(SelectMax);
             _buyButton.onClick.AddListener(PurchaseSelected);
             _shop.OnQuoteChanged += RenderQuote;
@@ -63,8 +64,8 @@ namespace Game.UI
         {
             _decreaseButton.onClick.RemoveListener(DecreaseQuantity);
             _increaseButton.onClick.RemoveListener(IncreaseQuantity);
-            _singleButton.onClick.RemoveListener(SelectSingle);
-            _tenButton.onClick.RemoveListener(SelectTen);
+            _resetButton.onClick.RemoveListener(ResetQuantity);
+            _addTenButton.onClick.RemoveListener(AddTen);
             _maxButton.onClick.RemoveListener(SelectMax);
             _buyButton.onClick.RemoveListener(PurchaseSelected);
             _shop.OnQuoteChanged -= RenderQuote;
@@ -81,14 +82,14 @@ namespace Game.UI
             _shop.StepQuantity(QuantityStep);
         }
 
-        private void SelectSingle()
+        private void ResetQuantity()
         {
-            _shop.SelectQuantity(SingleQuantity);
+            _shop.SelectQuantity(InitialQuantity);
         }
 
-        private void SelectTen()
+        private void AddTen()
         {
-            _shop.SelectQuantity(TenQuantity);
+            _shop.StepQuantity(LargeQuantityStep);
         }
 
         private void SelectMax()
@@ -114,7 +115,9 @@ namespace Game.UI
         {
             _shownQuote = quote;
             bool isSoldOut = quote.Quantity <= 0;
-            _quantityText.text = isSoldOut ? _soldOutLabel : "x" + quote.Quantity;
+            _quantityDice.gameObject.SetActive(!isSoldOut);
+            _quantityDice.ShowQuantity(quote.Quantity);
+            _soldOutText.text = isSoldOut ? _soldOutLabel : string.Empty;
             _priceText.text = isSoldOut ? "-" : NumberFormatter.Format(quote.TotalPrice);
             _priceText.color = quote.CanAfford ? _affordablePriceColor : _unaffordablePriceColor;
             _unaffordablePress.IsUnaffordable = !isSoldOut && !quote.CanAfford;

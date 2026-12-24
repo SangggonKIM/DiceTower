@@ -5,7 +5,7 @@ using Game.Data;
 
 namespace Game.Outgame.Shop
 {
-    // 구매 수량 선택(1씩, x1, x10, MAX)과 그 수량의 가격·구매 가능 여부를 계산한다. 골드나 보유 수가 바뀌면 다시 알린다.
+    // 구매 수량 선택(1씩, 초기화, +10, MAX, 최대 99개)과 그 수량의 가격·구매 가능 여부를 계산한다. 골드나 보유 수가 바뀌면 다시 알린다.
     public sealed class DiceShopManager : IQuantityShop, IDisposable
     {
         private readonly GameState _state;
