@@ -5,6 +5,15 @@ TextureImporter:
   - first:
       213: 4167903375289636159
     second: cursor_click_0
+  - first:
+      213: 7800453896782083048
+    second: cursor_click_1
+  - first:
+      213: 4936932435142705335
+    second: cursor_click_2
+  - first:
+      213: 8725916753317333588
+    second: cursor_click_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -131,7 +140,7 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 68
+        width: 17
         height: 17
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -143,6 +152,72 @@ TextureImporter:
       bones: []
       spriteID: f355a4e890e57d930800000000000000
       internalID: 4167903375289636159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursor_click_1
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e3f1849d77c04c60800000000000000
+      internalID: 7800453896782083048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursor_click_2
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b009cc84e1838440800000000000000
+      internalID: 4936932435142705335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cursor_click_3
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45a0c152e0fa81970800000000000000
+      internalID: 8725916753317333588
       vertices: []
       indices: 
       edges: []
@@ -162,6 +237,9 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       cursor_click_0: 4167903375289636159
+      cursor_click_1: 7800453896782083048
+      cursor_click_2: 4936932435142705335
+      cursor_click_3: 8725916753317333588
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

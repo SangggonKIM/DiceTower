@@ -40,17 +40,26 @@ const SPADE = [
 ];
 const SPADE_LOOKS = {
   cursor_spade: { o: '#14101f', w: '#ffffff', f: '#f4ecd8', s: '#a89cae' },
-  cursor_spade_pressed: { o: '#14101f', w: '#fff6d0', f: '#ffdc88', s: '#c08a3c' },
+  cursor_spade_pressed: { o: '#000000', w: '#ffffff', f: '#ffffff', s: '#ffffff' },
 };
 for (const [name, look] of Object.entries(SPADE_LOOKS)) save(name, SPADE[0].length, SPADE.length, (x, y) => look[SPADE[y][x]]);
 
-// 누른 자리에서 튀는 네 갈래 빛.
-const CLICK_RAYS = [[1, 3], [3, 5], [5, 6], [7, 7]];
-save('cursor_click', 17 * CLICK_RAYS.length, 17, (sheetX, y) => {
-  const [from, to] = CLICK_RAYS[Math.floor(sheetX / 17)], dx = Math.abs(sheetX % 17 - 8), dy = Math.abs(y - 8);
-  if (dx !== dy) return null;
-  return dx < from || dx > to ? null : dx === to ? '#ffdc88' : '#ffffff';
-}, `cell 17, ${CLICK_RAYS.length}장`);
+// 누른 한 점에서 터지는 흰 불꽃: 점 → 뾰족한 별 → 속이 검은 별 → 점. 어떤 배경에서도 보이게 검은 테두리를 두른다.
+const CLICK_CELL = 17;
+const isInStar = (dx, dy, reach) => Math.abs(dx) ** .65 + Math.abs(dy) ** .65 <= reach ** .65 + .01;
+const CLICK_SPARK_FRAMES = [
+  { isLit: (dx, dy) => dx * dx + dy * dy <= 5 },
+  { isLit: (dx, dy) => isInStar(dx, dy, 7) },
+  { isLit: (dx, dy) => isInStar(dx, dy, 5), isHollow: (dx, dy) => Math.abs(dx) + Math.abs(dy) <= 1 },
+  { isLit: (dx, dy) => Math.abs(dx) + Math.abs(dy) <= 1 },
+];
+const EDGES = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+save('cursor_click', CLICK_CELL * CLICK_SPARK_FRAMES.length, CLICK_CELL, (sheetX, y) => {
+  const { isLit, isHollow } = CLICK_SPARK_FRAMES[Math.floor(sheetX / CLICK_CELL)], dx = sheetX % CLICK_CELL - 8, dy = y - 8;
+  if (isHollow?.(dx, dy)) return '#000000';
+  if (isLit(dx, dy)) return '#ffffff';
+  return EDGES.some(([ex, ey]) => isLit(dx + ex, dy + ey)) ? '#000000' : null;
+}, `cell ${CLICK_CELL}, ${CLICK_SPARK_FRAMES.length}장`);
 
 const PALETTE = {
   black: '#030207', coffee: '#1c0b0b', maroon: '#511317', wine: '#65021e', red: '#8c272b', tan: '#a38052', gold: '#bc9549',

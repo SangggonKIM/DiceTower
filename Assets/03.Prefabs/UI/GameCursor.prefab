@@ -268,9 +268,9 @@ MonoBehaviour:
   - {fileID: 1285866325338645837, guid: 91aa8d7ba969c7f498f154df34879436, type: 3}
   - {fileID: 8626429023032579292, guid: 91aa8d7ba969c7f498f154df34879436, type: 3}
   - {fileID: 6357296859558523459, guid: 91aa8d7ba969c7f498f154df34879436, type: 3}
-  _idleTurnsPerSecond: 0.35
-  _heldTurnsPerSecond: 2.4
-  _releasedTurnsPerSecond: 3.2
+  _idleTurnsPerSecond: 0.12
+  _heldTurnsPerSecond: 0.8
+  _releasedTurnsPerSecond: 1.1
   _speedUpSeconds: 0.8
   _slowDownSeconds: 1.6
 --- !u!1 &6057243904478603292
@@ -286,7 +286,7 @@ GameObject:
   - component: {fileID: 5079300201000554095}
   - component: {fileID: 1493138058875192206}
   m_Layer: 5
-  m_Name: ClickRays
+  m_Name: ClickSpark
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -364,6 +364,9 @@ MonoBehaviour:
   _image: {fileID: 5079300201000554095}
   _frames:
   - {fileID: 4167903375289636159, guid: 8965513b6ec377341a42eff19b4b5f2f, type: 3}
+  - {fileID: 7800453896782083048, guid: 8965513b6ec377341a42eff19b4b5f2f, type: 3}
+  - {fileID: 4936932435142705335, guid: 8965513b6ec377341a42eff19b4b5f2f, type: 3}
+  - {fileID: 8725916753317333588, guid: 8965513b6ec377341a42eff19b4b5f2f, type: 3}
   _framesPerSecond: 20
 --- !u!1 &7163792549635328874
 GameObject:
@@ -486,8 +489,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 580393738733559847}
   - {fileID: 358662306572061013}
+  - {fileID: 580393738733559847}
   m_Father: {fileID: 3652415576069230648}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -534,7 +537,7 @@ MonoBehaviour:
   _image: {fileID: 5894123681446989647}
   _restSprite: {fileID: 21300000, guid: d2513355d1032be4a83c60696ee3faff, type: 3}
   _pressedSprite: {fileID: 21300000, guid: 879dba10245833b4aa8ff991db5174ac, type: 3}
-  _clickRays: {fileID: 1493138058875192206}
+  _clickSpark: {fileID: 1493138058875192206}
 --- !u!1 &7608076443889292805
 GameObject:
   m_ObjectHideFlags: 0

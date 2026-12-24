@@ -11,9 +11,9 @@ namespace Game.UI
         [SerializeField] private Image _wheelImage;
         [Tooltip("한 바퀴를 고르게 나눈 그림.")]
         [SerializeField] private Sprite[] _turnFrames;
-        [SerializeField] private float _idleTurnsPerSecond = 0.35f;
-        [SerializeField] private float _heldTurnsPerSecond = 2.4f;
-        [SerializeField] private float _releasedTurnsPerSecond = 3.2f;
+        [SerializeField] private float _idleTurnsPerSecond = 0.12f;
+        [SerializeField] private float _heldTurnsPerSecond = 0.8f;
+        [SerializeField] private float _releasedTurnsPerSecond = 1.1f;
         [SerializeField] private float _speedUpSeconds = 0.8f;
         [SerializeField] private float _slowDownSeconds = 1.6f;
 
