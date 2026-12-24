@@ -5,18 +5,23 @@ using UnityEngine;
 
 namespace Game.UI
 {
-    // 점수가 한 스텝 붙을 때마다 틱이 한 음씩 올라가고, 짧은 정적 뒤 확인음으로 끝난다. 다음 굴림은 처음 음부터 다시 오른다.
+    // 주사위가 쌓일 때는 틱이, 보너스 줄이 붙을 때는 드르릉 소리가 한 음씩 올라가고, 짧은 정적 뒤 확인음으로 끝난다. 다음 굴림은 처음 음부터 다시 오른다.
     // 목표를 넘긴 굴림의 마지막 소리는 IPerfectHit이 낸다.
     public sealed class RollScoreSfxPresenter : ViewBase
     {
         [SerializeField] private SfxData _tickSfx;
-        [Tooltip("족보 스텝에서 틱 밑에 깔리는 화음.")]
+        [Tooltip("보너스 줄(족보·배수)이 하나 붙을 때마다.")]
+        [SerializeField] private SfxData _bonusSfx;
+        [Tooltip("배수 줄(xN)에서 숫자가 치솟는 소리. 보너스 소리에 겹친다.")]
+        [SerializeField] private SfxData _multiplierRiseSfx;
+        [Tooltip("족보 줄에서 보너스 소리 밑에 깔리는 화음.")]
         [SerializeField] private SfxData _comboSfx;
         [SerializeField] private SfxData _finalSfx;
         [Tooltip("목표를 넘기지 못한 최종 점수에서 확인음 밑에 깔린다.")]
         [SerializeField] private SfxData _finalJumpSfx;
         [SerializeField] private SfxData _coinSfx;
         [SerializeField] private PitchLadderData _scoreLadder;
+        [SerializeField] private PitchLadderData _bonusLadder;
         [Tooltip("ComboTable의 연출 단계(시안 → 초록 → 마젠타 → 노랑)마다 화음을 올린다.")]
         [SerializeField] private PitchLadderData _comboTierLadder;
         [SerializeField] private PitchLadderData _coinLadder;
@@ -38,8 +43,8 @@ namespace Game.UI
         protected override void Subscribe()
         {
             _scoreEvents.OnScoreStarted += RestartCoinLadder;
-            _scoreEvents.OnScoreStepShown += PlayTick;
-            _scoreEvents.OnComboLineShown += PlayCombo;
+            _scoreEvents.OnDiceStepShown += PlayTick;
+            _scoreEvents.OnBonusShown += PlayBonus;
             _scoreEvents.OnFinalGoldShown += PlayFinal;
             _scoreEvents.OnCoinArrived += PlayCoin;
         }
@@ -47,8 +52,8 @@ namespace Game.UI
         protected override void Unsubscribe()
         {
             _scoreEvents.OnScoreStarted -= RestartCoinLadder;
-            _scoreEvents.OnScoreStepShown -= PlayTick;
-            _scoreEvents.OnComboLineShown -= PlayCombo;
+            _scoreEvents.OnDiceStepShown -= PlayTick;
+            _scoreEvents.OnBonusShown -= PlayBonus;
             _scoreEvents.OnFinalGoldShown -= PlayFinal;
             _scoreEvents.OnCoinArrived -= PlayCoin;
         }
@@ -64,14 +69,22 @@ namespace Game.UI
             _coinStep = 0;
         }
 
-        private void PlayTick(int stepIndex)
+        private void PlayTick(int diceStepIndex)
         {
-            _sfxPlayer.PlaySfx(_tickSfx, _scoreLadder.ShapeAtStep(stepIndex));
+            _sfxPlayer.PlaySfx(_tickSfx, _scoreLadder.ShapeAtStep(diceStepIndex));
         }
 
-        private void PlayCombo(ComboTier tier)
+        private void PlayBonus(int bonusIndex, ScoreBonus bonus)
         {
-            _sfxPlayer.PlaySfx(_comboSfx, _comboTierLadder.ShapeAtStep(Array.IndexOf(_comboTable.Tiers, tier)));
+            SfxShape raisedShape = _bonusLadder.ShapeAtStep(bonusIndex);
+            _sfxPlayer.PlaySfx(_bonusSfx, raisedShape);
+            if (bonus.IsCombo)
+            {
+                _sfxPlayer.PlaySfx(_comboSfx, _comboTierLadder.ShapeAtStep(Array.IndexOf(_comboTable.Tiers, bonus.Tier)));
+                return;
+            }
+
+            _sfxPlayer.PlaySfx(_multiplierRiseSfx, raisedShape);
         }
 
         private void PlayFinal(bool isGoalReached)

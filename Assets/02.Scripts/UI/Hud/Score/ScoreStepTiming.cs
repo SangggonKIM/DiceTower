@@ -3,69 +3,57 @@ using UnityEngine;
 
 namespace Game.UI
 {
-    // 점수 스텝 간격. 굴림마다 처음 간격에서 시작해 점점 빨라지고, 정산까지 합친 연출이 최대 시간을 넘지 않는다.
+    // 점수 스텝 간격. 주사위는 빠르게 쌓고 보너스 줄은 하나씩 읽히게 천천히 붙는다. 정산까지 합친 연출이 최대 시간을 넘지 않는다.
     [Serializable]
     public sealed class ScoreStepTiming
     {
-        [SerializeField, Min(0.01f)] private float _firstIntervalSeconds = 0.18f;
-        [Tooltip("스텝마다 간격에 곱하는 비율. 0.92면 8%씩 짧아진다.")]
-        [SerializeField, Range(0.5f, 1f)] private float _intervalRatio = 0.92f;
-        [SerializeField, Min(0.01f)] private float _minIntervalSeconds = 0.06f;
-        [Tooltip("마지막 틱과 최종 점수 사이의 정적.")]
+        [SerializeField] private StepCadence _diceCadence = new StepCadence(0.12f, 0.9f, 0.05f);
+        [Tooltip("보너스 줄(족보·배수)이 하나씩 나오는 박자.")]
+        [SerializeField] private StepCadence _bonusCadence = new StepCadence(0.28f, 0.92f, 0.13f);
+        [Tooltip("주사위 점수를 쌓는 데 쓰는 최대 시간. 주사위가 많으면 이 안에 들어오게 묶는다.")]
+        [SerializeField, Min(0.05f)] private float _maxDiceSeconds = 0.55f;
+        [Tooltip("마지막 줄과 최종 점수 사이의 정적.")]
         [SerializeField, Min(0f)] private float _silenceSeconds = 0.15f;
         [Tooltip("점수 시작부터 동전 정산이 끝날 때까지의 최대 시간(x1 배속). 목표 돌파 히트스톱이 이 뒤에 더해지므로 3초보다 조금 짧게 둔다.")]
         [SerializeField, Min(1f)] private float _maxTotalSeconds = 2.9f;
 
-        public float SilenceSeconds
+        public int CountDiceStepsThatFit()
         {
-            get { return _silenceSeconds; }
+            return _diceCadence.CountStepsThatFit(_maxDiceSeconds);
         }
 
-        // reservedSeconds: 스텝 말고 최종 점수·정산이 쓰는 시간.
-        public int CountStepsThatFit(float reservedSeconds)
+        // 스텝마다 다음 스텝까지 기다리는 시간. 마지막 스텝 뒤에는 정적이 온다.
+        // reservedSeconds: 스텝 말고 최종 점수·정산이 쓰는 시간. 보너스 줄이 많아 넘치면 보너스 간격만 같은 비율로 줄인다.
+        public float[] CalculateIntervals(int diceStepCount, int bonusStepCount, float reservedSeconds)
         {
-            float remainingSeconds = CalculateStepBudget(reservedSeconds);
-            int stepCount = 1;
-            while (remainingSeconds >= CalculateInterval(stepCount - 1))
+            var intervals = new float[diceStepCount + bonusStepCount];
+            float diceSeconds = 0f;
+            for (int stepIndex = 0; stepIndex < diceStepCount - 1; stepIndex++)
             {
-                remainingSeconds -= CalculateInterval(stepCount - 1);
-                stepCount++;
+                intervals[stepIndex] = _diceCadence.CalculateInterval(stepIndex);
+                diceSeconds += intervals[stepIndex];
             }
 
-            return stepCount;
-        }
-
-        // 묶어도 스텝이 넘치면(족보·배수만으로 가득 찬 경우) 간격 전체를 같은 비율로 줄인다.
-        public float[] CalculateIntervals(int stepCount, float reservedSeconds)
-        {
-            var intervals = new float[Math.Max(0, stepCount - 1)];
-            float totalSeconds = 0f;
-            for (int stepIndex = 0; stepIndex < intervals.Length; stepIndex++)
+            float bonusBudget = Mathf.Max(0f, _maxTotalSeconds - reservedSeconds - _silenceSeconds - diceSeconds);
+            float bonusScale = Mathf.Min(1f, bonusBudget / Mathf.Max(bonusBudget, SumBonusSeconds(bonusStepCount)));
+            for (int bonusIndex = 0; bonusIndex < bonusStepCount; bonusIndex++)
             {
-                intervals[stepIndex] = CalculateInterval(stepIndex);
-                totalSeconds += intervals[stepIndex];
+                intervals[diceStepCount - 1 + bonusIndex] = _bonusCadence.CalculateInterval(bonusIndex) * bonusScale;
             }
 
-            float budgetSeconds = CalculateStepBudget(reservedSeconds);
-            if (totalSeconds > budgetSeconds)
-            {
-                for (int stepIndex = 0; stepIndex < intervals.Length; stepIndex++)
-                {
-                    intervals[stepIndex] *= budgetSeconds / totalSeconds;
-                }
-            }
-
+            intervals[intervals.Length - 1] = _silenceSeconds;
             return intervals;
         }
 
-        private float CalculateStepBudget(float reservedSeconds)
+        private float SumBonusSeconds(int bonusStepCount)
         {
-            return Mathf.Max(0f, _maxTotalSeconds - reservedSeconds - _silenceSeconds);
-        }
+            float totalSeconds = 0f;
+            for (int bonusIndex = 0; bonusIndex < bonusStepCount; bonusIndex++)
+            {
+                totalSeconds += _bonusCadence.CalculateInterval(bonusIndex);
+            }
 
-        private float CalculateInterval(int stepIndex)
-        {
-            return Mathf.Max(_minIntervalSeconds, _firstIntervalSeconds * Mathf.Pow(_intervalRatio, stepIndex));
+            return totalSeconds;
         }
     }
 }

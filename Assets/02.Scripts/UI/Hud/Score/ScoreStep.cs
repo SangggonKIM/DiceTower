@@ -3,45 +3,42 @@ using System.Collections.Generic;
 
 namespace Game.UI
 {
-    // 점수가 한 번 오르는 순간. 주사위 스텝은 점수 합을, 족보·배수 스텝은 배율을 올린다.
+    // 점수가 한 번 오르는 순간. 주사위 스텝은 점수 합을 쌓고, 보너스 스텝은 족보·배수 하나를 얹는다.
     public sealed class ScoreStep
     {
-        private ScoreStep(double scoreSum, double multiplier, IReadOnlyList<int> dieIndices, double addedPoints, IReadOnlyList<BreakdownLine> lines)
+        private const double NoGrowth = 1;
+
+        private ScoreStep(double runningScore, double growth, IReadOnlyList<int> dieIndices, double addedPoints, ScoreBonus bonus)
         {
-            ScoreSum = scoreSum;
-            Multiplier = multiplier;
+            RunningScore = runningScore;
+            Growth = growth;
             DieIndices = dieIndices;
             AddedPoints = addedPoints;
-            Lines = lines;
+            Bonus = bonus;
         }
 
-        // 이 스텝까지 더한 주사위 점수 합.
-        public double ScoreSum { get; }
+        // 이 스텝까지 계산한 점수.
+        public double RunningScore { get; }
 
-        // 이 스텝까지 곱한 배율.
-        public double Multiplier { get; }
+        // 이 스텝에서 점수가 몇 배가 됐는지. 주사위 스텝은 1이다.
+        public double Growth { get; }
 
-        // 이 스텝에서 튀는 주사위. 족보·배수 스텝은 비어 있다.
+        // 이 스텝에서 튀는 주사위. 보너스 스텝은 비어 있다.
         public IReadOnlyList<int> DieIndices { get; }
 
         public double AddedPoints { get; }
 
-        // 이 스텝에서 함께 펼쳐지는 내역 줄.
-        public IReadOnlyList<BreakdownLine> Lines { get; }
+        // 주사위 스텝이면 null.
+        public ScoreBonus Bonus { get; }
 
-        public double RunningScore
+        public static ScoreStep AddDice(double runningScore, IReadOnlyList<int> dieIndices, double addedPoints)
         {
-            get { return ScoreSum * Multiplier; }
+            return new ScoreStep(runningScore, NoGrowth, dieIndices, addedPoints, null);
         }
 
-        public static ScoreStep AddDice(double scoreSum, IReadOnlyList<int> dieIndices, double addedPoints, IReadOnlyList<BreakdownLine> lines)
+        public static ScoreStep ApplyBonus(double runningScore, double growth, ScoreBonus bonus)
         {
-            return new ScoreStep(scoreSum, 1, dieIndices, addedPoints, lines);
-        }
-
-        public static ScoreStep RaiseMultiplier(double scoreSum, double multiplier, IReadOnlyList<BreakdownLine> lines)
-        {
-            return new ScoreStep(scoreSum, multiplier, Array.Empty<int>(), 0, lines);
+            return new ScoreStep(runningScore, growth, Array.Empty<int>(), 0, bonus);
         }
     }
 }

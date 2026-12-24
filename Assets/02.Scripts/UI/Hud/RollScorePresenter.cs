@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace Game.UI
 {
-    // 기획서 4절 SCORING → PAYOUT 연출 순서: 주사위 → 족보 → 배수가 한 스텝씩 빨라지며 붙는다 → 짧은 정적 → 최종값 → 동전이 총 재화로 날아간다.
+    // 기획서 4절 SCORING → PAYOUT 연출 순서: 주사위가 SUM에 쌓인다 → 보너스 줄이 약한 것부터 하나씩 늘어난다 → 짧은 정적 → 최종값 → 동전이 총 재화로 날아간다.
     // 끝날 때까지 IsPresenting이 true라 RollFlow가 IDLE로 가지 않는다.
     public sealed class RollScorePresenter : ViewBase, IRollPresentation, IPayoutEvents, IRollScoreEvents
     {
@@ -22,20 +22,28 @@ namespace Game.UI
         private const float CoinFlightSeconds = 0.45f;
         private const float PayoutSeconds = CoinSpreadSeconds + CoinFlightSeconds;
         private const float ReservedSeconds = LeadSeconds + FinalHoldSeconds + PayoutSeconds;
-        private const float StepPanelShake = 0.5f;
+        private const float DicePanelShake = 0.5f;
+        private const float BonusPanelShake = 1.5f;
+        private const float BonusScreenShake = 0.05f;
+        // 배수가 작아도 뒤쪽 줄일수록 이만큼은 세게 튄다.
+        private const float LastBonusStrength = 0.6f;
+        private const float MaxRollUpSeconds = 0.25f;
         private const float FinalPanelShake = 2f;
         private const float FinalScreenShake = 0.08f;
         private const float MinDiePopStrength = 0.8f;
         private const float MaxDiePopStrength = 1.6f;
+        private const int SumRowCount = 1;
         private const string AddedPointsPrefix = "+";
 
         [SerializeField] private RectTransform _coinTarget;
+        [SerializeField] private ScoreBonusStackView _bonusStack;
         [SerializeField] private Color _lineColor = new Color(0f, 0.94f, 1f);
         [SerializeField] private Color _itemLineColor = new Color(1f, 0.84f, 0.2f);
         [SerializeField] private Color _addedPointsColor = new Color(1f, 0.95f, 0.6f);
         [SerializeField] private ScoreStepTiming _timing = new ScoreStepTiming();
 
         private RollService _rollService;
+        private IRollFlowEvents _rollFlow;
         private IDiceTubPoses _poses;
         private IDiePopper _diePopper;
         private IFloatingTextSpawner _floatingTextSpawner;
@@ -44,7 +52,7 @@ namespace Game.UI
         private IPerfectHit _perfectHit;
         private RecordGoalManager _recordGoalManager;
         private RollResultView _rollResultView;
-        private ScoreStepBuilder _stepBuilder;
+        private ScoreBonusCollector _bonusCollector;
         private Sequence _presentationSequence;
         private double _goalScore;
         private int _arrivedCoinCount;
@@ -53,9 +61,9 @@ namespace Game.UI
 
         public event Action OnScoreStarted;
 
-        public event Action<int> OnScoreStepShown;
+        public event Action<int> OnDiceStepShown;
 
-        public event Action<ComboTier> OnComboLineShown;
+        public event Action<int, ScoreBonus> OnBonusShown;
 
         public event Action<bool> OnFinalGoldShown;
 
@@ -65,6 +73,7 @@ namespace Game.UI
 
         public void Construct(
             RollService rollService,
+            IRollFlowEvents rollFlow,
             IDiceTubPoses poses,
             IDiePopper diePopper,
             ComboTable comboTable,
@@ -76,6 +85,7 @@ namespace Game.UI
             RollResultView rollResultView)
         {
             _rollService = rollService;
+            _rollFlow = rollFlow;
             _poses = poses;
             _diePopper = diePopper;
             _recordGoalManager = recordGoalManager;
@@ -84,7 +94,7 @@ namespace Game.UI
             _gameFeel = gameFeel;
             _perfectHit = perfectHit;
             _rollResultView = rollResultView;
-            _stepBuilder = new ScoreStepBuilder(comboTable, _lineColor, _itemLineColor);
+            _bonusCollector = new ScoreBonusCollector(comboTable, _itemLineColor);
             CompleteBinding();
         }
 
@@ -92,11 +102,13 @@ namespace Game.UI
         {
             _goalScore = _recordGoalManager.NextGoal;
             _rollService.OnRollCompleted += PresentRoll;
+            _rollFlow.OnPhaseChanged += FoldBonusStackOnToss;
         }
 
         protected override void Unsubscribe()
         {
             _rollService.OnRollCompleted -= PresentRoll;
+            _rollFlow.OnPhaseChanged -= FoldBonusStackOnToss;
             _presentationSequence?.Kill();
             IsPresenting = false;
         }
@@ -105,20 +117,36 @@ namespace Game.UI
         {
             _presentationSequence?.Kill();
             IsPresenting = true;
+            List<ScoreStep> diceSteps = ScoreStepBuilder.BuildDiceSteps(result, OrderDiceFromLeft(result.RolledDice.Count), _timing.CountDiceStepsThatFit());
+            List<ScoreStep> bonusSteps = ScoreStepBuilder.BuildBonusSteps(result.DiceScoreSum, _bonusCollector.CollectBonuses(result));
+            List<BreakdownLine> grantLines = CreateDiceGrantLines(result.DiceGrant);
+            float[] intervals = _timing.CalculateIntervals(diceSteps.Count, bonusSteps.Count, ReservedSeconds);
+
             _rollResultView.BeginRoll();
+            _bonusStack.BeginRoll(SumRowCount + grantLines.Count + bonusSteps.Count);
             OnScoreStarted?.Invoke();
 
-            List<ScoreStep> steps = _stepBuilder.BuildSteps(result, OrderDiceFromLeft(result.RolledDice.Count), _timing.CountStepsThatFit(ReservedSeconds));
-            float[] intervals = _timing.CalculateIntervals(steps.Count, ReservedSeconds);
-
             _presentationSequence = DOTween.Sequence().AppendInterval(LeadSeconds);
-            for (int stepIndex = 0; stepIndex < steps.Count; stepIndex++)
+            for (int stepIndex = 0; stepIndex < diceSteps.Count; stepIndex++)
             {
-                int shownIndex = stepIndex;
-                bool isLastStep = stepIndex == steps.Count - 1;
+                int diceIndex = stepIndex;
+                float waitSeconds = intervals[stepIndex];
+                _presentationSequence.AppendCallback(() => ShowDiceStep(diceSteps[diceIndex], diceIndex, waitSeconds));
+                if (stepIndex == diceSteps.Count - 1)
+                {
+                    _presentationSequence.AppendCallback(() => ShowDiceGrantLines(grantLines));
+                }
+
+                _presentationSequence.AppendInterval(waitSeconds);
+            }
+
+            for (int stepIndex = 0; stepIndex < bonusSteps.Count; stepIndex++)
+            {
+                int bonusIndex = stepIndex;
+                float waitSeconds = intervals[diceSteps.Count + stepIndex];
                 _presentationSequence
-                    .AppendCallback(() => ShowStep(steps[shownIndex], shownIndex))
-                    .AppendInterval(isLastStep ? _timing.SilenceSeconds : intervals[stepIndex]);
+                    .AppendCallback(() => ShowBonusStep(bonusSteps[bonusIndex], bonusIndex, bonusSteps.Count, waitSeconds))
+                    .AppendInterval(waitSeconds);
             }
 
             _presentationSequence
@@ -141,40 +169,58 @@ namespace Game.UI
             return dieOrder;
         }
 
-        private void ShowStep(ScoreStep step, int stepIndex)
+        private List<BreakdownLine> CreateDiceGrantLines(DiceGrant diceGrant)
         {
-            float intensity = ScoreIntensity.Calculate(step.RunningScore, _goalScore);
-            OnScoreStepShown?.Invoke(stepIndex);
-            _rollResultView.ShowStep(step.ScoreSum, step.Multiplier, intensity);
-            PopDice(step, intensity);
-
-            float panelShake = StepPanelShake * intensity;
-            foreach (BreakdownLine line in step.Lines)
+            var lines = new List<BreakdownLine>();
+            if (diceGrant.AddedDiceIds.Count > 0)
             {
-                _rollResultView.AppendLine(line.Text, line.Color);
-                if (line.Tier == null)
-                {
-                    continue;
-                }
-
-                OnComboLineShown?.Invoke(line.Tier);
-                panelShake = Mathf.Max(panelShake, line.Tier.Shake);
-                if (line.Tier.Flash)
-                {
-                    _rollResultView.Flash();
-                }
+                lines.Add(new BreakdownLine("GENESIS", "+" + diceGrant.AddedDiceIds.Count + " DICE", _lineColor));
             }
 
-            _rollResultView.Shake(panelShake);
+            if (diceGrant.Promotions.Count > 0)
+            {
+                lines.Add(new BreakdownLine("RANK UP", diceGrant.Promotions.Count.ToString(), _lineColor));
+            }
+
+            return lines;
+        }
+
+        private void ShowDiceStep(ScoreStep step, int diceStepIndex, float waitSeconds)
+        {
+            float intensity = ScoreIntensity.Calculate(step.RunningScore, _goalScore);
+            OnDiceStepShown?.Invoke(diceStepIndex);
+            _rollResultView.AddDiceScore(step.RunningScore, intensity, Mathf.Min(waitSeconds, MaxRollUpSeconds));
+            _rollResultView.Shake(DicePanelShake * intensity);
+            _bonusStack.ShowSum(step.RunningScore, 0f);
+            PopDice(step, intensity);
+        }
+
+        // 점수에 영향이 없는 줄이라 마지막 주사위와 함께 조용히 붙인다.
+        private void ShowDiceGrantLines(List<BreakdownLine> grantLines)
+        {
+            foreach (BreakdownLine line in grantLines)
+            {
+                _bonusStack.AddRow(line, 0f);
+            }
+        }
+
+        private void ShowBonusStep(ScoreStep step, int bonusIndex, int bonusCount, float waitSeconds)
+        {
+            float intensity = ScoreIntensity.Calculate(step.RunningScore, _goalScore);
+            float strength = Mathf.Max(ScoreIntensity.CalculateGrowth(step.Growth), LastBonusStrength * (bonusIndex + 1) / bonusCount);
+            OnBonusShown?.Invoke(bonusIndex, step.Bonus);
+            _bonusStack.AddRow(step.Bonus.Line, strength);
+            _rollResultView.RaiseScore(step.RunningScore, intensity, strength, Mathf.Min(waitSeconds, MaxRollUpSeconds));
+            _rollResultView.Shake(Mathf.Max(BonusPanelShake * strength, step.Bonus.Tier.Shake));
+            _gameFeel.AddScreenShake(BonusScreenShake * strength);
+            if (step.Bonus.Tier.Flash)
+            {
+                _rollResultView.Flash();
+            }
         }
 
         private void PopDice(ScoreStep step, float intensity)
         {
-            if (step.DieIndices.Count == 0)
-            {
-                return;
-            }
-
             float popStrength = Mathf.Lerp(MinDiePopStrength, MaxDiePopStrength, intensity);
             float positionSumX = 0f;
             float topY = float.MinValue;
@@ -198,6 +244,7 @@ namespace Game.UI
             OnFinalGoldShown?.Invoke(isGoalReached);
             _rollResultView.ShowFinalGold(gold, intensity);
             _rollResultView.Shake(FinalPanelShake * intensity);
+            _bonusStack.BounceAll(intensity);
             if (isGoalReached)
             {
                 _perfectHit.PlayPerfectHit();
@@ -227,6 +274,15 @@ namespace Game.UI
         {
             _arrivedCoinCount++;
             OnCoinArrived?.Invoke(_arrivedCoinCount, CoinCount);
+        }
+
+        // 던진 주사위가 줄 패널에 가리지 않게 다음 토스 때 접는다.
+        private void FoldBonusStackOnToss(RollPhase phase)
+        {
+            if (phase == RollPhase.Settling)
+            {
+                _bonusStack.FoldUp();
+            }
         }
 
         // 이번 굴림으로 목표를 넘겼으면 다음 굴림부터 새 목표로 센다. 그래서 돌파 연출은 한 번만 나온다.

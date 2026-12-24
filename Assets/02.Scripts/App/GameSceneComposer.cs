@@ -168,6 +168,7 @@ namespace Game.App
             _perfectHitEffects.Construct(session.SfxPlayer, session.BgmDucker, _gameFeelService);
             _rollScorePresenter.Construct(
                 rollService,
+                rollFlow,
                 diceTub,
                 _diceTubRenderer,
                 session.Tables.Combo,
