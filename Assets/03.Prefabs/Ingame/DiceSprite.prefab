@@ -105,3 +105,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.DiceSpriteView
   _renderer: {fileID: 7772614926234370623}
+  _prismMaterial: {fileID: 2100000, guid: 613ed0ad811334d4186c0b9e490747b0, type: 2}

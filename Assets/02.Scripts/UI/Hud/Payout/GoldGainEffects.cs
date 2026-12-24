@@ -18,10 +18,11 @@ namespace Game.UI
         private const float TiltElasticity = 0.9f;
         private const int PanelVibrato = 10;
         private const float PanelElasticity = 0.6f;
-        private const float ColorFadeSeconds = 0.25f;
+        private const float ColorFadeSeconds = 0.5f;
 
         [SerializeField] private TMP_Text _goldText;
         [SerializeField] private RectTransform _panel;
+        [SerializeField] private MarqueeSignView _sign;
         [Tooltip("정산 앞쪽 동전은 이 비율만큼만 세게 튀고, 마지막 동전에서 가장 세다.")]
         [SerializeField, Range(0f, 1f)] private float _firstWaveRatio = 0.45f;
         [Header("번 골드가 적을 때(x) → 목표에 가까울 때(y)")]
@@ -99,6 +100,7 @@ namespace Game.UI
             BounceGold(PickByStrength(isLast ? _lastStretch : _stretch, strength), isLast ? _lastRingSeconds : _ringSeconds);
             TiltGold(PickByStrength(_tiltDegrees, strength) * (arrivedWaveCount % 2 == 0 ? 1f : -1f));
             PushPanel(PickByStrength(isLast ? _lastPanelPush : _panelPush, strength));
+            _sign.Pop(strength);
             _goldText.color = _hitColor;
             _colorTween = _goldText.DOColor(_restColor, ColorFadeSeconds);
 

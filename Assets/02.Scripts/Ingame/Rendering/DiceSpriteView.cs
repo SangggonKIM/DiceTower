@@ -10,15 +10,19 @@ namespace Game.Ingame
         private const int RaisedSortingOrder = 1;
 
         [SerializeField] private SpriteRenderer _renderer;
+        [SerializeField] private Material _prismMaterial;
+
+        private Material _plainMaterial;
 
         public void ShowFace(Sprite faceSprite)
         {
             _renderer.sprite = faceSprite;
         }
 
-        public void SetTint(Color tint)
+        public void ShowLook(DieLook look)
         {
-            _renderer.color = tint;
+            _renderer.color = look.Tint;
+            _renderer.sharedMaterial = look.IsPrismatic ? _prismMaterial : _plainMaterial;
         }
 
         public void SetVisible(bool isVisible)
@@ -42,7 +46,7 @@ namespace Game.Ingame
 
         public void OnRentFromPool()
         {
-            _renderer.color = Color.white;
+            ShowLook(DieLook.Plain);
             _renderer.enabled = true;
             SetRaised(false);
         }
@@ -50,6 +54,11 @@ namespace Game.Ingame
         public void OnReturnToPool()
         {
             _renderer.sprite = null;
+        }
+
+        private void Awake()
+        {
+            _plainMaterial = _renderer.sharedMaterial;
         }
     }
 }

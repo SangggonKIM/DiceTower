@@ -38,6 +38,11 @@ namespace Game.UI
         [Tooltip("불덩어리 위에서 읽히도록 글로우를 어두운 불색으로 바꾼 글자 재질.")]
         [SerializeField] private Material _burningGoldMaterial;
         [SerializeField] private RectTransform _shakeRoot;
+        [SerializeField] private MarqueeSignView _sign;
+        [Tooltip("주사위가 하나씩 쌓일 때 간판이 튀는 세기. 보너스와 최종 점수보다 약해야 한다.")]
+        [SerializeField, Range(0f, 1f)] private float _diceScorePop = 0.35f;
+        [Tooltip("최종 점수가 작아도 간판은 적어도 이만큼 튄다.")]
+        [SerializeField, Range(0f, 1f)] private float _weakestFinalPop = 0.5f;
         [SerializeField] private Image _flashImage;
         [Tooltip("점수가 목표에 가까울수록 숫자가 원래 색에서 이 색으로 달아오른다.")]
         [SerializeField] private Color _hotGoldColor = new Color(1f, 0.17f, 0.84f);
@@ -67,6 +72,7 @@ namespace Game.UI
             _rollUpTween?.Kill();
             _goldPulse?.Kill();
             RenderGold(0);
+            _sign.Dip();
             _isBurning = false;
             _rollGoldText.rectTransform.localScale = Vector3.one;
             _rollGoldText.color = _calmGoldColor;
@@ -79,6 +85,7 @@ namespace Game.UI
             HeatGold(intensity);
             _goldPulse?.Kill();
             _goldPulse = ScalePulse.Play(_rollGoldText.rectTransform, CalculateRestScale(intensity), DicePeakRatio, DicePulseSeconds);
+            _sign.Pop(_diceScorePop * intensity);
         }
 
         public void BurnGold()
@@ -101,6 +108,7 @@ namespace Game.UI
             BounceGold(intensity, Mathf.Lerp(WeakBonusPeakRatio, StrongBonusPeakRatio, strength), BonusBounceSeconds);
             TiltGold(Mathf.Lerp(WeakTiltDegrees, StrongTiltDegrees, strength));
             _rollGoldJiggle.Jiggle(strength);
+            _sign.Pop(strength);
         }
 
         public void ShowFinalGold(double gold, float intensity)
@@ -111,6 +119,7 @@ namespace Game.UI
             BounceGold(intensity, Mathf.Lerp(WeakFinalPeakRatio, StrongFinalPeakRatio, intensity), FinalBounceSeconds);
             TiltGold(Mathf.Lerp(WeakTiltDegrees, StrongTiltDegrees, intensity));
             _rollGoldJiggle.Jiggle(1f);
+            _sign.Pop(Mathf.Max(_weakestFinalPop, intensity));
         }
 
         // 동전이 빠져나갈 때마다 숫자가 줄고 작아진다. drainedRatio: 지금까지 빠져나간 비율(0~1).

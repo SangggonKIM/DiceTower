@@ -16,6 +16,8 @@ Shader "DiceTower/UI/PixelFire"
         _TipColor ("Tip Color", Color) = (1, 0.97, 0.76, 1)
         _GlowColor ("Glow Color", Color) = (1, 0.36, 0.12, 0.3)
         _GlowCells ("Glow Reach (cells)", Float) = 7
+        _PanelCover ("Panel Cover", Range(0, 1)) = 0.35
+        _PanelFadeCells ("Panel Fade (cells below the flame)", Float) = 7
     }
 
     SubShader
@@ -51,6 +53,8 @@ Shader "DiceTower/UI/PixelFire"
             half4 _TipColor;
             half4 _GlowColor;
             float _GlowCells;
+            float _PanelCover;
+            float _PanelFadeCells;
 
             struct Varyings
             {
@@ -119,7 +123,9 @@ Shader "DiceTower/UI/PixelFire"
                 if (body > 0 && cell.y >= _PanelCells.y && strength > 0.01)
                 {
                     float warmth = saturate(max(lift, 0) / (_FlameCells * 1.35) + (billow * 0.55 + spike * 0.12) * saturate(lift * 0.15));
-                    return half4(pickFireColor(warmth), 1);
+                    // 불길 밑의 간판 그림과 전구가 비쳐 보이게 안쪽은 옅게 덮는다.
+                    float cover = lerp(_PanelCover, 1, saturate(1 + lift / _PanelFadeCells));
+                    return half4(pickFireColor(warmth) * cover, cover);
                 }
 
                 float2 gap = float2(outside, max(max((lift - flameTop * 0.6) * 1.5, _PanelCells.y - cell.y), 0));

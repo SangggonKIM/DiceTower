@@ -11,6 +11,13 @@ Shader "DiceTower/Text/NeonGlow"
         _HaloStrength ("Halo Strength", Range(0, 1)) = 0.9
         _HaloFalloff ("Halo Falloff", Range(0.3, 4)) = 1.3
         _RimBrightness ("Rim Brightness", Range(0, 1)) = 0.35
+        _HaloBreath ("Halo Breath", Range(0, 1)) = 0
+        _HaloBreathSeconds ("Halo Breath Seconds", Float) = 2.2
+        [Header(CRT)]
+        _ScanlineStrength ("Scanline Strength", Range(0, 1)) = 0
+        _ScanlineSpacing ("Scanline Spacing (canvas units)", Float) = 6
+        _ColorSplit ("Color Split (screen pixels)", Range(0, 4)) = 0
+        _Flicker ("Flicker", Range(0, 0.5)) = 0
 
         // TextMeshPro가 이름으로 찾는 값. 아틀라스 여백을 끝까지 써야 글로우가 잘리지 않아서 _OutlineWidth를 1로 둔다.
         [HideInInspector] _FaceDilate ("Face Dilate", Range(-1, 1)) = 0
@@ -80,6 +87,12 @@ Shader "DiceTower/Text/NeonGlow"
             half _HaloStrength;
             half _HaloFalloff;
             half _RimBrightness;
+            half _HaloBreath;
+            float _HaloBreathSeconds;
+            half _ScanlineStrength;
+            float _ScanlineSpacing;
+            half _ColorSplit;
+            half _Flicker;
             int _UIVertexColorAlwaysGammaSpace;
 
             struct Varyings
@@ -87,6 +100,7 @@ Shader "DiceTower/Text/NeonGlow"
                 float4 position : SV_POSITION;
                 half4 color : COLOR;
                 float2 uv : TEXCOORD0;
+                float height : TEXCOORD1;
             };
 
             Varyings vert(float4 vertex : POSITION, float4 color : COLOR, float4 uv : TEXCOORD0)
@@ -100,24 +114,37 @@ Shader "DiceTower/Text/NeonGlow"
                 output.position = UnityObjectToClipPos(vertex);
                 output.color = color * _FaceColor;
                 output.uv = uv.xy;
+                output.height = vertex.y;
                 return output;
+            }
+
+            // 가로줄, 천천히 내려오는 밝은 띠, 잔떨림을 합친 브라운관 밝기.
+            half crtBrightness(float height)
+            {
+                half darkLine = step(0.5, frac(height / _ScanlineSpacing));
+                half band = pow(0.5 + 0.5 * cos((height / 70 + _Time.y * 0.45) * 6.2832), 8);
+                half tremble = sin(_Time.y * 47) * sin(_Time.y * 13.7);
+                return 1 - _ScanlineStrength * darkLine + _Flicker * (band * 2 + tremble);
             }
 
             half4 frag(Varyings input) : SV_Target
             {
                 float distanceValue = tex2D(_MainTex, input.uv).a;
                 float edge = 0.5 - _FaceBoldness;
-                half face = saturate((distanceValue - edge) / max(fwidth(distanceValue), 0.0001) + 0.5);
+                float2 split = ddx(input.uv) * _ColorSplit;
+                float3 splitDistances = float3(tex2D(_MainTex, input.uv + split).a, distanceValue, tex2D(_MainTex, input.uv - split).a);
+                half3 face = saturate((splitDistances - edge) / max(fwidth(distanceValue), 0.0001) + 0.5);
                 half nearness = saturate((distanceValue - AtlasPaddingValue) / (edge - AtlasPaddingValue));
 
-                half halo = pow(nearness, _HaloFalloff) * _HaloStrength;
+                half breath = 1 - _HaloBreath * (0.5 + 0.5 * sin(_Time.y / _HaloBreathSeconds * 6.2832));
+                half halo = pow(nearness, _HaloFalloff) * _HaloStrength * breath;
                 half3 haloColor = lerp(input.color.rgb, _HaloColor.rgb, _HaloColor.a);
                 // 글자 바로 옆만 어둡게 눌러 밝은 주사위 위에서도 글자가 읽힌다.
                 haloColor *= lerp(1, _RimBrightness, smoothstep(0.45, 1, nearness));
                 half3 faceColor = lerp(input.color.rgb, 1, _FaceWhiten);
 
-                half4 glowing = half4(haloColor * halo, halo);
-                return lerp(glowing, half4(faceColor, 1), face) * input.color.a;
+                half3 lit = lerp(haloColor * halo, faceColor, face) * crtBrightness(input.height);
+                return half4(lit, lerp(halo, 1, max(face.r, max(face.g, face.b)))) * input.color.a;
             }
             ENDHLSL
         }

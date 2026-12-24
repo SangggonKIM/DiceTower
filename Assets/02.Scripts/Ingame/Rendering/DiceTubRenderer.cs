@@ -24,7 +24,7 @@ namespace Game.Ingame
         [SerializeField] private Sprite _giftBoxSprite;
 
         private readonly List<DiceSpriteView> _dieViews = new List<DiceSpriteView>();
-        private readonly DiceLineupTints _lineupTints = new DiceLineupTints();
+        private readonly DiceLineupLooks _lineupLooks = new DiceLineupLooks();
         private readonly HashSet<int> _wrappedDieIndices = new HashSet<int>();
         private readonly DiePopMotion _popMotion = new DiePopMotion();
 
@@ -67,14 +67,14 @@ namespace Game.Ingame
 
         public void HoldPreviousLook(int dieIndex)
         {
-            _lineupTints.HoldPrevious(dieIndex);
-            ApplyTint(dieIndex);
+            _lineupLooks.HoldPrevious(dieIndex);
+            ApplyLook(dieIndex);
         }
 
         public void ShowCurrentLook(int dieIndex)
         {
-            _lineupTints.Release(dieIndex);
-            ApplyTint(dieIndex);
+            _lineupLooks.Release(dieIndex);
+            ApplyLook(dieIndex);
         }
 
         protected override void Subscribe()
@@ -131,21 +131,21 @@ namespace Game.Ingame
                 _dieViews.Add(dieView);
             }
 
-            _lineupTints.Apply(lineup);
+            _lineupLooks.Apply(lineup);
             _wrappedDieIndices.Clear();
             for (int dieIndex = 0; dieIndex < lineup.Count; dieIndex++)
             {
-                ApplyTint(dieIndex);
+                ApplyLook(dieIndex);
             }
 
             RefreshGiftWraps();
         }
 
-        private void ApplyTint(int dieIndex)
+        private void ApplyLook(int dieIndex)
         {
             if (dieIndex < _dieViews.Count && !_wrappedDieIndices.Contains(dieIndex))
             {
-                _dieViews[dieIndex].SetTint(_lineupTints.TintOf(dieIndex));
+                _dieViews[dieIndex].ShowLook(_lineupLooks.LookOf(dieIndex));
             }
         }
 
@@ -156,7 +156,7 @@ namespace Game.Ingame
             {
                 if (!Contains(_giftBoxes.WrappedDieIndices, dieIndex) && dieIndex < _dieViews.Count)
                 {
-                    _dieViews[dieIndex].SetTint(_lineupTints.TintOf(dieIndex));
+                    _dieViews[dieIndex].ShowLook(_lineupLooks.LookOf(dieIndex));
                     _dieViews[dieIndex].ShowFace(_faceSprites[HiddenFaceIndex]);
                 }
             }
@@ -167,7 +167,7 @@ namespace Game.Ingame
                 if (dieIndex < _dieViews.Count)
                 {
                     _wrappedDieIndices.Add(dieIndex);
-                    _dieViews[dieIndex].SetTint(Color.white);
+                    _dieViews[dieIndex].ShowLook(DieLook.Plain);
                     _dieViews[dieIndex].ShowFace(_giftBoxSprite);
                 }
             }

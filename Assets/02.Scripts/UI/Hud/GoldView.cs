@@ -11,6 +11,7 @@ namespace Game.UI
     public sealed class GoldView : ViewBase
     {
         [SerializeField] private TMP_Text _goldText;
+        [SerializeField] private MarqueeSignView _sign;
         [Tooltip("동전 한 무리가 들어올 때 숫자가 굴러 올라가는 시간.")]
         [SerializeField, Min(0.01f)] private float _rollUpSeconds = 0.16f;
 
@@ -20,6 +21,7 @@ namespace Game.UI
         private double _unpaidGold;
         private double _unpaidBeforePayout;
         private double _payoutGold;
+        private double _lastGold;
         private Tween _payoutTween;
 
         public void Construct(GameState state, RollService rollService, IPayoutEvents payoutEvents)
@@ -32,7 +34,8 @@ namespace Game.UI
 
         protected override void Subscribe()
         {
-            _state.OnGoldChanged += RenderGold;
+            _lastGold = _state.Gold;
+            _state.OnGoldChanged += ShowChangedGold;
             _rollService.OnRollCompleted += HoldRollGold;
             _payoutEvents.OnPayoutStarted += BeginPayout;
             _payoutEvents.OnCoinWaveArrived += PayArrivedCoins;
@@ -42,13 +45,24 @@ namespace Game.UI
 
         protected override void Unsubscribe()
         {
-            _state.OnGoldChanged -= RenderGold;
+            _state.OnGoldChanged -= ShowChangedGold;
             _rollService.OnRollCompleted -= HoldRollGold;
             _payoutEvents.OnPayoutStarted -= BeginPayout;
             _payoutEvents.OnCoinWaveArrived -= PayArrivedCoins;
             _payoutEvents.OnPayoutSkipped -= PayAllAtOnce;
             _payoutTween?.Kill();
             _unpaidGold = 0;
+        }
+
+        private void ShowChangedGold(double gold)
+        {
+            if (gold < _lastGold)
+            {
+                _sign.Dip();
+            }
+
+            _lastGold = gold;
+            RenderGold(gold);
         }
 
         private void HoldRollGold(RollResult result)

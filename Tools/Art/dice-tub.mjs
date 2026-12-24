@@ -113,13 +113,14 @@ tubLayer((r, y, isLeft, dx) => {
 
 // 골드 패널 밑의 덮개 한 짝. 왼쪽 끝이 경첩이고 오른쪽 짝은 뒤집어 쓴다.
 const HATCH = { w: 60, h: 6 };
-for (const [name, neon, shade] of [['hatch_door_cyan', '#00f0ff', '#0a6f86'], ['hatch_door_magenta', '#ff2bd6', '#86186f']]) {
+// 위의 골드 간판과 한 벌로 보이게 나무 틀과 바탕색을 간판에 맞춘다.
+for (const [name, face, stripe] of [['hatch_door_cyan', '#0b4a50', '#14686c'], ['hatch_door_magenta', '#8c272b', '#a83a3a']]) {
   new Layer(HATCH.w, HATCH.h).each((x, y) => {
     if (x < 4) return y === 0 || y === 5 ? (x === 0 || x === 3 ? null : [GOLD.shade]) : [x === 1 && y < 3 ? GOLD.shine : GOLD.base];
-    if (y === 0) return ['#2c3152'];
-    if (y === 5) return [neon];
-    if (y === 4) return [shade];
-    return [x === HATCH.w - 1 ? shade : (x + y) % 10 < 3 ? '#20243c' : '#11131f'];
+    if (y === 0) return ['#d98a4e'];
+    if (y === 5) return ['#7a3d1c'];
+    if (y === 4 || x === HATCH.w - 1) return ['#b5622f'];
+    return [(x + y) % 10 < 3 ? stripe : face];
   }).save(`${name}.png`, '왼쪽 끝 경첩');
 }
 

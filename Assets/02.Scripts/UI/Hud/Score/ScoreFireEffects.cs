@@ -18,8 +18,8 @@ namespace Game.UI
         private const float SkippedPayoutSeconds = 1f;
         // 불길이 치솟을 여유를 남긴다. 셰이더는 알파(0~1)를 불 높이로 읽는다.
         private const float MaxRestingFlame = 0.78f;
-        // 이 세기부터 전광판 테두리가 불색에 다 묻힌다.
-        private const float BorderMeltFlame = 0.3f;
+        // 이 세기부터 간판이 불색에 다 물든다.
+        private const float BoardTintFlame = 0.3f;
 
         [Tooltip("PixelFire 재질을 쓰는 그림. 색의 알파가 불의 세기다.")]
         [SerializeField] private Image _flameImage;
@@ -31,9 +31,9 @@ namespace Game.UI
         [SerializeField, Range(0f, 0.5f)] private float _lingeringHeat = 0.2f;
         [Tooltip("잔불이 남아 있는 시간. 정산이 끝난 뒤에도 이어진다.")]
         [SerializeField, Min(0f)] private float _lingeringSeconds = 1.8f;
-        [Tooltip("타는 동안 불색으로 물드는 전광판 테두리.")]
-        [SerializeField] private Outline[] _panelBorders;
-        [SerializeField] private Color _burningBorderColor = new Color(0.94f, 0.17f, 0.24f);
+        [Tooltip("타는 동안 불색으로 물드는 간판 그림.")]
+        [SerializeField] private Graphic _board;
+        [SerializeField] private Color _burningBoardColor = new Color(1f, 0.62f, 0.45f);
         [Header("약하게 탈 때(x) → 가장 크게 탈 때(y)")]
         [SerializeField] private Vector2 _igniteShake = new Vector2(0.06f, 0.2f);
         [SerializeField] private Vector2 _igniteFlashAlpha = new Vector2(0.01f, 0.05f);
@@ -65,7 +65,7 @@ namespace Game.UI
         private float _secondsToNextEmber;
         private bool _isBurning;
         private bool _isBurningSoundOn;
-        private Color _restBorderColor;
+        private Color _restBoardColor;
         private Tween _heatTween;
         private Tween _flareTween;
 
@@ -109,7 +109,7 @@ namespace Game.UI
         protected override void Subscribe()
         {
             _bestGold = _state.BestRollGold;
-            _restBorderColor = _panelBorders[0].effectColor;
+            _restBoardColor = _board.color;
             _payoutEvents.OnPayoutStarted += BurnOutDuringPayout;
             PutOut();
         }
@@ -213,7 +213,7 @@ namespace Game.UI
             _isBurning = false;
             _flameImage.enabled = false;
             StopBurningSound();
-            TintBorders(0f);
+            TintBoard(0f);
         }
 
         // 흔들기 소리와 같은 자리를 쓰므로 내가 낸 소리일 때만 멈춘다.
@@ -226,12 +226,9 @@ namespace Game.UI
             }
         }
 
-        private void TintBorders(float flame)
+        private void TintBoard(float flame)
         {
-            foreach (Outline border in _panelBorders)
-            {
-                border.effectColor = Color.Lerp(_restBorderColor, _burningBorderColor, flame / BorderMeltFlame);
-            }
+            _board.color = Color.Lerp(_restBoardColor, _burningBoardColor, flame / BoardTintFlame);
         }
 
         private void Update()
@@ -243,7 +240,7 @@ namespace Game.UI
 
             float flame = Mathf.Clamp01((_shownHeat * MaxRestingFlame) + _flare);
             _flameImage.color = new Color(1f, 1f, 1f, flame);
-            TintBorders(flame);
+            TintBoard(flame);
             if (_isBurningSoundOn)
             {
                 _sfxLoopPlayer.ShapeSfxLoop(new SfxShape(Mathf.Sqrt(Mathf.Max(0f, _shownHeat)), 1f));
