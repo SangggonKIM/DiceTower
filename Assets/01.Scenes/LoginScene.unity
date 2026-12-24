@@ -12740,6 +12740,7 @@ MonoBehaviour:
   _diceResult: {fileID: 1848314186}
   _irisWipe: {fileID: 526337764}
   _smokeSfx: {fileID: 11400000, guid: 6c1bc8552ec484148b06b1537e48aaaa, type: 2}
+  _shakeSfx: {fileID: 11400000, guid: 63afe5522e6365136816e7a04603df0b, type: 2}
   _syncTimings: {fileID: 11400000, guid: acf9d574b9cf3b946a9014bcb25ce3ce, type: 2}
   _beforeLidSeconds: 0.25
   _beforeShakeSeconds: 0.15
@@ -15845,6 +15846,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.LoginSfxPresenter
   _errorSfx: {fileID: 11400000, guid: a3c4342934c3158469cf232bf3b9d005, type: 2}
+  _typeSfx: {fileID: 11400000, guid: beb9bdb8235a14eca2a11bb11b607d6f, type: 2}
+  _deleteSfx: {fileID: 11400000, guid: a338ecdd01da747ca0c5b50fad37d6b1, type: 2}
+  _emailInput: {fileID: 70016377}
+  _passwordInput: {fileID: 1130074042}
 --- !u!1 &2087045724
 GameObject:
   m_ObjectHideFlags: 0

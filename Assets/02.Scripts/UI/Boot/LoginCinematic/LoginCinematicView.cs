@@ -22,6 +22,7 @@ namespace Game.UI
         [SerializeField] private DiceResultView _diceResult;
         [SerializeField] private IrisWipeView _irisWipe;
         [SerializeField] private SfxData _smokeSfx;
+        [SerializeField] private SfxData _shakeSfx;
         [SerializeField] private SfxSyncTimings _syncTimings;
         [SerializeField] private float _beforeLidSeconds = 0.25f;
         [SerializeField] private float _beforeShakeSeconds = 0.15f;
@@ -36,14 +37,16 @@ namespace Game.UI
         private int _requiredShakes;
         private Action _pendingReveal;
         private ISfxPlayer _sfxPlayer;
+        private ISfxLoopPlayer _sfxLoopPlayer;
 
         public event Action OnFinished;
 
         public event Action OnErrorNumberShown;
 
-        public void Construct(ISfxPlayer sfxPlayer)
+        public void Construct(ISfxPlayer sfxPlayer, ISfxLoopPlayer sfxLoopPlayer)
         {
             _sfxPlayer = sfxPlayer;
+            _sfxLoopPlayer = sfxLoopPlayer;
             _diceCup.Construct(sfxPlayer);
             _diceResult.Construct(sfxPlayer);
             _irisWipe.Construct(sfxPlayer);
@@ -52,6 +55,7 @@ namespace Game.UI
         private void OnDestroy()
         {
             _sequence?.Kill();
+            _sfxLoopPlayer?.StopSfxLoop();
         }
 
         public void BeginShaking()
@@ -115,10 +119,12 @@ namespace Game.UI
         {
             if (_pendingReveal != null && _shakeCount >= _requiredShakes)
             {
+                _sfxLoopPlayer.StopSfxLoop();
                 _pendingReveal();
                 return;
             }
 
+            _sfxLoopPlayer.PlaySfxLoop(_shakeSfx);
             _shakeCount++;
             _sequence = DOTween.Sequence().Append(_diceCup.CreateShakeTween()).OnComplete(ShakeUntilRevealed);
         }

@@ -8,6 +8,9 @@ namespace Game.App
     {
         public static readonly string[] SfxIds =
         {
+            "sfx_login_type",
+            "sfx_login_delete",
+            "sfx_login_shake",
             "sfx_login_smoke",
             "sfx_login_lid_close",
             "sfx_login_lid_open",

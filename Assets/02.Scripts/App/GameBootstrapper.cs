@@ -94,7 +94,7 @@ namespace Game.App
                 new LoadUserDataUseCase(TableManager, UserDataManager),
             });
 
-            _loginCinematicView.Construct(_audioManager);
+            _loginCinematicView.Construct(_audioManager, _audioManager);
             _loginCinematicView.OnFinished += OpenLoadingScene;
             var accountRules = new AccountRules(new EmailSpecification(), new PasswordSpecification());
             _loginView.Construct(new LoginOrRegisterUseCase(authManager, accountRules), _loginCinematicView);
