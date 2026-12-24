@@ -53,12 +53,18 @@ namespace Game.UI
 
         private void PlayType()
         {
-            _sfxPlayer.PlaySfx(_typeSfx);
+            PlayInsteadOf(_deleteSfx, _typeSfx);
         }
 
         private void PlayDelete()
         {
-            _sfxPlayer.PlaySfx(_deleteSfx);
+            PlayInsteadOf(_typeSfx, _deleteSfx);
+        }
+
+        private void PlayInsteadOf(SfxData stoppedSfx, SfxData playedSfx)
+        {
+            _sfxPlayer.StopSfx(stoppedSfx);
+            _sfxPlayer.PlaySfx(playedSfx);
         }
     }
 }
