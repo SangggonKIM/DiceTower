@@ -10,8 +10,8 @@ namespace Game.UI
         // 이번 굴림에서 몇 번째 주사위 스텝인지(0부터).
         event Action<int> OnDiceStepShown;
 
-        // (몇 번째 보너스 줄인지(0부터), 그 보너스, 다음 줄이 나오기 전까지 때리는 박 수)
-        event Action<int, ScoreBonus, int> OnBonusShown;
+        // (몇 번째 보너스 줄인지(0부터), 그 보너스, 다음 줄이나 최종값이 나올 때까지의 시간)
+        event Action<int, ScoreBonus, float> OnBonusShown;
 
         // 목표 점수를 처음 넘긴 굴림이면 true.
         event Action<bool> OnFinalGoldShown;

@@ -66,7 +66,7 @@ namespace Game.UI
 
         public event Action<int> OnDiceStepShown;
 
-        public event Action<int, ScoreBonus, int> OnBonusShown;
+        public event Action<int, ScoreBonus, float> OnBonusShown;
 
         public event Action<bool> OnFinalGoldShown;
 
@@ -166,7 +166,7 @@ namespace Game.UI
             int beatCount = _syncTimings.ScoreBonus.CountBeatsThatFit(bonusIndex, waitSeconds);
             _presentationSequence.AppendCallback(() =>
             {
-                OnBonusShown?.Invoke(bonusIndex, step.Bonus, beatCount);
+                OnBonusShown?.Invoke(bonusIndex, step.Bonus, waitSeconds);
                 ShowBonusStep(step, intensity, strength, waitSeconds);
             });
             _presentationSequence.AppendInterval(waitSeconds);

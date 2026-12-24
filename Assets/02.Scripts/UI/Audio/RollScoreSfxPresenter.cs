@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using Game.Common;
 using Game.Data;
 using UnityEngine;
@@ -12,7 +13,7 @@ namespace Game.UI
         [SerializeField] private SfxData _tickSfx;
         [Tooltip("보너스 줄(족보·배수)이 하나 붙을 때마다.")]
         [SerializeField] private SfxData _bonusSfx;
-        [Tooltip("배수 줄(xN)에서 숫자가 치솟는 소리. 보너스 소리에 겹친다.")]
+        [Tooltip("배수 줄(xN)에서 숫자가 치솟는 소리의 한 음(띠링). 음을 올려 가며 이어 쳐서 보너스 소리에 겹친다.")]
         [SerializeField] private SfxData _multiplierRiseSfx;
         [Tooltip("족보 줄에서 보너스 소리 밑에 깔리는 화음.")]
         [SerializeField] private SfxData _comboSfx;
@@ -30,6 +31,7 @@ namespace Game.UI
         private ISfxPlayer _sfxPlayer;
         private IRollScoreEvents _scoreEvents;
         private ComboTable _comboTable;
+        private Sequence _riseSequence;
         private int _coinStep;
 
         public void Construct(ISfxPlayer sfxPlayer, IRollScoreEvents scoreEvents, ComboTable comboTable)
@@ -56,6 +58,7 @@ namespace Game.UI
             _scoreEvents.OnBonusShown -= PlayBonus;
             _scoreEvents.OnFinalGoldShown -= PlayFinal;
             _scoreEvents.OnCoinArrived -= PlayCoin;
+            _riseSequence?.Kill();
         }
 
         private static bool IsNoteDue(int arrivedCount, int totalCount, int maxNotes)
@@ -74,24 +77,38 @@ namespace Game.UI
             _sfxPlayer.PlaySfx(_tickSfx, _scoreLadder.ShapeAtStep(diceStepIndex));
         }
 
-        private void PlayBonus(int bonusIndex, ScoreBonus bonus, int beatCount)
+        private void PlayBonus(int bonusIndex, ScoreBonus bonus, float secondsUntilNext)
         {
-            SfxShape raisedShape = _syncTimings.ScoreBonus.ShapeAtRow(bonusIndex);
-            SfxSpan beatSpan = _syncTimings.ScoreBonus.SpanOfBeats(beatCount);
+            ScoreBonusTimings timings = _syncTimings.ScoreBonus;
             StopBonus();
-            _sfxPlayer.PlaySfx(_bonusSfx, raisedShape, beatSpan);
+            _sfxPlayer.PlaySfx(_bonusSfx, timings.ShapeAtRow(bonusIndex), timings.SpanOfBeats(timings.CountBeatsThatFit(bonusIndex, secondsUntilNext)));
             if (bonus.IsCombo)
             {
                 _sfxPlayer.PlaySfx(_comboSfx, _comboTierLadder.ShapeAtStep(Array.IndexOf(_comboTable.Tiers, bonus.Tier)));
                 return;
             }
 
-            _sfxPlayer.PlaySfx(_multiplierRiseSfx, raisedShape, beatSpan);
+            PlayMultiplierRise(bonusIndex, secondsUntilNext);
         }
 
-        // 배속에서는 줄이 소리보다 빨리 나오므로 앞줄 소리를 끊고 새로 낸다.
+        // 첫 음은 드르릉의 첫 박과 같은 프레임에 나야 해서 시퀀스에 넣지 않고 바로 낸다.
+        private void PlayMultiplierRise(int bonusIndex, float secondsUntilNext)
+        {
+            ScoreBonusTimings timings = _syncTimings.ScoreBonus;
+            _sfxPlayer.PlaySfx(_multiplierRiseSfx, timings.RiseShapeAt(bonusIndex, 0));
+            _riseSequence = DOTween.Sequence();
+            int noteCount = timings.CountRiseNotesThatFit(bonusIndex, secondsUntilNext);
+            for (int noteIndex = 1; noteIndex < noteCount; noteIndex++)
+            {
+                SfxShape noteShape = timings.RiseShapeAt(bonusIndex, noteIndex);
+                _riseSequence.InsertCallback(noteIndex * timings.RiseNoteSecondsAtRow(bonusIndex), () => _sfxPlayer.PlaySfx(_multiplierRiseSfx, noteShape));
+            }
+        }
+
+        // 띠링의 여운과 배속에서 밀린 소리가 다음 줄이나 최종 점수를 덮지 않게 끊는다.
         private void StopBonus()
         {
+            _riseSequence?.Kill();
             _sfxPlayer.StopSfx(_bonusSfx);
             _sfxPlayer.StopSfx(_multiplierRiseSfx);
         }

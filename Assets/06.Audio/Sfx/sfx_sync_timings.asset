@@ -62,3 +62,10 @@ MonoBehaviour:
     _fadeStartBeforeNextBeat: 0.05
     _endBeforeNextBeat: 0.02
     _pitchLadder: {fileID: 11400000, guid: e32f1e163a8a3354ab18e81644605706, type: 2}
+    _riseSemitones:
+    - 0
+    - 4
+    - 7
+    - 12
+    - 16
+    _riseNotesPerBeat: 2
