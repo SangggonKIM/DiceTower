@@ -1,6 +1,9 @@
 // 보유 주사위 패널(점수판, 유리 전시대, 컨베이어 벨트, 보물 상자, 배수 코인): node Tools/Art/dice-board.mjs <출력 폴더>
 // 실제 크기(1/2)로 그린다. 한 칸이 기준 해상도 2px이다.
+// 윤곽선을 두르지 않는다. 가장자리는 같은 재료의 밝고 어두운 색으로만 나누고, 색은 패널 둘레의 초록 펠트·나무 테두리·황동 슬롯머신에서 가져온다.
+import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { C, mix, writeRgba } from './pixel-canvas.mjs';
 
 const OUT = process.argv[2];
@@ -29,6 +32,9 @@ class Sheet {
 }
 const dither = (x, y, v) => v * 16 > BAYER[(y & 3) * 4 + (x & 3)] + .5;
 const steps = (v, n) => Math.round(v * n) / n;
+const BRASS = ['#fff0b4', '#f4c652', '#d99a38', '#a86a28', '#7c4a20'];
+const FELT = ['#4f8a78', '#2f6456', '#214a42', '#173630', '#102624'];
+const softShadow = (s, x, y, w, alphas) => alphas.forEach((a, j) => s.rect(x + j, y + j, w - j * 2, 1, '#04120f', a));
 
 // ── 점수판 ──
 const SEGMENTS = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
@@ -47,30 +53,29 @@ function cards(name, w, h, dw, dh, t, ink, shade) {
   const s = new Sheet(name, w, h, 11);
   for (let v = 0; v <= 10; v++) {
     s.cell(v);
-    s.rect(0, h - 4, w, 4, (i, j) => ['#8c8c9c', '#4a4a58', '#a8a8b8', '#3a3a46'][j]);
-    s.rect(0, 0, w, h - 3, (i, j) => mix('#30303e', '#14141c', j / h));
-    s.rect(0, 0, w, 1, '#55556a'); s.rect(0, 1, 1, h - 4, '#444456'); s.rect(w - 1, 1, 1, h - 4, '#0b0b11');
+    s.rect(0, h - 3, w, 2, (i, j) => [FELT[1], FELT[2]][j]); s.rect(1, h - 1, w - 2, 1, FELT[3]);
+    s.rect(0, 0, w, h - 3, (i, j) => mix(FELT[2], FELT[3], j / h));
+    s.rect(1, 0, w - 2, 1, FELT[1]);
     for (const [cx, cy] of [[0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1]]) s.data.fill(0, ((cy + s.oy) * s.w * s.cols + cx + s.ox) * 4, ((cy + s.oy) * s.w * s.cols + cx + s.ox) * 4 + 4);
     if (v < 10) digit(s, v, (w - dw) >> 1, h - 4 - dh - ((h - 7 - dh) >> 1), dw, dh, t, ink, shade);
-    else s.rect(2, 3, w - 4, h - 9, '#23232e');
-  }
+      }
   s.save();
 }
 cards('board_card_big', 19, 27, 11, 17, 3, '#ffe600', '#ffb400');
-cards('board_card_small', 12, 20, 8, 12, 2, '#ffffff', '#a8f4ff');
+cards('board_card_small', 12, 20, 8, 12, 2, '#fff6d8', '#e8d49a');
 {
   const s = new Sheet('board_frame', 180, 37);
-  s.rect(3, 3, 174, 34, (i, j) => mix('#1d1d28', '#0a0a10', j / 34));
-  s.box(3, 3, 174, 34, '#3b3b4e'); s.rect(4, 35, 172, 1, '#07070b');
-  s.rect(6, 9, 168, 25, (i, j) => (j === 0 || i === 0 ? '#05050a' : '#0e0e16'));
-  s.rect(3, 4, 174, 4, (i, j) => ['#6c6c84', '#454558', '#2b2b38', '#101018'][j]);
-  for (const cx of [3.5, 176.5 - 1]) { s.ell(cx, 5.5, 3.2, 3.2, (dx, dy) => (dx + dy < -.5 ? '#f4f4ff' : dx + dy < .4 ? '#a0a0b4' : '#4a4a5c')); s.px(cx, 5, '#23232e'); }
-  for (const x of [72, 108]) for (const y of [16, 24]) { s.rect(x - 1, y, 2, 2, '#00f0ff'); s.px(x - 1, y, '#d8fdff'); }
+  s.rect(3, 5, 174, 30, (i, j) => mix(FELT[3], FELT[4], j / 30), (i, j) => ((i < 1 || i > 172) && j > 28 ? 0 : .9));
+  softShadow(s, 4, 35, 172, [.3, .14]);
+  s.rect(3, 4, 174, 4, (i, j) => (i % 29 === 7 && j < 2 ? BRASS[0] : BRASS[j + 1]));
+  s.rect(4, 8, 172, 2, '#04120f', (i, j) => [.34, .16][j]);
+  for (const cx of [3.5, 175.5]) s.ell(cx, 5.5, 3.2, 3.2, (dx, dy) => (dx + dy < -.75 ? BRASS[0] : dx + dy < -.1 ? BRASS[1] : dx + dy < .7 ? BRASS[2] : BRASS[3]));
+  for (const x of [72, 108]) for (const y of [16, 24]) { s.rect(x - 1, y, 2, 2, BRASS[1]); s.px(x - 1, y, BRASS[0]); }
   s.save();
 }
 {
   const s = new Sheet('board_clip', 4, 10);
-  s.rect(0, 0, 4, 10, (i, j) => (i === 0 ? '#5c5c72' : i === 3 ? '#08080c' : '#20202b')); s.rect(0, 0, 4, 1, '#8c8ca6'); s.rect(1, 2, 1, 3, '#b8b8d0');
+  s.rect(1, 0, 2, 9, (i, j) => (i === 0 ? (j < 6 ? BRASS[1] : BRASS[2]) : j < 6 ? BRASS[2] : BRASS[3])); s.rect(1, 1, 1, 2, BRASS[0]); s.rect(1, 9, 2, 1, '#04120f', .3);
   s.save();
 }
 
@@ -78,23 +83,22 @@ cards('board_card_small', 12, 20, 8, 12, 2, '#ffffff', '#a8f4ff');
 const SW = 34, SH = 66, GLASS = 29;
 {
   const s = new Sheet('showcase_stand', SW, SH);
-  s.rect(3, 3, 28, GLASS - 3, (i, j) => mix('#1a2740', '#0c1222', j / GLASS), .62);
-  s.box(5, 5, 24, 21, '#7fa8c8', .3);
-  s.rect(1, GLASS, 32, 1, '#ffffff'); s.rect(0, GLASS + 1, 34, 3, (i, j) => ['#f6f8ff', '#cfd6ea', '#8f98b8'][j]);
-  s.rect(3, GLASS + 4, 28, 28, (i, j) => (i < 2 ? '#f2f5ff' : i > 25 ? '#8b93b2' : mix('#dfe5f5', '#aab2ce', j / 28)));
-  s.rect(3, GLASS + 4, 28, 1, '#6a7290');
-  s.rect(5, GLASS + 6, 24, 24, (i, j) => (j === 0 || i === 0 ? '#05060c' : j === 23 || i === 23 ? '#2c3350' : '#0b0e1a'));
-  s.rect(1, SH - 5, 32, 4, (i, j) => ['#34384c', '#1a1c28', '#101119', '#0a0a10'][j]); s.rect(0, SH - 2, 34, 2, (i, j) => ['#15161f', '#050508'][j]);
+  s.rect(3, 2, 28, GLASS - 2, (i, j) => mix('#1d4a48', '#12302f', j / GLASS), .5);
+  s.rect(1, GLASS, 32, 4, (i, j) => (i < 1 || i > 30 ? BRASS[Math.min(4, j + 2)] : BRASS[j]));
+  s.rect(3, GLASS + 4, 28, 28, (i, j) => (j === 0 ? '#5e3018' : i < 1 ? '#c0713a' : i < 2 ? '#a85e2e' : i > 26 ? '#743c1e' : mix('#9c5429', '#7c4120', j / 28)));
+  s.rect(5, GLASS + 6, 24, 24, (i, j) => mix(FELT[4], FELT[3], j / 24));
+  s.rect(1, SH - 5, 32, 3, (i, j) => BRASS[j + 2]);
+  softShadow(s, 1, SH - 2, 32, [.34, .16]);
   s.save();
 }
 { // 주사위 색을 입히는 빛: 받침 아래에서 위로 옅어지는 그라데이션, 받침대 줄, 유리 바닥.
   const s = new Sheet('showcase_tint', SW, SH), up = GLASS + 5;
   for (let y = up; y < SH - 5; y++) for (let x = 3; x < 31; x++) {
     const t = (y - up) / (SH - 5 - up), inside = x >= 6 && x < 28 && y > GLASS + 6 && y < GLASS + 29;
-    s.px(x, y, '#ffffff', steps(t * t * (inside ? .5 : .95), 8));
+    s.px(x, y, '#ffffff', steps(t * t * (inside ? .5 : .8), 8));
   }
-  s.rect(1, SH - 5, 32, 1, '#ffffff', 1); s.rect(2, SH - 4, 30, 1, '#ffffff', .55); s.rect(4, SH - 3, 26, 1, '#ffffff', .25);
-  s.rect(4, GLASS, 26, 1, '#ffffff', .9); s.rect(6, GLASS + 1, 22, 1, '#ffffff', .4);
+  s.rect(1, SH - 5, 32, 1, '#ffffff', .85); s.rect(2, SH - 4, 30, 1, '#ffffff', .55); s.rect(4, SH - 3, 26, 1, '#ffffff', .25);
+  s.rect(4, GLASS, 26, 1, '#ffffff', (i) => .75 * Math.sin((i + .5) / 26 * Math.PI)); s.rect(6, GLASS + 1, 22, 1, '#ffffff', (i) => .4 * Math.sin((i + .5) / 22 * Math.PI));
   s.save();
 }
 { // 유리 바닥 조명에서 위로 퍼지는 빛
@@ -105,14 +109,22 @@ const SW = 34, SH = 66, GLASS = 29;
   }
   s.save();
 }
-{
+{ // 테두리 대신 모서리 쪽이 살짝 밝아지는 것으로 유리를 보인다.
   const s = new Sheet('showcase_glass', SW, GLASS + 1);
-  s.rect(4, 0, 26, 3, (i, j) => (j === 0 ? '#eafaff' : '#9fd4ea'), (i, j) => (j === 0 ? .85 : .28));
-  for (const [x, y] of [[3, 1], [2, 2], [30, 1], [31, 2]]) s.px(x, y, '#eafaff', .7);
-  s.rect(2, 3, 30, 1, '#ffffff', .75);
-  s.rect(2, 3, 1, GLASS - 3, '#ffffff', .8); s.rect(31, 3, 1, GLASS - 3, '#c8ecff', .6); s.rect(3, 4, 1, GLASS - 4, '#a8e0ff', .2);
-  for (let j = 0; j < 13; j++) { s.px(6 + ((13 - j) >> 1), 6 + j, '#ffffff', .5); s.px(7 + ((13 - j) >> 1), 6 + j, '#ffffff', .22); }
-  for (let j = 0; j < 6; j++) s.px(25 + ((6 - j) >> 1), 18 + j, '#ffffff', .3);
+  const PALE = '#d6fff0';
+  s.rect(4, 1, 26, 2, PALE, (i, j) => (.16 + .1 * (1 - j)) * Math.sin((i + 1) / 28 * Math.PI));
+  for (let j = 3; j < GLASS; j++) { const fade = .55 + .45 * Math.cos((j - 3) / (GLASS - 3) * Math.PI); s.px(3, j, PALE, .1 + .26 * fade); s.px(4, j, PALE, .12 * fade); s.px(30, j, PALE, .06 + .16 * fade); }
+  for (let j = 0; j < 13; j++) { s.px(6 + ((13 - j) >> 1), 6 + j, '#ffffff', .34); s.px(7 + ((13 - j) >> 1), 6 + j, '#ffffff', .15); }
+  for (let j = 0; j < 6; j++) s.px(25 + ((6 - j) >> 1), 18 + j, '#ffffff', .2);
+  s.save();
+}
+{ // 전시대 주사위. 종류 색을 곱해 쓰도록 흑백으로 그린다.
+  const N = 20, s = new Sheet('showcase_die', N, N), inside = (x, y) => x >= 1 && y >= 1 && x <= 18 && y <= 18 && !([1, 18].includes(x) && [1, 2, 17, 18].includes(y)) && !([1, 18].includes(y) && [2, 17].includes(x));
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (inside(x, y)) {
+    const edge = x + y, low = !inside(x, y + 1) || !inside(x, y + 2) || !inside(x + 1, y), high = !inside(x, y - 1) || !inside(x - 1, y);
+    s.px(x, y, high && edge < 26 ? '#ffffff' : low ? '#b4b4bc' : mix('#f2f2f4', '#dcdce2', edge / 36));
+  }
+  for (const x of [5, 13]) for (const y of [4, 9, 14]) { s.rect(x, y, 2, 2, '#55555f'); s.px(x, y, '#44444e'); s.rect(x, y + 2, 2, 1, '#ffffff', .55); }
   s.save();
 }
 {
@@ -132,46 +144,46 @@ const SW = 34, SH = 66, GLASS = 29;
 // ── 컨베이어 벨트 ── 윗면은 왼쪽으로 흐른다. 8칸이 한 바퀴라 8장.
 {
   const W = 180, H = 17, s = new Sheet('milestone_belt', W, H, 1, 8);
+  const TREAD = ['#8db8a6', '#6c9a8a', '#4f7c6f', '#3b6258'];
   for (let f = 0; f < 8; f++) {
     s.cell(f);
-    s.rect(2, 0, W - 4, 4, (i, j) => { const p = (i + f) & 7; return p === 7 ? '#3a3f52' : p === 0 ? '#f4f6ff' : ['#e4e8f6', '#c8cee2', '#a8aec6', '#6c7290'][j]; });
-    s.rect(1, 4, W - 2, 10, (i, j) => (j === 0 ? '#ffc65a' : j < 3 ? '#f39a24' : j < 8 ? '#3c4258' : j === 8 ? '#f39a24' : '#a85a10'));
-    s.rect(3, 14, W - 6, 2, (i, j) => { const p = (i - f + 64) & 7; return p === 7 ? '#14161f' : j ? '#2a2e40' : '#565c78'; });
+    s.rect(2, 0, W - 4, 4, (i, j) => { const p = (i + f) & 7; return p === 7 ? TREAD[Math.min(3, j + 2)] : p === 0 && j < 2 ? '#b4d8c4' : TREAD[j]; });
+    s.rect(1, 4, W - 2, 10, (i, j) => (j < 2 ? BRASS[j + 1] : j === 2 ? BRASS[3] : j < 8 ? mix(FELT[2], FELT[3], (j - 3) / 5) : j === 8 ? BRASS[2] : BRASS[3]));
+    softShadow(s, 3, 14, W - 6, [.4, .24, .1]);
     for (let k = 0; k < 8; k++) {
-      const cx = 11 + k * 22.6, cy = 8.5, ang = -f / 8 * Math.PI / 2;
-      s.ell(cx, cy, 5, 5, (dx, dy) => { const r = Math.hypot(dx, dy); if (r > .86) return '#14161f'; if (r > .55) return dx + dy < -.3 ? '#fff27a' : '#ffd21e'; return '#1c2030'; });
-      for (let q = 0; q < 4; q++) s.px(cx + Math.cos(ang + q * Math.PI / 2) * 2, cy + Math.sin(ang + q * Math.PI / 2) * 2, '#ffe98a');
-      s.px(cx, cy, '#ffffff');
+      const cx = Math.round(11 + k * 22.6), cy = 9, ang = -f / 8 * Math.PI / 2;
+      s.ell(cx, cy, 4, 4, (dx, dy) => { const r = Math.hypot(dx, dy); if (r > .55) return dx + dy < -.5 ? BRASS[0] : dx + dy < .4 ? BRASS[1] : BRASS[2]; return BRASS[4]; });
+      for (let q = 0; q < 4; q++) s.px(cx + Math.cos(ang + q * Math.PI / 2) * 2, cy + Math.sin(ang + q * Math.PI / 2) * 2, BRASS[1]);
+      s.px(cx, cy, BRASS[0]);
     }
-    s.rect(0, 4, 1, 10, '#7a3c08'); s.rect(W - 1, 4, 1, 10, '#7a3c08');
   }
   s.save();
 }
 
 // ── 보물 상자 ── 0 닫힘, 1~3 열리는 중, 4~7 열린 채 금화가 반짝인다.
-const WOOD = { o: '#2e1008', d: '#6e2c10', m: '#a8501a', l: '#d67a28', h: '#f2a848' }, GOLD = { o: '#7a4208', d: '#c47a10', m: '#ffb41e', l: '#ffd84a', h: '#fff6b8' };
+const WOOD = { d: '#7a3c1c', m: '#a4562a', l: '#c8763a', h: '#e89c54' }, GOLD = { d: '#cf8a22', m: '#f4b034', l: '#ffd45c', h: '#fff2b0' };
 const CW = 44, CH = 38;
 function chestBody(s) {
   const x = 7, y = 21, w = 30, h = 15;
-  s.rect(x, y, w, h, (i, j) => (j % 5 === 4 ? WOOD.d : i > w * .8 ? WOOD.m : j % 5 === 0 ? WOOD.l : mix(WOOD.l, WOOD.m, i / w)));
-  s.box(x, y, w, h, WOOD.o);
-  for (const bx of [x + 1, x + w - 5]) { s.rect(bx, y + 1, 4, h - 2, (i, j) => (i === 0 ? GOLD.l : i === 3 ? GOLD.d : GOLD.m)); s.px(bx + 1, y + 3, GOLD.h); s.px(bx + 1, y + h - 4, GOLD.h); }
-  s.rect(x + 1, y + h - 2, w - 2, 1, WOOD.d);
+  softShadow(s, 5, 36, 34, [.36, .18]);
+  s.rect(x, y, w, h, (i, j) => (j % 5 === 4 ? WOOD.d : mix(mix(j % 5 === 0 ? WOOD.h : WOOD.l, WOOD.m, i / w), WOOD.d, i > w - 3 ? .5 : j / h * .3)));
+  for (const bx of [x, x + w - 4]) { s.rect(bx, y, 4, h, (i, j) => mix(i === 0 ? GOLD.l : i === 3 ? GOLD.d : GOLD.m, GOLD.d, j / h * .5)); s.px(bx + 1, y + 2, GOLD.h); s.px(bx + 1, y + h - 4, GOLD.h); }
 }
-function lock(s, y) { s.rect(18, y, 8, 7, (i, j) => (j === 0 ? GOLD.h : i === 0 ? GOLD.l : i === 7 || j === 6 ? GOLD.d : GOLD.m)); s.box(17, y - 1, 10, 9, WOOD.o); s.rect(21, y + 2, 2, 3, WOOD.o); }
+function lock(s, y) { s.rect(18, y, 8, 7, (i, j) => (j === 0 ? GOLD.h : i === 0 ? GOLD.l : i === 7 || j === 6 ? GOLD.d : GOLD.m)); s.rect(18, y + 7, 8, 1, WOOD.d, .7); s.rect(21, y + 2, 2, 3, '#6a3414'); }
 function closedLid(s, lift) {
   const y0 = 10 - lift;
-  for (let j = 0; j < 11; j++) { const inset = [4, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0][j]; s.rect(7 + inset, y0 + j, 30 - inset * 2, 1, (i) => (j === 0 || j === 10 || i === 0 || i === 29 - inset * 2 ? WOOD.o : j < 3 ? WOOD.h : j < 6 ? WOOD.l : j === 6 ? WOOD.d : WOOD.m)); }
-  for (const bx of [9, 31]) s.rect(bx, y0 + 1, 4, 9, (i, j) => (i === 0 ? GOLD.l : i === 3 ? GOLD.d : j < 2 ? GOLD.h : GOLD.m));
+  for (let j = 0; j < 11; j++) { const inset = [4, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0][j], w = 30 - inset * 2; s.rect(7 + inset, y0 + j, w, 1, (i) => (j === 10 ? WOOD.d : mix(j < 2 ? WOOD.h : j < 6 ? WOOD.l : j === 6 ? WOOD.d : WOOD.m, WOOD.d, i > w - 3 ? .5 : i / w * .25))); }
+  for (const bx of [7, 33]) s.rect(bx, y0 + (bx === 7 ? 4 : 4), 4, 6, (i, j) => (i === 0 ? GOLD.l : i === 3 ? GOLD.d : j < 1 ? GOLD.h : GOLD.m));
+  for (const bx of [8, 33]) s.rect(bx, y0 + 2, 3, 2, (i, j) => (j === 0 ? GOLD.h : GOLD.l));
 }
 function openLid(s, rise) { // 뒤로 젖혀진 뚜껑. 안쪽이 보인다.
   const top = 21 - rise;
   for (let j = 0; j < rise; j++) {
-    const t = j / rise, spread = Math.round((1 - t) * 2), x = 7 - spread, w = 30 + spread * 2;
-    s.rect(x, top + j, w, 1, (i) => (j === 0 || i === 0 || i === w - 1 ? WOOD.o : j < 3 ? WOOD.h : i < 4 || i > w - 5 ? (j & 1 ? GOLD.m : GOLD.l) : t < .3 ? WOOD.l : (i % 7 === 0 ? '#1c0804' : mix('#5a2410', '#2a0e06', t))));
+    const t = j / rise, spread = Math.round((1 - t) * 2), x = 7 - spread, w = 30 + spread * 2, trim = j === 0 ? 1 : 0;
+    s.rect(x + trim, top + j, w - trim * 2, 1, (i) => (j < 2 ? WOOD.h : i < 4 || i > w - 5 ? (j & 1 ? GOLD.m : i < 1 ? GOLD.h : GOLD.l) : t < .3 ? WOOD.l : (i % 7 === 0 ? '#5a2a16' : mix('#7c3c1e', '#542612', t))));
   }
 }
-const coinAt = (s, x, y, lit) => { s.ell(x, y, 2.6, 1.8, (dx, dy) => (Math.hypot(dx, dy) > .8 ? GOLD.o : dy < -.1 ? (lit ? GOLD.h : GOLD.l) : GOLD.m)); if (lit) s.px(x - 1, y - 1, '#ffffff'); };
+const coinAt = (s, x, y, lit) => { s.ell(x, y, 2.6, 1.8, (dx, dy) => (Math.hypot(dx, dy) > .8 && dy > 0 ? GOLD.d : dy < -.1 ? (lit ? GOLD.h : GOLD.l) : GOLD.m)); if (lit) s.px(x - 1, y - 1, '#ffffff'); };
 function gold(s, amount, f) {
   for (let i = 0; i < 28; i++) {
     const hump = Math.sin((i + .5) / 28 * Math.PI), top = Math.round(hump * 9 * amount + Math.sin(i * 1.9) * .8);
@@ -195,6 +207,25 @@ const loose = (s, f) => [[4, 35], [9, 36], [35, 36], [40, 35], [38, 32]].forEach
   s.save();
 }
 
+// 아이템 클로버에서 바깥 윤곽선만 벗긴다.
+{
+  const png = fs.readFileSync(path.join(OUT, '../Items/Clover.png')), chunks = [];
+  let at = 8, width = 0, height = 0;
+  while (at < png.length) { const size = png.readUInt32BE(at), type = png.toString('latin1', at + 4, at + 8), body = png.subarray(at + 8, at + 8 + size); if (type === 'IHDR') { width = body.readUInt32BE(0); height = body.readUInt32BE(4); if (body[8] !== 8 || body[9] !== 6) throw new Error('Clover.png는 8비트 RGBA여야 한다'); } if (type === 'IDAT') chunks.push(body); at += size + 12; }
+  const raw = zlib.inflateSync(Buffer.concat(chunks)), stride = width * 4, art = Buffer.alloc(stride * height);
+  for (let y = 0; y < height; y++) for (let i = 0; i < stride; i++) {
+    const left = i > 3 ? art[y * stride + i - 4] : 0, up = y ? art[(y - 1) * stride + i] : 0, corner = y && i > 3 ? art[(y - 1) * stride + i - 4] : 0, p = left + up - corner;
+    const pa = Math.abs(p - left), pb = Math.abs(p - up), pc = Math.abs(p - corner), paeth = pa <= pb && pa <= pc ? left : pb <= pc ? up : corner;
+    art[y * stride + i] = raw[y * (stride + 1) + 1 + i] + [0, left, up, (left + up) >> 1, paeth][raw[y * (stride + 1)]];
+  }
+  const s = new Sheet('board_clover', width, height), shown = (x, y) => x >= 0 && y >= 0 && x < width && y < height && art[(y * width + x) * 4 + 3] > 127;
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) if (shown(x, y)) {
+    const [r, g, b] = art.subarray((y * width + x) * 4), isRim = !shown(x - 1, y) || !shown(x + 1, y) || !shown(x, y - 1) || !shown(x, y + 1);
+    if (!(isRim && r + g + b < 200)) s.px(x, y, r + g + b < 130 ? '#1f6a2c' : [r, g, b]);
+  }
+  s.save();
+}
+
 // 클로버와 코인 뒤에서 숨 쉬듯 밝아지는 후광
 for (const [name, color] of [['board_glow_green', '#5cff6a'], ['board_glow_gold', '#ffd23e']]) {
   const N = 40, s = new Sheet(name, N, N);
@@ -208,12 +239,11 @@ for (const [name, color] of [['board_glow_green', '#5cff6a'], ['board_glow_gold'
   for (let f = 0; f < 8; f++) {
     s.cell(f);
     const turn = Math.cos(f / 8 * Math.PI), half = Math.max(1.6, Math.abs(turn) * 15), rim = Math.min(Math.round(half), Math.round((1 - Math.abs(turn)) * 3)), c = 16.5;
-    if (rim) s.ell(c + (f < 4 ? rim : -rim), c, half, 15, (dx, dy) => (Math.hypot(dx, dy) > .9 ? GOLD.o : GOLD.d));
+    if (rim) s.ell(c + (f < 4 ? rim : -rim), c, half, 15, (dx, dy) => (dy < 0 ? GOLD.d : '#b0701c'));
     s.ell(c, c, half, 15, (dx, dy, x, y) => {
       const r = Math.hypot(dx, dy);
-      if (r > .93) return GOLD.o;
       if (r > .78) return dx + dy < -.4 ? GOLD.h : dx + dy < .5 ? GOLD.l : GOLD.d;
-      if (r > .7) return GOLD.d;
+      if (r > .7) return dx + dy < 0 ? GOLD.d : GOLD.m;
       return dither(Math.round(x), Math.round(y), .55 - dy * .5) ? '#ffc832' : '#f7a81a';
     });
     if (half > 6) for (let q = 0; q < 12; q++) s.px(c + Math.cos(q / 12 * 6.283) * half * .86, c + Math.sin(q / 12 * 6.283) * 13, GOLD.h);

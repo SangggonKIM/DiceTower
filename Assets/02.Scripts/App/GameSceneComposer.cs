@@ -236,7 +236,7 @@ namespace Game.App
             _endingTubHider.Construct(_clearView);
             _gameSceneBgmPresenter.Construct(session.BgmPlayer, _clearView);
             _diceScoreboardView.Construct(session.State, balance.Milestone, balance.MaxDiceCount, session.SfxPlayer, _gameFeelService);
-            _diceShowcaseView.Construct(session.State, diceKindRoller);
+            _diceShowcaseView.Construct(session.State, diceKindRoller, session.SfxPlayer);
             _milestoneBeltView.Construct(_diceScoreboardView, session.State, balance.Milestone, balance.MaxDiceCount, _gameFeelService);
             _rollStatsView.Construct(session.State, rollService, _recordGoalManager);
             _recordGoalCelebrationView.Construct(_recordGoalManager, rollFlow, _celebration);

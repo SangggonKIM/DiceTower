@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using Game.Common;
 using Game.Core;
 using Game.Data;
@@ -17,13 +18,24 @@ namespace Game.UI
         [SerializeField] private DiceStandLookTable _looks;
         [SerializeField] private DiceArrivalTierTable _arrivalTiers;
 
+        [Header("유리가 울리는 소리")]
+        [SerializeField] private SfxData _arrivalSfx;
+        [Tooltip("희귀하고 많이 들어올수록 크고 높게 울린다.")]
+        [SerializeField] private SfxIntensityData _arrivalIntensity;
+        [Tooltip("여러 종류가 함께 들어오면 흔한 것부터 이 간격으로 차례로 울린다.")]
+        [SerializeField, Min(0f)] private float _arrivalGapSeconds = 0.07f;
+
         private readonly Dictionary<string, DiceStandView> _standByDiceId = new Dictionary<string, DiceStandView>();
         private readonly Dictionary<string, int> _shownCountByDiceId = new Dictionary<string, int>();
         private GameState _state;
+        private readonly List<float> _arrivalStrengths = new List<float>();
         private DiceKindRoller _diceKindRoller;
+        private ISfxPlayer _sfxPlayer;
+        private Sequence _ringing;
 
-        public void Construct(GameState state, DiceKindRoller diceKindRoller)
+        public void Construct(GameState state, DiceKindRoller diceKindRoller, ISfxPlayer sfxPlayer)
         {
+            _sfxPlayer = sfxPlayer;
             _state = state;
             _diceKindRoller = diceKindRoller;
             ExhibitDice();
@@ -45,6 +57,7 @@ namespace Game.UI
         {
             _state.OnUpgradeLevelChanged -= RenderProbabilities;
             _state.OnDiceCountChanged -= RenderArrivedDice;
+            _ringing?.Kill();
         }
 
         // LUCK 강화로 확률이 바뀌어도 자리가 바뀌지 않게 강화가 없는 가중치로 줄을 세운다.
@@ -78,6 +91,7 @@ namespace Game.UI
 
         private void RenderArrivedDice(int totalDiceCount)
         {
+            _arrivalStrengths.Clear();
             foreach (KeyValuePair<string, DiceStandView> stand in _standByDiceId)
             {
                 int count = _state.GetDiceCount(stand.Key);
@@ -85,12 +99,28 @@ namespace Game.UI
                 if (addedCount > 0)
                 {
                     _shownCountByDiceId[stand.Key] = count;
-                    stand.Value.PlayArrival(count, _arrivalTiers.FindTier(addedCount).StandPower);
+                    float strength = stand.Value.ArrivalStrengthAt(_arrivalTiers.FindTier(addedCount).StandPower);
+                    stand.Value.PlayArrival(count, strength);
+                    _arrivalStrengths.Add(strength);
                 }
                 else if (addedCount < 0)
                 {
                     ShowCount(stand.Key, stand.Value);
                 }
+            }
+
+            RingArrivals();
+        }
+
+        // 전시대는 희귀한 것부터 늘어서 있어서, 거꾸로 울려야 음이 점점 올라간다.
+        private void RingArrivals()
+        {
+            _ringing?.Kill();
+            _ringing = DOTween.Sequence().SetUpdate(true);
+            for (int order = 0; order < _arrivalStrengths.Count; order++)
+            {
+                SfxShape shape = _arrivalIntensity.ShapeAtIntensity(_arrivalStrengths[_arrivalStrengths.Count - 1 - order]);
+                _ringing.InsertCallback(order * _arrivalGapSeconds, () => _sfxPlayer.PlaySfx(_arrivalSfx, shape));
             }
         }
 

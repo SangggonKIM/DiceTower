@@ -67,9 +67,13 @@ namespace Game.UI
         }
 
         // power: 0~1. 한꺼번에 많이 들어올수록 크고, 희귀한 종류는 같은 개수에도 더 크게 반응한다.
-        public void PlayArrival(int count, float power)
+        public float ArrivalStrengthAt(float power)
         {
-            float strength = Mathf.Clamp01(power * _look.ArrivalPower);
+            return Mathf.Clamp01(power * _look.ArrivalPower);
+        }
+
+        public void PlayArrival(int count, float strength)
+        {
             float seconds = Mathf.Lerp(MinArrivalSeconds, MaxArrivalSeconds, strength);
             int previousCount = _shownCount;
             _shownCount = count;

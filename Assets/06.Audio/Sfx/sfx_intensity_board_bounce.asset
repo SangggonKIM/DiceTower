@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d91ffe33664c4421a2393bc172a86461, type: 3}
+  m_Name: sfx_intensity_board_bounce
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Common.SfxIntensityData
+  _weakVolume: 0.4
+  _strongVolume: 1
+  _weakSemitones: 3
+  _strongSemitones: -3

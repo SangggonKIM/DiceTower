@@ -20,6 +20,8 @@ namespace Game.UI
         [SerializeField, Min(0.05f)] private float _bounceSeconds = 0.55f;
         [SerializeField, Range(0f, 1f)] private float _flashAlpha = 0.35f;
         [SerializeField, Min(0f)] private float _boardShakePixels;
+        [Tooltip("띠용 하고 튕기는 소리의 세기. 0이면 내지 않는다.")]
+        [SerializeField, Range(0f, 1f)] private float _bounceSfxIntensity;
 
         [Header("조각과 화면")]
         [SerializeField, Min(0)] private int _pieceCount;
@@ -63,6 +65,11 @@ namespace Game.UI
         public float BoardShakePixels
         {
             get { return _boardShakePixels; }
+        }
+
+        public float BounceSfxIntensity
+        {
+            get { return _bounceSfxIntensity; }
         }
 
         public int PieceCount

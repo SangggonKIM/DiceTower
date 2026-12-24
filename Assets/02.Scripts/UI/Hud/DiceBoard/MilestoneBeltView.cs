@@ -60,9 +60,17 @@ namespace Game.UI
 
         public event Action OnBeltStarted;
 
+        // 뚜껑이 들리기 직전, 상자가 움츠리기 시작할 때.
+        public event Action OnChestUnlatched;
+
         public event Action OnChestOpened;
 
         public event Action OnCoinLanded;
+
+        public float RideSeconds
+        {
+            get { return _rideSeconds; }
+        }
 
         private MilestoneChestView WaitingChest
         {
@@ -171,6 +179,7 @@ namespace Game.UI
 
         private void InsertOpen(float openTime, double multiplier)
         {
+            _delivering.InsertCallback(openTime, () => OnChestUnlatched?.Invoke());
             _delivering.Insert(openTime, WaitingChest.CreateOpen());
             _delivering.InsertCallback(openTime + OpenLeadSeconds, BurstOpen);
             _delivering.Insert(openTime + OpenLeadSeconds, ValueTween.Create(0.9f, 0f, 0.45f, ShowOpenFlash).SetEase(Ease.OutQuad));

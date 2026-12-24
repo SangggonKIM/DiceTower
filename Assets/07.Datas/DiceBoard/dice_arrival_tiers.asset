@@ -20,6 +20,7 @@ MonoBehaviour:
     _bounceSeconds: 0.55
     _flashAlpha: 0.3
     _boardShakePixels: 0
+    _bounceSfxIntensity: 0
     _pieceCount: 0
     _pieceDistance: 60
     _screenShake: 0
@@ -31,6 +32,7 @@ MonoBehaviour:
     _bounceSeconds: 0.6
     _flashAlpha: 0.45
     _boardShakePixels: 3
+    _bounceSfxIntensity: 0.25
     _pieceCount: 5
     _pieceDistance: 80
     _screenShake: 0
@@ -42,6 +44,7 @@ MonoBehaviour:
     _bounceSeconds: 0.7
     _flashAlpha: 0.6
     _boardShakePixels: 5
+    _bounceSfxIntensity: 0.5
     _pieceCount: 8
     _pieceDistance: 100
     _screenShake: 0.02
@@ -53,6 +56,7 @@ MonoBehaviour:
     _bounceSeconds: 0.8
     _flashAlpha: 0.8
     _boardShakePixels: 9
+    _bounceSfxIntensity: 0.75
     _pieceCount: 12
     _pieceDistance: 130
     _screenShake: 0.05
@@ -64,6 +68,7 @@ MonoBehaviour:
     _bounceSeconds: 1
     _flashAlpha: 1
     _boardShakePixels: 14
+    _bounceSfxIntensity: 1
     _pieceCount: 16
     _pieceDistance: 160
     _screenShake: 0.09

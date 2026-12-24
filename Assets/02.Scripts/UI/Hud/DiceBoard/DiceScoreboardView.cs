@@ -21,6 +21,9 @@ namespace Game.UI
         [Tooltip("카드가 넘어갈 때마다 한 음씩 올라간다.")]
         [SerializeField] private SfxData _flipSfx;
         [SerializeField] private PitchLadderData _flipLadder;
+        [Tooltip("마지막 숫자가 드러나며 튕길 때. 세기는 도착 단계표가 정한다.")]
+        [SerializeField] private SfxData _bounceSfx;
+        [SerializeField] private SfxIntensityData _bounceIntensity;
 
         private GameState _state;
         private MilestoneSettings _milestone;
@@ -76,11 +79,13 @@ namespace Game.UI
 
             DiceArrivalTier tier = _arrivalTiers.FindTier(addedCount);
             int previousDiceCount = _shownDiceCount;
+            float bounceTime = _ownedCounter.CountSecondsTo(totalDiceCount, tier);
             _shownDiceCount = totalDiceCount;
             _counting = DOTween.Sequence()
                 .SetUpdate(true)
                 .Join(_ownedCounter.CreateCount(totalDiceCount, tier, PlayFlipSfx));
             InsertRemainingCount(previousDiceCount, totalDiceCount, tier);
+            InsertBounceSfx(bounceTime, tier);
             ShakeBoard(tier);
             _pieces.Burst(Mathf.Min(tier.PieceCount, _pieces.PieceCapacity), tier.PieceDistance);
             _gameFeel.AddScreenShake(tier.ScreenShake);
@@ -103,6 +108,14 @@ namespace Game.UI
             _counting.Insert(countdown.Duration(), _remainingCounter.CreateCount(RemainingDiceCountAt(totalDiceCount), tier));
         }
 
+        private void InsertBounceSfx(float bounceTime, DiceArrivalTier tier)
+        {
+            if (tier.BounceSfxIntensity > 0f)
+            {
+                _counting.InsertSfx(bounceTime, _sfxPlayer, _bounceSfx, _bounceIntensity.ShapeAtIntensity(tier.BounceSfxIntensity));
+            }
+        }
+
         private void ReportCountedDown()
         {
             _isMilestoneUncounted = false;
@@ -118,7 +131,7 @@ namespace Game.UI
 
         private void PlayFlipSfx(int flipOrder, int flipCount)
         {
-            _sfxPlayer.PlaySfx(_flipSfx, _flipLadder.ShapeAtStep(flipOrder, flipCount));
+            _sfxPlayer.PlaySfxFromHit(_flipSfx, _flipLadder.ShapeAtStep(flipOrder, flipCount));
         }
 
         private void ShakeBoard(DiceArrivalTier tier)
