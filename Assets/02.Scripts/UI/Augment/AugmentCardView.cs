@@ -12,6 +12,8 @@ namespace Game.UI
         private const string NewLabel = "NEW";
         private const string OwnedPrefix = "보유 x";
 
+        [SerializeField] private Image _iconImage;
+        [SerializeField] private LivingIconView _livingIcon;
         [SerializeField] private TMP_Text _nameText;
         [SerializeField] private TMP_Text _descriptionText;
         [SerializeField] private TMP_Text _stackText;
@@ -27,8 +29,10 @@ namespace Game.UI
             _pickButton.onClick.AddListener(PickAugment);
         }
 
-        public void Render(AugmentRow augment, int stackCount, bool isPickable)
+        public void Render(AugmentRow augment, Sprite icon, int stackCount, bool isPickable)
         {
+            _iconImage.sprite = icon;
+            _livingIcon.Wake(icon);
             _nameText.text = augment.Name;
             _descriptionText.text = augment.Description;
             _stackText.text = stackCount == 0 ? NewLabel : OwnedPrefix + stackCount;

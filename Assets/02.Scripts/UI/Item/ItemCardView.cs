@@ -17,6 +17,7 @@ namespace Game.UI
         private const float StampSeconds = 0.14f;
 
         [SerializeField] private Image _iconImage;
+        [SerializeField] private LivingIconView _livingIcon;
         [SerializeField] private TMP_Text _nameText;
         [SerializeField] private TMP_Text _descriptionText;
         [SerializeField] private GameObject _newStamp;
@@ -41,6 +42,7 @@ namespace Game.UI
         public void Render(ItemRow item, Sprite icon, bool isNewStamped, bool isSelected, bool isPickable)
         {
             _iconImage.sprite = icon;
+            _livingIcon.Wake(icon);
             _nameText.text = item.Name;
             _descriptionText.text = item.Description;
             _newStamp.SetActive(isNewStamped);

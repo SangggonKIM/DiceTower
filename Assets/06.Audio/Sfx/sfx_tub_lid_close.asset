@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: sfx_tub_lid_close
   m_EditorClassIdentifier: Assembly-CSharp::Game.Common.SfxData
   _clips:
-  - {fileID: 8300000, guid: 7e4e5729dadc28f4c8d92c5f1f469067, type: 3}
-  _volume: 0.7
+  - {fileID: 8300000, guid: e091602814b41ae49aa317f6980a214a, type: 3}
+  _volume: 0.6
   _pitch: 1
-  _hitSeconds: 0.09
+  _hitSeconds: 0.04
   _useRandomVolume: 0
   _minVolume: 0.8
   _maxVolume: 1

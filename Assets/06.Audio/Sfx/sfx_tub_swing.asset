@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: sfx_tub_swing
   m_EditorClassIdentifier: Assembly-CSharp::Game.Common.SfxData
   _clips:
-  - {fileID: 8300000, guid: 80cdf07cf82a47f3a47e08f68b1074cf, type: 3}
-  _volume: 0.4
-  _pitch: 0.85
-  _hitSeconds: 0
+  - {fileID: 8300000, guid: 8120051b5d629df4f8665280fa89a380, type: 3}
+  _volume: 0.6
+  _pitch: 1
+  _hitSeconds: 0.14
   _useRandomVolume: 0
   _minVolume: 0.8
   _maxVolume: 1

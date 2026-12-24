@@ -16,6 +16,7 @@ namespace Game.UI
         private const float LeaveDropRatio = 0.8f;
 
         [SerializeField] private Image _iconImage;
+        [SerializeField] private LivingIconView _livingIcon;
         [SerializeField] private Image _frameImage;
         [SerializeField] private TMP_Text _counterText;
         [SerializeField] private Image _progressFill;
@@ -56,6 +57,7 @@ namespace Game.UI
         public void ShowIcon(Sprite icon)
         {
             _iconImage.sprite = icon;
+            _livingIcon.Wake(icon);
             PlaceIcon(0f);
         }
 
@@ -83,12 +85,14 @@ namespace Game.UI
 
         public void Pulse()
         {
+            _livingIcon.Flare();
             transform.DOKill(true);
             ScalePulse.PlayBounce(transform, 1f, 1f + PulseScale, PulseSeconds).SetTarget(transform);
         }
 
         public void OnPointerEnter(PointerEventData eventData)
         {
+            _livingIcon.Flare();
             _slotHovered?.Invoke(_slotIndex, true);
         }
 

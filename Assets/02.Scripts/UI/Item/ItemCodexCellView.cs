@@ -13,6 +13,7 @@ namespace Game.UI
         private const string UnknownName = "???";
 
         [SerializeField] private Image _iconImage;
+        [SerializeField] private LivingIconView _livingIcon;
         [SerializeField] private TMP_Text _nameText;
         [SerializeField] private TMP_Text _descriptionText;
         [SerializeField] private Image _frameImage;
@@ -41,10 +42,23 @@ namespace Game.UI
         {
             _iconImage.sprite = icon;
             _iconImage.color = isDiscovered ? Color.white : _silhouetteColor;
+            ShowLiving(icon, isDiscovered);
             _nameText.text = isDiscovered ? item.Name : UnknownName;
             _descriptionText.text = isDiscovered ? item.Description : string.Empty;
             _frameImage.color = ChooseFrameColor(isOwned, isSelected);
             _pickButton.interactable = isPickable;
+        }
+
+        private void ShowLiving(Sprite icon, bool isDiscovered)
+        {
+            if (isDiscovered)
+            {
+                _livingIcon.Wake(icon);
+            }
+            else
+            {
+                _livingIcon.Sleep();
+            }
         }
 
         private Color ChooseFrameColor(bool isOwned, bool isSelected)

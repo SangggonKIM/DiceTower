@@ -35,6 +35,7 @@ namespace Game.Ingame
         [SerializeField] private float _rattleSeconds = 0.09f;
 
         [Header("던진 통이 내려앉을 때")]
+        [SerializeField] private SfxData _tossLandSfx;
         [SerializeField] private float _tossShake = 0.09f;
 
         private ITubLidEvents _lidEvents;
@@ -78,6 +79,7 @@ namespace Game.Ingame
 
         private void PlayTossLanding()
         {
+            _sfxPlayer.PlaySfxFromHit(_tossLandSfx);
             _gameFeel.AddScreenShake(_tossShake);
             PlayAll(_floorDusts);
         }

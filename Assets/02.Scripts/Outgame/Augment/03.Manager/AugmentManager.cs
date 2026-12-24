@@ -51,9 +51,9 @@ namespace Game.Outgame.Augment
             get { return _currentOffer != null; }
         }
 
-        public IReadOnlyList<string> OwnedAugmentIds
+        public IReadOnlyList<AugmentRow> AllAugments
         {
-            get { return _state.AugmentIds; }
+            get { return _table.Augments; }
         }
 
         public AugmentProgress CalculateProgress()
@@ -76,17 +76,10 @@ namespace Game.Outgame.Augment
             return stackCount;
         }
 
-        public AugmentRow FindAugment(string augmentId)
+        // 같은 증강을 여러 번 고르면 효과가 곱으로 쌓인다(Value^개수).
+        public double CalculateStackedValue(AugmentRow augment)
         {
-            foreach (AugmentRow augment in _table.Augments)
-            {
-                if (augment.Id == augmentId)
-                {
-                    return augment;
-                }
-            }
-
-            throw new ArgumentException($"AugmentTable에 없는 증강: {augmentId}");
+            return augment.Stackable ? Math.Pow(augment.Value, CountStacks(augment.Id)) : augment.Value;
         }
 
         public void PickAugment(int choiceIndex)
