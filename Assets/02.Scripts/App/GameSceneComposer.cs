@@ -12,12 +12,15 @@ using Game.Outgame.Upgrade;
 using Game.Outgame.UserData;
 using Game.UI;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Game.App
 {
     // GameScene의 조립 지점. GameBootstrapper가 씬을 연 직후 부팅 결과를 넘겨 준다.
     public sealed class GameSceneComposer : MonoBehaviour
     {
+        public const string SceneName = "GameScene";
+
         // 입장·승급·폭죽 연출이 주사위 수(최대 694)만큼 한꺼번에 생길 수 있어서 기본 용량(200)보다 크게 잡는다.
         private const int TweenerCapacity = 1500;
         // 점수 연출이 스텝마다 숫자 펄스를, 동전마다 비행 시퀀스를 만든다.
@@ -94,6 +97,21 @@ namespace Game.App
         private AugmentManager _augmentManager;
         private ItemManager _itemManager;
         private GiftBoxService _giftBoxService;
+
+        // 씬을 연 쪽(GameBootstrapper, TestGameBootstrapper)이 함께 쓴다.
+        public static void ComposeScene(Scene scene, GameSession session)
+        {
+            foreach (GameObject rootObject in scene.GetRootGameObjects())
+            {
+                if (rootObject.TryGetComponent(out GameSceneComposer composer))
+                {
+                    composer.Compose(session);
+                    return;
+                }
+            }
+
+            Debug.LogError($"{SceneName} 루트에 {nameof(GameSceneComposer)}가 없어 게임 화면을 조립하지 못했습니다.");
+        }
 
         public void Compose(GameSession session)
         {

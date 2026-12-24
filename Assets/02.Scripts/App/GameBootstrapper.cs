@@ -18,7 +18,6 @@ namespace Game.App
     public sealed class GameBootstrapper : SingletonBehaviour<GameBootstrapper>
     {
         private const string LoadingSceneName = "LoadingScene";
-        private const string MainSceneName = "GameScene";
         // allowSceneActivation이 false면 로딩은 여기서 멈춰 기다린다.
         private const float SceneReadyProgress = 0.9f;
 
@@ -118,7 +117,7 @@ namespace Game.App
                 return;
             }
 
-            if (scene.name == MainSceneName)
+            if (scene.name == GameSceneComposer.SceneName)
             {
                 ComposeMainScene(scene);
             }
@@ -128,7 +127,7 @@ namespace Game.App
         private IEnumerator OpenMainSceneAfterTitleBgm()
         {
             yield return null;
-            AsyncOperation mainSceneLoading = SceneManager.LoadSceneAsync(MainSceneName);
+            AsyncOperation mainSceneLoading = SceneManager.LoadSceneAsync(GameSceneComposer.SceneName);
             mainSceneLoading.allowSceneActivation = false;
             while (mainSceneLoading.progress < SceneReadyProgress)
             {
@@ -143,13 +142,7 @@ namespace Game.App
         // sceneLoaded는 새 씬 오브젝트의 Awake 뒤, Start 전에 오므로 화면들이 첫 프레임 전에 주입을 받는다.
         private void ComposeMainScene(Scene scene)
         {
-            if (!TryFindSceneComposer(scene, out GameSceneComposer composer))
-            {
-                Debug.LogError($"{MainSceneName} 루트에 {nameof(GameSceneComposer)}가 없어 게임 화면을 조립하지 못했습니다.");
-                return;
-            }
-
-            composer.Compose(new GameSession(
+            GameSceneComposer.ComposeScene(scene, new GameSession(
                 TableManager.Tables,
                 UserDataManager.State,
                 _saveGameUseCase,
@@ -160,20 +153,6 @@ namespace Game.App
                 _audioManager,
                 _audioManager,
                 _audioManager));
-        }
-
-        private static bool TryFindSceneComposer(Scene scene, out GameSceneComposer composer)
-        {
-            foreach (GameObject rootObject in scene.GetRootGameObjects())
-            {
-                if (rootObject.TryGetComponent(out composer))
-                {
-                    return true;
-                }
-            }
-
-            composer = null;
-            return false;
         }
     }
 }
