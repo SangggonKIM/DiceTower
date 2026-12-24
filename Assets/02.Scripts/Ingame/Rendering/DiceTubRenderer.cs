@@ -167,7 +167,7 @@ namespace Game.Ingame
                 if (dieIndex < _dieViews.Count)
                 {
                     _wrappedDieIndices.Add(dieIndex);
-                    _dieViews[dieIndex].ShowLook(DieLook.Plain);
+                    _dieViews[dieIndex].ShowLook(DieLook.Wrapped);
                     _dieViews[dieIndex].ShowFace(_giftBoxSprite);
                 }
             }

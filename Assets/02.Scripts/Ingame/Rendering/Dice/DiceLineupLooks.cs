@@ -49,21 +49,12 @@ namespace Game.Ingame
         {
             if (!_lookByDiceId.TryGetValue(dice.Id, out DieLook look))
             {
-                look = CreateLook(dice);
+                Color tint = ColorUtility.TryParseHtmlString(dice.Color, out Color parsed) ? parsed : Color.white;
+                look = new DieLook(tint, dice.Rarity);
                 _lookByDiceId[dice.Id] = look;
             }
 
             return look;
-        }
-
-        private static DieLook CreateLook(DiceRow dice)
-        {
-            if (dice.IsPrismatic)
-            {
-                return new DieLook(Color.white, true);
-            }
-
-            return ColorUtility.TryParseHtmlString(dice.Color, out Color tint) ? new DieLook(tint, false) : DieLook.Plain;
         }
     }
 }

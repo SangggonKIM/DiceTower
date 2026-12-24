@@ -11,6 +11,7 @@ namespace Game.UI
         [SerializeField] private string _rarity;
 
         [Header("떠다니는 주사위")]
+        [SerializeField] private Material _diceMaterial;
         [SerializeField, Min(0f)] private float _floatHeight = 3f;
         [SerializeField, Min(0.1f)] private float _floatSeconds = 2.4f;
         [SerializeField, Min(0f)] private float _swayDegrees = 4f;
@@ -43,6 +44,11 @@ namespace Game.UI
         public string Rarity
         {
             get { return _rarity; }
+        }
+
+        public Material DiceMaterial
+        {
+            get { return _diceMaterial; }
         }
 
         public float FloatHeight

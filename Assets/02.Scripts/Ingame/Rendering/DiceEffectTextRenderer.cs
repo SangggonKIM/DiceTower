@@ -13,7 +13,6 @@ namespace Game.Ingame
         private const float TextHeightAboveDieFactor = 0.9f;
 
         [SerializeField] private Color _explosiveColor = new Color(1f, 0.17f, 0.84f);
-        [SerializeField] private Color _genesisColor = new Color(1f, 0.77f, 0f);
 
         private IRollFlowEvents _rollEvents;
         private IDiceTubPoses _poses;
@@ -48,7 +47,7 @@ namespace Game.Ingame
         {
             if (IsGenesis(rolledDie))
             {
-                ShowText(dieIndex, PlusPrefix + rolledDie.Face + DiceSuffix, _genesisColor);
+                ShowText(dieIndex, PlusPrefix + rolledDie.Face + DiceSuffix, PrismPalette.PickRandom());
             }
         }
 
@@ -57,7 +56,7 @@ namespace Game.Ingame
             string amountLabel = PlusPrefix + change.RaisedAmount;
             if (change.IsRevealed && IsGenesis(change.RolledDie))
             {
-                ShowText(change.DieIndex, amountLabel + DiceSuffix, _genesisColor);
+                ShowText(change.DieIndex, amountLabel + DiceSuffix, PrismPalette.PickRandom());
                 return;
             }
 

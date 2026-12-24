@@ -108,13 +108,16 @@ Assets/02.Scripts/
 - 두 패널은 전구를 두른 카지노 간판이다. 그림은 `Tools/Art/marquee-sign.mjs`로 만들어 `04.Sprites/UI/Marquee`에 둔다(네온이 아니라 나무 틀과 백열전구 색). 테두리를 도는 불빛은 `MarqueeLight.mat`(`PixelButtonLight` 셰이더), 글자의 은은한 빛은 `ANISFontPack12 SDF - Marquee Glow.mat`에서 조절한다.
 - 간판 전체의 움직임은 `MarqueeSignView`(`UI/Hud`) 한 곳이 낸다: 골드가 들어오거나 점수가 뛰면 `Pop(세기)`(튕김, 기울기, 전구가 한꺼번에 켜짐), 골드를 쓰거나 새로 굴리면 `Dip()`(눌림). 크기를 따로 바꾸지 않는다.
 - 숫자의 빛과 약한 브라운관 느낌(가로줄, 색 번짐, 떨림)은 `NeonGlowText` 셰이더의 CRT 값으로 낸다. 재질은 `ANISFontPack12 SDF - Marquee Gold Number`(총 골드), `Marquee Roll Number`(이번 굴림), `Marquee Hot Number`(불이 붙었을 때).
-- GENESIS 주사위 몸통은 `PixelPrism.mat`으로 그린다. 어떤 주사위가 무지갯빛인지는 `DiceRow.IsPrismatic`이 정하고, 통 안 주사위(`DieLook`)와 전시대(`DiceStandView`)가 같이 쓴다.
 - 불이 붙었을 때 간판이 비치는 정도는 `PixelFire.mat`의 Panel Cover에서 정한다.
 
 ## 증강 술잔(게이지)
 - 왼쪽 패널의 증강 게이지는 위스키 잔이다(`UI/Augment/Glass`). `AugmentGlassView`가 게이지를 술의 높이로 바꾸고(차오름, 가득 참 → 바닥으로 빠짐), `AugmentIceBoxView`가 보유 증강을 `AugmentIceView`로 띄운다. 얼음은 `ILiquorSurface`로만 수면을 읽고 출렁임을 일으킨다.
 - 잔 안쪽 모양은 `09.Materials/WhiskyLiquor.mat` 값 하나로 셰이더와 `GlassShape`가 같이 쓴다. 잔 그림(`Tools/Art/augment-glass.mjs`)을 바꾸면 이 값도 맞춘다. 수면 식은 셰이더의 `surface`와 `LiquorPose.SurfaceAt`이 같아야 한다.
 - 술잔 아래 좌표와 크기는 모두 술잔 그림의 픽셀 단위다(`Glass` 오브젝트가 3배 확대). 출렁임·시간·물방울은 `AugmentGlassView`, 떠 있는 느낌은 `AugmentIce` 프리팹 인스펙터에서 조절한다.
+
+## 주사위 셰이더
+- 통 안 주사위와 전시대 주사위는 `PixelDice` 셰이더(CRT 주사선, RGB 번짐, 네온 가장자리)로 그린다. 희귀도별 재질과 후광 세기는 `07.Datas/DiceLooks/dice_glows.asset`, 전시대 재질은 `dice_stand_looks.asset`에서 고른다. 효과 세기는 `DiceCrt`·`DicePrism` 머티리얼에서 조절한다.
+- Legendary(GENESIS)는 `DicePrism` 재질이라 테이블의 `Color` 대신 무지갯빛으로 칠한다. 셰이더를 못 쓰는 폭죽과 글자는 `PrismPalette`에서 색을 뽑는다.
 
 ## 작업 방식
 - 큰 변경 전에는 접근 방식을 3~5줄로 먼저 설명하고 시작한다.

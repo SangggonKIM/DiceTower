@@ -22,7 +22,6 @@ namespace Game.UI
         [SerializeField] private RectTransform _floatingRoot;
         [SerializeField] private RectTransform _dice;
         [SerializeField] private Image _diceImage;
-        [SerializeField] private Material _prismMaterial;
         [SerializeField] private Image _baseLight;
         [SerializeField] private Image _light;
         [SerializeField] private Image _halo;
@@ -50,8 +49,8 @@ namespace Game.UI
         {
             _look = look;
             _diceColor = ColorUtility.TryParseHtmlString(dice.Color, out Color parsedColor) ? parsedColor : Color.white;
-            _diceImage.color = dice.IsPrismatic ? Color.white : _diceColor;
-            _diceImage.material = dice.IsPrismatic ? _prismMaterial : null;
+            _diceImage.color = _diceColor;
+            _diceImage.material = look.DiceMaterial;
             _probabilityText.ApplyLook(look, _diceColor);
             _countText.ApplyLook(look, Color.Lerp(_diceColor, Color.white, 0.55f));
             StartIdle(firstDelay);

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.DiceStandLookTable
   _looks:
   - _rarity: Common
+    _diceMaterial: {fileID: 2100000, guid: 1c9bf086ed9f1a84cb549cd2e3c6483a, type: 2}
     _floatHeight: 2
     _floatSeconds: 3
     _swayDegrees: 2
@@ -28,6 +29,7 @@ MonoBehaviour:
     _hueRange: 0
     _arrivalPower: 0.7
   - _rarity: Uncommon
+    _diceMaterial: {fileID: 2100000, guid: 1c9bf086ed9f1a84cb549cd2e3c6483a, type: 2}
     _floatHeight: 3
     _floatSeconds: 2.7
     _swayDegrees: 4
@@ -42,6 +44,7 @@ MonoBehaviour:
     _hueRange: 0
     _arrivalPower: 0.85
   - _rarity: Rare
+    _diceMaterial: {fileID: 2100000, guid: 1c9bf086ed9f1a84cb549cd2e3c6483a, type: 2}
     _floatHeight: 3.5
     _floatSeconds: 2.4
     _swayDegrees: 6
@@ -56,6 +59,7 @@ MonoBehaviour:
     _hueRange: 0
     _arrivalPower: 1
   - _rarity: Epic
+    _diceMaterial: {fileID: 2100000, guid: 1c9bf086ed9f1a84cb549cd2e3c6483a, type: 2}
     _floatHeight: 4.5
     _floatSeconds: 2.1
     _swayDegrees: 9
@@ -70,6 +74,7 @@ MonoBehaviour:
     _hueRange: 0.18
     _arrivalPower: 1.2
   - _rarity: Legendary
+    _diceMaterial: {fileID: 2100000, guid: ea03b3c6cb882244caf705dadd15e714, type: 2}
     _floatHeight: 5
     _floatSeconds: 1.8
     _swayDegrees: 12

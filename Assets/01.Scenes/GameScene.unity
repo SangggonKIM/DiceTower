@@ -38840,7 +38840,6 @@ MonoBehaviour:
   _floatingRoot: {fileID: 189116107}
   _dice: {fileID: 1496571873}
   _diceImage: {fileID: 1496571874}
-  _prismMaterial: {fileID: 2100000, guid: 613ed0ad811334d4186c0b9e490747b0, type: 2}
   _baseLight: {fileID: 1726843435}
   _light: {fileID: 568755661}
   _halo: {fileID: 124996805}
@@ -58388,7 +58387,6 @@ MonoBehaviour:
   _floatingRoot: {fileID: 910490781}
   _dice: {fileID: 319373386}
   _diceImage: {fileID: 319373387}
-  _prismMaterial: {fileID: 2100000, guid: 613ed0ad811334d4186c0b9e490747b0, type: 2}
   _baseLight: {fileID: 206063887}
   _light: {fileID: 1427790791}
   _halo: {fileID: 1152122344}
@@ -63695,7 +63693,6 @@ MonoBehaviour:
   _floatingRoot: {fileID: 1965789806}
   _dice: {fileID: 462079993}
   _diceImage: {fileID: 462079994}
-  _prismMaterial: {fileID: 2100000, guid: 613ed0ad811334d4186c0b9e490747b0, type: 2}
   _baseLight: {fileID: 1001465243}
   _light: {fileID: 1992917010}
   _halo: {fileID: 1599655008}
@@ -64331,7 +64328,6 @@ MonoBehaviour:
   _floatingRoot: {fileID: 2107631824}
   _dice: {fileID: 1342478248}
   _diceImage: {fileID: 1342478249}
-  _prismMaterial: {fileID: 2100000, guid: 613ed0ad811334d4186c0b9e490747b0, type: 2}
   _baseLight: {fileID: 1805548171}
   _light: {fileID: 533950964}
   _halo: {fileID: 495467353}
@@ -65044,7 +65040,6 @@ MonoBehaviour:
   _floatingRoot: {fileID: 1072008935}
   _dice: {fileID: 1190295387}
   _diceImage: {fileID: 1190295388}
-  _prismMaterial: {fileID: 2100000, guid: 613ed0ad811334d4186c0b9e490747b0, type: 2}
   _baseLight: {fileID: 338382956}
   _light: {fileID: 1094102292}
   _halo: {fileID: 1379375470}

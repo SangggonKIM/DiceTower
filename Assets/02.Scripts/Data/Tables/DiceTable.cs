@@ -146,12 +146,6 @@ namespace Game.Data
 
         // #RRGGBB
         public string Color;
-
-        // 몸통을 Color 한 색이 아니라 무지갯빛으로 그린다. Color는 글자와 파티클에 쓴다.
-        public bool IsPrismatic
-        {
-            get { return Effect == DiceEffects.Genesis; }
-        }
     }
 
     public static class Rarities
