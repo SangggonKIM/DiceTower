@@ -89,6 +89,8 @@ Assets/02.Scripts/
     - 로딩 화면 연출 4종은 미리 그린 그림을 초당 20장으로 넘기는 것이라, 소리의 시점을 그림의 장 번호로 적는다(`sfx_loading_show_*.asset`, `LoadingShowSfxData`: 장 번호·피치 증가·루프 구간·LOADING 글자 소리). `LoadingShowView`가 그림을 바꾼 프레임에 알리면 `LoadingSfxPresenter`가 낸다(되풀이할 때 볼륨 배율, 늦은 소리 허용 장 수, 도중에 끝날 때 페이드는 LoadingScene의 `LoadingScreen` 인스펙터). 그림 시트를 다시 만들면(`Tools/Art/loading`) 장 번호도 함께 고친다. 클립은 LoginScene의 `LoadingSfxPreloader`가 미리 풀어 둔다. 씬을 읽는 동안에는 화면이 끊겨 연출과 소리가 건너뛰어지므로, `MainSceneTransition`이 검은 화면에서 프레임이 매끄러워지면 브라운관을 켜고(`CrtScreenView`), 다 켜진 뒤 게임 씬을 읽기 시작하고, 다시 매끄러워지면 연출을 첫 장부터 넘긴다. ROLL 슬롯머신과 같은 녹음을 쓰는 5종은 볼륨을 따로 정하려고 `sfx_loading_*`로 나눴다.
     - 주사위 패널(`UI/Hud/DiceBoard`)의 점수판 소리는 `DiceScoreboardView`가 직접 낸다(카드가 넘어갈 때마다 `sfx_board_flip`, 음은 `pitch_ladder_score`. 판이 튕길 때 `sfx_board_bounce`, 많이 살수록 크고 낮다(`sfx_intensity_board_bounce`)). 전시대에 주사위가 들어오는 소리 `sfx_stand_arrive`는 `DiceShowcaseView`가 흔한 종류부터 차례로 내고, 세기는 전시대 연출과 같은 값을 쓴다(`sfx_intensity_stand_arrive`). 한꺼번에 들어온 개수별 연출 세기는 `Assets/07.Datas/DiceBoard/dice_arrival_tiers.asset`, 희귀도별 전시대 화려함은 `dice_stand_looks.asset`에서 정한다. 그림은 `Tools/Art/dice-board.mjs`로 다시 만든다(윤곽선 없이 패널의 펠트·나무·황동 색으로 그린다).
     - 게이지 등급 소리는 `ShakeGradeEffects`의 등급별 `_sfx`에서 정한다. 가장 큰 타격(게이지 PERFECT, 목표 점수 돌파)은 `IPerfectHit`(`PerfectHitEffects`) 하나가 소리·BGM 낮춤·히트스톱·흔들림·플래시를 같은 프레임에 낸다.
+    - 흔들기 게이지 소리는 `GaugeSfx`(`UI/Hud/Gauge`)가 낸다: 칸이 바뀔 때 `sfx_slot_stop`(볼륨 0.3), 약함 `sfx_gauge_weak`, PERFECT `sfx_dart_hit` 뒤 전구가 켜질 때 `sfx_wheel_light_up`, TOO HARD `sfx_gauge_too_hard`(튕기는 소리까지 들어 있어 첫 충돌에 한 번만 내고, 바늘이 튕기는 시각 `GaugeResultEffects`의 `_bounceContactSeconds`를 클립에 맞춘다. 클립을 바꾸면 함께 고친다).
+    - JACKPOT 전광판 소리는 `JackpotBoardSfx`(`UI/Hud/Jackpot`)가 낸다: NEW BEST! `sfx_new_best`, 새 전구마다 피치가 0.04씩 최대 1.6까지 오르는 `sfx_bulb_on`, 테두리가 빨갛게 바뀔 때 `sfx_board_hot`. 저장된 기록을 불러올 때는 소리를 내지 않는다.
     - ROLL 버튼 슬롯머신 소리는 `SlotSfx`(`UI/Hud/Slot`)가 낸다: 누르는 순간 레버 `sfx_slot_lever`, 도는 동안 게이지만큼 빨라지고 음이 오르는 틱 `sfx_slot_tick`, 릴이 하나씩 설 때 두 반음씩 오르는 `sfx_slot_stop`, 다 멈추면 등급 단계(`RollSlotPresenter`의 `_tiers`)의 `_payoutSfx`(GOOD `sfx_wheel_win`, PERFECT `sfx_slot_jackpot`), PERFECT에서 글자 물결이 다시 지나갈 때마다 음이 오르는 `sfx_wheel_light_up`. 빨라지는 속도가 게이지를 따라야 하고 덜그럭 루프가 루프 자리를 쓰고 있어서, 릴 도는 소리는 루프가 아니라 휠 소리에서 잘라 낸 딱 소리 세 개를 틱으로 잇는다. 게이지 GOOD·PERFECT 소리는 이 위에 그대로 겹친다.
     - 희귀도 소리(Uncommon~Legendary)는 `RarityRevealEffects`의 희귀도별 `_sfx`에서 정한다.
     - 움직임과 한 몸인 소리는 그 연출이 직접 낸다: 로그인 시퀀스(`LoginCinematicView`의 연기·통 흔들기 루프, `DiceCupView`), 로딩 화면의 브라운관이 켜지고 꺼짐(`CrtScreenView`: `sfx_crt_on`, `sfx_crt_off`), 로딩이 끝나고 게임 화면이 원으로 열림(`SceneOpeningView`: 다 열리는 순간이 `sfx_scene_open`의 타격), 승급(`RankUpEffects`·`RankUpCascade`), LUCKY SIX(`LuckySixEffects`: 6이 이어 나올수록 음이 오르는 `sfx_lucky_six`, 다시 튀는 `sfx_lucky_six_toss`), 폭죽(`FireworkLauncher`), 전광판 불(`ScoreFireEffects`: 붙는 소리 `sfx_fire_ignite`, 타는 동안 `sfx_fire_loop`, 점수가 더 뛸 때 `sfx_fire_flare`(세기는 `sfx_intensity_fire`), 정산이 시작되면 `sfx_fire_out`), 아이템 교체·버리기(`ItemSwapEffects`), 도감 NEW 도장(`ItemNewStampEffects`), 구매 수량 올리기(`QuantityRaiseEffects`: 한 번에 올린 개수 단계(1 / 10 / 30개 이상)마다 도미노 흔들림·조각과 `sfx_quantity_rattle`의 볼륨·음높이·횟수를 인스펙터 `_tiers`에서 정한다).
@@ -121,6 +123,15 @@ Assets/02.Scripts/
 - 간판 전체의 움직임은 `MarqueeSignView`(`UI/Hud`) 한 곳이 낸다: 골드가 들어오거나 점수가 뛰면 `Pop(세기)`(튕김, 기울기, 전구가 한꺼번에 켜짐), 골드를 쓰거나 새로 굴리면 `Dip()`(눌림). 크기를 따로 바꾸지 않는다.
 - 숫자의 빛과 약한 브라운관 느낌(가로줄, 색 번짐, 떨림)은 `NeonGlowText` 셰이더의 CRT 값으로 낸다. 재질은 `ANISFontPack12 SDF - Marquee Gold Number`(총 골드), `Marquee Roll Number`(이번 굴림), `Marquee Hot Number`(불이 붙었을 때).
 - 불이 붙었을 때 간판이 비치는 정도는 `PixelFire.mat`의 Panel Cover에서 정한다.
+
+## 흔들기 게이지(잭팟 룰렛)
+- 간판 룰렛 자리에 겹쳐 뜨는 `HudCanvas/JackpotGauge`(`UI/Hud/Gauge`)다. 칸 각도는 `BalanceTable`의 등급 기준으로 정하고 밝힐 칸은 `ShakeGradeCalculator`에 묻는다. 등장·퇴장은 `GaugeShowMotion`, 등급별 결과 연출은 `GaugeResultEffects`, 등급별 글자와 색은 `JackpotGaugeView` 인스펙터에서 조절한다.
+- 그림은 `Tools/Art/jackpot-gauge.mjs`, PERFECT에서 번쩍이는 간판 글자 빛은 `Tools/Art/sign-glow.mjs`로 다시 만든다. 예전 막대 게이지(`ShakeGaugeView`, 씬의 꺼진 `ShakeGauge`)는 쓰지 않는다.
+
+## JACKPOT 전광판
+- THIS ROLL 밑의 `HudCanvas/JackpotBoard`(`UI/Hud/Jackpot`)가 목표와 최고 기록을 전구 줄로 보여 준다. 전구 수와 켜진 수는 `EconomyCalculator.CalculatePowerOfTen`으로 구하고, 목표와 기록은 `RecordGoalManager`에서 읽는다. NEW BEST! 시간과 빨간 테두리로 바뀌는 전구 수는 `JackpotBoardView`, 켜지는 간격과 흐르는 빠르기는 `JackpotBulbRowView` 인스펙터에서 조절한다.
+- 통과 주사위를 가리지 않게 중첩 캔버스(`TowerBack` 3)로 통 뒷유리 앞, 주사위 뒤에 그린다. 그림은 컵받침과 함께 `Tools/Art/jackpot-board.mjs`로 다시 만든다.
+- 굴림 수(ROLLS)와 누적 획득(EARNED)은 설정 창의 `RollStatsView`가 보여 준다.
 
 ## 증강 술잔(게이지)
 - 왼쪽 패널의 증강 게이지는 위스키 잔이다(`UI/Augment/Glass`). `AugmentGlassView`가 게이지를 술의 높이로 바꾸고(차오름, 가득 참 → 바닥으로 빠짐), `AugmentIceBoxView`가 보유 증강을 `AugmentIceView`로 띄운다. 얼음은 `ILiquorSurface`로만 수면을 읽고 출렁임을 일으킨다.

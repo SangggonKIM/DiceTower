@@ -90,6 +90,23 @@ namespace Game.Core
             return tier;
         }
 
+        // floor(log10(value)). 10 미만은 0이다. Log10이 10의 거듭제곱 바로 옆에서 한 자리 어긋날 수 있어 거듭제곱으로 다시 맞춘다.
+        public static int CalculatePowerOfTen(double value)
+        {
+            if (value < 10)
+            {
+                return 0;
+            }
+
+            int power = (int)Math.Floor(Math.Log10(value));
+            if (value < Math.Pow(10, power))
+            {
+                return power - 1;
+            }
+
+            return value >= Math.Pow(10, power + 1) ? power + 1 : power;
+        }
+
         public static double CalculateRecordGoal(int tier, double clearGold, double recordGoalStep)
         {
             return clearGold * Math.Pow(recordGoalStep, tier);

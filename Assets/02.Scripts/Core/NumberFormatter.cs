@@ -9,15 +9,18 @@ namespace Game.Core
         private const double ThousandStep = 1000d;
         private const int DigitsPerSuffix = 3;
         private const string TrimmedDecimalPattern = "0.##";
-        private const string ScientificPattern = "0.##e0";
         private const double FloatingPointTolerance = 1e-12;
         private const double PercentScale = 100d;
         private const string PercentPattern = "0.0";
 
         private static readonly string[] SuffixesByThousandPower =
         {
-            "", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc",
+            "", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No",
         };
+
+        // 1e33부터는 라틴어 수 이름을 줄여 잇는다: Dc(1e33), UDc(1e36), DDc(1e39) … Vg(1e63) … UCe(1e306). double의 끝까지 지수 표기가 나오지 않는다.
+        private static readonly string[] UnitPrefixes = { "", "U", "D", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No" };
+        private static readonly string[] TenSuffixes = { "Dc", "Vg", "Tg", "Qag", "Qig", "Sxg", "Spg", "Ocg", "Nog", "Ce" };
 
         public static string Format(double value)
         {
@@ -34,14 +37,20 @@ namespace Game.Core
             }
 
             int thousandPower = (int)Math.Floor(Math.Log10(magnitude) / DigitsPerSuffix);
-            if (thousandPower >= SuffixesByThousandPower.Length)
-            {
-                return sign + magnitude.ToString(ScientificPattern, CultureInfo.InvariantCulture);
-            }
-
             double scaled = magnitude / Math.Pow(ThousandStep, thousandPower);
             return sign + TruncateToThreeSignificantDigits(scaled).ToString(TrimmedDecimalPattern, CultureInfo.InvariantCulture)
-                + SuffixesByThousandPower[thousandPower];
+                + FindSuffix(thousandPower);
+        }
+
+        private static string FindSuffix(int thousandPower)
+        {
+            if (thousandPower < SuffixesByThousandPower.Length)
+            {
+                return SuffixesByThousandPower[thousandPower];
+            }
+
+            int powerBeyondNamed = thousandPower - SuffixesByThousandPower.Length;
+            return UnitPrefixes[powerBeyondNamed % UnitPrefixes.Length] + TenSuffixes[powerBeyondNamed / UnitPrefixes.Length];
         }
 
         // 배율(x2.5, +0.25 등)은 1,000 미만에서 소수 둘째 자리까지 보여야 해서 정수로 버리지 않는다.
