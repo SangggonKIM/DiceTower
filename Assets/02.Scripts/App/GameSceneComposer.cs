@@ -56,9 +56,9 @@ namespace Game.App
         [SerializeField] private DebugCheatInput _debugCheatInput;
         [SerializeField] private FloatingTextSpawner _floatingTextSpawner;
         [SerializeField] private AugmentChoiceView _augmentChoiceView;
-        [SerializeField] private AugmentProgressView _augmentProgressView;
+        [SerializeField] private AugmentGlassView _augmentGlassView;
         [SerializeField] private AugmentIconLibrary _augmentIconLibrary;
-        [SerializeField] private AugmentCollectionView _augmentCollectionView;
+        [SerializeField] private AugmentIceBoxView _augmentIceBoxView;
         [SerializeField] private DiceEffectTextRenderer _diceEffectTextRenderer;
         [SerializeField] private ClearView _clearView;
         [SerializeField] private DiceScoreboardView _diceScoreboardView;
@@ -225,8 +225,8 @@ namespace Game.App
                 _itemIconLibrary,
                 _celebration);
             _settingsView.Construct(session.SettingsManager, session.ChangeVolumeUseCase, session.SfxPlayer, session.BgmMuffler);
-            _augmentProgressView.Construct(_augmentManager);
-            _augmentCollectionView.Construct(_augmentManager, _augmentIconLibrary, session.State);
+            _augmentGlassView.Construct(_augmentManager);
+            _augmentIceBoxView.Construct(_augmentManager, _augmentIconLibrary, session.State, _augmentGlassView);
             _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);
             _fireworkLauncher.Construct(_particleBurstSpawner, session.SfxPlayer);
             _celebration.Construct(_screenBannerView, _fireworkLauncher, _worldCamera);
