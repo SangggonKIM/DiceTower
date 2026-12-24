@@ -36,6 +36,11 @@ namespace Game.Outgame.Record
             get { return EconomyCalculator.CalculateRecordGoal(_reachedTier + 1, _clearGold, _recordGoalStep); }
         }
 
+        public double BestRollGold
+        {
+            get { return _state.BestRollGold; }
+        }
+
         public bool IsCleared
         {
             get { return _state.IsCleared; }

@@ -1,48 +1,47 @@
+using System.Globalization;
 using Game.Common;
 using Game.Core;
-using Game.Outgame.Record;
 using TMPro;
 using UnityEngine;
 
 namespace Game.UI
 {
-    // 기획서 3절 6번 아래 통계: 굴림 수, 누적 획득, 최고 굴림, 목표(클리어 전에는 클리어 금액, 뒤에는 다음 기록 목표).
+    // 설정 창의 통계: 굴림 수, 누적 획득. 최고 굴림과 목표는 JackpotBoardView가 보여 준다.
     public sealed class RollStatsView : ViewBase
     {
-        private const string ClearGoalPrefix = "GOAL: ONE ROLL ";
-        private const string RecordGoalPrefix = "NEXT GOAL: ONE ROLL ";
-
-        [SerializeField] private TMP_Text _statsText;
+        [SerializeField] private TMP_Text _rollCountText;
+        [SerializeField] private TMP_Text _earnedGoldText;
 
         private GameState _state;
         private RollService _rollService;
-        private RecordGoalManager _recordGoalManager;
 
-        public void Construct(GameState state, RollService rollService, RecordGoalManager recordGoalManager)
+        public void Construct(GameState state, RollService rollService)
         {
             _state = state;
             _rollService = rollService;
-            _recordGoalManager = recordGoalManager;
             CompleteBinding();
         }
 
         protected override void Subscribe()
         {
-            _rollService.OnRollCompleted += RenderStats;
-            RenderStats(null);
+            _rollService.OnRollCompleted += RenderStatsAfterRoll;
+            RenderStats();
         }
 
         protected override void Unsubscribe()
         {
-            _rollService.OnRollCompleted -= RenderStats;
+            _rollService.OnRollCompleted -= RenderStatsAfterRoll;
         }
 
-        private void RenderStats(RollResult result)
+        private void RenderStatsAfterRoll(RollResult result)
         {
-            string goalPrefix = _recordGoalManager.IsCleared ? RecordGoalPrefix : ClearGoalPrefix;
-            _statsText.text = "ROLLS " + _state.RollCount + " / EARNED " + NumberFormatter.Format(_state.TotalEarnedGold) + "G\n"
-                + "BEST ROLL " + NumberFormatter.Format(_state.BestRollGold) + "G\n"
-                + goalPrefix + NumberFormatter.Format(_recordGoalManager.NextGoal) + "G";
+            RenderStats();
+        }
+
+        private void RenderStats()
+        {
+            _rollCountText.text = _state.RollCount.ToString(CultureInfo.InvariantCulture);
+            _earnedGoldText.text = NumberFormatter.Format(_state.TotalEarnedGold) + " G";
         }
     }
 }

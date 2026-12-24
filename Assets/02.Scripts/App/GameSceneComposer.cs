@@ -44,7 +44,7 @@ namespace Game.App
         [SerializeField] private ShopPanelSwitchView _shopPanelSwitchView;
         [SerializeField] private UpgradePanelView _upgradePanelView;
         [SerializeField] private AutoRollToggleView _autoRollToggleView;
-        [SerializeField] private ShakeGaugeView _shakeGaugeView;
+        [SerializeField] private JackpotGaugeView _jackpotGaugeView;
         [SerializeField] private DiceTubSettings _diceTubSettings;
         [SerializeField] private DiceTubDriver _diceTubDriver;
         [SerializeField] private DiceTubRenderer _diceTubRenderer;
@@ -65,6 +65,7 @@ namespace Game.App
         [SerializeField] private DiceShowcaseView _diceShowcaseView;
         [SerializeField] private MilestoneBeltView _milestoneBeltView;
         [SerializeField] private RollStatsView _rollStatsView;
+        [SerializeField] private JackpotBoardView _jackpotBoardView;
         [SerializeField] private GameFeelService _gameFeelService;
         [SerializeField] private PerfectHitEffects _perfectHitEffects;
         [SerializeField] private ParticleBurstSpawner _particleBurstSpawner;
@@ -149,13 +150,14 @@ namespace Game.App
             var hatchEntry = new DiceHatchEntry(_diceTubSettings, new FreeDiceRain(_sfxSyncTimings.GenesisRain, SfxData.HitSecondsOf(_genesisRainSfx)));
             var impactSensor = new DiceImpactSensor(_diceTubSettings);
             var diceTub = new DiceTubPhysics(_diceTubSettings, hatchEntry, impactSensor, _tubSwingView, balance.MaxDiceCount);
+            var shakeGradeCalculator = new ShakeGradeCalculator(balance.Gauge);
             var rollFlow = new RollFlow(
                 diceTub,
                 rollService,
                 session.State,
                 balance,
                 new ShakeGauge(balance.Gauge),
-                new ShakeGradeCalculator(balance.Gauge),
+                shakeGradeCalculator,
                 new CompositeRollGate(new IRollGate[] { _settingsView, _itemRewardView, _augmentChoiceView, _clearView, hatchEntry }),
                 _clearView,
                 new NearestDiceFinder(diceTub),
@@ -187,7 +189,7 @@ namespace Game.App
             _rollButtonView.Construct(rollFlow, hatchEntry, session.GameCursor);
             _rollSlotPresenter.Construct(rollFlow, hatchEntry, session.SfxPlayer, balance.Gauge.MaxValue);
             _autoRollToggleView.Construct(autoRollTimer);
-            _shakeGaugeView.Construct(rollFlow, balance.Gauge);
+            _jackpotGaugeView.Construct(rollFlow, shakeGradeCalculator, balance.Gauge, session.SfxPlayer, _gameFeelService);
             _perfectHitEffects.Construct(session.SfxPlayer, session.BgmDucker, _gameFeelService);
             _diceScoreEffects.Construct(diceTub, _diceTubRenderer, _floatingTextSpawner, _flyingIconSpawner, _gameFeelService, _particleBurstSpawner, _rollResultView);
             _payoutPresenter.Construct(_flyingIconSpawner, _rollResultView);
@@ -240,7 +242,8 @@ namespace Game.App
             _diceScoreboardView.Construct(session.State, balance.Milestone, balance.MaxDiceCount, session.SfxPlayer, _gameFeelService);
             _diceShowcaseView.Construct(session.State, diceKindRoller, session.SfxPlayer);
             _milestoneBeltView.Construct(_diceScoreboardView, session.State, balance.Milestone, balance.MaxDiceCount, _gameFeelService);
-            _rollStatsView.Construct(session.State, rollService, _recordGoalManager);
+            _rollStatsView.Construct(session.State, rollService);
+            _jackpotBoardView.Construct(_recordGoalManager, rollFlow, session.SfxPlayer);
             _recordGoalCelebrationView.Construct(_recordGoalManager, rollFlow, _celebration);
             _rarityRevealEffects.Construct(rollFlow, hatchEntry, diceTub, _gameFeelService, _particleBurstSpawner, _floatingTextSpawner, _screenBannerView, session.SfxPlayer, _lightSweepSpawner);
             _luckySixEffects.Construct(rollFlow, diceTub, _diceTubRenderer, _gameFeelService, _particleBurstSpawner, _floatingTextSpawner, session.SfxPlayer);
