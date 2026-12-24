@@ -27,6 +27,7 @@ namespace Game.UI
 
         private readonly List<AugmentCardView> _cards = new List<AugmentCardView>();
         private AugmentManager _augmentManager;
+        private IAugmentIconLookup _iconLookup;
         private PickAugmentUseCase _pickAugmentUseCase;
         private SaveAfterPurchaseUseCase _saveAfterPurchaseUseCase;
         private IRollFlowEvents _rollEvents;
@@ -39,6 +40,7 @@ namespace Game.UI
 
         public void Construct(
             AugmentManager augmentManager,
+            IAugmentIconLookup iconLookup,
             PickAugmentUseCase pickAugmentUseCase,
             SaveAfterPurchaseUseCase saveAfterPurchaseUseCase,
             IRollFlowEvents rollEvents,
@@ -46,6 +48,7 @@ namespace Game.UI
         {
             _screensAbove = screensAbove;
             _augmentManager = augmentManager;
+            _iconLookup = iconLookup;
             _pickAugmentUseCase = pickAugmentUseCase;
             _saveAfterPurchaseUseCase = saveAfterPurchaseUseCase;
             _rollEvents = rollEvents;
@@ -113,7 +116,7 @@ namespace Game.UI
                 if (hasChoice)
                 {
                     AugmentRow augment = offer.Choices[cardIndex];
-                    _cards[cardIndex].Render(augment, _augmentManager.CountStacks(augment.Id), isPickable);
+                    _cards[cardIndex].Render(augment, _iconLookup.FindIcon(augment), _augmentManager.CountStacks(augment.Id), isPickable);
                 }
             }
         }

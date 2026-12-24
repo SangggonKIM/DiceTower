@@ -4,8 +4,8 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // 도미노 뒤에서 작은 주사위와 별빛이 부채꼴로 튀어나와 떨어지며 사라진다. 조각은 씬에 미리 놓아 두고 돌려 쓴다.
-    public sealed class QuantityBurstView : MonoBehaviour
+    // 작은 조각들이 부채꼴로 튀어나와 떨어지며 사라진다. 조각은 씬에 미리 놓아 두고 돌려 쓴다.
+    public sealed class PieceBurstView : MonoBehaviour
     {
         [SerializeField] private Image[] _pieces;
         [SerializeField, Min(0.05f)] private float _flightSeconds = 0.6f;

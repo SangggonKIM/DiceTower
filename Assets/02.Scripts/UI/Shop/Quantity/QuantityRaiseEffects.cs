@@ -14,7 +14,7 @@ namespace Game.UI
         [SerializeField] private ShakingDomino[] _dominoes;
         [Tooltip("옆 도미노가 뒤따라 흔들리기까지의 시간.")]
         [SerializeField, Min(0f)] private float _followSeconds = 0.04f;
-        [SerializeField] private QuantityBurstView _burst;
+        [SerializeField] private PieceBurstView _burst;
         [SerializeField] private RectTransform _panel;
         [Tooltip("한 번에 올린 개수가 적은 단계부터 차례로.")]
         [SerializeField] private QuantityRaiseTier[] _tiers;

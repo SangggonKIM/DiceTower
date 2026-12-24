@@ -29,6 +29,7 @@ namespace Game.App
         [SerializeField] private Camera _worldCamera;
         [SerializeField] private GoldView _goldView;
         [SerializeField] private RollButtonView _rollButtonView;
+        [SerializeField] private RollSlotPresenter _rollSlotPresenter;
         [SerializeField] private RollResultView _rollResultView;
         [SerializeField] private RollScorePresenter _rollScorePresenter;
         [SerializeField] private DiceScoreEffects _diceScoreEffects;
@@ -56,6 +57,8 @@ namespace Game.App
         [SerializeField] private FloatingTextSpawner _floatingTextSpawner;
         [SerializeField] private AugmentChoiceView _augmentChoiceView;
         [SerializeField] private AugmentProgressView _augmentProgressView;
+        [SerializeField] private AugmentIconLibrary _augmentIconLibrary;
+        [SerializeField] private AugmentCollectionView _augmentCollectionView;
         [SerializeField] private DiceEffectTextRenderer _diceEffectTextRenderer;
         [SerializeField] private ClearView _clearView;
         [SerializeField] private DropRatesView _dropRatesView;
@@ -88,6 +91,7 @@ namespace Game.App
         [SerializeField] private BannerFireworkCelebration _celebration;
         [SerializeField] private RecordGoalCelebrationView _recordGoalCelebrationView;
         [SerializeField] private RollSfxPresenter _rollSfxPresenter;
+        [SerializeField] private ExplosiveSfxPresenter _explosiveSfxPresenter;
         [SerializeField] private RollScoreSfxPresenter _rollScoreSfxPresenter;
         [SerializeField] private PurchaseSfxPresenter _purchaseSfxPresenter;
         [SerializeField] private ButtonSfxPresenter _buttonSfxPresenter;
@@ -177,6 +181,7 @@ namespace Game.App
             _goldView.Construct(session.State, rollService, _payoutPresenter, balance.MaxDiceCount);
             _goldGainEffects.Construct(_payoutPresenter, _gameFeelService, _particleBurstSpawner);
             _rollButtonView.Construct(rollFlow, hatchEntry, session.GameCursor);
+            _rollSlotPresenter.Construct(rollFlow, hatchEntry, session.SfxPlayer, balance.Gauge.MaxValue);
             _autoRollToggleView.Construct(autoRollTimer);
             _shakeGaugeView.Construct(rollFlow, balance.Gauge);
             _perfectHitEffects.Construct(session.SfxPlayer, session.BgmDucker, _gameFeelService);
@@ -205,7 +210,7 @@ namespace Game.App
             _itemRewardView.Construct(_itemManager, claimItemUseCase, saveAfterPurchaseUseCase, _itemIconLibrary, rollFlow, _clearView);
             // 연결 즉시 열리는 선택창의 소리도 나도록 소리를 먼저 연결한다.
             _augmentSfxPresenter.Construct(session.SfxPlayer, _augmentChoiceView, session.State);
-            _augmentChoiceView.Construct(_augmentManager, pickAugmentUseCase, saveAfterPurchaseUseCase, rollFlow, new IModalScreen[] { _clearView, _itemRewardView });
+            _augmentChoiceView.Construct(_augmentManager, _augmentIconLibrary, pickAugmentUseCase, saveAfterPurchaseUseCase, rollFlow, new IModalScreen[] { _clearView, _itemRewardView });
             _itemInventoryView.Construct(_itemManager, _itemIconLibrary, rollService, session.State, potOfGoldTimer);
             _itemTriggerEffects.Construct(rollService, potOfGoldTimer, _itemInventoryView, _screenBannerView, _gameFeelService, _flyingIconSpawner);
             _giftBoxOpenEffects.Construct(_giftBoxService, diceTub, _gameFeelService, _beamSpawner, _particleBurstSpawner, _floatingTextSpawner);
@@ -218,6 +223,7 @@ namespace Game.App
                 _celebration);
             _settingsView.Construct(session.SettingsManager, session.ChangeVolumeUseCase, session.SfxPlayer, session.BgmMuffler);
             _augmentProgressView.Construct(_augmentManager);
+            _augmentCollectionView.Construct(_augmentManager, _augmentIconLibrary, session.State);
             _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);
             _fireworkLauncher.Construct(_particleBurstSpawner, session.SfxPlayer);
             _celebration.Construct(_screenBannerView, _fireworkLauncher, _worldCamera);
@@ -237,6 +243,7 @@ namespace Game.App
             _rankUpEffects.Construct(rollFlow, diceTub, _diceTubRenderer, _diceTubRenderer, _beamSpawner, _particleBurstSpawner, _floatingTextSpawner, session.SfxPlayer);
             _gameSpeedToggleView.Construct(new GameSpeedCycle(balance.SpeedOptions, _gameFeelService));
             _rollSfxPresenter.Construct(session.SfxPlayer, session.SfxLoopPlayer, rollFlow, rollFlow, impactSensor, hatchEntry, balance.Gauge.MaxValue);
+            _explosiveSfxPresenter.Construct(session.SfxPlayer, rollFlow);
             _hatchSfxPresenter.Construct(session.SfxPlayer, hatchEntry);
             _rollScoreSfxPresenter.Construct(session.SfxPlayer, _rollScorePresenter, _payoutPresenter, session.Tables.Combo);
             _purchaseSfxPresenter.Construct(session.SfxPlayer, session.State);
