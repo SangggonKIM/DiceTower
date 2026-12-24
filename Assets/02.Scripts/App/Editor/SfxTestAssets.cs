@@ -24,8 +24,11 @@ namespace Game.App
             "sfx_firework_burst",
             "sfx_item_swap",
             "sfx_codex_new",
-            "sfx_chute_roll",
             "sfx_hatch",
+            "sfx_hatch_drop",
+            "sfx_tub_lid_close",
+            "sfx_tub_lid_open",
+            "sfx_tub_swing",
             "sfx_bonus_hit",
             "sfx_score_rise",
         };

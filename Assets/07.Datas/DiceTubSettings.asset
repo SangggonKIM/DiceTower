@@ -12,15 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2a96ff4d021ff240a1841199b025a12, type: 3}
   m_Name: DiceTubSettings
   m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.DiceTubSettings
-  _tubBounds:
-    serializedVersion: 2
-    x: -4.8
-    y: -5.22
-    width: 9.41
-    height: 9
-  _headroomLineY: 2.22
-  _entranceBottomY: 2.24
-  _entranceTopY: 3.06
+  _tubShape:
+    _centerX: -0.09
+    _floorY: -4.98
+    _ceilingY: 2.55
+    _floorHalfWidth: 4.27
+    _ceilingHalfWidth: 5.22
   _dieMaxSize: 0.624
   _dieMinSize: 0.288
   _colliderRadiusPerSize: 0.55
@@ -57,11 +54,7 @@ MonoBehaviour:
     _sideSpeed: 0.48
     _sideSpeedPerGauge: 0.96
     _spinDegrees: 286
-  _wobbleAmplitude: 0.168
-  _quickWobbleFrequency: 75
-  _chargeWobbleFrequency: 40
-  _chargeWobbleFrequencyPerGauge: 30
-  _chargeWobbleAmplitudeScale: 0.35
+  _sloshAcceleration: 75
   _tossUpSpeedMin: 7.2
   _tossUpSpeedMax: 12.5
   _tossSideSpeed: 4.08

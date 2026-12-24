@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Game.Ingame
 {
-    // 기획서 7절 희귀도 입장(슈트로 들어옴)·공개(정착) 연출: 희귀할수록 파티클·흔들림·플래시·히트스톱이 커진다(Common은 없음).
+    // 기획서 7절 희귀도 입장(덮개에서 떨어짐)·공개(정착) 연출: 희귀할수록 파티클·흔들림·플래시·히트스톱이 커진다(Common은 없음).
     // 값은 프로토타입 rarityFx를 월드 유닛으로 옮긴 것(무대 1px = 0.012).
     public sealed class RarityRevealEffects : ViewBase
     {

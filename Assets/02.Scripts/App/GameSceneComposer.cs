@@ -41,7 +41,11 @@ namespace Game.App
         [SerializeField] private DiceTubSettings _diceTubSettings;
         [SerializeField] private DiceTubDriver _diceTubDriver;
         [SerializeField] private DiceTubRenderer _diceTubRenderer;
-        [SerializeField] private DiceTubWobbleView _diceTubWobbleView;
+        [SerializeField] private TubLidView _tubLidView;
+        [SerializeField] private TubSwingView _tubSwingView;
+        [SerializeField] private TubShakeEffects _tubShakeEffects;
+        [SerializeField] private TubAfterimageView _tubAfterimageView;
+        [SerializeField] private TubChargeGlowView _tubChargeGlowView;
         [SerializeField] private DebugCheatInput _debugCheatInput;
         [SerializeField] private FloatingTextSpawner _floatingTextSpawner;
         [SerializeField] private AugmentChoiceView _augmentChoiceView;
@@ -58,7 +62,7 @@ namespace Game.App
         [SerializeField] private LuckySixEffects _luckySixEffects;
         [SerializeField] private ShakeGradeEffects _shakeGradeEffects;
         [SerializeField] private PayoutArrowView _payoutArrowView;
-        [SerializeField] private ChuteLidView _chuteLidView;
+        [SerializeField] private PanelHatchView _panelHatchView;
         [SerializeField] private RankUpEffects _rankUpEffects;
         [SerializeField] private BeamSpawner _beamSpawner;
         [SerializeField] private GameSpeedToggleView _gameSpeedToggleView;
@@ -84,7 +88,7 @@ namespace Game.App
         [SerializeField] private AugmentSfxPresenter _augmentSfxPresenter;
         [SerializeField] private ItemSfxPresenter _itemSfxPresenter;
         [SerializeField] private EndingSfxPresenter _endingSfxPresenter;
-        [SerializeField] private ChuteSfxPresenter _chuteSfxPresenter;
+        [SerializeField] private HatchSfxPresenter _hatchSfxPresenter;
         [SerializeField] private LightSweepSpawner _lightSweepSpawner;
         [SerializeField] private ItemSwapEffects _itemSwapEffects;
         [SerializeField] private ItemNewStampEffects _itemNewStampEffects;
@@ -127,9 +131,9 @@ namespace Game.App
             var diceGrantPlanner = new DiceGrantPlanner(session.Tables.Dice, balance, diceKindRoller);
             RollService rollService = CreateRollService(session.Tables, session.State, upgradeModifiers, augmentModifiers, itemModifiers, diceGrantPlanner);
             _giftBoxService = new GiftBoxService(session.State, session.Tables.Item, itemModifiers);
-            var chuteEntry = new DiceChuteEntry(_diceTubSettings, new FreeDiceRain(_sfxSyncTimings.GenesisRain, SfxData.HitSecondsOf(_genesisRainSfx)));
+            var hatchEntry = new DiceHatchEntry(_diceTubSettings, new FreeDiceRain(_sfxSyncTimings.GenesisRain, SfxData.HitSecondsOf(_genesisRainSfx)));
             var impactSensor = new DiceImpactSensor(_diceTubSettings);
-            var diceTub = new DiceTubPhysics(_diceTubSettings, chuteEntry, impactSensor, balance.MaxDiceCount);
+            var diceTub = new DiceTubPhysics(_diceTubSettings, hatchEntry, impactSensor, _tubSwingView, balance.MaxDiceCount);
             var rollFlow = new RollFlow(
                 diceTub,
                 rollService,
@@ -137,7 +141,7 @@ namespace Game.App
                 balance,
                 new ShakeGauge(balance.Gauge),
                 new ShakeGradeCalculator(balance.Gauge),
-                new CompositeRollGate(new IRollGate[] { _settingsView, _itemRewardView, _augmentChoiceView, _clearView, chuteEntry }),
+                new CompositeRollGate(new IRollGate[] { _settingsView, _itemRewardView, _augmentChoiceView, _clearView, hatchEntry }),
                 new NearestDiceFinder(diceTub),
                 _rollScorePresenter,
                 _giftBoxService,
@@ -160,10 +164,10 @@ namespace Game.App
 
             _diceTubDriver.Construct(new IRollTicker[] { rollFlow, autoRollTimer, potOfGoldTimer, new PlayTimeTracker(session.State) }, diceTub);
             _diceTubRenderer.Construct(diceTub, rollFlow, _giftBoxService);
-            _diceTubWobbleView.Construct(rollFlow, _diceTubSettings, (float)balance.QuickShakeSeconds);
+            ConstructTubShake(rollFlow, (float)balance.Gauge.MaxValue, session);
             _debugCheatInput.Construct(session.State, diceTub, balance.StartDiceId, balance.MaxDiceCount);
             _goldView.Construct(session.State, rollService, _rollScorePresenter, balance.MaxDiceCount);
-            _rollButtonView.Construct(rollFlow, chuteEntry, session.GameCursor);
+            _rollButtonView.Construct(rollFlow, hatchEntry, session.GameCursor);
             _autoRollToggleView.Construct(autoRollTimer);
             _shakeGaugeView.Construct(rollFlow, balance.Gauge);
             _perfectHitEffects.Construct(session.SfxPlayer, session.BgmDucker, _gameFeelService);
@@ -212,21 +216,30 @@ namespace Game.App
             _dropRatesView.Construct(session.State, diceKindRoller, balance.Milestone, balance.MaxDiceCount);
             _rollStatsView.Construct(session.State, rollService, _recordGoalManager);
             _recordGoalCelebrationView.Construct(_recordGoalManager, rollFlow, _celebration);
-            _rarityRevealEffects.Construct(rollFlow, chuteEntry, diceTub, _gameFeelService, _particleBurstSpawner, _floatingTextSpawner, _screenBannerView, session.SfxPlayer, _lightSweepSpawner);
+            _rarityRevealEffects.Construct(rollFlow, hatchEntry, diceTub, _gameFeelService, _particleBurstSpawner, _floatingTextSpawner, _screenBannerView, session.SfxPlayer, _lightSweepSpawner);
             _luckySixEffects.Construct(rollFlow, diceTub, _diceTubRenderer, _gameFeelService, _particleBurstSpawner, _floatingTextSpawner, session.SfxPlayer);
             _shakeGradeEffects.Construct(rollFlow, session.SfxPlayer, _perfectHitEffects, _gameFeelService, _particleBurstSpawner);
             _payoutArrowView.Construct(_rollScorePresenter);
-            _chuteLidView.Construct(chuteEntry, _diceTubSettings.Chute.LidSeconds);
+            _panelHatchView.Construct(hatchEntry, _diceTubSettings.Hatch.HatchSeconds);
             _rankUpEffects.Construct(rollFlow, diceTub, _diceTubRenderer, _diceTubRenderer, _beamSpawner, _particleBurstSpawner, _floatingTextSpawner, session.SfxPlayer);
             _gameSpeedToggleView.Construct(new GameSpeedCycle(balance.SpeedOptions, _gameFeelService));
-            _rollSfxPresenter.Construct(session.SfxPlayer, session.SfxLoopPlayer, rollFlow, rollFlow, impactSensor, chuteEntry, balance.Gauge.MaxValue);
-            _chuteSfxPresenter.Construct(session.SfxPlayer, chuteEntry);
+            _rollSfxPresenter.Construct(session.SfxPlayer, session.SfxLoopPlayer, rollFlow, rollFlow, impactSensor, hatchEntry, balance.Gauge.MaxValue);
+            _hatchSfxPresenter.Construct(session.SfxPlayer, hatchEntry);
             _rollScoreSfxPresenter.Construct(session.SfxPlayer, _rollScorePresenter, session.Tables.Combo);
             _purchaseSfxPresenter.Construct(session.SfxPlayer, session.State);
             _buttonSfxPresenter.Construct(session.SfxPlayer);
             _milestoneSfxPresenter.Construct(session.SfxPlayer, session.State, balance.Milestone);
-            _itemSfxPresenter.Construct(session.SfxPlayer, chuteEntry, _giftBoxService, _itemRewardView, _itemTriggerEffects, session.State);
+            _itemSfxPresenter.Construct(session.SfxPlayer, hatchEntry, _giftBoxService, _itemRewardView, _itemTriggerEffects, session.State);
             _endingSfxPresenter.Construct(session.SfxPlayer, _clearView);
+        }
+
+        private void ConstructTubShake(RollFlow rollFlow, float maxGaugeValue, GameSession session)
+        {
+            _tubLidView.Construct(rollFlow, session.SfxPlayer);
+            _tubSwingView.Construct(rollFlow, _tubLidView, maxGaugeValue);
+            _tubShakeEffects.Construct(_tubLidView, _tubSwingView, session.SfxPlayer, _gameFeelService, _particleBurstSpawner);
+            _tubAfterimageView.Construct(_tubSwingView);
+            _tubChargeGlowView.Construct(rollFlow, maxGaugeValue);
         }
 
         private void OnDestroy()

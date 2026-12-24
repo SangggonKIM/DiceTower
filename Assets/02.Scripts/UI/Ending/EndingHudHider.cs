@@ -11,6 +11,8 @@ namespace Game.UI
         private const float VisibleAlpha = 1f;
 
         [SerializeField] private CanvasGroup[] _hiddenDuringEnding;
+        [Tooltip("골드 패널 밑 덮개처럼 HUD에 붙어 있지만 캔버스 밖(월드)에 그리는 그림.")]
+        [SerializeField] private SpriteRenderer[] _spritesHiddenDuringEnding;
         [SerializeField] private float _fadeSeconds = 0.3f;
 
         private IEndingScreen _endingScreen;
@@ -54,6 +56,12 @@ namespace Game.UI
                 hudGroup.interactable = isVisible;
                 hudGroup.DOFade(alpha, _fadeSeconds).SetUpdate(true);
             }
+
+            foreach (SpriteRenderer hudSprite in _spritesHiddenDuringEnding)
+            {
+                hudSprite.DOKill();
+                hudSprite.DOFade(alpha, _fadeSeconds).SetUpdate(true);
+            }
         }
 
         private void OnDestroy()
@@ -61,6 +69,11 @@ namespace Game.UI
             foreach (CanvasGroup hudGroup in _hiddenDuringEnding)
             {
                 hudGroup.DOKill();
+            }
+
+            foreach (SpriteRenderer hudSprite in _spritesHiddenDuringEnding)
+            {
+                hudSprite.DOKill();
             }
         }
     }

@@ -9,10 +9,7 @@ namespace Game.Ingame
     public sealed class DiceTubSettings : ScriptableObject
     {
         [Header("Tub")]
-        [SerializeField] private Rect _tubBounds = new Rect(-4.8f, -5.22f, 9.41f, 9f);
-        [SerializeField] private float _headroomLineY = 2.22f;
-        [SerializeField] private float _entranceBottomY = 2.24f;
-        [SerializeField] private float _entranceTopY = 3.06f;
+        [SerializeField] private DiceTubShape _tubShape = new DiceTubShape();
 
         [Header("Die Size")]
         [SerializeField] private float _dieMaxSize = 0.624f;
@@ -37,13 +34,8 @@ namespace Game.Ingame
         [Header("Shake")]
         [SerializeField] private DiceShakeKick _quickShakeKick = new DiceShakeKick();
         [SerializeField] private DiceShakeKick _chargeShakeKick = new DiceShakeKick();
-
-        [Header("Tub Wobble")]
-        [SerializeField] private float _wobbleAmplitude = 0.168f;
-        [SerializeField] private float _quickWobbleFrequency = 75f;
-        [SerializeField] private float _chargeWobbleFrequency = 40f;
-        [SerializeField] private float _chargeWobbleFrequencyPerGauge = 30f;
-        [SerializeField] private float _chargeWobbleAmplitudeScale = 0.35f;
+        [Tooltip("통이 한쪽 끝까지 기울었을 때 주사위를 그쪽으로 미는 가속도.")]
+        [SerializeField] private float _sloshAcceleration = 75f;
 
         [Header("Toss")]
         [SerializeField] private float _tossUpSpeedMin = 7.2f;
@@ -62,8 +54,8 @@ namespace Game.Ingame
         [SerializeField] private float _weakImpactSpeed = 2.5f;
         [SerializeField] private float _strongImpactSpeed = 11f;
 
-        [Header("Chute Entry")]
-        [SerializeField] private DiceChuteSettings _chute = new DiceChuteSettings();
+        [Header("Hatch Entry")]
+        [SerializeField] private DiceHatchSettings _hatch = new DiceHatchSettings();
 
         [Header("Debug")]
         [SerializeField] private bool _isPhysicsDebugDrawOn;
@@ -73,24 +65,9 @@ namespace Game.Ingame
             get { return _isPhysicsDebugDrawOn; }
         }
 
-        public Rect TubBounds
+        public DiceTubShape TubShape
         {
-            get { return _tubBounds; }
-        }
-
-        public float HeadroomLineY
-        {
-            get { return _headroomLineY; }
-        }
-
-        public float EntranceBottomY
-        {
-            get { return _entranceBottomY; }
-        }
-
-        public float EntranceTopY
-        {
-            get { return _entranceTopY; }
+            get { return _tubShape; }
         }
 
         public float DieMaxSize
@@ -183,29 +160,9 @@ namespace Game.Ingame
             get { return _chargeShakeKick; }
         }
 
-        public float WobbleAmplitude
+        public float SloshAcceleration
         {
-            get { return _wobbleAmplitude; }
-        }
-
-        public float QuickWobbleFrequency
-        {
-            get { return _quickWobbleFrequency; }
-        }
-
-        public float ChargeWobbleFrequency
-        {
-            get { return _chargeWobbleFrequency; }
-        }
-
-        public float ChargeWobbleFrequencyPerGauge
-        {
-            get { return _chargeWobbleFrequencyPerGauge; }
-        }
-
-        public float ChargeWobbleAmplitudeScale
-        {
-            get { return _chargeWobbleAmplitudeScale; }
+            get { return _sloshAcceleration; }
         }
 
         public float TossUpSpeedMin
@@ -253,9 +210,9 @@ namespace Game.Ingame
             get { return _strongImpactSpeed; }
         }
 
-        public DiceChuteSettings Chute
+        public DiceHatchSettings Hatch
         {
-            get { return _chute; }
+            get { return _hatch; }
         }
     }
 }

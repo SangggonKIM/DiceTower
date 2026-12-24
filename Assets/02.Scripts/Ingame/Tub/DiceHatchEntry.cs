@@ -5,36 +5,34 @@ using UnityEngine.LowLevelPhysics2D;
 
 namespace Game.Ingame
 {
-    // 새로 생긴 주사위를 기다리게 했다가 좌우 슈트로 번갈아 굴려 통 안에 넣는다.
-    // 슈트 위에서는 다른 주사위·벽과 부딪히지 않도록 키네마틱으로 옮기고, 입구에서 다이내믹으로 바꿔 던진다.
-    public sealed class DiceChuteEntry : IDiceTubEntrance, IRollGate
+    // 새로 생긴 주사위를 기다리게 했다가 좌우 골드 패널 밑 덮개에서 번갈아 떨어뜨려 통 안에 넣는다.
+    // 통 천장보다 위에서는 다른 주사위·벽과 부딪히지 않도록 키네마틱으로 옮기고, 통 안에 들어온 순간 같은 속도의 다이내믹으로 바꾼다.
+    public sealed class DiceHatchEntry : IDiceTubEntrance, IRollGate
     {
-        private const float RollingRadiusPerSize = 0.5f;
-
         private readonly DiceTubSettings _settings;
-        private readonly DiceChuteSettings _chute;
+        private readonly DiceHatchSettings _hatch;
         private readonly Queue<int> _waitingIndices = new Queue<int>();
-        private readonly List<ChuteRide> _rides = new List<ChuteRide>();
+        private readonly List<HatchDrop> _drops = new List<HatchDrop>();
         private readonly FreeDiceRain _rain;
         private readonly FirstLandingSensor _landingSensor = new FirstLandingSensor();
 
         private float _spawnTimer;
         private float _closeTimer;
-        private bool _isNextRideLeft = true;
+        private bool _isNextDropLeft = true;
         private bool _isAwaitingLanding;
         private float _fallGameSeconds;
         private float _realSecondsPerGameSecond = 1f;
 
-        public DiceChuteEntry(DiceTubSettings settings, FreeDiceRain rain)
+        public DiceHatchEntry(DiceTubSettings settings, FreeDiceRain rain)
         {
             _rain = rain;
             _settings = settings;
-            _chute = settings.Chute;
+            _hatch = settings.Hatch;
         }
 
         public event Action<bool> OnEntranceOpenChanged;
 
-        public event Action<DiceArrival> OnRideStarted;
+        public event Action<DiceArrival> OnDropStarted;
 
         public event Action<bool> OnFreeDiceLanded;
 
@@ -51,7 +49,7 @@ namespace Game.Ingame
 
         public Vector2 WaitingPosition
         {
-            get { return _chute.WaitingPosition; }
+            get { return _hatch.WaitingPosition; }
         }
 
         public void Enqueue(int dieIndex)
@@ -60,7 +58,7 @@ namespace Game.Ingame
             _closeTimer = 0f;
             if (!IsEntranceOpen)
             {
-                _spawnTimer = -_chute.LidSeconds;
+                _spawnTimer = -_hatch.HatchSeconds;
                 SetEntranceOpen(true);
             }
         }
@@ -86,7 +84,7 @@ namespace Game.Ingame
 
         public void DropDiceFrom(int dieCount)
         {
-            _rides.RemoveAll(ride => ride.DieIndex >= dieCount);
+            _drops.RemoveAll(drop => drop.DieIndex >= dieCount);
             int waitingCount = _waitingIndices.Count;
             for (int order = 0; order < waitingCount; order++)
             {
@@ -106,8 +104,8 @@ namespace Game.Ingame
             }
 
             SenseFreeDiceLanding(deltaTime, bodies);
-            AdvanceRides(deltaTime, bodies, dieSize);
-            SpawnDueRides(deltaTime, bodies, dieSize);
+            AdvanceDrops(deltaTime, bodies, dieSize);
+            StartDueDrops(deltaTime, bodies, dieSize);
             CloseWhenEmpty(deltaTime);
         }
 
@@ -115,52 +113,51 @@ namespace Game.Ingame
         {
             while (_waitingIndices.Count > 0)
             {
-                _rides.Add(new ChuteRide(_waitingIndices.Dequeue(), _isNextRideLeft));
-                _isNextRideLeft = !_isNextRideLeft;
+                _drops.Add(CreateNextDrop());
             }
 
-            foreach (ChuteRide ride in _rides)
+            foreach (HatchDrop drop in _drops)
             {
-                ReleaseIntoTub(bodies[ride.DieIndex], ride, dieSize);
+                ReleaseIntoTub(bodies[drop.DieIndex], drop, dieSize);
             }
 
-            _rides.Clear();
+            _drops.Clear();
             if (IsEntranceOpen)
             {
                 SetEntranceOpen(false);
             }
         }
 
-        private void AdvanceRides(float deltaTime, IReadOnlyList<PhysicsBody> bodies, float dieSize)
+        private void AdvanceDrops(float deltaTime, IReadOnlyList<PhysicsBody> bodies, float dieSize)
         {
-            for (int rideIndex = _rides.Count - 1; rideIndex >= 0; rideIndex--)
+            for (int dropIndex = _drops.Count - 1; dropIndex >= 0; dropIndex--)
             {
-                ChuteRide ride = _rides[rideIndex];
-                ride.Progress += deltaTime / _chute.ChuteSeconds;
-                _rides[rideIndex] = ride;
-                if (ride.Progress < 1f)
+                HatchDrop drop = _drops[dropIndex];
+                drop.Progress += deltaTime / _hatch.FallSeconds;
+                _drops[dropIndex] = drop;
+                if (drop.Progress < 1f)
                 {
-                    PlaceOnChute(bodies[ride.DieIndex], ride, dieSize);
+                    PlaceWhileFalling(bodies[drop.DieIndex], drop, dieSize);
                     continue;
                 }
 
-                _rides.RemoveAt(rideIndex);
-                ReleaseIntoTub(bodies[ride.DieIndex], ride, dieSize);
+                _drops.RemoveAt(dropIndex);
+                ReleaseIntoTub(bodies[drop.DieIndex], drop, dieSize);
                 if (_isAwaitingLanding)
                 {
-                    _landingSensor.Watch(ride.DieIndex, bodies[ride.DieIndex]);
+                    _landingSensor.Watch(drop.DieIndex, bodies[drop.DieIndex]);
                 }
 
-                OnDieEntered?.Invoke(ride.DieIndex);
+                OnDieEntered?.Invoke(drop.DieIndex);
             }
         }
 
-        private void SpawnDueRides(float deltaTime, IReadOnlyList<PhysicsBody> bodies, float dieSize)
+        private void StartDueDrops(float deltaTime, IReadOnlyList<PhysicsBody> bodies, float dieSize)
         {
             _spawnTimer += deltaTime;
             while (_rain.IsRaining && _waitingIndices.Count > 0 && _spawnTimer >= 0f && _rain.IsNextDieDue())
             {
-                StartNextRide(DiceArrival.FreeDiceRain, bodies, dieSize);
+                StartNextDrop(DiceArrival.FreeDiceRain, bodies, dieSize);
                 _rain.MarkDieStarted();
             }
 
@@ -172,18 +169,24 @@ namespace Game.Ingame
 
             while (_waitingIndices.Count > 0 && _spawnTimer >= 0f)
             {
-                StartNextRide(DiceArrival.Purchase, bodies, dieSize);
+                StartNextDrop(DiceArrival.Purchase, bodies, dieSize);
                 _spawnTimer -= CalculateSpawnInterval();
             }
         }
 
-        private void StartNextRide(DiceArrival arrival, IReadOnlyList<PhysicsBody> bodies, float dieSize)
+        private void StartNextDrop(DiceArrival arrival, IReadOnlyList<PhysicsBody> bodies, float dieSize)
         {
-            var ride = new ChuteRide(_waitingIndices.Dequeue(), _isNextRideLeft);
-            _isNextRideLeft = !_isNextRideLeft;
-            _rides.Add(ride);
-            PlaceOnChute(bodies[ride.DieIndex], ride, dieSize);
-            OnRideStarted?.Invoke(arrival);
+            HatchDrop drop = CreateNextDrop();
+            _drops.Add(drop);
+            PlaceWhileFalling(bodies[drop.DieIndex], drop, dieSize);
+            OnDropStarted?.Invoke(arrival);
+        }
+
+        private HatchDrop CreateNextDrop()
+        {
+            var drop = new HatchDrop(_waitingIndices.Dequeue(), _hatch.RollDropPosition(_isNextDropLeft), _hatch.RollEntrySpin());
+            _isNextDropLeft = !_isNextDropLeft;
+            return drop;
         }
 
         private void SenseFreeDiceLanding(float deltaTime, IReadOnlyList<PhysicsBody> bodies)
@@ -207,20 +210,20 @@ namespace Game.Ingame
 
         private float CalculateSpawnInterval()
         {
-            float rainInterval = _chute.MaxEntrySeconds / Mathf.Max(1, _waitingIndices.Count + 1);
-            return Mathf.Min(_chute.EntryIntervalSeconds, rainInterval);
+            float rainInterval = _hatch.MaxEntrySeconds / Mathf.Max(1, _waitingIndices.Count + 1);
+            return Mathf.Min(_hatch.EntryIntervalSeconds, rainInterval);
         }
 
         private void CloseWhenEmpty(float deltaTime)
         {
-            if (_waitingIndices.Count > 0 || _rides.Count > 0 || _isAwaitingLanding)
+            if (_waitingIndices.Count > 0 || _drops.Count > 0 || _isAwaitingLanding)
             {
                 _closeTimer = 0f;
                 return;
             }
 
             _closeTimer += deltaTime;
-            if (_closeTimer > _chute.CloseDelaySeconds)
+            if (_closeTimer > _hatch.CloseDelaySeconds)
             {
                 SetEntranceOpen(false);
             }
@@ -239,65 +242,54 @@ namespace Game.Ingame
             OnEntranceOpenChanged?.Invoke(isOpen);
         }
 
-        private Vector2 FindChuteTop(bool isLeft)
+        // 덮개 바로 위(패널 뒤)에서 시작해야 주사위가 허공에서 생겨나는 것처럼 보이지 않는다.
+        private static Vector2 FindDropStart(HatchDrop drop, float dieSize)
         {
-            Rect tub = _settings.TubBounds;
-            Vector2 offset = _chute.ChuteTopOffsetFromTubCorner;
-            return isLeft
-                ? new Vector2(tub.xMin - offset.x, tub.yMax + offset.y)
-                : new Vector2(tub.xMax + offset.x, tub.yMax + offset.y);
+            return drop.HatchPosition + (Vector2.up * dieSize);
         }
 
-        private Vector2 FindChuteBottom(bool isLeft)
+        private Vector2 FindDropEnd(HatchDrop drop, float dieSize)
         {
-            Rect tub = _settings.TubBounds;
-            return new Vector2(isLeft ? tub.xMin : tub.xMax, _settings.EntranceBottomY);
-        }
-
-        // 프로토타입처럼 진행도를 제곱해 슈트 끝으로 갈수록 빨라지게 하고, 굴러간 거리만큼 회전시킨다.
-        private void PlaceOnChute(PhysicsBody body, ChuteRide ride, float dieSize)
-        {
-            Vector2 top = FindChuteTop(ride.IsLeft);
-            Vector2 chute = FindChuteBottom(ride.IsLeft) - top;
-            Vector2 upNormal = Vector2.Perpendicular(chute).normalized;
-            if (upNormal.y < 0f)
-            {
-                upNormal = -upNormal;
-            }
-
-            float eased = ride.Progress * ride.Progress;
-            float rolledAngle = chute.magnitude * eased / (dieSize * RollingRadiusPerSize);
-            body.position = top + (chute * eased) + (upNormal * dieSize * _chute.RideHeightPerDieSize);
-            body.rotation = new PhysicsRotate(ride.IsLeft ? -rolledAngle : rolledAngle);
-        }
-
-        private void ReleaseIntoTub(PhysicsBody body, ChuteRide ride, float dieSize)
-        {
-            Rect tub = _settings.TubBounds;
             float radius = dieSize * _settings.ColliderRadiusPerSize;
-            float direction = ride.IsLeft ? 1f : -1f;
-            float x = ride.IsLeft ? tub.xMin + radius : tub.xMax - radius;
-            float y = Mathf.Clamp(_settings.EntranceBottomY - radius, tub.yMin + radius, tub.yMax - radius);
+            return new Vector2(drop.HatchPosition.x, _settings.TubShape.CeilingY - radius);
+        }
+
+        // 자유 낙하처럼 진행도를 제곱해 떨어뜨린다.
+        private void PlaceWhileFalling(PhysicsBody body, HatchDrop drop, float dieSize)
+        {
+            body.position = Vector2.Lerp(FindDropStart(drop, dieSize), FindDropEnd(drop, dieSize), drop.Progress * drop.Progress);
+            body.rotation = new PhysicsRotate(drop.Spin * drop.Progress * _hatch.FallSeconds);
+        }
+
+        private void ReleaseIntoTub(PhysicsBody body, HatchDrop drop, float dieSize)
+        {
+            Vector2 end = FindDropEnd(drop, dieSize);
+            // 제곱으로 떨어진 거리의 마지막 순간 속도. 통에 들어서며 속도가 튀지 않게 이어 준다.
+            float fallSpeed = 2f * (FindDropStart(drop, dieSize).y - end.y) / _hatch.FallSeconds;
+            float inwardDirection = Mathf.Sign(_settings.TubShape.CenterX - end.x);
             body.type = PhysicsBody.BodyType.Dynamic;
-            body.position = new Vector2(x, y);
+            body.position = end;
             body.ApplyMassFromShapes();
-            body.linearVelocity = new Vector2(direction * _chute.RollEntrySpeed(), _chute.RollEntryUpSpeed());
-            body.angularVelocity = -direction * _chute.RollEntrySpin();
+            body.linearVelocity = new Vector2(inwardDirection * _hatch.RollEntryInwardSpeed(), -fallSpeed);
+            body.angularVelocity = drop.Spin;
             body.awake = true;
         }
 
-        private struct ChuteRide
+        private struct HatchDrop
         {
-            public ChuteRide(int dieIndex, bool isLeft)
+            public HatchDrop(int dieIndex, Vector2 hatchPosition, float spin)
             {
                 DieIndex = dieIndex;
-                IsLeft = isLeft;
+                HatchPosition = hatchPosition;
+                Spin = spin;
                 Progress = 0f;
             }
 
             public int DieIndex { get; }
 
-            public bool IsLeft { get; }
+            public Vector2 HatchPosition { get; }
+
+            public float Spin { get; }
 
             public float Progress { get; set; }
         }

@@ -13,18 +13,23 @@ namespace Game.Ingame
     {
         private const float SnapAngleDegrees = 90f;
         private const float SpawnSpacingPerSize = 1.15f;
+        // 홀수 줄을 반 칸 밀어 쌓아 줄 간격을 좁힌다. 694개를 처음 채울 때 통 높이를 넘지 않게 한다.
+        private const float SpawnRowSpacingPerSize = 1f;
+        private const float EvenRowStagger = 0.25f;
+        private const float OddRowStagger = 0.75f;
         private const float SpawnJitterPerSize = 0.2f;
         private const double StepTimeSmoothing = 0.05;
         private const float SpeedFactorTolerance = 0.01f;
 
         private readonly DiceTubSettings _settings;
         private readonly float _fillArea;
-        private readonly PhysicsWorld _world;
+        private PhysicsWorld _world;
         private readonly PhysicsShapeDefinition _dieSurfaceDefinition;
         private readonly DiceSettleTracker _settleTracker;
-        private readonly DiceChuteEntry _chuteEntry;
+        private readonly DiceHatchEntry _hatchEntry;
         private readonly DiceImpactSensor _impactSensor;
         private readonly DiceRetosser _retosser;
+        private readonly ITubSwing _tubSwing;
         private readonly List<PhysicsBody> _dieBodies = new List<PhysicsBody>();
         private readonly List<PhysicsShape> _dieShapes = new List<PhysicsShape>();
         private readonly List<float?> _snappedAngles = new List<float?>();
@@ -38,11 +43,12 @@ namespace Game.Ingame
         private float _dieSize;
         private bool _isDisposed;
 
-        public DiceTubPhysics(DiceTubSettings settings, DiceChuteEntry chuteEntry, DiceImpactSensor impactSensor, int maxDiceCount)
+        public DiceTubPhysics(DiceTubSettings settings, DiceHatchEntry hatchEntry, DiceImpactSensor impactSensor, ITubSwing tubSwing, int maxDiceCount)
         {
             _settings = settings;
-            _chuteEntry = chuteEntry;
+            _hatchEntry = hatchEntry;
             _impactSensor = impactSensor;
+            _tubSwing = tubSwing;
             _fillArea = maxDiceCount * settings.DieMinSize * settings.DieMinSize;
             _dieSize = settings.DieMaxSize;
             _settleTracker = new DiceSettleTracker(settings.SettleSpeed, settings.SettleHoldSeconds);
@@ -96,18 +102,18 @@ namespace Game.Ingame
                 RemoveLastDie();
             }
 
-            _chuteEntry.DropDiceFrom(dieCount);
+            _hatchEntry.DropDiceFrom(dieCount);
             ResizeDice(CalculateDieSize(dieCount));
 
-            // 처음 채울 때는 바로 쌓고, 그 뒤에 늘어난 주사위는 슈트로 굴러 들어온다.
-            bool isEnteringByChute = _dieBodies.Count > 0;
+            // 처음 채울 때는 바로 쌓고, 그 뒤에 늘어난 주사위는 덮개에서 떨어진다.
+            bool isEnteringByHatch = _dieBodies.Count > 0;
             int spawnStartCount = _dieBodies.Count;
             while (_dieBodies.Count < dieCount)
             {
-                if (isEnteringByChute)
+                if (isEnteringByHatch)
                 {
-                    AddDie(_chuteEntry.WaitingPosition, PhysicsBody.BodyType.Kinematic);
-                    _chuteEntry.Enqueue(_dieBodies.Count - 1);
+                    AddDie(_hatchEntry.WaitingPosition, PhysicsBody.BodyType.Kinematic);
+                    _hatchEntry.Enqueue(_dieBodies.Count - 1);
                     continue;
                 }
 
@@ -115,9 +121,9 @@ namespace Game.Ingame
             }
 
             int arrivedCount = _dieBodies.Count - spawnStartCount;
-            if (isEnteringByChute && arrival == DiceArrival.FreeDiceRain && arrivedCount > 0)
+            if (isEnteringByHatch && arrival == DiceArrival.FreeDiceRain && arrivedCount > 0)
             {
-                _chuteEntry.BeginFreeDiceRain(arrivedCount);
+                _hatchEntry.BeginFreeDiceRain(arrivedCount);
             }
         }
 
@@ -146,7 +152,7 @@ namespace Game.Ingame
 
         public void Toss(float tossPower)
         {
-            _chuteEntry.FinishAll(_dieBodies, _dieSize);
+            _hatchEntry.FinishAll(_dieBodies, _dieSize);
             _motion = TubMotion.Flying;
             _settleTracker.ResetAll(_dieBodies.Count);
             _retosser.Clear();
@@ -196,7 +202,7 @@ namespace Game.Ingame
 
         public void Step(float gameDeltaTime, float realDeltaTime)
         {
-            _chuteEntry.AdvanceRealTime(gameDeltaTime, realDeltaTime);
+            _hatchEntry.AdvanceRealTime(gameDeltaTime, realDeltaTime);
             float fixedTimeStep = _settings.FixedTimeStep;
             _stepAccumulator += gameDeltaTime;
             int maxStepCount = _settings.MaxStepsPerFrame * CalculateSpeedFactor(gameDeltaTime, realDeltaTime);
@@ -274,17 +280,13 @@ namespace Game.Ingame
             wallBodyDefinition.type = PhysicsBody.BodyType.Static;
             PhysicsBody wallBody = _world.CreateBody(wallBodyDefinition);
 
-            Rect bounds = _settings.TubBounds;
-            var bottomLeft = new Vector2(bounds.xMin, bounds.yMin);
-            var bottomRight = new Vector2(bounds.xMax, bounds.yMin);
-            var topLeft = new Vector2(bounds.xMin, bounds.yMax);
-            var topRight = new Vector2(bounds.xMax, bounds.yMax);
+            DiceTubShape shape = _settings.TubShape;
             PhysicsShapeDefinition floorSurfaceDefinition = CreateSurfaceDefinition(_settings.FloorBounciness, 0f);
             PhysicsShapeDefinition wallSurfaceDefinition = CreateSurfaceDefinition(_settings.WallBounciness, 0f);
-            wallBody.CreateShape(SegmentGeometry.Create(bottomLeft, bottomRight), floorSurfaceDefinition);
-            wallBody.CreateShape(SegmentGeometry.Create(bottomLeft, topLeft), wallSurfaceDefinition);
-            wallBody.CreateShape(SegmentGeometry.Create(bottomRight, topRight), wallSurfaceDefinition);
-            wallBody.CreateShape(SegmentGeometry.Create(topLeft, topRight), wallSurfaceDefinition);
+            wallBody.CreateShape(SegmentGeometry.Create(shape.FloorLeft, shape.FloorRight), floorSurfaceDefinition);
+            wallBody.CreateShape(SegmentGeometry.Create(shape.FloorLeft, shape.CeilingLeft), wallSurfaceDefinition);
+            wallBody.CreateShape(SegmentGeometry.Create(shape.FloorRight, shape.CeilingRight), wallSurfaceDefinition);
+            wallBody.CreateShape(SegmentGeometry.Create(shape.CeilingLeft, shape.CeilingRight), wallSurfaceDefinition);
         }
 
         // 기획서 8절: 최대 개수를 채웠을 때 최소 크기가 되도록, 개수가 늘수록 같은 면적을 나눠 쓴다.
@@ -292,6 +294,12 @@ namespace Game.Ingame
         {
             float sharedSize = Mathf.Sqrt(_fillArea / Mathf.Max(dieCount, 1));
             return Mathf.Clamp(sharedSize, _settings.DieMinSize, _settings.DieMaxSize);
+        }
+
+        // 뚜껑이 닫힌 뒤 스윙이 시작돼야 주사위를 튀긴다.
+        private bool IsSwinging
+        {
+            get { return _motion == TubMotion.Shaking && _tubSwing.IsSwinging; }
         }
 
         private float ColliderRadius
@@ -320,15 +328,31 @@ namespace Game.Ingame
 
         private Vector2 CalculateSpawnPosition(int spawnOrder)
         {
-            Rect bounds = _settings.TubBounds;
+            DiceTubShape shape = _settings.TubShape;
             float spacing = _dieSize * SpawnSpacingPerSize;
-            int diceInRow = Mathf.Max(1, Mathf.FloorToInt(bounds.width / spacing));
-            int column = spawnOrder % diceInRow;
-            int row = spawnOrder / diceInRow;
+            int row = 0;
+            int column = spawnOrder;
+            float y = shape.CeilingY - (spacing * 0.5f);
+            int diceInRow = CountDiceInRow(y, spacing);
+            while (column >= diceInRow)
+            {
+                column -= diceInRow;
+                row++;
+                y -= _dieSize * SpawnRowSpacingPerSize;
+                diceInRow = CountDiceInRow(y, spacing);
+            }
+
+            float rowLeft = shape.CenterX - (diceInRow * spacing * 0.5f);
+            float stagger = row % 2 == 0 ? EvenRowStagger : OddRowStagger;
             float jitter = Random.Range(-SpawnJitterPerSize, SpawnJitterPerSize) * _dieSize;
-            float x = bounds.xMin + (column + 0.5f) * spacing + jitter;
-            float y = bounds.yMax - (row + 0.5f) * spacing;
-            return new Vector2(x, y);
+            return new Vector2(rowLeft + ((column + stagger) * spacing) + jitter, y);
+        }
+
+        private int CountDiceInRow(float y, float spacing)
+        {
+            float wallMargin = 2f * ColliderRadius;
+            float width = (_settings.TubShape.CalculateHalfWidthAt(y) * 2f) - wallMargin;
+            return Mathf.Max(1, Mathf.FloorToInt(width / spacing));
         }
 
         private void AddDie(Vector2 position, PhysicsBody.BodyType bodyType)
@@ -357,8 +381,9 @@ namespace Game.Ingame
 
         private void SimulateFixedStep(float fixedTimeStep)
         {
-            _chuteEntry.Advance(fixedTimeStep, _dieBodies, _dieSize);
-            if (_motion == TubMotion.Shaking)
+            _hatchEntry.Advance(fixedTimeStep, _dieBodies, _dieSize);
+            LeanGravityWithSwing();
+            if (IsSwinging)
             {
                 KickDiceWhileShaking(fixedTimeStep);
             }
@@ -374,6 +399,13 @@ namespace Game.Ingame
                 _retosser.Advance(fixedTimeStep, _dieBodies, ReportTossedAgain);
                 TrackSettling(fixedTimeStep);
             }
+        }
+
+        // 통은 그림만 기울고 벽은 그대로라, 중력을 기울여 주사위가 통과 함께 쏠리게 한다.
+        private void LeanGravityWithSwing()
+        {
+            float sideAcceleration = IsSwinging ? _tubSwing.Lean * _settings.SloshAcceleration : 0f;
+            _world.gravity = new Vector2(sideAcceleration, -_settings.Gravity);
         }
 
         private void KickDiceWhileShaking(float fixedTimeStep)
@@ -404,7 +436,7 @@ namespace Game.Ingame
 
         private void BeginShake(DiceShakeKick shakeKick)
         {
-            _chuteEntry.FinishAll(_dieBodies, _dieSize);
+            _hatchEntry.FinishAll(_dieBodies, _dieSize);
             _motion = TubMotion.Shaking;
             _shakeKick = shakeKick;
             _shakeGauge = 0f;
