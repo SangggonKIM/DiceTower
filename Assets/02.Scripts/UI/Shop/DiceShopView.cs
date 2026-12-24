@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using Game.Common;
 using Game.Core;
@@ -24,6 +25,7 @@ namespace Game.UI
         [SerializeField] private Button _buyButton;
         [SerializeField] private UnaffordablePress _unaffordablePress;
         [SerializeField] private DiceQuantityView _quantityDominoes;
+        [SerializeField] private QuantityRaiseEffects _quantityRaiseEffects;
         [SerializeField] private TMP_Text _soldOutText;
         [SerializeField] private TMP_Text _priceText;
         [SerializeField] private TimedStatusText _statusText;
@@ -79,7 +81,7 @@ namespace Game.UI
 
         private void IncreaseQuantity()
         {
-            _shop.StepQuantity(QuantityStep);
+            RaiseQuantity(() => _shop.StepQuantity(QuantityStep));
         }
 
         private void ResetQuantity()
@@ -89,12 +91,23 @@ namespace Game.UI
 
         private void AddTen()
         {
-            _shop.StepQuantity(LargeQuantityStep);
+            RaiseQuantity(() => _shop.StepQuantity(LargeQuantityStep));
         }
 
         private void SelectMax()
         {
-            _shop.SelectMax();
+            RaiseQuantity(_shop.SelectMax);
+        }
+
+        // MAX를 고른 뒤에는 골드를 벌 때마다 수량이 저절로 늘어난다. 그때는 흔들지 않도록 버튼을 누른 순간만 비교한다.
+        private void RaiseQuantity(Action selectQuantity)
+        {
+            int previousQuantity = _shownQuote.Quantity;
+            selectQuantity();
+            if (_shownQuote.Quantity > previousQuantity)
+            {
+                _quantityRaiseEffects.Play(previousQuantity, _shownQuote.Quantity);
+            }
         }
 
         private void PurchaseSelected()

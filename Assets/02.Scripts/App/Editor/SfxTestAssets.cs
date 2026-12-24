@@ -30,6 +30,7 @@ namespace Game.App
             "sfx_tub_lid_close",
             "sfx_tub_lid_open",
             "sfx_tub_swing",
+            "sfx_quantity_rattle",
             "sfx_bonus_hit",
             "sfx_score_rise",
         };

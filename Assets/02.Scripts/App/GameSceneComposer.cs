@@ -37,6 +37,8 @@ namespace Game.App
         [SerializeField] private FlyingIconSpawner _flyingIconSpawner;
         [SerializeField] private DiceShopView _diceShopView;
         [SerializeField] private DiceShopView _diceRankUpView;
+        [SerializeField] private QuantityRaiseEffects _purchaseQuantityRaiseEffects;
+        [SerializeField] private QuantityRaiseEffects _rankUpQuantityRaiseEffects;
         [SerializeField] private ShopPanelSwitchView _shopPanelSwitchView;
         [SerializeField] private UpgradePanelView _upgradePanelView;
         [SerializeField] private AutoRollToggleView _autoRollToggleView;
@@ -191,6 +193,8 @@ namespace Game.App
             _shopPanelSwitchView.Construct(_diceRankUpManager);
             _upgradePanelView.Construct(_upgradeManager, purchaseUpgradeUseCase, saveAfterPurchaseUseCase);
             // 증강 선택창은 열릴 때 획득 카드가 열려 있는지 묻는다. 저장 기록에 남은 증강 선택이 있으면 연결 즉시 열리므로 획득 카드를 먼저 연결한다.
+            _purchaseQuantityRaiseEffects.Construct(session.SfxPlayer);
+            _rankUpQuantityRaiseEffects.Construct(session.SfxPlayer);
             _itemSwapEffects.Construct(session.SfxPlayer);
             _itemNewStampEffects.Construct(session.SfxPlayer);
             _itemRewardView.Construct(_itemManager, claimItemUseCase, saveAfterPurchaseUseCase, _itemIconLibrary, rollFlow, _clearView);
