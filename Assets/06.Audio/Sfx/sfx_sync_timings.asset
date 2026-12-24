@@ -29,6 +29,9 @@ MonoBehaviour:
   _loginIris:
     _closeSeconds: 0.8
     _silentSeconds: 0.3
+  _sceneOpen:
+    _blackSeconds: 0.12
+    _openSeconds: 0.48
   _rankUp:
     _stepSeconds: 0.1
     _lookChangeSeconds: 0.13

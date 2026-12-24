@@ -1,4 +1,3 @@
-using System.Collections;
 using Game.Common;
 using Game.Data;
 using Game.Effects;
@@ -18,8 +17,6 @@ namespace Game.App
     public sealed class GameBootstrapper : SingletonBehaviour<GameBootstrapper>
     {
         private const string LoadingSceneName = "LoadingScene";
-        // allowSceneActivation이 false면 로딩은 여기서 멈춰 기다린다.
-        private const float SceneReadyProgress = 0.9f;
 
         [SerializeField] private BootScreenView _bootScreenView;
         [SerializeField] private LoginView _loginView;
@@ -31,12 +28,14 @@ namespace Game.App
         [SerializeField] private BgmData _titleBgm;
         [SerializeField] private ButtonSfxPresenter _buttonSfxPresenter;
         [SerializeField] private LoginSfxPresenter _loginSfxPresenter;
+        [SerializeField] private SceneOpeningView _sceneOpeningView;
 
         private BootFlowManager _bootFlow;
         private RunBootUseCase _runBootUseCase;
         private SaveGameUseCase _saveGameUseCase;
         private SettingsManager _settingsManager;
         private ChangeVolumeUseCase _changeVolumeUseCase;
+        private MainSceneTransition _mainSceneTransition;
 
         public TableManager TableManager { get; private set; }
 
@@ -101,6 +100,8 @@ namespace Game.App
             _bootScreenView.Construct(_bootFlow, _runBootUseCase, _errorPopupView, _loginCinematicView);
             _buttonSfxPresenter.Construct(_audioManager);
             _loginSfxPresenter.Construct(_audioManager, _loginCinematicView);
+            _sceneOpeningView.Construct(_audioManager);
+            _mainSceneTransition = new MainSceneTransition(_audioManager, _titleBgm, _sceneOpeningView);
         }
 
         // 연출은 부팅이 Main 단계까지 끝나야 마무리되므로 여기서는 데이터가 모두 준비돼 있다.
@@ -114,7 +115,7 @@ namespace Game.App
         {
             if (scene.name == LoadingSceneName)
             {
-                StartCoroutine(OpenMainSceneAfterTitleBgm());
+                StartCoroutine(_mainSceneTransition.OpenMainScene(FindLoadingScreen(scene)));
                 return;
             }
 
@@ -124,20 +125,17 @@ namespace Game.App
             }
         }
 
-        // sceneLoaded 안에서 바로 부르면 LoadScene이 끝나지 않은 로드까지 마무리해 버려서 allowSceneActivation이 무시된다. 한 프레임 뒤에 시작한다.
-        private IEnumerator OpenMainSceneAfterTitleBgm()
+        private static LoadingScreenView FindLoadingScreen(Scene scene)
         {
-            yield return null;
-            AsyncOperation mainSceneLoading = SceneManager.LoadSceneAsync(GameSceneComposer.SceneName);
-            mainSceneLoading.allowSceneActivation = false;
-            while (mainSceneLoading.progress < SceneReadyProgress)
+            foreach (GameObject root in scene.GetRootGameObjects())
             {
-                yield return null;
+                if (root.TryGetComponent(out LoadingScreenView loadingScreen))
+                {
+                    return loadingScreen;
+                }
             }
 
-            _audioManager.StopBgm();
-            yield return new WaitForSecondsRealtime(_titleBgm.FadeOutSeconds);
-            mainSceneLoading.allowSceneActivation = true;
+            throw new MissingReferenceException($"{LoadingSceneName}의 루트에 {nameof(LoadingScreenView)}가 없습니다.");
         }
 
         // sceneLoaded는 새 씬 오브젝트의 Awake 뒤, Start 전에 오므로 화면들이 첫 프레임 전에 주입을 받는다.

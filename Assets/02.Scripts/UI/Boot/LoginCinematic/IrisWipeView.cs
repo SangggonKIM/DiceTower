@@ -7,13 +7,11 @@ namespace Game.UI
 {
     public sealed class IrisWipeView : MonoBehaviour
     {
-        private static readonly int OpennessId = Shader.PropertyToID("_Openness");
-
         [SerializeField] private RawImage _curtain;
         [SerializeField] private SfxData _irisSfx;
         [SerializeField] private SfxSyncTimings _syncTimings;
 
-        private Material _curtainMaterial;
+        private GraphicShaderValue _openness;
         private ISfxPlayer _sfxPlayer;
 
         public void Construct(ISfxPlayer sfxPlayer)
@@ -23,19 +21,18 @@ namespace Game.UI
 
         private void Awake()
         {
-            _curtainMaterial = new Material(_curtain.material);
-            _curtain.material = _curtainMaterial;
+            _openness = new GraphicShaderValue(_curtain, "_Openness");
             _curtain.enabled = false;
         }
 
         private void OnDestroy()
         {
-            Destroy(_curtainMaterial); // allow-instantiate
+            _openness.Dispose();
         }
 
         public Sequence CreateCloseSequence()
         {
-            Tween closing = ValueTween.Create(1f, 0f, _syncTimings.LoginIris.CloseSeconds, openness => _curtainMaterial.SetFloat(OpennessId, openness))
+            Tween closing = _openness.Animate(1f, 0f, _syncTimings.LoginIris.CloseSeconds)
                 .SetEase(Ease.InOutSine)
                 .OnStart(() => _curtain.enabled = true);
             return DOTween.Sequence()

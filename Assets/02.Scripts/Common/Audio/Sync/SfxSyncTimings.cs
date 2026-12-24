@@ -9,6 +9,7 @@ namespace Game.Common
     {
         [SerializeField] private LuckySevenTimings _luckySeven = new LuckySevenTimings();
         [SerializeField] private LoginIrisTimings _loginIris = new LoginIrisTimings();
+        [SerializeField] private SceneOpenTimings _sceneOpen = new SceneOpenTimings();
         [SerializeField] private RankUpTimings _rankUp = new RankUpTimings();
         [SerializeField] private FireworkTimings _firework = new FireworkTimings();
         [SerializeField] private GenesisRainTimings _genesisRain = new GenesisRainTimings();
@@ -24,6 +25,11 @@ namespace Game.Common
         public LoginIrisTimings LoginIris
         {
             get { return _loginIris; }
+        }
+
+        public SceneOpenTimings SceneOpen
+        {
+            get { return _sceneOpen; }
         }
 
         public RankUpTimings RankUp

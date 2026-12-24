@@ -16,6 +16,7 @@ namespace Game.App
             "sfx_login_lid_open",
             "sfx_login_777",
             "sfx_login_iris",
+            "sfx_scene_open",
             "sfx_rarity_uncommon",
             "sfx_rarity_rare",
             "sfx_genesis_rain",

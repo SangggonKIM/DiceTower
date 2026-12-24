@@ -65,19 +65,19 @@ Assets/02.Scripts/
     - 주사위 수백 개가 한꺼번에 내는 소리는 `SfxData`의 동시 재생 제한과 최소 간격으로 줄인다. 쉴 새 없이 몰려 서로를 끊는 소리(엔딩 폭죽)는 `_minHeardSeconds`로 최소한 울릴 시간을 지킨다.
     - 이어지는 소리(흔들기)는 `ISfxLoopPlayer`(`SfxLoopChannel`)가 맡는다.
     - 소리와 화면 맞추기: `SfxData`의 `_hitSeconds`(타격)는 클립 시작부터 핵심 소리까지의 시간이다. 시각이 정해진 연출은 `Sequence.InsertSfx(타격 시각, ...)`로 그만큼 먼저 재생하고, 언제 일어날지 모르는 순간(착지, 눈 공개, 덮개 열림)은 `PlaySfxFromHit`로 앞을 건너뛴다. 클립의 일부만 쓸 때는 `SfxSpan`(시작·줄이기 시작·끝), 연출을 건너뛰면 `StopSfx`.
-    - 소리와 맞물리는 간격·음높이·화면 시각(777, 승급, 폭죽, 공짜 주사위, 아이템 교체, NEW, 보너스 줄의 드르릉 박자)은 `sfx_sync_timings.asset`(`SfxSyncTimings`) 한 곳에서 조절한다. 볼륨과 타격은 각 `SfxData`에 있다.
+    - 소리와 맞물리는 간격·음높이·화면 시각(777, 로딩 뒤 원 열림, 승급, 폭죽, 공짜 주사위, 아이템 교체, NEW, 보너스 줄의 드르릉 박자)은 `sfx_sync_timings.asset`(`SfxSyncTimings`) 한 곳에서 조절한다. 볼륨과 타격은 각 `SfxData`에 있다.
     - 개발용 메뉴 `DiceTower > SFX 테스트`(`App/Editor/SfxTestWindow`): Play 모드에서 하나씩·이어서 듣고 값을 바로 고친다. Editor 폴더라 빌드에 들어가지 않는다.
   - 게임 화면 효과음은 `UI/Audio`의 Presenter가 이벤트를 듣고 낸다: `RollSfxPresenter`(흔들기·던지기·착지·눈 공개), `RollScoreSfxPresenter`(주사위가 SUM에 쌓일 때는 틱 `sfx_pip_collect`, 전광판 밑에 보너스 줄이 붙을 때는 `sfx_bonus_hit`가 반음씩, 최대 +12까지 올라가고, 다음 줄이 오기 전에 들어가는 박까지만(최대 세 박) 들린다. 마지막 줄은 세 박을 다 때리고 넷째 박 자리에 확인음, 다음 굴림에 처음으로. 족보 줄에는 `sfx_combo_line`, 배수 줄(xN)에는 띠링 한 음인 `sfx_score_rise`를 도-미-솔-도-미로 올려 가며 이어 치고(음과 간격은 `sfx_sync_timings`의 Score Bonus), 평소 최종 점수에는 `sfx_score_jump`가 겹친다), `PurchaseSfxPresenter`(골드가 줄면 구매음), `ButtonSfxPresenter`(씬의 모든 버튼·토글 클릭음, 새 버튼도 자동. `ConfirmButton`을 붙인 카드 선택·확정 버튼은 확인음 `sfx_gauge_good`, `UnaffordablePress`를 붙인 구매 버튼은 골드가 모자랄 때 오류음), `MilestoneSfxPresenter`, `AugmentSfxPresenter`(선택창 열림·선택), `ItemSfxPresenter`(선물 상자 입장·개봉, 획득 카드, 아이템 발동. 배율 8 이상은 큰 발동음), `EndingSfxPresenter`(JACKPOT), `HatchSfxPresenter`(골드 패널 밑 덮개 열림, 주사위 떨어짐, 공짜 주사위가 쏟아지는 소리. 통 뚜껑과 스윙 소리는 `TubLidView`·`TubShakeEffects`가 직접 낸다). 로그인 화면은 `LoginSfxPresenter`(글자 치기·지우기, 오류 번호 공개).
     - 게이지 등급 소리는 `ShakeGradeEffects`의 등급별 `_sfx`에서 정한다. 가장 큰 타격(게이지 PERFECT, 목표 점수 돌파)은 `IPerfectHit`(`PerfectHitEffects`) 하나가 소리·BGM 낮춤·히트스톱·흔들림·플래시를 같은 프레임에 낸다.
     - 희귀도 소리(Uncommon~Legendary)는 `RarityRevealEffects`의 희귀도별 `_sfx`에서 정한다.
-    - 움직임과 한 몸인 소리는 그 연출이 직접 낸다: 로그인 시퀀스(`LoginCinematicView`의 연기·통 흔들기 루프, `DiceCupView`), 승급(`RankUpEffects`·`RankUpCascade`), LUCKY SIX(`LuckySixEffects`: 6이 이어 나올수록 음이 오르는 `sfx_lucky_six`, 다시 튀는 `sfx_lucky_six_toss`), 폭죽(`FireworkLauncher`), 아이템 교체·버리기(`ItemSwapEffects`), 도감 NEW 도장(`ItemNewStampEffects`).
+    - 움직임과 한 몸인 소리는 그 연출이 직접 낸다: 로그인 시퀀스(`LoginCinematicView`의 연기·통 흔들기 루프, `DiceCupView`), 로딩이 끝나고 게임 화면이 원으로 열림(`SceneOpeningView`: 다 열리는 순간이 `sfx_scene_open`의 타격), 승급(`RankUpEffects`·`RankUpCascade`), LUCKY SIX(`LuckySixEffects`: 6이 이어 나올수록 음이 오르는 `sfx_lucky_six`, 다시 튀는 `sfx_lucky_six_toss`), 폭죽(`FireworkLauncher`), 아이템 교체·버리기(`ItemSwapEffects`), 도감 NEW 도장(`ItemNewStampEffects`).
   - 배경음: `BgmChannel`이 이전 곡 페이드 아웃 → 새 곡 페이드 인을 맡는다. 실제 시간으로 흘러서 히트스톱(timeScale 0) 중에도 진행된다.
     - `BgmData`에 인트로 클립이 있으면 인트로를 한 번 재생하고 루프 클립으로 끊김 없이 넘어간다(`PlayScheduled`). `PlayBgmLoop`는 인트로를 건너뛴다.
     - 곡은 재생할 때만 메모리에 올리고 끝나면 내린다(4분 곡 하나가 풀면 약 100MB). BGM 클립은 Preload Audio Data를 끈다.
     - WebGL용 AAC는 클립 맨 앞 약 10ms가 비고 끝이 1024샘플 단위로 채워진다. 그래서 루프 클립은 끝에 앞부분 20ms를 겹쳐 넣고(`BgmData`의 `_loopOverlapSeconds`), 길이를 44.1kHz 1024샘플의 배수로 만든다. WebGL에서는 `BgmWebAudio.jslib`가 겹친 만큼 앞을 건너뛰고 돈다.
   - 물속 효과: 설정 창이 열려 있는 동안 `IBgmMuffler`로 배경음에만 저역 필터와 볼륨 감소를 건다. 값은 AudioManager 인스펙터 `_bgmMuffleSettings`. WebGL은 Unity 오디오 필터·믹서 효과가 동작하지 않아서 `Assets/Plugins/WebGL/BgmWebAudio.jslib`가 Web Audio 필터를 끼운다(8초 이상인 소리를 배경음으로 본다).
   - 타격음 순간에는 `IBgmDucker`로 배경음을 잠깐 낮춘다(기본 6dB, 0.2초). 값은 AudioManager 인스펙터 `_bgmDuckSettings`.
-  - 곡 전환: 로그인~로딩은 `bgm_title`(`GameBootstrapper`), 게임은 `bgm_main`, 엔딩은 `bgm_ending`, KEEP ROLLING 뒤는 `bgm_main` 루프(`UI/Audio/GameSceneBgmPresenter`).
+  - 곡 전환: 로그인~로딩은 `bgm_title`(`GameBootstrapper`, 로딩 화면이 끝나기 전에 `MainSceneTransition`이 페이드 아웃), 게임은 `bgm_main`, 엔딩은 `bgm_ending`, KEEP ROLLING 뒤는 `bgm_main` 루프(`UI/Audio/GameSceneBgmPresenter`).
   - 믹서: `Assets/06.Audio/GameAudioMixer.mixer`. Master 아래 BGM·SFX 그룹, 노출 파라미터 `MasterVolume` / `BGMVolume` / `SFXVolume`. 모든 AudioSource는 BGM 또는 SFX 그룹으로 출력한다.
 - **모든 사운드는 AudioManager로 재생한다.** 게임 코드에서 AudioSource를 직접 만들거나 `AudioSource.PlayClipAtPoint`를 쓰지 않는다. 쓰는 쪽은 `ISfxPlayer` / `ISfxLoopPlayer` / `IBgmPlayer` / `IBgmMuffler` / `IBgmDucker`(Common), 볼륨은 `IAudioVolume`(Core)을 Construct로 주입받는다. `AudioManager.Instance`를 직접 잡지 않는다.
 - **새 사운드는 SO 에셋으로 추가한다** (`SfxData`, `BgmData`, 메뉴 Create > DiceTower > Audio). 사용하는 쪽은 `[SerializeField] private SfxData _itemGetSfx;`처럼 SO를 참조한다. 문자열 이름이나 `Resources.Load`로 찾지 않는다.

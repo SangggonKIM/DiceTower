@@ -1,0 +1,1135 @@
+fileFormatVersion: 2
+guid: eeb1278182a1282458dab53969c95d58
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -993780622718746662
+    second: loading_chip_0
+  - first:
+      213: 968277630961669048
+    second: loading_chip_1
+  - first:
+      213: -8864951261171433449
+    second: loading_chip_2
+  - first:
+      213: -19312481110240549
+    second: loading_chip_3
+  - first:
+      213: 1019675396349286657
+    second: loading_chip_4
+  - first:
+      213: -7047301960652080317
+    second: loading_chip_5
+  - first:
+      213: 977758834254370381
+    second: loading_chip_6
+  - first:
+      213: 9151097036626926306
+    second: loading_chip_7
+  - first:
+      213: 2777492577013716642
+    second: loading_chip_8
+  - first:
+      213: -2010745324427246398
+    second: loading_chip_9
+  - first:
+      213: 581416331704169112
+    second: loading_chip_10
+  - first:
+      213: -2186286537925345429
+    second: loading_chip_11
+  - first:
+      213: 6054952843891032032
+    second: loading_chip_12
+  - first:
+      213: 727956552319556255
+    second: loading_chip_13
+  - first:
+      213: 914956100500723819
+    second: loading_chip_14
+  - first:
+      213: -4223931122518923441
+    second: loading_chip_15
+  - first:
+      213: 3851119903320259647
+    second: loading_chip_16
+  - first:
+      213: -864869760727197150
+    second: loading_chip_17
+  - first:
+      213: 5720805525177116717
+    second: loading_chip_18
+  - first:
+      213: -6402107882023964143
+    second: loading_chip_19
+  - first:
+      213: -7389126271584606983
+    second: loading_chip_20
+  - first:
+      213: -1701465328700220270
+    second: loading_chip_21
+  - first:
+      213: 4670355715581018059
+    second: loading_chip_22
+  - first:
+      213: -5751252524136403746
+    second: loading_chip_23
+  - first:
+      213: 1813344815537760205
+    second: loading_chip_24
+  - first:
+      213: 1291462593659150326
+    second: loading_chip_25
+  - first:
+      213: 537394576897727851
+    second: loading_chip_26
+  - first:
+      213: -7968139764230136495
+    second: loading_chip_27
+  - first:
+      213: 1151660346836020206
+    second: loading_chip_28
+  - first:
+      213: 6686123975754347899
+    second: loading_chip_29
+  - first:
+      213: 3673113545947619506
+    second: loading_chip_30
+  - first:
+      213: 6565649656357709389
+    second: loading_chip_31
+  - first:
+      213: -3371440550978780920
+    second: loading_chip_32
+  - first:
+      213: -6492862214736337417
+    second: loading_chip_33
+  - first:
+      213: 2864565424824455679
+    second: loading_chip_34
+  - first:
+      213: 2617361678828575241
+    second: loading_chip_35
+  - first:
+      213: -8067819819257635155
+    second: loading_chip_36
+  - first:
+      213: -1684914927880741765
+    second: loading_chip_37
+  - first:
+      213: 1520087296843875950
+    second: loading_chip_38
+  - first:
+      213: -1265501603988849348
+    second: loading_chip_39
+  - first:
+      213: -4754145347459273713
+    second: loading_chip_40
+  - first:
+      213: 8630827447461514072
+    second: loading_chip_41
+  - first:
+      213: -1552664907432337950
+    second: loading_chip_42
+  - first:
+      213: -6367608530941930096
+    second: loading_chip_43
+  - first:
+      213: -601567506703978722
+    second: loading_chip_44
+  - first:
+      213: -4848524193896801674
+    second: loading_chip_45
+  - first:
+      213: -3288316593423948751
+    second: loading_chip_46
+  - first:
+      213: 3495544407860700959
+    second: loading_chip_47
+  - first:
+      213: 4978076428070048875
+    second: loading_chip_48
+  - first:
+      213: -8754811891417711193
+    second: loading_chip_49
+  - first:
+      213: -425904079025481524
+    second: loading_chip_50
+  - first:
+      213: 8790859561885937287
+    second: loading_chip_51
+  - first:
+      213: -801554837246914667
+    second: loading_chip_52
+  - first:
+      213: 6833186232315957156
+    second: loading_chip_53
+  - first:
+      213: -1514152971906971262
+    second: loading_chip_54
+  - first:
+      213: -7892849796342184780
+    second: loading_chip_55
+  - first:
+      213: 7882542879424407177
+    second: loading_chip_56
+  - first:
+      213: -2232537355047387951
+    second: loading_chip_57
+  - first:
+      213: -786154776342763316
+    second: loading_chip_58
+  - first:
+      213: 7004425874505685322
+    second: loading_chip_59
+  - first:
+      213: -1276460498727121467
+    second: loading_chip_60
+  - first:
+      213: -3854050978843153018
+    second: loading_chip_61
+  - first:
+      213: 8869046158783166859
+    second: loading_chip_62
+  - first:
+      213: -7118327462417679968
+    second: loading_chip_63
+  - first:
+      213: 584206903499193989
+    second: loading_chip_64
+  - first:
+      213: 3357302151132242242
+    second: loading_chip_65
+  - first:
+      213: 4172667019419613230
+    second: loading_chip_66
+  - first:
+      213: -5565407611142387707
+    second: loading_chip_67
+  - first:
+      213: 6370691907133764591
+    second: loading_chip_68
+  - first:
+      213: -3412077349256478243
+    second: loading_chip_69
+  - first:
+      213: 4284670315923644705
+    second: loading_chip_70
+  - first:
+      213: -4810522814344392304
+    second: loading_chip_71
+  - first:
+      213: -6019432260903319855
+    second: loading_chip_72
+  - first:
+      213: -4228507179695170521
+    second: loading_chip_73
+  - first:
+      213: 8011414934211010960
+    second: loading_chip_74
+  - first:
+      213: 2873950714615019766
+    second: loading_chip_75
+  - first:
+      213: -4571013103808517519
+    second: loading_chip_76
+  - first:
+      213: -2718700072972384502
+    second: loading_chip_77
+  - first:
+      213: -8495686133567952040
+    second: loading_chip_78
+  - first:
+      213: -6588804206892151789
+    second: loading_chip_79
+  - first:
+      213: -3868354144217483659
+    second: loading_chip_80
+  - first:
+      213: -1283404693657211224
+    second: loading_chip_81
+  - first:
+      213: 4020421260400997327
+    second: loading_chip_82
+  - first:
+      213: 69170698639824385
+    second: loading_chip_83
+  - first:
+      213: -2453271190531595019
+    second: loading_chip_84
+  - first:
+      213: 206889156078575162
+    second: loading_chip_85
+  - first:
+      213: -6709314712972893807
+    second: loading_chip_86
+  - first:
+      213: 1060780855909167050
+    second: loading_chip_87
+  - first:
+      213: -3369482192332604662
+    second: loading_chip_88
+  - first:
+      213: 409804714875033109
+    second: loading_chip_89
+  - first:
+      213: -258422297263175383
+    second: loading_chip_90
+  - first:
+      213: -4206681537849212441
+    second: loading_chip_91
+  - first:
+      213: -8009231751410164331
+    second: loading_chip_92
+  - first:
+      213: -6403438724021889495
+    second: loading_chip_93
+  - first:
+      213: -3179935986102288327
+    second: loading_chip_94
+  - first:
+      213: -3546912588029583913
+    second: loading_chip_95
+  - first:
+      213: -2663999718202034415
+    second: loading_chip_96
+  - first:
+      213: 1285764294712476365
+    second: loading_chip_97
+  - first:
+      213: -2819862488930873064
+    second: loading_chip_98
+  - first:
+      213: -4023326973015050201
+    second: loading_chip_99
+  - first:
+      213: 1916057633353754772
+    second: loading_chip_100
+  - first:
+      213: -6471515251086027716
+    second: loading_chip_101
+  - first:
+      213: 3378731063011283039
+    second: loading_chip_102
+  - first:
+      213: -4845367464095798155
+    second: loading_chip_103
+  - first:
+      213: -1435452215927578816
+    second: loading_chip_104
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 33.333332
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: loading_chip_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e32bfe78577439a42b6f5ec03d4bca86
+      internalID: -993780622718746662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 384
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e719f4db25c7ae4ba5ca86f1ed4a6df
+      internalID: 968277630961669048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 384
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6a152c8e47b8b9409b3dd9197e985b3
+      internalID: -8864951261171433449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 384
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05bcdd0b412582c46bbe7242d2baa606
+      internalID: -19312481110240549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a830e46f4f7e9b458af9953a6b37393
+      internalID: 1019675396349286657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 384
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8f516c8647197448878984e2830fca6
+      internalID: -7047301960652080317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_6
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 384
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5f63d007c0046149a6942de20b02330
+      internalID: 977758834254370381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_7
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 384
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6c39ff21d55857439da4d4c594e97ff
+      internalID: 9151097036626926306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3ac2a422a1001b4aa9993f1644bf806
+      internalID: 2777492577013716642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_9
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 256
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a48faffd3abf3af45a5df1cc0da614bc
+      internalID: -2010745324427246398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_10
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 256
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03bf4335edab64043bf428da3995c6f0
+      internalID: 581416331704169112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_11
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 256
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dfb8f7a59a3cb74aa2a495f17eef810
+      internalID: -2186286537925345429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_12
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33564612b2930c54fb1f4d655c4f1db2
+      internalID: 6054952843891032032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_13
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 256
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46015c58f6e96034fba56617d8ca3a25
+      internalID: 727956552319556255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_14
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 256
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3b529eea50443c41b50ee1e48c93243
+      internalID: 914956100500723819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_15
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 256
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7f64d18c859cc140a26c7bf63d22d9b
+      internalID: -4223931122518923441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 781bcc60c02500f4181090697462ad12
+      internalID: 3851119903320259647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_17
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 128
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1c947b41d8e1f842a5c00964ad043a8
+      internalID: -864869760727197150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_18
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 128
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e19cab876dfe6554398ee0a6e99e3f44
+      internalID: 5720805525177116717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_19
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 128
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6c92fc8545b7004399b61c374528ed0
+      internalID: -6402107882023964143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_20
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 128
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47bd59824c8892d40b9848ffb076ddba
+      internalID: -7389126271584606983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_21
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 128
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf9e321b7cad20a40873fe5122900021
+      internalID: -1701465328700220270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_22
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 128
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8aa3abe08c065f34c9e2776cea535f48
+      internalID: 4670355715581018059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_23
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 128
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81461994b4ea3c84e8b79eb6649e8214
+      internalID: -5751252524136403746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b595eed60c8aed40acb14c2c45035e9
+      internalID: 1813344815537760205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loading_chip_25
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d99ef00b84fb6b4aa7710973ad89860
+      internalID: 1291462593659150326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a23473298bdb0254e9624353550c3e98
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      loading_chip_0: -993780622718746662
+      loading_chip_1: 968277630961669048
+      loading_chip_10: 581416331704169112
+      loading_chip_100: 1916057633353754772
+      loading_chip_101: -6471515251086027716
+      loading_chip_102: 3378731063011283039
+      loading_chip_103: -4845367464095798155
+      loading_chip_104: -1435452215927578816
+      loading_chip_11: -2186286537925345429
+      loading_chip_12: 6054952843891032032
+      loading_chip_13: 727956552319556255
+      loading_chip_14: 914956100500723819
+      loading_chip_15: -4223931122518923441
+      loading_chip_16: 3851119903320259647
+      loading_chip_17: -864869760727197150
+      loading_chip_18: 5720805525177116717
+      loading_chip_19: -6402107882023964143
+      loading_chip_2: -8864951261171433449
+      loading_chip_20: -7389126271584606983
+      loading_chip_21: -1701465328700220270
+      loading_chip_22: 4670355715581018059
+      loading_chip_23: -5751252524136403746
+      loading_chip_24: 1813344815537760205
+      loading_chip_25: 1291462593659150326
+      loading_chip_26: 537394576897727851
+      loading_chip_27: -7968139764230136495
+      loading_chip_28: 1151660346836020206
+      loading_chip_29: 6686123975754347899
+      loading_chip_3: -19312481110240549
+      loading_chip_30: 3673113545947619506
+      loading_chip_31: 6565649656357709389
+      loading_chip_32: -3371440550978780920
+      loading_chip_33: -6492862214736337417
+      loading_chip_34: 2864565424824455679
+      loading_chip_35: 2617361678828575241
+      loading_chip_36: -8067819819257635155
+      loading_chip_37: -1684914927880741765
+      loading_chip_38: 1520087296843875950
+      loading_chip_39: -1265501603988849348
+      loading_chip_4: 1019675396349286657
+      loading_chip_40: -4754145347459273713
+      loading_chip_41: 8630827447461514072
+      loading_chip_42: -1552664907432337950
+      loading_chip_43: -6367608530941930096
+      loading_chip_44: -601567506703978722
+      loading_chip_45: -4848524193896801674
+      loading_chip_46: -3288316593423948751
+      loading_chip_47: 3495544407860700959
+      loading_chip_48: 4978076428070048875
+      loading_chip_49: -8754811891417711193
+      loading_chip_5: -7047301960652080317
+      loading_chip_50: -425904079025481524
+      loading_chip_51: 8790859561885937287
+      loading_chip_52: -801554837246914667
+      loading_chip_53: 6833186232315957156
+      loading_chip_54: -1514152971906971262
+      loading_chip_55: -7892849796342184780
+      loading_chip_56: 7882542879424407177
+      loading_chip_57: -2232537355047387951
+      loading_chip_58: -786154776342763316
+      loading_chip_59: 7004425874505685322
+      loading_chip_6: 977758834254370381
+      loading_chip_60: -1276460498727121467
+      loading_chip_61: -3854050978843153018
+      loading_chip_62: 8869046158783166859
+      loading_chip_63: -7118327462417679968
+      loading_chip_64: 584206903499193989
+      loading_chip_65: 3357302151132242242
+      loading_chip_66: 4172667019419613230
+      loading_chip_67: -5565407611142387707
+      loading_chip_68: 6370691907133764591
+      loading_chip_69: -3412077349256478243
+      loading_chip_7: 9151097036626926306
+      loading_chip_70: 4284670315923644705
+      loading_chip_71: -4810522814344392304
+      loading_chip_72: -6019432260903319855
+      loading_chip_73: -4228507179695170521
+      loading_chip_74: 8011414934211010960
+      loading_chip_75: 2873950714615019766
+      loading_chip_76: -4571013103808517519
+      loading_chip_77: -2718700072972384502
+      loading_chip_78: -8495686133567952040
+      loading_chip_79: -6588804206892151789
+      loading_chip_8: 2777492577013716642
+      loading_chip_80: -3868354144217483659
+      loading_chip_81: -1283404693657211224
+      loading_chip_82: 4020421260400997327
+      loading_chip_83: 69170698639824385
+      loading_chip_84: -2453271190531595019
+      loading_chip_85: 206889156078575162
+      loading_chip_86: -6709314712972893807
+      loading_chip_87: 1060780855909167050
+      loading_chip_88: -3369482192332604662
+      loading_chip_89: 409804714875033109
+      loading_chip_9: -2010745324427246398
+      loading_chip_90: -258422297263175383
+      loading_chip_91: -4206681537849212441
+      loading_chip_92: -8009231751410164331
+      loading_chip_93: -6403438724021889495
+      loading_chip_94: -3179935986102288327
+      loading_chip_95: -3546912588029583913
+      loading_chip_96: -2663999718202034415
+      loading_chip_97: 1285764294712476365
+      loading_chip_98: -2819862488930873064
+      loading_chip_99: -4023326973015050201
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
