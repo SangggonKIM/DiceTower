@@ -35,6 +35,7 @@ namespace Game.Ingame
         [SerializeField] private float _finaleParticleMaxSpeed = 2.76f;
         [SerializeField] private Rect _finaleArea = new Rect(-7.68f, -0.84f, 15.36f, 5.04f);
         [SerializeField] private float _finaleScreenShake = 0.12f;
+        [SerializeField] private Color _clearBannerColor = new Color(0.55f, 0.15f, 0.17f);
         [SerializeField] private float _finaleFlashAlpha = 0.6f;
         [SerializeField] private float _panelDelayAfterFinaleSeconds = 0.6f;
 
@@ -218,7 +219,7 @@ namespace Game.Ingame
 
         private void StartFinale()
         {
-            _screenBanner.ShowBanner(ClearBannerText, Color.white);
+            _screenBanner.ShowBanner(ClearBannerText, _clearBannerColor);
             _gameFeel.FlashScreen(Color.white, _finaleFlashAlpha);
             _gameFeel.AddScreenShake(_finaleScreenShake);
         }

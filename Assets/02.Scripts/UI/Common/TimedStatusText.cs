@@ -8,6 +8,8 @@ namespace Game.UI
     {
         [SerializeField] private TMP_Text _text;
         [SerializeField] private float _visibleSeconds = 4f;
+        [Tooltip("비워 두면 튀지 않고 바로 보인다.")]
+        [SerializeField] private TextPopMotion _popMotion;
 
         private float _hideTime;
 
@@ -16,6 +18,10 @@ namespace Game.UI
             _text.text = message;
             _hideTime = Time.unscaledTime + _visibleSeconds;
             gameObject.SetActive(true);
+            if (_popMotion != null)
+            {
+                _popMotion.Play();
+            }
         }
 
         public void Show(string message, Color color)

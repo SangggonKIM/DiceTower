@@ -117,7 +117,13 @@ Assets/02.Scripts/
 
 ## 주사위 셰이더
 - 통 안 주사위와 전시대 주사위는 `PixelDice` 셰이더(CRT 주사선, RGB 번짐, 네온 가장자리)로 그린다. 희귀도별 재질과 후광 세기는 `07.Datas/DiceLooks/dice_glows.asset`, 전시대 재질은 `dice_stand_looks.asset`에서 고른다. 효과 세기는 `DiceCrt`·`DicePrism` 머티리얼에서 조절한다.
-- Legendary(GENESIS)는 `DicePrism` 재질이라 테이블의 `Color` 대신 무지갯빛으로 칠한다. 셰이더를 못 쓰는 폭죽과 글자는 `PrismPalette`에서 색을 뽑는다.
+- Legendary(GENESIS)는 `DicePrism` 재질이라 테이블의 `Color` 대신 무지갯빛으로 칠한다. 셰이더를 못 쓰는 폭죽은 `PrismPalette`에서 색을 뽑는다.
+- 통 안 주사위의 움직임은 `DiceTubRenderer`가 그릴 때만 얹는다(물리와 눈은 그대로다). 부딪히면 젤리처럼 눌렸다 출렁이고(`DiceJellyMotion`), 굴리지 않을 때는 왼쪽에서 오른쪽으로 물결이 지나간다(`DiceIdleWave`). 세기와 간격은 `DiceTubRenderer` 인스펙터에서 조절한다.
+
+## 연출 글자
+- 배너, 게이지 등급, 떠오르는 글자, 보너스 줄, GIFT!, NEW!, JACKPOT, GAME CLEAR 같은 연출 글자는 글자 면은 본 화이트(`#F0E6CB`), 빛은 글자 색(vertex color)으로 그린다. 색은 팔레트(와인 `#65021E`, 마젠타 `#6E0752`, 빨강 `#8C272B`, 골드 `#BC9549`, 브론즈 `#A38052`, 틸 `#0A4C51`, 카키 `#C1BD8F`)에서 고른다. 골드 간판의 숫자는 따로 정한다.
+- 재질은 `PressStart2P SDF - Effect Glow`, `ANISFontPack12 SDF - Effect Glow`, 통 안에서 떠오르는 글자는 `PressStart2P SDF - Glow`이고, 빛과 CRT 세기도 여기서 조절한다(`NeonGlowText` 셰이더).
+- 희귀도별 글자 색은 `07.Datas/DiceLooks/rarity_text_colors.asset`, 족보 단계 색은 `ComboTable`에서 정한다. 튀고 출렁이는 움직임은 `TextPopMotion`(`UI/Common/Motion`)을 붙인다.
 
 ## 작업 방식
 - 큰 변경 전에는 접근 방식을 3~5줄로 먼저 설명하고 시작한다.

@@ -16,6 +16,7 @@ namespace Game.Ingame
         private const int MaxEffectsPerStep = 3;
 
         [SerializeField] private Color _beamColor = new Color(1f, 0.77f, 0f, 1f);
+        [SerializeField] private RarityTextColorTable _textColors;
         [SerializeField] private float _beamWidthPerDieSize = 1.4f;
         [SerializeField] private float _beamHeight = 3f;
         [SerializeField] private FeelBurst _burst = new FeelBurst(false, new Color(1f, 0.77f, 0f), 10, 1.2f);
@@ -108,8 +109,8 @@ namespace Game.Ingame
             Vector2 bottom = pose.Position + (Vector2.down * pose.Size * HalfSizeFactor);
             _beamSpawner.ShowBeam(bottom, pose.Size * _beamWidthPerDieSize, _beamHeight, _beamColor);
             _burst.Emit(_particleBurstSpawner, pose.Position, _beamColor);
-            Color diceColor = ColorUtility.TryParseHtmlString(_rankedUpDiceByIndex[dieIndex].Color, out Color parsedColor) ? parsedColor : _beamColor;
-            _floatingTextSpawner.ShowText(RankUpLabel, diceColor, pose.Position + (Vector2.up * pose.Size * TextHeightAboveDieFactor));
+            Color textColor = _textColors.FindColor(_rankedUpDiceByIndex[dieIndex].Rarity);
+            _floatingTextSpawner.ShowText(RankUpLabel, textColor, pose.Position + (Vector2.up * pose.Size * TextHeightAboveDieFactor));
         }
 
         private void ChangeLook(int dieIndex)

@@ -52,12 +52,12 @@ namespace Game.Ingame
             _halo.sortingOrder = isRaised ? RestingSortingOrder : HaloSortingOrder;
         }
 
-        public void SetPose(DiePose pose, float spriteWorldSize)
+        public void SetPose(DiePose pose, float spriteWorldSize, Vector2 stretch)
         {
             Transform viewTransform = transform;
             viewTransform.SetLocalPositionAndRotation(pose.Position, Quaternion.Euler(0f, 0f, pose.AngleDegrees));
             float scale = pose.Size / spriteWorldSize;
-            viewTransform.localScale = new Vector3(scale, scale, 1f);
+            viewTransform.localScale = new Vector3(scale * stretch.x, scale * stretch.y, 1f);
         }
 
         public void OnRentFromPool()

@@ -12,6 +12,7 @@ namespace Game.Ingame
     {
         private const float NameHeightAboveDieFactor = 1.2f;
 
+        [SerializeField] private RarityTextColorTable _textColors;
         [SerializeField]
         private RarityReveal[] _reveals =
         {
@@ -144,12 +145,12 @@ namespace Game.Ingame
             if (reveal.ShowsDiceName)
             {
                 Vector2 namePosition = pose.Position + (Vector2.up * pose.Size * NameHeightAboveDieFactor);
-                _floatingTextSpawner.ShowText(dice.Name.ToUpperInvariant(), diceColor, namePosition);
+                _floatingTextSpawner.ShowText(dice.Name.ToUpperInvariant(), _textColors.FindColor(dice.Rarity), namePosition);
             }
 
             if (reveal.HasBanner)
             {
-                _screenBanner.ShowBanner(reveal.BannerText, diceColor);
+                _screenBanner.ShowBanner(reveal.BannerText, _textColors.FindColor(dice.Rarity));
             }
         }
     }

@@ -23,11 +23,16 @@ namespace Game.Ingame
         // 선물 상자로 포장된 주사위 모습. 주사위 면보다 픽셀 단위가 커서(Pixels Per Unit) 같은 크기 비율로 그리면 약 1.3배로 보인다.
         [SerializeField] private Sprite _giftBoxSprite;
 
+        [Header("움직임")]
+        [SerializeField] private DiceJellySettings _jelly = new DiceJellySettings();
+        [SerializeField] private DiceIdleWave _idleWave = new DiceIdleWave();
+
         private readonly List<DiceSpriteView> _dieViews = new List<DiceSpriteView>();
         private readonly DiceLineupLooks _lineupLooks = new DiceLineupLooks();
         private readonly HashSet<int> _wrappedDieIndices = new HashSet<int>();
         private readonly DiePopMotion _popMotion = new DiePopMotion();
 
+        private DiceJellyMotion _jellyMotion;
         private ComponentPool<DiceSpriteView> _dieViewPool;
         private IDiceTubPoses _poses;
         private IRollFlowEvents _rollEvents;
@@ -37,6 +42,7 @@ namespace Game.Ingame
         public void Construct(IDiceTubPoses poses, IRollFlowEvents rollEvents, IGiftBoxEvents giftBoxes)
         {
             _giftBoxes = giftBoxes;
+            _jellyMotion = new DiceJellyMotion(_jelly);
             _poses = poses;
             _rollEvents = rollEvents;
             _dieViewPool = new ComponentPool<DiceSpriteView>(_dieViewPrefab, _dieViewRoot);
@@ -106,17 +112,25 @@ namespace Game.Ingame
                 return;
             }
 
+            if (_rollEvents.Phase == RollPhase.Idle)
+            {
+                _idleWave.Advance(Time.deltaTime, _poses, this);
+            }
+
             _popMotion.Advance(Time.deltaTime);
             int visibleCount = Mathf.Min(_dieViews.Count, _poses.DieCount);
             for (int dieIndex = 0; dieIndex < visibleCount; dieIndex++)
             {
-                _dieViews[dieIndex].SetPose(_popMotion.ApplyTo(dieIndex, _poses.GetDiePose(dieIndex)), _spriteWorldSize);
+                DiePose pose = _poses.GetDiePose(dieIndex);
+                Vector2 stretch = _jellyMotion.Advance(dieIndex, pose, Time.deltaTime);
+                _dieViews[dieIndex].SetPose(_popMotion.ApplyTo(dieIndex, pose), _spriteWorldSize, stretch);
             }
         }
 
         private void ApplyLineup(IReadOnlyList<DiceRow> lineup)
         {
             _popMotion.Clear();
+            _jellyMotion.Clear();
             while (_dieViews.Count > lineup.Count)
             {
                 int lastIndex = _dieViews.Count - 1;
@@ -213,6 +227,7 @@ namespace Game.Ingame
 
         private void HideFacesWhileShaking(RollPhase phase)
         {
+            _idleWave.Restart();
             if (phase != RollPhase.Charging && phase != RollPhase.Shaking)
             {
                 return;

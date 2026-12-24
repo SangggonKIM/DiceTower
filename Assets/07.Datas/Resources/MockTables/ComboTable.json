@@ -12,9 +12,9 @@
     { "Id": "all_same",       "Name": "All Same",       "Kind": "AllSame",   "Size": 3, "Bonus": 10.0, "ExtraBonusPerDie": 0 }
   ],
   "Tiers": [
-    { "MaxBonus": 0.5,  "Color": "#00F0FF", "Shake": 0, "Flash": false },
-    { "MaxBonus": 1.5,  "Color": "#39FF14", "Shake": 0, "Flash": false },
-    { "MaxBonus": 5.0,  "Color": "#FF2BD6", "Shake": 1, "Flash": false },
-    { "MaxBonus": 1e9,  "Color": "#FFE600", "Shake": 2, "Flash": true }
+    { "MaxBonus": 0.5,  "Color": "#0A4C51", "Shake": 0, "Flash": false },
+    { "MaxBonus": 1.5,  "Color": "#6E0752", "Shake": 0, "Flash": false },
+    { "MaxBonus": 5.0,  "Color": "#8C272B", "Shake": 1, "Flash": false },
+    { "MaxBonus": 1e9,  "Color": "#BC9549", "Shake": 2, "Flash": true }
   ]
 }

@@ -14,6 +14,7 @@ namespace Game.Ingame
         private const float TitleHeightAboveDieFactor = 1.9f;
 
         [SerializeField] private Color _color = new Color(0.22f, 1f, 0.08f);
+        [SerializeField] private Color _textColor = new Color(0.04f, 0.3f, 0.32f);
         [Tooltip("이번 굴림에서 처음 나온 6. 나머지는 아래 값으로 작게 낸다.")]
         [SerializeField]
         private FeelPulse _firstSixPulse = new FeelPulse(
@@ -177,7 +178,7 @@ namespace Game.Ingame
 
         private void ShowTextAbove(DiePose pose, string label, float heightFactor)
         {
-            _floatingTextSpawner.ShowText(label, _color, pose.Position + (Vector2.up * pose.Size * heightFactor));
+            _floatingTextSpawner.ShowText(label, _textColor, pose.Position + (Vector2.up * pose.Size * heightFactor));
         }
     }
 }

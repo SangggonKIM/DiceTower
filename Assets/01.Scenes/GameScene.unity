@@ -3697,6 +3697,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TimedStatusText
   _text: {fileID: 112084998}
   _visibleSeconds: 4
+  _popMotion: {fileID: 0}
 --- !u!114 &112084998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5943,6 +5944,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ScreenBannerView
   _bannerText: {fileID: 548957714}
+  _characters: {fileID: 548957716}
 --- !u!114 &170628260
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5955,7 +5957,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b73832c671b2a0b45a4e9fd1671861b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.RecordGoalCelebrationView
-  _bannerColor: {r: 0, g: 0.94, b: 1, a: 1}
+  _bannerColor: {r: 0.039215688, g: 0.29803923, b: 0.31764707, a: 1}
 --- !u!1 &172594483
 GameObject:
   m_ObjectHideFlags: 0
@@ -9781,6 +9783,16 @@ MonoBehaviour:
   - {fileID: 1265776157, guid: eb59c923b13954e49b873a1fbd8c0057, type: 3}
   - {fileID: -264159025, guid: eb59c923b13954e49b873a1fbd8c0057, type: 3}
   _giftBoxSprite: {fileID: 21300000, guid: 0772165fb1a58584cae702df5520f6a7, type: 3}
+  _jelly:
+    _weakestImpact: 5
+    _strongestImpact: 26
+    _maxSquash: 0.26
+    _wobblesPerSecond: 4.5
+    _damping: 8
+  _idleWave:
+    _restSeconds: 3.2
+    _crossSeconds: 0.9
+    _popStrength: 0.45
 --- !u!114 &279806765
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9822,8 +9834,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25ded745c685a2e4f8d3f5ffefdbf5e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.DiceEffectTextRenderer
-  _explosiveColor: {r: 1, g: 0.17, b: 0.84, a: 1}
-  _genesisColor: {r: 1, g: 0.77, b: 0, a: 1}
+  _explosiveColor: {r: 0.43137255, g: 0.02745098, b: 0.32156864, a: 1}
+  _rarityTextColors: {fileID: 11400000, guid: 7422847a371a3bc4c9f5e4a3a339dd93, type: 2}
 --- !u!114 &279806770
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9920,6 +9932,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 844f320abd7e2484c930036afb6a95d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.RarityRevealEffects
+  _textColors: {fileID: 11400000, guid: 7422847a371a3bc4c9f5e4a3a339dd93, type: 2}
   _reveals:
   - _rarity: Uncommon
     _pulse:
@@ -10036,6 +10049,7 @@ MonoBehaviour:
     width: 15.36
     height: 5.04
   _finaleScreenShake: 0.12
+  _clearBannerColor: {r: 0.54901963, g: 0.15294118, b: 0.16862746, a: 1}
   _finaleFlashAlpha: 0.6
   _panelDelayAfterFinaleSeconds: 0.6
   _fireworkColors:
@@ -10058,6 +10072,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.RankUpEffects
   _beamColor: {r: 1, g: 0.77, b: 0, a: 1}
+  _textColors: {fileID: 11400000, guid: 7422847a371a3bc4c9f5e4a3a339dd93, type: 2}
   _beamWidthPerDieSize: 1.4
   _beamHeight: 3
   _burst:
@@ -10103,6 +10118,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.LuckySixEffects
   _color: {r: 0.22, g: 1, b: 0.08, a: 1}
+  _textColor: {r: 0.039215688, g: 0.29803923, b: 0.31764707, a: 1}
   _firstSixPulse:
     _screenShake: 0.09
     _flashAlpha: 0.05
@@ -10401,7 +10417,7 @@ MonoBehaviour:
   _glowPulseSeconds: 1.6
   _lockedLetterColor: {r: 0.55, g: 0.16, b: 0.17, a: 1}
   _lockedPaperColor: {r: 0.62, g: 0.58, b: 0.6, a: 1}
-  _gradePaperColor: {r: 0.27, g: 0.19, b: 0.35, a: 1}
+  _gradePaperColor: {r: 0.16470589, g: 0.11372549, b: 0.24705882, a: 1}
 --- !u!1 &289582328
 GameObject:
   m_ObjectHideFlags: 0
@@ -13161,8 +13177,8 @@ MonoBehaviour:
   _diceScoreEffects: {fileID: 392914759}
   _payoutPresenter: {fileID: 392914760}
   _scoreFireEffects: {fileID: 392914761}
-  _lineColor: {r: 0, g: 0.94, b: 1, a: 1}
-  _itemLineColor: {r: 1, g: 0.84, b: 0.2, a: 1}
+  _lineColor: {r: 0.039215688, g: 0.29803923, b: 0.31764707, a: 1}
+  _itemLineColor: {r: 0.6392157, g: 0.5019608, b: 0.32156864, a: 1}
   _diceGrouping:
     _sweepsBeforeMoreRows: 2
     _maxRowsAtOnce: 3
@@ -13207,7 +13223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fe46e067cffaf7419d9f27a2a8c3e30, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.DiceScoreEffects
-  _pointsColor: {r: 1, g: 0.86, b: 0.2, a: 1}
+  _pointsColors: {fileID: 11400000, guid: 7422847a371a3bc4c9f5e4a3a339dd93, type: 2}
   _textScalePerDieSize: 2.8
   _characterWidth: 0.22
   _maxTextsPerRoll: 260
@@ -16713,7 +16729,7 @@ MonoBehaviour:
   _slotSfx: {fileID: 507393133}
   _tiers:
   - _gradeId: 
-    _color: {r: 1, g: 0.95, b: 0.82, a: 1}
+    _color: {r: 0.9411765, g: 0.9019608, b: 0.79607844, a: 1}
     _holdSeconds: 0.35
     _popSeconds: 0.32
     _peakScale: 1.05
@@ -16728,7 +16744,7 @@ MonoBehaviour:
     _coinDistance: 0
     _payoutSfx: {fileID: 0}
   - _gradeId: weak
-    _color: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+    _color: {r: 0.6392157, g: 0.5019608, b: 0.32156864, a: 1}
     _holdSeconds: 0.55
     _popSeconds: 0.35
     _peakScale: 1.06
@@ -16743,7 +16759,7 @@ MonoBehaviour:
     _coinDistance: 0
     _payoutSfx: {fileID: 0}
   - _gradeId: good
-    _color: {r: 0.22, g: 1, b: 0.08, a: 1}
+    _color: {r: 0.75686276, g: 0.7411765, b: 0.56078434, a: 1}
     _holdSeconds: 1
     _popSeconds: 0.55
     _peakScale: 1.16
@@ -16758,7 +16774,7 @@ MonoBehaviour:
     _coinDistance: 170
     _payoutSfx: {fileID: 11400000, guid: b0cd0dcc3d433ab4da901ff28eb68a0e, type: 2}
   - _gradeId: perfect
-    _color: {r: 1, g: 0.9, b: 0, a: 1}
+    _color: {r: 0.7372549, g: 0.58431375, b: 0.28627452, a: 1}
     _holdSeconds: 1.6
     _popSeconds: 0.85
     _peakScale: 1.32
@@ -16773,7 +16789,7 @@ MonoBehaviour:
     _coinDistance: 270
     _payoutSfx: {fileID: 11400000, guid: 70bb01bcccfdd604da58ba06d79b8d26, type: 2}
   - _gradeId: too_hard
-    _color: {r: 1, g: 0.25, b: 0.25, a: 1}
+    _color: {r: 0.54901963, g: 0.15294118, b: 0.16862746, a: 1}
     _holdSeconds: 0.7
     _popSeconds: 0.5
     _peakScale: 1.08
@@ -17946,6 +17962,7 @@ GameObject:
   - component: {fileID: 548957713}
   - component: {fileID: 548957715}
   - component: {fileID: 548957714}
+  - component: {fileID: 548957716}
   m_Layer: 5
   m_Name: BannerText
   m_TagString: Untagged
@@ -17995,14 +18012,14 @@ MonoBehaviour:
   m_text: LEGENDARY!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 26f7cf9d4fd06314893efef0cef4903a, type: 2}
-  m_sharedMaterial: {fileID: 1827967219}
+  m_sharedMaterial: {fileID: 2100000, guid: fd182c27c313ba043b9927bce533e759, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 1827967219}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 0.54901963, g: 0.15294118, b: 0.16862746, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -18072,6 +18089,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 548957712}
   m_CullTransparentMesh: 1
+--- !u!114 &548957716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 548957712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbf9da077fe796d4480283425eb6b73b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.JigglingText
+  _text: {fileID: 548957714}
+  _seconds: 0.45
+  _lastCharacterDelay: 0.35
+  _hopHeight: 26
+  _tiltDegrees: 16
+  _swellRatio: 0.3
 --- !u!1 &549014912
 GameObject:
   m_ObjectHideFlags: 0
@@ -20182,6 +20217,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TimedStatusText
   _text: {fileID: 606141658}
   _visibleSeconds: 4
+  _popMotion: {fileID: 0}
 --- !u!114 &606141658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23787,6 +23823,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TimedStatusText
   _text: {fileID: 699207373}
   _visibleSeconds: 4
+  _popMotion: {fileID: 0}
 --- !u!1 &699651080
 GameObject:
   m_ObjectHideFlags: 0
@@ -24972,6 +25009,8 @@ GameObject:
   - component: {fileID: 754915734}
   - component: {fileID: 754915733}
   - component: {fileID: 754915732}
+  - component: {fileID: 754915737}
+  - component: {fileID: 754915736}
   m_Layer: 0
   m_Name: GradeText
   m_TagString: Untagged
@@ -24993,6 +25032,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TimedStatusText
   _text: {fileID: 754915733}
   _visibleSeconds: 1.2
+  _popMotion: {fileID: 754915736}
 --- !u!114 &754915733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25016,14 +25056,14 @@ MonoBehaviour:
   m_text: PERFECT
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 26f7cf9d4fd06314893efef0cef4903a, type: 2}
-  m_sharedMaterial: {fileID: -8740952195116269853, guid: 26f7cf9d4fd06314893efef0cef4903a, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: fd182c27c313ba043b9927bce533e759, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 0.7372549, g: 0.58431375, b: 0.28627452, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -25112,6 +25152,45 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 16}
   m_SizeDelta: {x: 0, y: 64}
   m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &754915736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 754915731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d30300443c558b49ab999d7e69567de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TextPopMotion
+  _root: {fileID: 754915735}
+  _characters: {fileID: 754915737}
+  _peakScale: 1.7
+  _seconds: 0.55
+  _tiltDegrees: 7
+  _jiggleStrength: 1
+  _waveGapSeconds: 1.4
+  _waveStrength: 0.45
+  _playsOnEnable: 0
+--- !u!114 &754915737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 754915731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbf9da077fe796d4480283425eb6b73b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.JigglingText
+  _text: {fileID: 754915733}
+  _seconds: 0.45
+  _lastCharacterDelay: 0.35
+  _hopHeight: 18
+  _tiltDegrees: 16
+  _swellRatio: 0.3
 --- !u!1 &757196166
 GameObject:
   m_ObjectHideFlags: 0
@@ -25513,6 +25592,8 @@ GameObject:
   - component: {fileID: 779116597}
   - component: {fileID: 779116599}
   - component: {fileID: 779116598}
+  - component: {fileID: 779116601}
+  - component: {fileID: 779116600}
   m_Layer: 5
   m_Name: NewStamp
   m_TagString: Untagged
@@ -25562,14 +25643,14 @@ MonoBehaviour:
   m_text: NEW!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 26f7cf9d4fd06314893efef0cef4903a, type: 2}
-  m_sharedMaterial: {fileID: 1817923505}
+  m_sharedMaterial: {fileID: 2100000, guid: fd182c27c313ba043b9927bce533e759, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 1817923505}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.9, b: 0, a: 1}
+  m_fontColor: {r: 0.54901963, g: 0.15294118, b: 0.16862746, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -25639,6 +25720,45 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 779116596}
   m_CullTransparentMesh: 1
+--- !u!114 &779116600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779116596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d30300443c558b49ab999d7e69567de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TextPopMotion
+  _root: {fileID: 779116597}
+  _characters: {fileID: 779116601}
+  _peakScale: 1
+  _seconds: 0.55
+  _tiltDegrees: 7
+  _jiggleStrength: 1
+  _waveGapSeconds: 1.4
+  _waveStrength: 0.45
+  _playsOnEnable: 1
+--- !u!114 &779116601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 779116596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbf9da077fe796d4480283425eb6b73b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.JigglingText
+  _text: {fileID: 779116598}
+  _seconds: 0.45
+  _lastCharacterDelay: 0.35
+  _hopHeight: 8
+  _tiltDegrees: 16
+  _swellRatio: 0.3
 --- !u!1 &783064461
 GameObject:
   m_ObjectHideFlags: 0
@@ -29923,6 +30043,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TimedStatusText
   _text: {fileID: 908808278}
   _visibleSeconds: 4
+  _popMotion: {fileID: 0}
 --- !u!114 &908808278
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38908,6 +39029,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TimedStatusText
   _text: {fileID: 1136401768}
   _visibleSeconds: 4
+  _popMotion: {fileID: 0}
 --- !u!114 &1136401768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -44392,7 +44514,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ScoreBonusStackView
   _rowPrefab: {fileID: 636379603296947245, guid: c53b0a3f79e51c041a396fb2a141a2d8, type: 3}
   _rowRoot: {fileID: 1284293135}
-  _sumColor: {r: 1, g: 1, b: 1, a: 1}
+  _sumColor: {r: 0.75686276, g: 0.7411765, b: 0.56078434, a: 1}
   _firstRowScale: 0.85
   _scalePerRow: 0.08
   _maxRowScale: 1.45
@@ -47292,7 +47414,7 @@ MonoBehaviour:
   _replaceRow: {fileID: 1737918021}
   _statusText: {fileID: 908808277}
   _swapEffects: {fileID: 947397084}
-  _completeColor: {r: 1, g: 0.84, b: 0.2, a: 1}
+  _completeColor: {r: 0.7372549, g: 0.58431375, b: 0.28627452, a: 1}
 --- !u!1 &1366163601
 GameObject:
   m_ObjectHideFlags: 0
@@ -54943,6 +55065,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TimedStatusText
   _text: {fileID: 1660664244}
   _visibleSeconds: 4
+  _popMotion: {fileID: 0}
 --- !u!114 &1660664244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57056,7 +57179,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ItemTriggerEffects
   _coinTarget: {fileID: 448603938}
-  _triggerColor: {r: 1, g: 0.84, b: 0.2, a: 1}
+  _triggerColor: {r: 0.7372549, g: 0.58431375, b: 0.28627452, a: 1}
 --- !u!114 &1719221433
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57069,10 +57192,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ccba2c11b93352488b97f31827de4ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.ItemDieMarkRenderer
-  _flipColor: {r: 1, g: 0.85, b: 0.2, a: 1}
-  _wildColor: {r: 0.7, g: 0.35, b: 1, a: 1}
-  _diamondColor: {r: 0.45, g: 0.9, b: 1, a: 1}
-  _rouletteColor: {r: 1, g: 0.25, b: 0.25, a: 1}
+  _flipColor: {r: 0.7372549, g: 0.58431375, b: 0.28627452, a: 1}
+  _wildColor: {r: 0.43137255, g: 0.02745098, b: 0.32156864, a: 1}
+  _diamondColor: {r: 0.039215688, g: 0.29803923, b: 0.31764707, a: 1}
+  _rouletteColor: {r: 0.54901963, g: 0.15294118, b: 0.16862746, a: 1}
 --- !u!114 &1719221434
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57085,7 +57208,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89f6d3b339c04f843bb1ffb727f001ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Ingame.GiftBoxOpenEffects
-  _giftColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  _giftColor: {r: 0.7372549, g: 0.58431375, b: 0.28627452, a: 1}
   _hitstopSeconds: 0.12
   _screenShake: 0.12
   _beamWidthPerDieSize: 1.8
@@ -64623,16 +64746,16 @@ MonoBehaviour:
   _gradeStyles:
   - GradeId: weak
     Label: WEAK
-    Color: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+    Color: {r: 0.6392157, g: 0.5019608, b: 0.32156864, a: 1}
   - GradeId: good
     Label: GOOD
-    Color: {r: 0.22, g: 1, b: 0.08, a: 1}
+    Color: {r: 0.039215688, g: 0.29803923, b: 0.31764707, a: 1}
   - GradeId: perfect
     Label: PERFECT
-    Color: {r: 1, g: 0.9, b: 0, a: 1}
+    Color: {r: 0.7372549, g: 0.58431375, b: 0.28627452, a: 1}
   - GradeId: too_hard
     Label: TOO HARD
-    Color: {r: 1, g: 0.25, b: 0.25, a: 1}
+    Color: {r: 0.54901963, g: 0.15294118, b: 0.16862746, a: 1}
   _unknownGradeColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!224 &1800774201
 RectTransform:
@@ -65471,6 +65594,8 @@ GameObject:
   - component: {fileID: 1816835023}
   - component: {fileID: 1816835025}
   - component: {fileID: 1816835024}
+  - component: {fileID: 1816835027}
+  - component: {fileID: 1816835026}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -65520,14 +65645,14 @@ MonoBehaviour:
   m_text: GIFT!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 26f7cf9d4fd06314893efef0cef4903a, type: 2}
-  m_sharedMaterial: {fileID: -8740952195116269853, guid: 26f7cf9d4fd06314893efef0cef4903a, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: fd182c27c313ba043b9927bce533e759, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.9, b: 0, a: 1}
+  m_fontColor: {r: 0.7372549, g: 0.58431375, b: 0.28627452, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -65597,6 +65722,45 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1816835022}
   m_CullTransparentMesh: 1
+--- !u!114 &1816835026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1816835022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d30300443c558b49ab999d7e69567de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TextPopMotion
+  _root: {fileID: 1816835023}
+  _characters: {fileID: 1816835027}
+  _peakScale: 1.4
+  _seconds: 0.55
+  _tiltDegrees: 7
+  _jiggleStrength: 1
+  _waveGapSeconds: 1.4
+  _waveStrength: 0.45
+  _playsOnEnable: 1
+--- !u!114 &1816835027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1816835022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbf9da077fe796d4480283425eb6b73b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.JigglingText
+  _text: {fileID: 1816835024}
+  _seconds: 0.45
+  _lastCharacterDelay: 0.35
+  _hopHeight: 16
+  _tiltDegrees: 16
+  _swellRatio: 0.3
 --- !u!1 &1817407646
 GameObject:
   m_ObjectHideFlags: 0
@@ -71547,6 +71711,8 @@ GameObject:
   - component: {fileID: 2001047028}
   - component: {fileID: 2001047030}
   - component: {fileID: 2001047029}
+  - component: {fileID: 2001047032}
+  - component: {fileID: 2001047031}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -71596,14 +71762,14 @@ MonoBehaviour:
   m_text: GAME CLEAR!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 26f7cf9d4fd06314893efef0cef4903a, type: 2}
-  m_sharedMaterial: {fileID: -8740952195116269853, guid: 26f7cf9d4fd06314893efef0cef4903a, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: fd182c27c313ba043b9927bce533e759, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.17, b: 0.84, a: 1}
+  m_fontColor: {r: 0.43137255, g: 0.02745098, b: 0.32156864, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -71673,6 +71839,45 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2001047027}
   m_CullTransparentMesh: 1
+--- !u!114 &2001047031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2001047027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d30300443c558b49ab999d7e69567de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TextPopMotion
+  _root: {fileID: 2001047028}
+  _characters: {fileID: 2001047032}
+  _peakScale: 1.5
+  _seconds: 0.55
+  _tiltDegrees: 7
+  _jiggleStrength: 1
+  _waveGapSeconds: 1.4
+  _waveStrength: 0.45
+  _playsOnEnable: 1
+--- !u!114 &2001047032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2001047027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbf9da077fe796d4480283425eb6b73b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.JigglingText
+  _text: {fileID: 2001047029}
+  _seconds: 0.45
+  _lastCharacterDelay: 0.35
+  _hopHeight: 18
+  _tiltDegrees: 16
+  _swellRatio: 0.3
 --- !u!1 &2002273520
 GameObject:
   m_ObjectHideFlags: 0
@@ -71958,6 +72163,8 @@ GameObject:
   - component: {fileID: 2006824725}
   - component: {fileID: 2006824727}
   - component: {fileID: 2006824726}
+  - component: {fileID: 2006824729}
+  - component: {fileID: 2006824728}
   m_Layer: 5
   m_Name: JackpotBanner
   m_TagString: Untagged
@@ -72007,14 +72214,14 @@ MonoBehaviour:
   m_text: JACKPOT!!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 26f7cf9d4fd06314893efef0cef4903a, type: 2}
-  m_sharedMaterial: {fileID: 745309697}
+  m_sharedMaterial: {fileID: 2100000, guid: fd182c27c313ba043b9927bce533e759, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 745309697}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.9, b: 0, a: 1}
+  m_fontColor: {r: 0.7372549, g: 0.58431375, b: 0.28627452, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -72084,6 +72291,45 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2006824724}
   m_CullTransparentMesh: 1
+--- !u!114 &2006824728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2006824724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d30300443c558b49ab999d7e69567de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TextPopMotion
+  _root: {fileID: 2006824725}
+  _characters: {fileID: 2006824729}
+  _peakScale: 1
+  _seconds: 0.55
+  _tiltDegrees: 7
+  _jiggleStrength: 1
+  _waveGapSeconds: 1.4
+  _waveStrength: 0.45
+  _playsOnEnable: 1
+--- !u!114 &2006824729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2006824724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbf9da077fe796d4480283425eb6b73b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.JigglingText
+  _text: {fileID: 2006824726}
+  _seconds: 0.45
+  _lastCharacterDelay: 0.35
+  _hopHeight: 34
+  _tiltDegrees: 16
+  _swellRatio: 0.3
 --- !u!1 &2011174518
 GameObject:
   m_ObjectHideFlags: 0
@@ -72232,6 +72478,8 @@ GameObject:
   - component: {fileID: 2017207992}
   - component: {fileID: 2017207994}
   - component: {fileID: 2017207993}
+  - component: {fileID: 2017207996}
+  - component: {fileID: 2017207995}
   m_Layer: 5
   m_Name: NewStamp
   m_TagString: Untagged
@@ -72281,14 +72529,14 @@ MonoBehaviour:
   m_text: NEW!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 26f7cf9d4fd06314893efef0cef4903a, type: 2}
-  m_sharedMaterial: {fileID: 1213313731}
+  m_sharedMaterial: {fileID: 2100000, guid: fd182c27c313ba043b9927bce533e759, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 1213313731}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.9, b: 0, a: 1}
+  m_fontColor: {r: 0.54901963, g: 0.15294118, b: 0.16862746, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -72358,6 +72606,45 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2017207991}
   m_CullTransparentMesh: 1
+--- !u!114 &2017207995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2017207991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d30300443c558b49ab999d7e69567de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TextPopMotion
+  _root: {fileID: 2017207992}
+  _characters: {fileID: 2017207996}
+  _peakScale: 1
+  _seconds: 0.55
+  _tiltDegrees: 7
+  _jiggleStrength: 1
+  _waveGapSeconds: 1.4
+  _waveStrength: 0.45
+  _playsOnEnable: 1
+--- !u!114 &2017207996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2017207991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbf9da077fe796d4480283425eb6b73b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.JigglingText
+  _text: {fileID: 2017207993}
+  _seconds: 0.45
+  _lastCharacterDelay: 0.35
+  _hopHeight: 8
+  _tiltDegrees: 16
+  _swellRatio: 0.3
 --- !u!1 &2018687733
 GameObject:
   m_ObjectHideFlags: 0

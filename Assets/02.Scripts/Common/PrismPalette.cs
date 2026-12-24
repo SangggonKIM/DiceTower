@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.Common
 {
-    // GENESIS(Legendary)의 무지갯빛에서 뽑은 색. 셰이더를 쓸 수 없는 파티클과 글자에 쓴다.
+    // GENESIS(Legendary)의 무지갯빛에서 뽑은 색. 셰이더를 쓸 수 없는 폭죽과 파티클에 쓴다.
     public static class PrismPalette
     {
         private static readonly Color[] Colors =

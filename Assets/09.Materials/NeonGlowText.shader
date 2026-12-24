@@ -6,9 +6,11 @@ Shader "DiceTower/Text/NeonGlow"
         _FaceColor ("Face Color", Color) = (1, 1, 1, 1)
         [Header(Neon Glow)]
         _FaceWhiten ("Face Whiten", Range(0, 1)) = 0.5
+        _FaceTint ("Face Tint (alpha replaces the text color)", Color) = (1, 1, 1, 0)
         _FaceBoldness ("Face Boldness", Range(0, 0.25)) = 0.06
         _HaloColor ("Halo Color (alpha replaces the text color)", Color) = (1, 1, 1, 0)
         _HaloStrength ("Halo Strength", Range(0, 1)) = 0.9
+        _HaloGain ("Halo Light Gain", Range(1, 6)) = 1
         _HaloFalloff ("Halo Falloff", Range(0.3, 4)) = 1.3
         _RimBrightness ("Rim Brightness", Range(0, 1)) = 0.35
         _HaloBreath ("Halo Breath", Range(0, 1)) = 0
@@ -82,6 +84,8 @@ Shader "DiceTower/Text/NeonGlow"
             sampler2D _MainTex;
             half4 _FaceColor;
             half _FaceWhiten;
+            half4 _FaceTint;
+            half _HaloGain;
             half _FaceBoldness;
             half4 _HaloColor;
             half _HaloStrength;
@@ -122,7 +126,7 @@ Shader "DiceTower/Text/NeonGlow"
             half crtBrightness(float height)
             {
                 half darkLine = step(0.5, frac(height / _ScanlineSpacing));
-                half band = pow(0.5 + 0.5 * cos((height / 70 + _Time.y * 0.45) * 6.2832), 8);
+                half band = pow(0.5 + 0.5 * cos((height / (_ScanlineSpacing * 12) + _Time.y * 0.45) * 6.2832), 8);
                 half tremble = sin(_Time.y * 47) * sin(_Time.y * 13.7);
                 return 1 - _ScanlineStrength * darkLine + _Flicker * (band * 2 + tremble);
             }
@@ -138,10 +142,10 @@ Shader "DiceTower/Text/NeonGlow"
 
                 half breath = 1 - _HaloBreath * (0.5 + 0.5 * sin(_Time.y / _HaloBreathSeconds * 6.2832));
                 half halo = pow(nearness, _HaloFalloff) * _HaloStrength * breath;
-                half3 haloColor = lerp(input.color.rgb, _HaloColor.rgb, _HaloColor.a);
+                half3 haloColor = lerp(input.color.rgb, _HaloColor.rgb, _HaloColor.a) * _HaloGain;
                 // 글자 바로 옆만 어둡게 눌러 밝은 주사위 위에서도 글자가 읽힌다.
                 haloColor *= lerp(1, _RimBrightness, smoothstep(0.45, 1, nearness));
-                half3 faceColor = lerp(input.color.rgb, 1, _FaceWhiten);
+                half3 faceColor = lerp(lerp(input.color.rgb, 1, _FaceWhiten), _FaceTint.rgb, _FaceTint.a);
 
                 half3 lit = lerp(haloColor * halo, faceColor, face) * crtBrightness(input.height);
                 return half4(lit, lerp(halo, 1, max(face.r, max(face.g, face.b)))) * input.color.a;

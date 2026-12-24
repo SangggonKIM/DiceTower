@@ -17,7 +17,7 @@ namespace Game.UI
         private const string AddedPointsPrefix = "+";
 
         [Header("+값 글자")]
-        [SerializeField] private Color _pointsColor = new Color(1f, 0.86f, 0.2f);
+        [SerializeField] private RarityTextColorTable _pointsColors;
         [Tooltip("주사위 한 변(월드 유닛)에 곱한 값이 글자 크기 배율이다. 주사위가 많아져 작아지면 글자도 작아지고, 1배 밑으로는 줄지 않는다.")]
         [SerializeField, Min(0f)] private float _textScalePerDieSize = 2.8f;
         [Tooltip("글자 하나의 폭(월드 유닛, 1배 기준). 합쳐서 띄우는 글자가 옆 글자와 겹치지 않을 개수를 셀 때 쓴다.")]
@@ -172,7 +172,7 @@ namespace Game.UI
             int rarestDie = FindRarestDie(dieIndices, start, end);
             _floatingTextSpawner.ShowText(
                 FormatAddedPoints(addedPoints),
-                FindDieColor(rarestDie, _pointsColor),
+                _pointsColors.FindColor(_result.RolledDice[rarestDie].Dice.Rarity),
                 new Vector2(positionSumX / (end - start), topY),
                 CalculateTextScale(rarestDie));
         }
