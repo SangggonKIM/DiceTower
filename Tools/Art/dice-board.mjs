@@ -49,6 +49,7 @@ function digit(s, value, x, y, w, h, t, ink, shade) {
   if (on.includes('e')) put(0, mid + 1, t, h - mid - 2);
   if (on.includes('c')) put(w - t, mid + 1, t, h - mid - 2);
 }
+// 숫자는 흰색·회색으로만 그린다. 색과 빛은 BoardCard 셰이더가 자리별 머티리얼(BoardOwned, BoardRemaining, BoardCapacity)로 입힌다.
 function cards(name, w, h, dw, dh, t, ink, shade) {
   const s = new Sheet(name, w, h, 11);
   for (let v = 0; v <= 10; v++) {
@@ -61,8 +62,8 @@ function cards(name, w, h, dw, dh, t, ink, shade) {
       }
   s.save();
 }
-cards('board_card_big', 19, 27, 11, 17, 3, '#ffe600', '#ffb400');
-cards('board_card_small', 12, 20, 8, 12, 2, '#fff6d8', '#e8d49a');
+cards('board_card_big', 19, 27, 11, 17, 3, '#ffffff', '#d2d2d2');
+cards('board_card_small', 12, 20, 8, 12, 2, '#ffffff', '#d2d2d2');
 {
   const s = new Sheet('board_frame', 180, 37);
   s.rect(3, 5, 174, 30, (i, j) => mix(FELT[3], FELT[4], j / 30), (i, j) => ((i < 1 || i > 172) && j > 28 ? 0 : .9));

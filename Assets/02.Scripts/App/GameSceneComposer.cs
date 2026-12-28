@@ -68,6 +68,7 @@ namespace Game.App
         [SerializeField] private DiceShowcaseView _diceShowcaseView;
         [SerializeField] private MilestoneBeltView _milestoneBeltView;
         [SerializeField] private MilestoneTooltipPresenter _milestoneTooltipPresenter;
+        [SerializeField] private DiceCountTooltipPresenter _diceCountTooltipPresenter;
         [SerializeField] private RollStatsView _rollStatsView;
         [SerializeField] private JackpotBoardView _jackpotBoardView;
         [SerializeField] private GameFeelService _gameFeelService;
@@ -250,6 +251,7 @@ namespace Game.App
             _diceShowcaseView.Construct(session.State, diceKindRoller, session.SfxPlayer);
             _milestoneBeltView.Construct(_diceScoreboardView, session.State, balance.Milestone, balance.MaxDiceCount, itemModifiers, _gameFeelService);
             _milestoneTooltipPresenter.Construct(session.State, balance.Milestone, balance.MaxDiceCount, itemModifiers);
+            _diceCountTooltipPresenter.Construct(session.State, balance.Milestone, balance.MaxDiceCount);
             _rollStatsView.Construct(session.State, rollService);
             _jackpotBoardView.Construct(_recordGoalManager, rollFlow, session.SfxPlayer);
             _recordGoalCelebrationView.Construct(_recordGoalManager, rollFlow, _celebration);
