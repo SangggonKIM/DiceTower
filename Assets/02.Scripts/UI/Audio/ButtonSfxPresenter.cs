@@ -17,6 +17,8 @@ namespace Game.UI
         [SerializeField] private SfxData _errorSfx;
         [Tooltip("누를 때 자기 소리가 따로 나는 버튼(ROLL).")]
         [SerializeField] private Button[] _silentButtons = Array.Empty<Button>();
+        [Tooltip("켜고 끌 때 자기 소리가 따로 나는 토글(음소거).")]
+        [SerializeField] private Toggle[] _silentToggles = Array.Empty<Toggle>();
 
         private readonly List<Button> _buttons = new List<Button>();
         private readonly List<ConfirmButton> _confirmButtons = new List<ConfirmButton>();
@@ -92,6 +94,7 @@ namespace Game.UI
             }
 
             _buttons.RemoveAll(button => Array.IndexOf(_silentButtons, button) >= 0 || button.TryGetComponent(out ConfirmButton _));
+            _toggles.RemoveAll(toggle => Array.IndexOf(_silentToggles, toggle) >= 0);
         }
 
         private void PlayClick()

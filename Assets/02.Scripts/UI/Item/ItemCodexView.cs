@@ -13,7 +13,7 @@ namespace Game.UI
     // 다 찾은 뒤에는 칸을 눌러 가지지 않은 아이템을 바로 장착한다(가득 찼으면 바꿀 칸을 고른다).
     public sealed class ItemCodexView : ViewBase
     {
-        private const string TitlePrefix = "아이템 도감  발견 ";
+        private const string TitlePrefix = "아이템 도감  ";
         private const string CountSeparator = "/";
         private const string CompleteBanner = "CODEX COMPLETE!";
         private const string CollectHint = "16종을 모두 찾으면 원하는 아이템을 골라 장착할 수 있습니다";
@@ -25,6 +25,8 @@ namespace Game.UI
         [SerializeField] private TMP_Text _titleText;
         [SerializeField] private TMP_Text _hintText;
         [SerializeField] private ItemCodexCellView[] _cells;
+        [SerializeField] private CodexDealView _dealView;
+        [SerializeField] private CodexBulbRowView _bulbRow;
         [SerializeField] private ItemReplaceRowView _replaceRow;
         [SerializeField] private TimedStatusText _statusText;
         [SerializeField] private ItemSwapEffects _swapEffects;
@@ -65,8 +67,9 @@ namespace Game.UI
             _itemManager.OnInventoryChanged += RefreshCodex;
             _itemManager.OnRewardChanged += RenderCodex;
             _saveAfterPurchaseUseCase.OnSavingChanged += RenderCodexBySaving;
-            _popupToggle.OnOpened += ResetSelectionAndRender;
+            _popupToggle.OnOpened += DealCards;
             _popupToggle.OnClosed += _swapEffects.Skip;
+            _popupToggle.OnClosed += _dealView.Stop;
             RenderCodex();
         }
 
@@ -75,8 +78,9 @@ namespace Game.UI
             _itemManager.OnInventoryChanged -= RefreshCodex;
             _itemManager.OnRewardChanged -= RenderCodex;
             _saveAfterPurchaseUseCase.OnSavingChanged -= RenderCodexBySaving;
-            _popupToggle.OnOpened -= ResetSelectionAndRender;
+            _popupToggle.OnOpened -= DealCards;
             _popupToggle.OnClosed -= _swapEffects.Skip;
+            _popupToggle.OnClosed -= _dealView.Stop;
         }
 
         private void RefreshCodex()
@@ -91,6 +95,7 @@ namespace Game.UI
 
             _selectedCell = NoSelection;
             RenderCodex();
+            _bulbRow.ShowLit(_discoveredCount);
         }
 
         private void RenderCodexBySaving(bool isSaving)
@@ -98,10 +103,11 @@ namespace Game.UI
             RenderCodex();
         }
 
-        private void ResetSelectionAndRender()
+        private void DealCards()
         {
             _selectedCell = NoSelection;
             RenderCodex();
+            _dealView.Deal(_itemManager.CountDiscoveredItems());
         }
 
         private void RenderCodex()

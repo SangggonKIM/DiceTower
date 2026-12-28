@@ -14,7 +14,13 @@ namespace Game.UI
         [SerializeField] private PopupToggle _popupToggle;
         [SerializeField] private VolumeSliderView[] _volumeSliders;
         [SerializeField] private Toggle _muteToggle;
+        [SerializeField] private MuteSwitchView _muteSwitch;
+        [SerializeField] private SfxData _muteSwitchSfx;
         [SerializeField] private SfxData _previewSfx;
+        [Tooltip("칩이 굴러 LED 한 칸을 넘을 때마다 난다. 볼륨이 클수록 음이 높다.")]
+        [SerializeField] private SfxData _tickSfx;
+        [SerializeField, Range(0.1f, 3f)] private float _lowestTickPitch = 0.8f;
+        [SerializeField, Range(0.1f, 3f)] private float _highestTickPitch = 1.5f;
 
         private SettingsManager _settingsManager;
         private ChangeVolumeUseCase _changeVolumeUseCase;
@@ -36,7 +42,7 @@ namespace Game.UI
             _bgmMuffler = bgmMuffler;
             foreach (VolumeSliderView volumeSlider in _volumeSliders)
             {
-                volumeSlider.Bind(_changeVolumeUseCase.PreviewVolume, CommitVolume);
+                volumeSlider.Bind(_changeVolumeUseCase.PreviewVolume, CommitVolume, PlayTick);
             }
 
             CompleteBinding();
@@ -66,7 +72,7 @@ namespace Game.UI
             Keyboard keyboard = Keyboard.current;
             if (_changeVolumeUseCase != null && keyboard != null && keyboard.mKey.wasPressedThisFrame)
             {
-                _changeVolumeUseCase.ToggleMute();
+                FlipMute();
             }
         }
 
@@ -74,10 +80,16 @@ namespace Game.UI
         {
             foreach (VolumeSliderView volumeSlider in _volumeSliders)
             {
-                volumeSlider.Render(volume.GetVolume(volumeSlider.Channel));
+                volumeSlider.Render(volume.GetVolume(volumeSlider.Channel), volume.IsMuted);
             }
 
             _muteToggle.SetIsOnWithoutNotify(volume.IsMuted);
+            _muteSwitch.Render(volume.IsMuted);
+        }
+
+        private void PlayTick(float volume)
+        {
+            _sfxPlayer.PlaySfx(_tickSfx, SfxShape.AtPitch(1f, Mathf.Lerp(_lowestTickPitch, _highestTickPitch, volume)));
         }
 
         private void CommitVolume(VolumeChannel channel, float volume)
@@ -93,8 +105,14 @@ namespace Game.UI
         {
             if (isMuted != _settingsManager.Volume.IsMuted)
             {
-                _changeVolumeUseCase.ToggleMute();
+                FlipMute();
             }
+        }
+
+        private void FlipMute()
+        {
+            _changeVolumeUseCase.ToggleMute();
+            _sfxPlayer.PlaySfxFromHit(_muteSwitchSfx);
         }
 
         private void MuffleBgm()

@@ -2,8 +2,8 @@ namespace Game.Ingame
 {
     public interface IEndingFireworks
     {
-        // 폭죽 연출을 시작하고, 클리어 패널을 띄울 때까지 기다릴 시간(초)을 돌려준다.
-        float PlayEndingFireworks();
+        // 폭죽 연출을 시작하고, 배너와 클리어 패널이 맞출 시각을 돌려준다.
+        EndingFireworkTimes PlayEndingFireworks();
 
         void RestoreLaunchedDice();
     }

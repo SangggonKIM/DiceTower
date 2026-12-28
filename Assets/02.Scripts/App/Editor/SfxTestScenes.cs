@@ -15,7 +15,6 @@ namespace Game.App
     public sealed class SfxTestScenes
     {
         private const float PauseSeconds = 0.6f;
-        private const int FireworkBurstCount = 30;
 
         private Sequence _loginSequence;
 
@@ -70,7 +69,7 @@ namespace Game.App
             for (int rocketIndex = 0; rocketIndex < rocketCount; rocketIndex++)
             {
                 float positionX = Random.Range(-4f, 4f);
-                launcher.LaunchInTurn(new Vector2(positionX, -4.5f), new Vector2(positionX, Random.Range(1f, 4f)), Color.HSVToRGB(Random.value, 0.8f, 1f), FireworkBurstCount);
+                launcher.LaunchInTurn(new Vector2(positionX, -4.5f), new Vector2(positionX, Random.Range(1f, 4f)), Color.HSVToRGB(Random.value, 0.8f, 1f), FireworkSize.Big);
             }
         }
 

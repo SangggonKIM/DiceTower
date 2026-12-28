@@ -1,0 +1,1697 @@
+fileFormatVersion: 2
+guid: 0c8f5c0b64792564ca469e87216c1004
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7946002408259687423
+    second: firework_willow_0
+  - first:
+      213: 8178896261049676861
+    second: firework_willow_1
+  - first:
+      213: 7138976463112829834
+    second: firework_willow_2
+  - first:
+      213: -7576507343091344502
+    second: firework_willow_3
+  - first:
+      213: -7938837730502505661
+    second: firework_willow_4
+  - first:
+      213: -416473891694406447
+    second: firework_willow_5
+  - first:
+      213: -8163675726996729861
+    second: firework_willow_6
+  - first:
+      213: 6963092639546950610
+    second: firework_willow_7
+  - first:
+      213: -7597606220067427155
+    second: firework_willow_8
+  - first:
+      213: 2654426674193955387
+    second: firework_willow_9
+  - first:
+      213: -2936005050345562708
+    second: firework_willow_10
+  - first:
+      213: -6177293840928189063
+    second: firework_willow_11
+  - first:
+      213: 7536347151815460586
+    second: firework_willow_12
+  - first:
+      213: 4835408302513483121
+    second: firework_willow_13
+  - first:
+      213: -6708546745378717088
+    second: firework_willow_14
+  - first:
+      213: -2966300668386165414
+    second: firework_willow_15
+  - first:
+      213: -8557880911561430858
+    second: firework_willow_16
+  - first:
+      213: 3748959265285307076
+    second: firework_willow_17
+  - first:
+      213: 6149327417243954391
+    second: firework_willow_18
+  - first:
+      213: 29567239121555932
+    second: firework_willow_19
+  - first:
+      213: 798988366810110871
+    second: firework_willow_20
+  - first:
+      213: -2620878969523133754
+    second: firework_willow_21
+  - first:
+      213: 9087180891612122821
+    second: firework_willow_22
+  - first:
+      213: 5140489636189239151
+    second: firework_willow_23
+  - first:
+      213: 7693187801155498515
+    second: firework_willow_24
+  - first:
+      213: 2853678048839445198
+    second: firework_willow_25
+  - first:
+      213: 8978581845012462617
+    second: firework_willow_26
+  - first:
+      213: -6797600561216714406
+    second: firework_willow_27
+  - first:
+      213: -4507566784561508196
+    second: firework_willow_28
+  - first:
+      213: -880037784558789326
+    second: firework_willow_29
+  - first:
+      213: 3676992905500447894
+    second: firework_willow_30
+  - first:
+      213: -486992574018585229
+    second: firework_willow_31
+  - first:
+      213: 4086434749736208094
+    second: firework_willow_32
+  - first:
+      213: -5991382379168845934
+    second: firework_willow_33
+  - first:
+      213: 8812665262017862084
+    second: firework_willow_34
+  - first:
+      213: -5456689205549193404
+    second: firework_willow_35
+  - first:
+      213: 7957123562298818598
+    second: firework_willow_36
+  - first:
+      213: 3395866253760755535
+    second: firework_willow_37
+  - first:
+      213: 2507021640639417407
+    second: firework_willow_38
+  - first:
+      213: 4612271798756064474
+    second: firework_willow_39
+  - first:
+      213: 5549740830861311955
+    second: firework_willow_40
+  - first:
+      213: 5208304043434840025
+    second: firework_willow_41
+  - first:
+      213: -3230213310457982681
+    second: firework_willow_42
+  - first:
+      213: 4121494930878330586
+    second: firework_willow_43
+  - first:
+      213: -1145169872039787919
+    second: firework_willow_44
+  - first:
+      213: -3883936443331446846
+    second: firework_willow_45
+  - first:
+      213: 4866920348050706591
+    second: firework_willow_46
+  - first:
+      213: -8581987594874739212
+    second: firework_willow_47
+  - first:
+      213: 662463749234598739
+    second: firework_willow_48
+  - first:
+      213: -3024523197484609103
+    second: firework_willow_49
+  - first:
+      213: 1611513496121089332
+    second: firework_willow_50
+  - first:
+      213: -892898350110976842
+    second: firework_willow_51
+  - first:
+      213: -8826213455790572143
+    second: firework_willow_52
+  - first:
+      213: -4074727465169396717
+    second: firework_willow_53
+  - first:
+      213: -7552250005294882015
+    second: firework_willow_54
+  - first:
+      213: 6583087927295833011
+    second: firework_willow_55
+  - first:
+      213: 4398691173178046326
+    second: firework_willow_56
+  - first:
+      213: 6337534491751959537
+    second: firework_willow_57
+  - first:
+      213: -7197102891251984460
+    second: firework_willow_58
+  - first:
+      213: 7747260664890757853
+    second: firework_willow_59
+  - first:
+      213: 9201078653120788519
+    second: firework_willow_60
+  - first:
+      213: -7843311665859153080
+    second: firework_willow_61
+  - first:
+      213: -559629421701844845
+    second: firework_willow_62
+  - first:
+      213: 4991980153739835298
+    second: firework_willow_63
+  - first:
+      213: 8516412009986634705
+    second: firework_willow_64
+  - first:
+      213: 5027503683773729685
+    second: firework_willow_65
+  - first:
+      213: 6585634133821121656
+    second: firework_willow_66
+  - first:
+      213: 3570697781747568528
+    second: firework_willow_67
+  - first:
+      213: -2721781061622022737
+    second: firework_willow_68
+  - first:
+      213: 1262981253890788363
+    second: firework_willow_69
+  - first:
+      213: -9066161436286006166
+    second: firework_willow_70
+  - first:
+      213: -3742071743733710500
+    second: firework_willow_71
+  - first:
+      213: -7175443433123339241
+    second: firework_willow_72
+  - first:
+      213: -1670921031694656583
+    second: firework_willow_73
+  - first:
+      213: -3434478902966174939
+    second: firework_willow_74
+  - first:
+      213: 7039024901289308195
+    second: firework_willow_75
+  - first:
+      213: 8417253102522713367
+    second: firework_willow_76
+  - first:
+      213: 7255778710230520351
+    second: firework_willow_77
+  - first:
+      213: 6268359566328851593
+    second: firework_willow_78
+  - first:
+      213: -7142587169515899209
+    second: firework_willow_79
+  - first:
+      213: -9062189040840979238
+    second: firework_willow_80
+  - first:
+      213: 622698150963424824
+    second: firework_willow_81
+  - first:
+      213: -4345772782521400648
+    second: firework_willow_82
+  - first:
+      213: -4761944195329428846
+    second: firework_willow_83
+  - first:
+      213: -6133523067609218199
+    second: firework_willow_84
+  - first:
+      213: 4873881250568318232
+    second: firework_willow_85
+  - first:
+      213: -1935340783487791139
+    second: firework_willow_86
+  - first:
+      213: 825858604540496638
+    second: firework_willow_87
+  - first:
+      213: 4863514892495502761
+    second: firework_willow_88
+  - first:
+      213: 6869587062007424312
+    second: firework_willow_89
+  - first:
+      213: -3004731136388516577
+    second: firework_willow_90
+  - first:
+      213: -2328515155263819365
+    second: firework_willow_91
+  - first:
+      213: -2447854342830666019
+    second: firework_willow_92
+  - first:
+      213: -7730561991269322779
+    second: firework_willow_93
+  - first:
+      213: -3563185008914592947
+    second: firework_willow_94
+  - first:
+      213: 2800025974288457833
+    second: firework_willow_95
+  - first:
+      213: 1905464301692056130
+    second: firework_willow_96
+  - first:
+      213: 98010339462794586
+    second: firework_willow_97
+  - first:
+      213: 946111715994015628
+    second: firework_willow_98
+  - first:
+      213: -6131325628534332162
+    second: firework_willow_99
+  - first:
+      213: -9160084238595624129
+    second: firework_willow_100
+  - first:
+      213: -2224178267634234473
+    second: firework_willow_101
+  - first:
+      213: 2191724311621705807
+    second: firework_willow_102
+  - first:
+      213: 1493268090042708018
+    second: firework_willow_103
+  - first:
+      213: 1919190287565938448
+    second: firework_willow_104
+  - first:
+      213: -2102056911538215095
+    second: firework_willow_105
+  - first:
+      213: 8571303336874184861
+    second: firework_willow_106
+  - first:
+      213: 2680337282044216488
+    second: firework_willow_107
+  - first:
+      213: -4466703073458494354
+    second: firework_willow_108
+  - first:
+      213: 8676911488340991726
+    second: firework_willow_109
+  - first:
+      213: -701681178929918373
+    second: firework_willow_110
+  - first:
+      213: 7007936876209474645
+    second: firework_willow_111
+  - first:
+      213: -2861087994028404981
+    second: firework_willow_112
+  - first:
+      213: -882739120560833260
+    second: firework_willow_113
+  - first:
+      213: -2750092802339600170
+    second: firework_willow_114
+  - first:
+      213: 7699980163144233
+    second: firework_willow_115
+  - first:
+      213: -5512192209644964396
+    second: firework_willow_116
+  - first:
+      213: -1820191944709083085
+    second: firework_willow_117
+  - first:
+      213: 8020819604841634387
+    second: firework_willow_118
+  - first:
+      213: -5111879794769117280
+    second: firework_willow_119
+  - first:
+      213: 6648362209977847496
+    second: firework_willow_120
+  - first:
+      213: -3809504104518403264
+    second: firework_willow_121
+  - first:
+      213: 6978963779126003985
+    second: firework_willow_122
+  - first:
+      213: 816581288113307222
+    second: firework_willow_123
+  - first:
+      213: -5791758994737316648
+    second: firework_willow_124
+  - first:
+      213: 7170535264475052393
+    second: firework_willow_125
+  - first:
+      213: 4099156390798529037
+    second: firework_willow_126
+  - first:
+      213: 7724483416702010858
+    second: firework_willow_127
+  - first:
+      213: -3863859761213828588
+    second: firework_willow_128
+  - first:
+      213: -2399179514855773931
+    second: firework_willow_129
+  - first:
+      213: -5484894029288808067
+    second: firework_willow_130
+  - first:
+      213: -6645400007494586188
+    second: firework_willow_131
+  - first:
+      213: 1921521334851383429
+    second: firework_willow_132
+  - first:
+      213: -3018093189809080949
+    second: firework_willow_133
+  - first:
+      213: 7399000796947016933
+    second: firework_willow_134
+  - first:
+      213: -7687618986404023792
+    second: firework_willow_135
+  - first:
+      213: -1520698600827011039
+    second: firework_willow_136
+  - first:
+      213: 1406264363559423735
+    second: firework_willow_137
+  - first:
+      213: 5502377226012281102
+    second: firework_willow_138
+  - first:
+      213: 6410327041179419302
+    second: firework_willow_139
+  - first:
+      213: -1909424334888245069
+    second: firework_willow_140
+  - first:
+      213: -8987489206050514530
+    second: firework_willow_141
+  - first:
+      213: 419568992113095935
+    second: firework_willow_142
+  - first:
+      213: -6287654478354603950
+    second: firework_willow_143
+  - first:
+      213: 7313518449711900466
+    second: firework_willow_144
+  - first:
+      213: 2035558161359195271
+    second: firework_willow_145
+  - first:
+      213: -312245554194767079
+    second: firework_willow_146
+  - first:
+      213: -9170685541921056456
+    second: firework_willow_147
+  - first:
+      213: -7723062927910167990
+    second: firework_willow_148
+  - first:
+      213: -7406746984844228779
+    second: firework_willow_149
+  - first:
+      213: 7057582227404714219
+    second: firework_willow_150
+  - first:
+      213: 5694851083181663066
+    second: firework_willow_151
+  - first:
+      213: 8217286600451562032
+    second: firework_willow_152
+  - first:
+      213: 3410456769728324696
+    second: firework_willow_153
+  - first:
+      213: 7198503759727062161
+    second: firework_willow_154
+  - first:
+      213: 3398359596468254625
+    second: firework_willow_155
+  - first:
+      213: 2965025144446123697
+    second: firework_willow_156
+  - first:
+      213: -1187385827129827367
+    second: firework_willow_157
+  - first:
+      213: -4599578663869220680
+    second: firework_willow_158
+  - first:
+      213: -3784132002101908654
+    second: firework_willow_159
+  - first:
+      213: 1934463640085458763
+    second: firework_willow_160
+  - first:
+      213: -4372574414335254687
+    second: firework_willow_161
+  - first:
+      213: -731518158254105116
+    second: firework_willow_162
+  - first:
+      213: -7870110788055270507
+    second: firework_willow_163
+  - first:
+      213: -7449221119906052676
+    second: firework_willow_164
+  - first:
+      213: -8320191135921601660
+    second: firework_willow_165
+  - first:
+      213: -3971664194830832295
+    second: firework_willow_166
+  - first:
+      213: 5926072079682847581
+    second: firework_willow_167
+  - first:
+      213: 9058338595509247182
+    second: firework_willow_168
+  - first:
+      213: -5384470715105241968
+    second: firework_willow_169
+  - first:
+      213: 8681155250789318882
+    second: firework_willow_170
+  - first:
+      213: -3730869108814571448
+    second: firework_willow_171
+  - first:
+      213: 8253754736176147948
+    second: firework_willow_172
+  - first:
+      213: -314970244072889755
+    second: firework_willow_173
+  - first:
+      213: -4697632017040305865
+    second: firework_willow_174
+  - first:
+      213: -5757961705144507608
+    second: firework_willow_175
+  - first:
+      213: 2049602696946292021
+    second: firework_willow_176
+  - first:
+      213: -1186675623840029180
+    second: firework_willow_177
+  - first:
+      213: 8004224895643402464
+    second: firework_willow_178
+  - first:
+      213: -5290275576943502549
+    second: firework_willow_179
+  - first:
+      213: -5389439225179440305
+    second: firework_willow_180
+  - first:
+      213: -2684354700511662118
+    second: firework_willow_181
+  - first:
+      213: -285241154890933911
+    second: firework_willow_182
+  - first:
+      213: 3129093826687898710
+    second: firework_willow_183
+  - first:
+      213: -6401216718170779512
+    second: firework_willow_184
+  - first:
+      213: 8286052718848305701
+    second: firework_willow_185
+  - first:
+      213: -1975707322377956058
+    second: firework_willow_186
+  - first:
+      213: 4669696825336137704
+    second: firework_willow_187
+  - first:
+      213: 5015503018042659768
+    second: firework_willow_188
+  - first:
+      213: -2961784816537662108
+    second: firework_willow_189
+  - first:
+      213: 7420126405518938362
+    second: firework_willow_190
+  - first:
+      213: 5217033447934712248
+    second: firework_willow_191
+  - first:
+      213: 9017010125572270013
+    second: firework_willow_192
+  - first:
+      213: -4964788748286123688
+    second: firework_willow_193
+  - first:
+      213: -4038679246016842204
+    second: firework_willow_194
+  - first:
+      213: 382131463711063155
+    second: firework_willow_195
+  - first:
+      213: 527484526045280681
+    second: firework_willow_196
+  - first:
+      213: 631561995865843608
+    second: firework_willow_197
+  - first:
+      213: -1535399258746171832
+    second: firework_willow_198
+  - first:
+      213: 379259641729217243
+    second: firework_willow_199
+  - first:
+      213: -5812705297305697114
+    second: firework_willow_200
+  - first:
+      213: -5991980983816142901
+    second: firework_willow_201
+  - first:
+      213: 600064858622517287
+    second: firework_willow_202
+  - first:
+      213: 37449770446046946
+    second: firework_willow_203
+  - first:
+      213: -4963734825027522897
+    second: firework_willow_204
+  - first:
+      213: 1568895447222698750
+    second: firework_willow_205
+  - first:
+      213: -745237601335250095
+    second: firework_willow_206
+  - first:
+      213: -7492273237593810480
+    second: firework_willow_207
+  - first:
+      213: -3680159853564724638
+    second: firework_willow_208
+  - first:
+      213: 7082336403724038036
+    second: firework_willow_209
+  - first:
+      213: 3094041403838866510
+    second: firework_willow_210
+  - first:
+      213: 3389327817932252178
+    second: firework_willow_211
+  - first:
+      213: 5681428901474076259
+    second: firework_willow_212
+  - first:
+      213: -8963942257530653929
+    second: firework_willow_213
+  - first:
+      213: -7350772862110215297
+    second: firework_willow_214
+  - first:
+      213: 2008654063899658041
+    second: firework_willow_215
+  - first:
+      213: -8632949047480729691
+    second: firework_willow_216
+  - first:
+      213: 3507037693030347812
+    second: firework_willow_217
+  - first:
+      213: 4548317988950632655
+    second: firework_willow_218
+  - first:
+      213: -3867994913438170627
+    second: firework_willow_219
+  - first:
+      213: -6715491137407630001
+    second: firework_willow_220
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 25
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: firework_willow_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78f46240218118344a0170de2aaf2f95
+      internalID: -737877121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_01
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd38c1aace9a343478aed08c37823615
+      internalID: -1922984745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_02
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57658d14708dee543b37ea6f801bd45a
+      internalID: 345195617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_03
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc33166256e381c4facee1fb050cf222
+      internalID: 975782087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_04
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1cc77123413ac04e800086142bf5f0f
+      internalID: -1202995992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_05
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84cd34c08c15f0b449f0360c72bed413
+      internalID: 791008195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0b079d6d15eb5d45ba0ee90b23cd18f
+      internalID: 2074058102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_07
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80863ef9dfef384409acbbce292f4332
+      internalID: -1372562017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_08
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c22b06a9c9cfcbb498e2fd90eba4d180
+      internalID: 1898055851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_09
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f0dddbef32bda54ca63413d97a0a860
+      internalID: -325292864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf8bf99921e9df041b0bfb9760fd867c
+      internalID: -2936005050345562708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_11
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e82105ac6c48564abf4853e3e996aba
+      internalID: -6177293840928189063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b21972dc349efb4c8c5e8ad2a90c2b6
+      internalID: 7536347151815460586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_13
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3935902a1337fad45b6a57d28821201f
+      internalID: 4835408302513483121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_14
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bde3133f6e25d6147bf04a50a200c468
+      internalID: -6708546745378717088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_15
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c976558a5d0a4b2428a6814fca306f58
+      internalID: -2966300668386165414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_16
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54afbc44ea891ce4aa2b8380aff94327
+      internalID: -8557880911561430858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_17
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79deb7db5aac49c41beec803bd88784d
+      internalID: 3748959265285307076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18303b829db8b69469c1c3ffa8ea716e
+      internalID: 6149327417243954391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_19
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f61b9c32b9f01e844b14aa438143a07d
+      internalID: 29567239121555932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe701fedbcbb43140b46b382c71e50ab
+      internalID: 798988366810110871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_21
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83bcf966f756d6049b1a26512568e97b
+      internalID: -2620878969523133754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_22
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd0abb81bfd37b9489553772dd16b3e1
+      internalID: 9087180891612122821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_23
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0642c63d7c3dcaa468b6103567534bb2
+      internalID: 5140489636189239151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 466fcf5ad9657c3468eecd6e330a6f1f
+      internalID: 7693187801155498515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_25
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04720b583b246194ba0ba15c89948057
+      internalID: 2853678048839445198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_26
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 534072a7db56bee439c60d830c10374a
+      internalID: 8978581845012462617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_27
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f31ba1086c8f77b48a428f68a61c9910
+      internalID: -6797600561216714406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_28
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 216a5c034d28a10408393ed320e7bfe6
+      internalID: -4507566784561508196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_willow_29
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64d93bc5ea6235a4a9d36afe3b5e6bd5
+      internalID: -880037784558789326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1411606771947ac499123deefdc0d181
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      firework_willow_0: 7946002408259687423
+      firework_willow_00: -737877121
+      firework_willow_01: -1922984745
+      firework_willow_02: 345195617
+      firework_willow_03: 975782087
+      firework_willow_04: -1202995992
+      firework_willow_05: 791008195
+      firework_willow_06: 2074058102
+      firework_willow_07: -1372562017
+      firework_willow_08: 1898055851
+      firework_willow_09: -325292864
+      firework_willow_1: 8178896261049676861
+      firework_willow_10: -2936005050345562708
+      firework_willow_100: -9160084238595624129
+      firework_willow_101: -2224178267634234473
+      firework_willow_102: 2191724311621705807
+      firework_willow_103: 1493268090042708018
+      firework_willow_104: 1919190287565938448
+      firework_willow_105: -2102056911538215095
+      firework_willow_106: 8571303336874184861
+      firework_willow_107: 2680337282044216488
+      firework_willow_108: -4466703073458494354
+      firework_willow_109: 8676911488340991726
+      firework_willow_11: -6177293840928189063
+      firework_willow_110: -701681178929918373
+      firework_willow_111: 7007936876209474645
+      firework_willow_112: -2861087994028404981
+      firework_willow_113: -882739120560833260
+      firework_willow_114: -2750092802339600170
+      firework_willow_115: 7699980163144233
+      firework_willow_116: -5512192209644964396
+      firework_willow_117: -1820191944709083085
+      firework_willow_118: 8020819604841634387
+      firework_willow_119: -5111879794769117280
+      firework_willow_12: 7536347151815460586
+      firework_willow_120: 6648362209977847496
+      firework_willow_121: -3809504104518403264
+      firework_willow_122: 6978963779126003985
+      firework_willow_123: 816581288113307222
+      firework_willow_124: -5791758994737316648
+      firework_willow_125: 7170535264475052393
+      firework_willow_126: 4099156390798529037
+      firework_willow_127: 7724483416702010858
+      firework_willow_128: -3863859761213828588
+      firework_willow_129: -2399179514855773931
+      firework_willow_13: 4835408302513483121
+      firework_willow_130: -5484894029288808067
+      firework_willow_131: -6645400007494586188
+      firework_willow_132: 1921521334851383429
+      firework_willow_133: -3018093189809080949
+      firework_willow_134: 7399000796947016933
+      firework_willow_135: -7687618986404023792
+      firework_willow_136: -1520698600827011039
+      firework_willow_137: 1406264363559423735
+      firework_willow_138: 5502377226012281102
+      firework_willow_139: 6410327041179419302
+      firework_willow_14: -6708546745378717088
+      firework_willow_140: -1909424334888245069
+      firework_willow_141: -8987489206050514530
+      firework_willow_142: 419568992113095935
+      firework_willow_143: -6287654478354603950
+      firework_willow_144: 7313518449711900466
+      firework_willow_145: 2035558161359195271
+      firework_willow_146: -312245554194767079
+      firework_willow_147: -9170685541921056456
+      firework_willow_148: -7723062927910167990
+      firework_willow_149: -7406746984844228779
+      firework_willow_15: -2966300668386165414
+      firework_willow_150: 7057582227404714219
+      firework_willow_151: 5694851083181663066
+      firework_willow_152: 8217286600451562032
+      firework_willow_153: 3410456769728324696
+      firework_willow_154: 7198503759727062161
+      firework_willow_155: 3398359596468254625
+      firework_willow_156: 2965025144446123697
+      firework_willow_157: -1187385827129827367
+      firework_willow_158: -4599578663869220680
+      firework_willow_159: -3784132002101908654
+      firework_willow_16: -8557880911561430858
+      firework_willow_160: 1934463640085458763
+      firework_willow_161: -4372574414335254687
+      firework_willow_162: -731518158254105116
+      firework_willow_163: -7870110788055270507
+      firework_willow_164: -7449221119906052676
+      firework_willow_165: -8320191135921601660
+      firework_willow_166: -3971664194830832295
+      firework_willow_167: 5926072079682847581
+      firework_willow_168: 9058338595509247182
+      firework_willow_169: -5384470715105241968
+      firework_willow_17: 3748959265285307076
+      firework_willow_170: 8681155250789318882
+      firework_willow_171: -3730869108814571448
+      firework_willow_172: 8253754736176147948
+      firework_willow_173: -314970244072889755
+      firework_willow_174: -4697632017040305865
+      firework_willow_175: -5757961705144507608
+      firework_willow_176: 2049602696946292021
+      firework_willow_177: -1186675623840029180
+      firework_willow_178: 8004224895643402464
+      firework_willow_179: -5290275576943502549
+      firework_willow_18: 6149327417243954391
+      firework_willow_180: -5389439225179440305
+      firework_willow_181: -2684354700511662118
+      firework_willow_182: -285241154890933911
+      firework_willow_183: 3129093826687898710
+      firework_willow_184: -6401216718170779512
+      firework_willow_185: 8286052718848305701
+      firework_willow_186: -1975707322377956058
+      firework_willow_187: 4669696825336137704
+      firework_willow_188: 5015503018042659768
+      firework_willow_189: -2961784816537662108
+      firework_willow_19: 29567239121555932
+      firework_willow_190: 7420126405518938362
+      firework_willow_191: 5217033447934712248
+      firework_willow_192: 9017010125572270013
+      firework_willow_193: -4964788748286123688
+      firework_willow_194: -4038679246016842204
+      firework_willow_195: 382131463711063155
+      firework_willow_196: 527484526045280681
+      firework_willow_197: 631561995865843608
+      firework_willow_198: -1535399258746171832
+      firework_willow_199: 379259641729217243
+      firework_willow_2: 7138976463112829834
+      firework_willow_20: 798988366810110871
+      firework_willow_200: -5812705297305697114
+      firework_willow_201: -5991980983816142901
+      firework_willow_202: 600064858622517287
+      firework_willow_203: 37449770446046946
+      firework_willow_204: -4963734825027522897
+      firework_willow_205: 1568895447222698750
+      firework_willow_206: -745237601335250095
+      firework_willow_207: -7492273237593810480
+      firework_willow_208: -3680159853564724638
+      firework_willow_209: 7082336403724038036
+      firework_willow_21: -2620878969523133754
+      firework_willow_210: 3094041403838866510
+      firework_willow_211: 3389327817932252178
+      firework_willow_212: 5681428901474076259
+      firework_willow_213: -8963942257530653929
+      firework_willow_214: -7350772862110215297
+      firework_willow_215: 2008654063899658041
+      firework_willow_216: -8632949047480729691
+      firework_willow_217: 3507037693030347812
+      firework_willow_218: 4548317988950632655
+      firework_willow_219: -3867994913438170627
+      firework_willow_22: 9087180891612122821
+      firework_willow_220: -6715491137407630001
+      firework_willow_23: 5140489636189239151
+      firework_willow_24: 7693187801155498515
+      firework_willow_25: 2853678048839445198
+      firework_willow_26: 8978581845012462617
+      firework_willow_27: -6797600561216714406
+      firework_willow_28: -4507566784561508196
+      firework_willow_29: -880037784558789326
+      firework_willow_3: -7576507343091344502
+      firework_willow_30: 3676992905500447894
+      firework_willow_31: -486992574018585229
+      firework_willow_32: 4086434749736208094
+      firework_willow_33: -5991382379168845934
+      firework_willow_34: 8812665262017862084
+      firework_willow_35: -5456689205549193404
+      firework_willow_36: 7957123562298818598
+      firework_willow_37: 3395866253760755535
+      firework_willow_38: 2507021640639417407
+      firework_willow_39: 4612271798756064474
+      firework_willow_4: -7938837730502505661
+      firework_willow_40: 5549740830861311955
+      firework_willow_41: 5208304043434840025
+      firework_willow_42: -3230213310457982681
+      firework_willow_43: 4121494930878330586
+      firework_willow_44: -1145169872039787919
+      firework_willow_45: -3883936443331446846
+      firework_willow_46: 4866920348050706591
+      firework_willow_47: -8581987594874739212
+      firework_willow_48: 662463749234598739
+      firework_willow_49: -3024523197484609103
+      firework_willow_5: -416473891694406447
+      firework_willow_50: 1611513496121089332
+      firework_willow_51: -892898350110976842
+      firework_willow_52: -8826213455790572143
+      firework_willow_53: -4074727465169396717
+      firework_willow_54: -7552250005294882015
+      firework_willow_55: 6583087927295833011
+      firework_willow_56: 4398691173178046326
+      firework_willow_57: 6337534491751959537
+      firework_willow_58: -7197102891251984460
+      firework_willow_59: 7747260664890757853
+      firework_willow_6: -8163675726996729861
+      firework_willow_60: 9201078653120788519
+      firework_willow_61: -7843311665859153080
+      firework_willow_62: -559629421701844845
+      firework_willow_63: 4991980153739835298
+      firework_willow_64: 8516412009986634705
+      firework_willow_65: 5027503683773729685
+      firework_willow_66: 6585634133821121656
+      firework_willow_67: 3570697781747568528
+      firework_willow_68: -2721781061622022737
+      firework_willow_69: 1262981253890788363
+      firework_willow_7: 6963092639546950610
+      firework_willow_70: -9066161436286006166
+      firework_willow_71: -3742071743733710500
+      firework_willow_72: -7175443433123339241
+      firework_willow_73: -1670921031694656583
+      firework_willow_74: -3434478902966174939
+      firework_willow_75: 7039024901289308195
+      firework_willow_76: 8417253102522713367
+      firework_willow_77: 7255778710230520351
+      firework_willow_78: 6268359566328851593
+      firework_willow_79: -7142587169515899209
+      firework_willow_8: -7597606220067427155
+      firework_willow_80: -9062189040840979238
+      firework_willow_81: 622698150963424824
+      firework_willow_82: -4345772782521400648
+      firework_willow_83: -4761944195329428846
+      firework_willow_84: -6133523067609218199
+      firework_willow_85: 4873881250568318232
+      firework_willow_86: -1935340783487791139
+      firework_willow_87: 825858604540496638
+      firework_willow_88: 4863514892495502761
+      firework_willow_89: 6869587062007424312
+      firework_willow_9: 2654426674193955387
+      firework_willow_90: -3004731136388516577
+      firework_willow_91: -2328515155263819365
+      firework_willow_92: -2447854342830666019
+      firework_willow_93: -7730561991269322779
+      firework_willow_94: -3563185008914592947
+      firework_willow_95: 2800025974288457833
+      firework_willow_96: 1905464301692056130
+      firework_willow_97: 98010339462794586
+      firework_willow_98: 946111715994015628
+      firework_willow_99: -6131325628534332162
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

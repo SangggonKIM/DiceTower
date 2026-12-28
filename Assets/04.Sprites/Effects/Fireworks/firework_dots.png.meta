@@ -1,0 +1,625 @@
+fileFormatVersion: 2
+guid: c5722fe26ab8e03429df6d5af4d6292c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3956225888764499786
+    second: firework_dots_0
+  - first:
+      213: 4704280980597862534
+    second: firework_dots_1
+  - first:
+      213: -1129593112346230617
+    second: firework_dots_2
+  - first:
+      213: -9073089749077485233
+    second: firework_dots_3
+  - first:
+      213: 2784584817524621837
+    second: firework_dots_4
+  - first:
+      213: 6887673349561236733
+    second: firework_dots_5
+  - first:
+      213: 1664889446495801061
+    second: firework_dots_6
+  - first:
+      213: -2331714180487204243
+    second: firework_dots_7
+  - first:
+      213: -6379738492853971966
+    second: firework_dots_8
+  - first:
+      213: -3973742286860952862
+    second: firework_dots_9
+  - first:
+      213: -1499703005818509038
+    second: firework_dots_10
+  - first:
+      213: 7630474786436559543
+    second: firework_dots_11
+  - first:
+      213: 1015252186864997012
+    second: firework_dots_12
+  - first:
+      213: 1333275592608669405
+    second: firework_dots_13
+  - first:
+      213: 7476160621468711315
+    second: firework_dots_14
+  - first:
+      213: 3872917496183772220
+    second: firework_dots_15
+  - first:
+      213: 5083563609187240850
+    second: firework_dots_16
+  - first:
+      213: -5517639858239897302
+    second: firework_dots_17
+  - first:
+      213: 4722893389544602668
+    second: firework_dots_18
+  - first:
+      213: -7873385556072693192
+    second: firework_dots_19
+  - first:
+      213: 4836920879559758436
+    second: firework_dots_20
+  - first:
+      213: -4611236096445133151
+    second: firework_dots_21
+  - first:
+      213: -3622759726813131574
+    second: firework_dots_22
+  - first:
+      213: -9193821370448682435
+    second: firework_dots_23
+  - first:
+      213: -6210205905457994156
+    second: firework_dots_24
+  - first:
+      213: -5341841384718870675
+    second: firework_dots_25
+  - first:
+      213: -6728923660940914896
+    second: firework_dots_26
+  - first:
+      213: -1429208288897661884
+    second: firework_dots_27
+  - first:
+      213: -3170321910582784580
+    second: firework_dots_28
+  - first:
+      213: 4536714480662033875
+    second: firework_dots_29
+  - first:
+      213: -4754267798146652544
+    second: firework_dots_30
+  - first:
+      213: -7990153523273498379
+    second: firework_dots_31
+  - first:
+      213: -8780461031471079631
+    second: firework_dots_32
+  - first:
+      213: 4527906972234013197
+    second: firework_dots_33
+  - first:
+      213: -3779166891807096996
+    second: firework_dots_34
+  - first:
+      213: 3072848290612847512
+    second: firework_dots_35
+  - first:
+      213: -6384464795623618995
+    second: firework_dots_36
+  - first:
+      213: 3754801007467760677
+    second: firework_dots_37
+  - first:
+      213: -6157828066341701112
+    second: firework_dots_38
+  - first:
+      213: 5215647447864159371
+    second: firework_dots_39
+  - first:
+      213: -4745094197165676638
+    second: firework_dots_40
+  - first:
+      213: 7701304582134445725
+    second: firework_dots_41
+  - first:
+      213: 5680520659579462884
+    second: firework_dots_42
+  - first:
+      213: 8439543119215030737
+    second: firework_dots_43
+  - first:
+      213: 1980001455396238427
+    second: firework_dots_44
+  - first:
+      213: 1960733742619323511
+    second: firework_dots_45
+  - first:
+      213: -257556811385353120
+    second: firework_dots_46
+  - first:
+      213: 2254257927480986135
+    second: firework_dots_47
+  - first:
+      213: -4578613080463037007
+    second: firework_dots_48
+  - first:
+      213: -1068325422936038861
+    second: firework_dots_49
+  - first:
+      213: -3032750917729520358
+    second: firework_dots_50
+  - first:
+      213: 1411736441640737451
+    second: firework_dots_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 25
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: firework_dots_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f115cd2d5b6fa5043b18e9dc680a698b
+      internalID: -1042463937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_dots_01
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e3b208ea66487b499eb9d9470c8b0c4
+      internalID: -215831794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_dots_02
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1de967b7e082aee4baba97914aa5c01c
+      internalID: -405554296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_dots_03
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c78e08f0fceb4724da97823de8a30c63
+      internalID: -511886196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_dots_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6b904a0591f5044ebf59094356286f5
+      internalID: -361129005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_dots_05
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6997573c076cf8f46bf6acedade6e55d
+      internalID: 166671866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_dots_06
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a1027df3303e7446b1b27fe3223709b
+      internalID: -538089079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_dots_07
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d84c307f6066e747b8ee4f11e581908
+      internalID: -704201786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_dots_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8802c873ea37c246a89023f1a66949b
+      internalID: 47158000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_dots_09
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8fc84f628491784d851f04aada5b553
+      internalID: 735933536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_dots_10
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 076a225cca2f5824cb0bb652885ecbc1
+      internalID: -1499703005818509038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_dots_11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e617c9ca2072544c8361448cbb19d11
+      internalID: 7630474786436559543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f04b97206d7ca404a8f16361efdaaa51
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      firework_dots_0: 3956225888764499786
+      firework_dots_00: -1042463937
+      firework_dots_01: -215831794
+      firework_dots_02: -405554296
+      firework_dots_03: -511886196
+      firework_dots_04: -361129005
+      firework_dots_05: 166671866
+      firework_dots_06: -538089079
+      firework_dots_07: -704201786
+      firework_dots_08: 47158000
+      firework_dots_09: 735933536
+      firework_dots_1: 4704280980597862534
+      firework_dots_10: -1499703005818509038
+      firework_dots_11: 7630474786436559543
+      firework_dots_12: 1015252186864997012
+      firework_dots_13: 1333275592608669405
+      firework_dots_14: 7476160621468711315
+      firework_dots_15: 3872917496183772220
+      firework_dots_16: 5083563609187240850
+      firework_dots_17: -5517639858239897302
+      firework_dots_18: 4722893389544602668
+      firework_dots_19: -7873385556072693192
+      firework_dots_2: -1129593112346230617
+      firework_dots_20: 4836920879559758436
+      firework_dots_21: -4611236096445133151
+      firework_dots_22: -3622759726813131574
+      firework_dots_23: -9193821370448682435
+      firework_dots_24: -6210205905457994156
+      firework_dots_25: -5341841384718870675
+      firework_dots_26: -6728923660940914896
+      firework_dots_27: -1429208288897661884
+      firework_dots_28: -3170321910582784580
+      firework_dots_29: 4536714480662033875
+      firework_dots_3: -9073089749077485233
+      firework_dots_30: -4754267798146652544
+      firework_dots_31: -7990153523273498379
+      firework_dots_32: -8780461031471079631
+      firework_dots_33: 4527906972234013197
+      firework_dots_34: -3779166891807096996
+      firework_dots_35: 3072848290612847512
+      firework_dots_36: -6384464795623618995
+      firework_dots_37: 3754801007467760677
+      firework_dots_38: -6157828066341701112
+      firework_dots_39: 5215647447864159371
+      firework_dots_4: 2784584817524621837
+      firework_dots_40: -4745094197165676638
+      firework_dots_41: 7701304582134445725
+      firework_dots_42: 5680520659579462884
+      firework_dots_43: 8439543119215030737
+      firework_dots_44: 1980001455396238427
+      firework_dots_45: 1960733742619323511
+      firework_dots_46: -257556811385353120
+      firework_dots_47: 2254257927480986135
+      firework_dots_48: -4578613080463037007
+      firework_dots_49: -1068325422936038861
+      firework_dots_5: 6887673349561236733
+      firework_dots_50: -3032750917729520358
+      firework_dots_51: 1411736441640737451
+      firework_dots_6: 1664889446495801061
+      firework_dots_7: -2331714180487204243
+      firework_dots_8: -6379738492853971966
+      firework_dots_9: -3973742286860952862
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

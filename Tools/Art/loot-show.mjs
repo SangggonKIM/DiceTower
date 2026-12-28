@@ -1,57 +1,15 @@
 // 아이템 뽑기 연출의 그림: node Tools/Art/loot-show.mjs <출력 폴더>
 // 실제 크기(1/4)로 그린다. 빛줄기는 LootBeam 셰이더가 그리고, 코인은 마일스톤 코인을 같이 쓴다.
+import { AMBER, BONE, BRONZE, createCabinet, GOLD, INK } from './casino-cabinet.mjs';
 import { draw, saverTo, depthAt } from './pixel-sprite.mjs';
 
 const save = saverTo(process.argv[2]);
-const INK = '#1c0a12', BONE = '#fff4d8', GOLD = '#ffd860', AMBER = '#d9982c', BRONZE = '#8a5322';
-const WOOD = ['#c46a35', '#a34f26', '#7c3719'];
 const WINE = ['#a3283f', '#7d1a30', '#5a1022', '#3c0a18', '#2a0612'];
-const metal = (step, last) => step === 0 ? GOLD : step < last ? AMBER : BRONZE;
 
-// 1. 전구를 두른 슬롯머신 틀
-const CW = 245, CH = 180, RIM = 13, BULB_GAP = 12;
-const bulbs = [];
-const across = Math.round((CW - RIM) / BULB_GAP), down = Math.round((CH - RIM) / BULB_GAP);
-const spot = (n, count, size) => Math.round(6 + n * (size - RIM) / count);
-for (let n = 0; n < across; n++) bulbs.push([spot(n, across, CW), 6]);
-for (let n = 0; n < down; n++) bulbs.push([CW - 7, spot(n, down, CH)]);
-for (let n = across; n > 0; n--) bulbs.push([spot(n, across, CW), CH - 7]);
-for (let n = down; n > 0; n--) bulbs.push([6, spot(n, down, CH)]);
-const bulbAt = (x, y) => bulbs.findIndex(([bx, by]) => Math.abs(x - bx) <= 2 && Math.abs(y - by) <= 2);
-
-save('loot_cabinet', draw(CW, CH, (x, y) => {
-  const d = depthAt(x, y, CW, CH, 4);
-  if (d < 0) return null;
-  if (d === 0) return INK;
-  if (d < 3) return x + y < (CW + CH) / 2 ? metal(d - 1, 2) : d === 1 ? AMBER : BRONZE;
-  if (d < 10) {
-    const n = bulbAt(x, y);
-    if (n >= 0) { const dx = Math.abs(x - bulbs[n][0]), dy = Math.abs(y - bulbs[n][1]); if (dx + dy < 4) return dx + dy > 2 ? INK : dx + dy === 0 ? AMBER : BRONZE; }
-    return d === 3 ? WOOD[0] : d === 9 ? WOOD[2] : (x * 3 + y * 7 + (x >> 3) * 5) % 23 < 2 ? WOOD[2] : WOOD[1];
-  }
-  if (d === 10) return INK;
-  if (d === 11) return AMBER;
-  if (d === 12) return INK;
-  const wide = Math.hypot((x - CW / 2) / CW, (y - CH * .55) / CH);
-  const shade = wide < .24 ? 2 : wide < .42 ? 3 : 4;
-  const edge = Math.abs(wide - .24) < .02 || Math.abs(wide - .42) < .02;
-  const tone = WINE[edge && (x + y) % 2 ? Math.min(shade + 1, 4) : shade];
-  const suit = (x + 6) % 24 < 5 && (y + ((x + 6) % 48 < 24 ? 0 : 12)) % 24 < 5 && Math.abs((x + 6) % 24 - 2) + Math.abs((y + ((x + 6) % 48 < 24 ? 0 : 12)) % 24 - 2) < 3;
-  if (suit) return WINE[Math.max(shade - 1, 2)];
-  return y % 3 === 2 ? WINE[Math.min(shade + 1, 4)] : tone;
-}));
-
-// 전구 불빛 세 장. 차례로 넘기면 불빛이 테두리를 돈다.
-const GLOW = 5;
-for (let phase = 0; phase < 3; phase++) save(`loot_lamps_${phase}`, draw(CW + GLOW * 2, CH + GLOW * 2, (px, py) => {
-  const x = px - GLOW, y = py - GLOW;
-  let near = 99;
-  bulbs.forEach(([bx, by], n) => { if (n % 3 === phase) near = Math.min(near, Math.hypot(x - bx, y - by)); });
-  if (near < 1.1) return '#ffffff';
-  if (near < 2.5) return '#ffe9a0';
-  if (near < 3.7) return ['#ffb43c', .5];
-  return near < 6 ? ['#ff8a2c', .22] : null;
-}));
+// 1. 전구를 두른 슬롯머신 틀과 불빛 세 장
+const cabinet = createCabinet(245, 180, WINE);
+save('loot_cabinet', cabinet.frame);
+cabinet.lamps.forEach((lamp, phase) => save(`loot_lamps_${phase}`, lamp));
 
 // 2. 카지노 보물 상자: 닫힘, 빛이 새는 중, 뚜껑이 튀는 순간, 열림 두 장
 const BW = 88, BH = 76, FRONT_TOP = 42, FRONT_BOTTOM = 72, LEFT = 10, RIGHT = 77, MID = 43.5;

@@ -23,11 +23,18 @@ namespace Game.UI
         [SerializeField, Min(1f)] private float _popScale = 1.35f;
         [SerializeField, Min(0.05f)] private float _popSeconds = 0.4f;
 
+        [Header("소리")]
+        [SerializeField] private SfxData _dialSfx;
+        [Tooltip("가장 빠른 배속의 음높이. 가장 느린 배속은 1이다.")]
+        [SerializeField, Range(0.1f, 3f)] private float _fastestDialPitch = 1.3f;
+
         private GameSpeedCycle _gameSpeedCycle;
+        private ISfxPlayer _sfxPlayer;
         private Tween _popping;
 
-        public void Construct(GameSpeedCycle gameSpeedCycle)
+        public void Construct(GameSpeedCycle gameSpeedCycle, ISfxPlayer sfxPlayer)
         {
+            _sfxPlayer = sfxPlayer;
             _gameSpeedCycle = gameSpeedCycle;
             CompleteBinding();
         }
@@ -64,6 +71,8 @@ namespace Game.UI
         private void AnimateSpeed()
         {
             RenderSpeed(true);
+            float speedRatio = Mathf.InverseLerp(0f, _gameSpeedCycle.SpeedCount - 1, _gameSpeedCycle.SpeedIndex);
+            _sfxPlayer.PlaySfxFromHit(_dialSfx, SfxShape.AtPitch(1f, Mathf.Lerp(1f, _fastestDialPitch, speedRatio)));
             _popping?.Kill();
             _popping = ScalePulse.PlayBounce(_speedText.transform, 1f, _popScale, _popSeconds).SetUpdate(true);
         }

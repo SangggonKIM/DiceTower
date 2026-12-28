@@ -1,0 +1,1013 @@
+fileFormatVersion: 2
+guid: db99098bf3ce1af41bce27da48072faf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1466115610287684376
+    second: firework_chrysanthemum_0
+  - first:
+      213: -4920877909018253694
+    second: firework_chrysanthemum_1
+  - first:
+      213: 5689936237463025509
+    second: firework_chrysanthemum_2
+  - first:
+      213: 543317669902210355
+    second: firework_chrysanthemum_3
+  - first:
+      213: 988596833390017425
+    second: firework_chrysanthemum_4
+  - first:
+      213: -4482451728274952279
+    second: firework_chrysanthemum_5
+  - first:
+      213: -6686392987459512775
+    second: firework_chrysanthemum_6
+  - first:
+      213: -3702064360105398906
+    second: firework_chrysanthemum_7
+  - first:
+      213: 8669074389033491121
+    second: firework_chrysanthemum_8
+  - first:
+      213: 5079894097992192542
+    second: firework_chrysanthemum_9
+  - first:
+      213: -8017647704802974227
+    second: firework_chrysanthemum_10
+  - first:
+      213: -187189925628614638
+    second: firework_chrysanthemum_11
+  - first:
+      213: 3432004664305923431
+    second: firework_chrysanthemum_12
+  - first:
+      213: 7602725121353858378
+    second: firework_chrysanthemum_13
+  - first:
+      213: -2766701189733565645
+    second: firework_chrysanthemum_14
+  - first:
+      213: -9170355465548016582
+    second: firework_chrysanthemum_15
+  - first:
+      213: -5613012470433743541
+    second: firework_chrysanthemum_16
+  - first:
+      213: -343354730985665312
+    second: firework_chrysanthemum_17
+  - first:
+      213: 9066762370567253511
+    second: firework_chrysanthemum_18
+  - first:
+      213: -7640767407402737409
+    second: firework_chrysanthemum_19
+  - first:
+      213: -8422551673037704188
+    second: firework_chrysanthemum_20
+  - first:
+      213: 4255172241805356777
+    second: firework_chrysanthemum_21
+  - first:
+      213: 4116172865773093593
+    second: firework_chrysanthemum_22
+  - first:
+      213: -6810729684766263743
+    second: firework_chrysanthemum_23
+  - first:
+      213: 7665019138627581045
+    second: firework_chrysanthemum_24
+  - first:
+      213: -7573327507735406838
+    second: firework_chrysanthemum_25
+  - first:
+      213: -6012052079779756296
+    second: firework_chrysanthemum_26
+  - first:
+      213: -219486220246411373
+    second: firework_chrysanthemum_27
+  - first:
+      213: -7801892769435047736
+    second: firework_chrysanthemum_28
+  - first:
+      213: -7059995348194345103
+    second: firework_chrysanthemum_29
+  - first:
+      213: 5437682400689504220
+    second: firework_chrysanthemum_30
+  - first:
+      213: -8134793005834644806
+    second: firework_chrysanthemum_31
+  - first:
+      213: 4276930673913199462
+    second: firework_chrysanthemum_32
+  - first:
+      213: 4145371346981659669
+    second: firework_chrysanthemum_33
+  - first:
+      213: 2408196048672993365
+    second: firework_chrysanthemum_34
+  - first:
+      213: -174539896019288060
+    second: firework_chrysanthemum_35
+  - first:
+      213: 7130656044215331875
+    second: firework_chrysanthemum_36
+  - first:
+      213: -5651005761095982584
+    second: firework_chrysanthemum_37
+  - first:
+      213: -9000435734840826089
+    second: firework_chrysanthemum_38
+  - first:
+      213: -8905894372834713987
+    second: firework_chrysanthemum_39
+  - first:
+      213: 6110561884779683605
+    second: firework_chrysanthemum_40
+  - first:
+      213: 7504970111180524836
+    second: firework_chrysanthemum_41
+  - first:
+      213: 7352458509181987192
+    second: firework_chrysanthemum_42
+  - first:
+      213: 5535584517443261859
+    second: firework_chrysanthemum_43
+  - first:
+      213: -2836029061247070406
+    second: firework_chrysanthemum_44
+  - first:
+      213: 5194779039318494431
+    second: firework_chrysanthemum_45
+  - first:
+      213: 7333441049916038175
+    second: firework_chrysanthemum_46
+  - first:
+      213: -1578962138328145880
+    second: firework_chrysanthemum_47
+  - first:
+      213: -6167896401962868198
+    second: firework_chrysanthemum_48
+  - first:
+      213: 7081329156595635166
+    second: firework_chrysanthemum_49
+  - first:
+      213: 5786811007897103584
+    second: firework_chrysanthemum_50
+  - first:
+      213: 1246582351772274124
+    second: firework_chrysanthemum_51
+  - first:
+      213: 3043969571607556075
+    second: firework_chrysanthemum_52
+  - first:
+      213: -6952816957402117251
+    second: firework_chrysanthemum_53
+  - first:
+      213: -1061529119737124946
+    second: firework_chrysanthemum_54
+  - first:
+      213: -188312645931209109
+    second: firework_chrysanthemum_55
+  - first:
+      213: 4771692090934188943
+    second: firework_chrysanthemum_56
+  - first:
+      213: 3182725572465222321
+    second: firework_chrysanthemum_57
+  - first:
+      213: -4848802054620790647
+    second: firework_chrysanthemum_58
+  - first:
+      213: 8317358026286147938
+    second: firework_chrysanthemum_59
+  - first:
+      213: 8553012776792109606
+    second: firework_chrysanthemum_60
+  - first:
+      213: -8527053756052870121
+    second: firework_chrysanthemum_61
+  - first:
+      213: -4135145068638132764
+    second: firework_chrysanthemum_62
+  - first:
+      213: 8764066104189929659
+    second: firework_chrysanthemum_63
+  - first:
+      213: 3586744846948742169
+    second: firework_chrysanthemum_64
+  - first:
+      213: -3331768583230854400
+    second: firework_chrysanthemum_65
+  - first:
+      213: -6794855812988075429
+    second: firework_chrysanthemum_66
+  - first:
+      213: -4360612184836788556
+    second: firework_chrysanthemum_67
+  - first:
+      213: 2278569889474577055
+    second: firework_chrysanthemum_68
+  - first:
+      213: 6994813603076116171
+    second: firework_chrysanthemum_69
+  - first:
+      213: -1410313582269560611
+    second: firework_chrysanthemum_70
+  - first:
+      213: 2416647155046971909
+    second: firework_chrysanthemum_71
+  - first:
+      213: 4054541565000908045
+    second: firework_chrysanthemum_72
+  - first:
+      213: -3100979175316417551
+    second: firework_chrysanthemum_73
+  - first:
+      213: 5950321163177615163
+    second: firework_chrysanthemum_74
+  - first:
+      213: 5629080015075730826
+    second: firework_chrysanthemum_75
+  - first:
+      213: 5865135257831331327
+    second: firework_chrysanthemum_76
+  - first:
+      213: -7155265042490787132
+    second: firework_chrysanthemum_77
+  - first:
+      213: 9021426335644532165
+    second: firework_chrysanthemum_78
+  - first:
+      213: -8597571772413053228
+    second: firework_chrysanthemum_79
+  - first:
+      213: -7050409959170927780
+    second: firework_chrysanthemum_80
+  - first:
+      213: -6038667688287545879
+    second: firework_chrysanthemum_81
+  - first:
+      213: 4277856812242849416
+    second: firework_chrysanthemum_82
+  - first:
+      213: 6685289376249556010
+    second: firework_chrysanthemum_83
+  - first:
+      213: 1713447162102659616
+    second: firework_chrysanthemum_84
+  - first:
+      213: -4105522309527229413
+    second: firework_chrysanthemum_85
+  - first:
+      213: 6564685679577242487
+    second: firework_chrysanthemum_86
+  - first:
+      213: -3300458551464075477
+    second: firework_chrysanthemum_87
+  - first:
+      213: 4215845569957813068
+    second: firework_chrysanthemum_88
+  - first:
+      213: 4700409504997846276
+    second: firework_chrysanthemum_89
+  - first:
+      213: 5371024814941927654
+    second: firework_chrysanthemum_90
+  - first:
+      213: 6557673002531388497
+    second: firework_chrysanthemum_91
+  - first:
+      213: -2309903378687408843
+    second: firework_chrysanthemum_92
+  - first:
+      213: 126238942430590992
+    second: firework_chrysanthemum_93
+  - first:
+      213: 6919629284819243144
+    second: firework_chrysanthemum_94
+  - first:
+      213: -6517840956810904075
+    second: firework_chrysanthemum_95
+  - first:
+      213: 696118588584508290
+    second: firework_chrysanthemum_96
+  - first:
+      213: 896904715242665569
+    second: firework_chrysanthemum_97
+  - first:
+      213: 7430300494495271606
+    second: firework_chrysanthemum_98
+  - first:
+      213: -5044512187831860610
+    second: firework_chrysanthemum_99
+  - first:
+      213: -5057418853996498996
+    second: firework_chrysanthemum_100
+  - first:
+      213: 7145197727211819160
+    second: firework_chrysanthemum_101
+  - first:
+      213: -3682220078526075968
+    second: firework_chrysanthemum_102
+  - first:
+      213: -476285008432196646
+    second: firework_chrysanthemum_103
+  - first:
+      213: 710148664239211580
+    second: firework_chrysanthemum_104
+  - first:
+      213: -5980168396297392496
+    second: firework_chrysanthemum_105
+  - first:
+      213: 6795463375169830370
+    second: firework_chrysanthemum_106
+  - first:
+      213: -777801464284299328
+    second: firework_chrysanthemum_107
+  - first:
+      213: -2847600953747302630
+    second: firework_chrysanthemum_108
+  - first:
+      213: -4397018183203496594
+    second: firework_chrysanthemum_109
+  - first:
+      213: 1150374967703025817
+    second: firework_chrysanthemum_110
+  - first:
+      213: -2965722100540833899
+    second: firework_chrysanthemum_111
+  - first:
+      213: -3558069506435868938
+    second: firework_chrysanthemum_112
+  - first:
+      213: 448028650201484870
+    second: firework_chrysanthemum_113
+  - first:
+      213: 3334584422318193337
+    second: firework_chrysanthemum_114
+  - first:
+      213: 2656441482775793301
+    second: firework_chrysanthemum_115
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 25
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: firework_chrysanthemum_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4773bf5f28eb71143b4e20b60a028242
+      internalID: -2006268455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_01
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 288
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c85ec08701cd60439e0e9267d258c62
+      internalID: -1274071819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_02
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 288
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d03e9ee18388c1458b2f03396093bfa
+      internalID: 1179168788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_03
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 288
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4728669e36af8441bda5a65c40a5823
+      internalID: 696266505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_04
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 288
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c185f041f78b9542aad12697f116e84
+      internalID: 545873975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_05
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 288
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c47d1827770af24db58ddbfca824317
+      internalID: -333591131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_06
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5a89909eb1590447a39dd936617fe21
+      internalID: 631337557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_07
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 144
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8262f640bef3b104a9eac04086d5bc8e
+      internalID: 167298321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_08
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 144
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7983e06f9ea79742be5ab05a83743ae
+      internalID: 587136134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_09
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 144
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81830cd93764b514e849f384c0d469bc
+      internalID: 1092430657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_10
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 144
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7477c6c5d9acf174dbaf5dab8d5899c0
+      internalID: -8017647704802974227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_11
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 144
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b01e4131eb489e349837373f0678a1a8
+      internalID: -187189925628614638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcbaf57e9e4666d43847272bd9b36a49
+      internalID: 3432004664305923431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_13
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 678433249731f7048b449c9ecdc6640b
+      internalID: 7602725121353858378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_14
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e41ed853ac90aa4c823610010c9fe12
+      internalID: -2766701189733565645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_15
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b19f9046ec55ce94c916507baef6c97d
+      internalID: -9170355465548016582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_16
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ee9b626194b0ba42950ea061a4b4c48
+      internalID: -5613012470433743541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: firework_chrysanthemum_17
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 144
+        height: 144
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b506d7cb43648a545ad3c9d0004dde74
+      internalID: -343354730985665312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e0f2e54b2fc19d04e93662e9d763df8b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      firework_chrysanthemum_0: -1466115610287684376
+      firework_chrysanthemum_00: -2006268455
+      firework_chrysanthemum_01: -1274071819
+      firework_chrysanthemum_02: 1179168788
+      firework_chrysanthemum_03: 696266505
+      firework_chrysanthemum_04: 545873975
+      firework_chrysanthemum_05: -333591131
+      firework_chrysanthemum_06: 631337557
+      firework_chrysanthemum_07: 167298321
+      firework_chrysanthemum_08: 587136134
+      firework_chrysanthemum_09: 1092430657
+      firework_chrysanthemum_1: -4920877909018253694
+      firework_chrysanthemum_10: -8017647704802974227
+      firework_chrysanthemum_100: -5057418853996498996
+      firework_chrysanthemum_101: 7145197727211819160
+      firework_chrysanthemum_102: -3682220078526075968
+      firework_chrysanthemum_103: -476285008432196646
+      firework_chrysanthemum_104: 710148664239211580
+      firework_chrysanthemum_105: -5980168396297392496
+      firework_chrysanthemum_106: 6795463375169830370
+      firework_chrysanthemum_107: -777801464284299328
+      firework_chrysanthemum_108: -2847600953747302630
+      firework_chrysanthemum_109: -4397018183203496594
+      firework_chrysanthemum_11: -187189925628614638
+      firework_chrysanthemum_110: 1150374967703025817
+      firework_chrysanthemum_111: -2965722100540833899
+      firework_chrysanthemum_112: -3558069506435868938
+      firework_chrysanthemum_113: 448028650201484870
+      firework_chrysanthemum_114: 3334584422318193337
+      firework_chrysanthemum_115: 2656441482775793301
+      firework_chrysanthemum_12: 3432004664305923431
+      firework_chrysanthemum_13: 7602725121353858378
+      firework_chrysanthemum_14: -2766701189733565645
+      firework_chrysanthemum_15: -9170355465548016582
+      firework_chrysanthemum_16: -5613012470433743541
+      firework_chrysanthemum_17: -343354730985665312
+      firework_chrysanthemum_18: 9066762370567253511
+      firework_chrysanthemum_19: -7640767407402737409
+      firework_chrysanthemum_2: 5689936237463025509
+      firework_chrysanthemum_20: -8422551673037704188
+      firework_chrysanthemum_21: 4255172241805356777
+      firework_chrysanthemum_22: 4116172865773093593
+      firework_chrysanthemum_23: -6810729684766263743
+      firework_chrysanthemum_24: 7665019138627581045
+      firework_chrysanthemum_25: -7573327507735406838
+      firework_chrysanthemum_26: -6012052079779756296
+      firework_chrysanthemum_27: -219486220246411373
+      firework_chrysanthemum_28: -7801892769435047736
+      firework_chrysanthemum_29: -7059995348194345103
+      firework_chrysanthemum_3: 543317669902210355
+      firework_chrysanthemum_30: 5437682400689504220
+      firework_chrysanthemum_31: -8134793005834644806
+      firework_chrysanthemum_32: 4276930673913199462
+      firework_chrysanthemum_33: 4145371346981659669
+      firework_chrysanthemum_34: 2408196048672993365
+      firework_chrysanthemum_35: -174539896019288060
+      firework_chrysanthemum_36: 7130656044215331875
+      firework_chrysanthemum_37: -5651005761095982584
+      firework_chrysanthemum_38: -9000435734840826089
+      firework_chrysanthemum_39: -8905894372834713987
+      firework_chrysanthemum_4: 988596833390017425
+      firework_chrysanthemum_40: 6110561884779683605
+      firework_chrysanthemum_41: 7504970111180524836
+      firework_chrysanthemum_42: 7352458509181987192
+      firework_chrysanthemum_43: 5535584517443261859
+      firework_chrysanthemum_44: -2836029061247070406
+      firework_chrysanthemum_45: 5194779039318494431
+      firework_chrysanthemum_46: 7333441049916038175
+      firework_chrysanthemum_47: -1578962138328145880
+      firework_chrysanthemum_48: -6167896401962868198
+      firework_chrysanthemum_49: 7081329156595635166
+      firework_chrysanthemum_5: -4482451728274952279
+      firework_chrysanthemum_50: 5786811007897103584
+      firework_chrysanthemum_51: 1246582351772274124
+      firework_chrysanthemum_52: 3043969571607556075
+      firework_chrysanthemum_53: -6952816957402117251
+      firework_chrysanthemum_54: -1061529119737124946
+      firework_chrysanthemum_55: -188312645931209109
+      firework_chrysanthemum_56: 4771692090934188943
+      firework_chrysanthemum_57: 3182725572465222321
+      firework_chrysanthemum_58: -4848802054620790647
+      firework_chrysanthemum_59: 8317358026286147938
+      firework_chrysanthemum_6: -6686392987459512775
+      firework_chrysanthemum_60: 8553012776792109606
+      firework_chrysanthemum_61: -8527053756052870121
+      firework_chrysanthemum_62: -4135145068638132764
+      firework_chrysanthemum_63: 8764066104189929659
+      firework_chrysanthemum_64: 3586744846948742169
+      firework_chrysanthemum_65: -3331768583230854400
+      firework_chrysanthemum_66: -6794855812988075429
+      firework_chrysanthemum_67: -4360612184836788556
+      firework_chrysanthemum_68: 2278569889474577055
+      firework_chrysanthemum_69: 6994813603076116171
+      firework_chrysanthemum_7: -3702064360105398906
+      firework_chrysanthemum_70: -1410313582269560611
+      firework_chrysanthemum_71: 2416647155046971909
+      firework_chrysanthemum_72: 4054541565000908045
+      firework_chrysanthemum_73: -3100979175316417551
+      firework_chrysanthemum_74: 5950321163177615163
+      firework_chrysanthemum_75: 5629080015075730826
+      firework_chrysanthemum_76: 5865135257831331327
+      firework_chrysanthemum_77: -7155265042490787132
+      firework_chrysanthemum_78: 9021426335644532165
+      firework_chrysanthemum_79: -8597571772413053228
+      firework_chrysanthemum_8: 8669074389033491121
+      firework_chrysanthemum_80: -7050409959170927780
+      firework_chrysanthemum_81: -6038667688287545879
+      firework_chrysanthemum_82: 4277856812242849416
+      firework_chrysanthemum_83: 6685289376249556010
+      firework_chrysanthemum_84: 1713447162102659616
+      firework_chrysanthemum_85: -4105522309527229413
+      firework_chrysanthemum_86: 6564685679577242487
+      firework_chrysanthemum_87: -3300458551464075477
+      firework_chrysanthemum_88: 4215845569957813068
+      firework_chrysanthemum_89: 4700409504997846276
+      firework_chrysanthemum_9: 5079894097992192542
+      firework_chrysanthemum_90: 5371024814941927654
+      firework_chrysanthemum_91: 6557673002531388497
+      firework_chrysanthemum_92: -2309903378687408843
+      firework_chrysanthemum_93: 126238942430590992
+      firework_chrysanthemum_94: 6919629284819243144
+      firework_chrysanthemum_95: -6517840956810904075
+      firework_chrysanthemum_96: 696118588584508290
+      firework_chrysanthemum_97: 896904715242665569
+      firework_chrysanthemum_98: 7430300494495271606
+      firework_chrysanthemum_99: -5044512187831860610
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

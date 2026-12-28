@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Game.Common;
 using UnityEngine;
@@ -9,52 +10,67 @@ namespace Game.Effects
     {
         [SerializeField] private FireworkRocket _rocketPrefab;
         [SerializeField] private Transform _rocketRoot;
-        [SerializeField] private float _burstMaxSpeed = 2.76f;
+        [SerializeField] private FireworkBurstSpawner _burstSpawner;
         [SerializeField] private SfxData _launchSfx;
         [SerializeField] private SfxData _burstSfx;
         [SerializeField] private SfxSyncTimings _syncTimings;
 
-        private readonly Dictionary<FireworkRocket, BurstRequest> _burstByRocket = new Dictionary<FireworkRocket, BurstRequest>();
         private readonly Queue<LaunchRequest> _waitingLaunches = new Queue<LaunchRequest>();
         private ComponentPool<FireworkRocket> _rocketPool;
-        private IParticleBurstSpawner _particleBurstSpawner;
         private ISfxPlayer _sfxPlayer;
         private float _nextLaunchSfxTime;
+
+        public event Action<FireworkSize> OnBurst;
 
         private bool CanPlayLaunchSfx
         {
             get { return Time.unscaledTime >= _nextLaunchSfxTime; }
         }
 
-        public void Construct(IParticleBurstSpawner particleBurstSpawner, ISfxPlayer sfxPlayer)
+        public void Construct(ISfxPlayer sfxPlayer)
         {
-            _particleBurstSpawner = particleBurstSpawner;
             _sfxPlayer = sfxPlayer;
         }
 
-        public void Launch(Vector2 from, Vector2 apex, Color color, int burstCount)
+        public void Launch(Vector2 from, Vector2 apex, Color color, FireworkSize size)
         {
+            FireworkTier tier = _burstSpawner.GetTier(size);
             if (CanPlayLaunchSfx)
             {
                 _nextLaunchSfxTime = Time.unscaledTime + _syncTimings.Firework.PickLaunchGapSeconds();
-                _sfxPlayer.PlaySfxFromHit(_launchSfx);
+                _sfxPlayer.PlaySfxFromHit(_launchSfx, tier.ShapeSfx(SfxShape.Original));
             }
 
             _rocketPool ??= new ComponentPool<FireworkRocket>(_rocketPrefab, _rocketRoot);
-            FireworkRocket rocket = _rocketPool.Rent();
-            _burstByRocket[rocket] = new BurstRequest(color, burstCount);
-            rocket.Play(from, apex, color, BurstAtApex);
+            _rocketPool.Rent().Play(from, apex, color, tier.PickRiseSeconds(), tier.RocketScale, (rocket, position) =>
+            {
+                _rocketPool.Return(rocket);
+                Explode(position, color, size);
+            });
         }
 
-        public void LaunchInTurn(Vector2 from, Vector2 apex, Color color, int burstCount)
+        public void LaunchInTurn(Vector2 from, Vector2 apex, Color color, FireworkSize size)
         {
-            _waitingLaunches.Enqueue(new LaunchRequest(from, apex, new BurstRequest(color, burstCount)));
+            _waitingLaunches.Enqueue(new LaunchRequest(from, apex, color, size));
         }
 
-        public void Explode(Vector2 position, Color color, int burstCount, float maxSpeed)
+        public void Explode(Vector2 position, Color color, FireworkSize size)
         {
-            _sfxPlayer.PlaySfx(_burstSfx, _syncTimings.Firework.PickBurstShape());
-            _particleBurstSpawner.Burst(position, color, burstCount, maxSpeed);
+            FireworkTier tier = _burstSpawner.GetTier(size);
+            PlayBurstSfx(tier);
+            _burstSpawner.ShowBurst(position, color, tier);
+            OnBurst?.Invoke(size);
+        }
+
+        private void PlayBurstSfx(FireworkTier tier)
+        {
+            if (tier.OwnBurstSfx != null)
+            {
+                _sfxPlayer.PlaySfxFromHit(tier.OwnBurstSfx);
+                return;
+            }
+
+            _sfxPlayer.PlaySfx(_burstSfx, tier.ShapeSfx(_syncTimings.Firework.PickBurstShape()));
         }
 
         private void Update()
@@ -62,45 +78,27 @@ namespace Game.Effects
             if (_waitingLaunches.Count > 0 && CanPlayLaunchSfx)
             {
                 LaunchRequest request = _waitingLaunches.Dequeue();
-                Launch(request.From, request.Apex, request.Burst.Color, request.Burst.Count);
+                Launch(request.From, request.Apex, request.Color, request.Size);
             }
-        }
-
-        private void BurstAtApex(FireworkRocket rocket, Vector2 apex)
-        {
-            BurstRequest request = _burstByRocket[rocket];
-            _burstByRocket.Remove(rocket);
-            _rocketPool.Return(rocket);
-            Explode(apex, request.Color, request.Count, _burstMaxSpeed);
-        }
-
-        private readonly struct BurstRequest
-        {
-            public BurstRequest(Color color, int count)
-            {
-                Color = color;
-                Count = count;
-            }
-
-            public Color Color { get; }
-
-            public int Count { get; }
         }
 
         private readonly struct LaunchRequest
         {
-            public LaunchRequest(Vector2 from, Vector2 apex, BurstRequest burst)
+            public LaunchRequest(Vector2 from, Vector2 apex, Color color, FireworkSize size)
             {
                 From = from;
                 Apex = apex;
-                Burst = burst;
+                Color = color;
+                Size = size;
             }
 
             public Vector2 From { get; }
 
             public Vector2 Apex { get; }
 
-            public BurstRequest Burst { get; }
+            public Color Color { get; }
+
+            public FireworkSize Size { get; }
         }
     }
 }

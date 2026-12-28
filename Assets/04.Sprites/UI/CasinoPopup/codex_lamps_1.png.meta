@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: ec2d98a2c363ec54f88da0b5b8e77801
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1137067993480331594
+    second: codex_lamps_1_0
+  - first:
+      213: -687481762254528166
+    second: codex_lamps_1_1
+  - first:
+      213: 8016322929688038803
+    second: codex_lamps_1_2
+  - first:
+      213: 4526126011615631492
+    second: codex_lamps_1_3
+  - first:
+      213: -3337864887163181
+    second: codex_lamps_1_4
+  - first:
+      213: 2361382442343152398
+    second: codex_lamps_1_5
+  - first:
+      213: -6477124724510012266
+    second: codex_lamps_1_6
+  - first:
+      213: -6740012284217924640
+    second: codex_lamps_1_7
+  - first:
+      213: 8622363389619454436
+    second: codex_lamps_1_8
+  - first:
+      213: -2087291330815958980
+    second: codex_lamps_1_9
+  - first:
+      213: -2174814816614384493
+    second: codex_lamps_1_10
+  - first:
+      213: -7768675513684467317
+    second: codex_lamps_1_11
+  - first:
+      213: -5572328849186354328
+    second: codex_lamps_1_12
+  - first:
+      213: -5928903875403653050
+    second: codex_lamps_1_13
+  - first:
+      213: 4337582974874239740
+    second: codex_lamps_1_14
+  - first:
+      213: -8951217077820338743
+    second: codex_lamps_1_15
+  - first:
+      213: 8254252123063736212
+    second: codex_lamps_1_16
+  - first:
+      213: 4317985518973136997
+    second: codex_lamps_1_17
+  - first:
+      213: 4645815158738131376
+    second: codex_lamps_1_18
+  - first:
+      213: -1011886118604995692
+    second: codex_lamps_1_19
+  - first:
+      213: -5305396438810591976
+    second: codex_lamps_1_20
+  - first:
+      213: 4631586599062025169
+    second: codex_lamps_1_21
+  - first:
+      213: -7344698413257881989
+    second: codex_lamps_1_22
+  - first:
+      213: 5505808869622748545
+    second: codex_lamps_1_23
+  - first:
+      213: 621820945502972405
+    second: codex_lamps_1_24
+  - first:
+      213: 1723485458107948865
+    second: codex_lamps_1_25
+  - first:
+      213: 7679009067228533268
+    second: codex_lamps_1_26
+  - first:
+      213: 269401285855032084
+    second: codex_lamps_1_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: codex_lamps_1_0
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 242
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be73233fa25830f0800000000000000
+      internalID: -1137067993480331594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_1
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 242
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a51624bcaf29576f0800000000000000
+      internalID: -687481762254528166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_2
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 242
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39dcfd47b33bf3f60800000000000000
+      internalID: 8016322929688038803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_3
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 242
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488510b80a700de30800000000000000
+      internalID: 4526126011615631492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_4
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 242
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d6a715ca3424fff0800000000000000
+      internalID: -3337864887163181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_5
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 242
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0b35b6f1d055c020800000000000000
+      internalID: 2361382442343152398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_6
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 242
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69c4ead5161ac16a0800000000000000
+      internalID: -6477124724510012266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_7
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 242
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e3eb61a98aa672a0800000000000000
+      internalID: -6740012284217924640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_8
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 218
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1c992d1d9c8a770800000000000000
+      internalID: 8622363389619454436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_9
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 206
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3066f3f7937803e0800000000000000
+      internalID: -2087291330815958980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_10
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 183
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39c717b627181d1e0800000000000000
+      internalID: -2174814816614384493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_11
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 171
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81ef8fc7ce103490800000000000000
+      internalID: -7768675513684467317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_12
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 147
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b06946f6c1ba2b0800000000000000
+      internalID: -5572328849186354328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_13
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 135
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 640e027865d48bda0800000000000000
+      internalID: -5928903875403653050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_14
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 112
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf24921fbb0323c30800000000000000
+      internalID: 4337582974874239740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_15
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 100
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cdcb194e73e6c380800000000000000
+      internalID: -8951217077820338743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_16
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 76
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4975ab1b29efc8270800000000000000
+      internalID: 8254252123063736212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_17
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 64
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 560bcaba3f09ceb30800000000000000
+      internalID: 4317985518973136997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_18
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 41
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b916b4b540497040800000000000000
+      internalID: 4645815158738131376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_19
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 29
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4938663bfee05f1f0800000000000000
+      internalID: -1011886118604995692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_20
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81d72105c027f56b0800000000000000
+      internalID: -5305396438810591976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_21
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d33d8ff873b64040800000000000000
+      internalID: 4631586599062025169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_22
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b76836ff4b3621a90800000000000000
+      internalID: -7344698413257881989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_23
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1851f03feff886c40800000000000000
+      internalID: 5505808869622748545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_24
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f92a9afad621a800800000000000000
+      internalID: 621820945502972405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_25
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14f531a84ec0be710800000000000000
+      internalID: 1723485458107948865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_26
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 412192fbf02519a60800000000000000
+      internalID: 7679009067228533268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: codex_lamps_1_27
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4133c69ca0b1db300800000000000000
+      internalID: 269401285855032084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      codex_lamps_1_0: -1137067993480331594
+      codex_lamps_1_1: -687481762254528166
+      codex_lamps_1_10: -2174814816614384493
+      codex_lamps_1_11: -7768675513684467317
+      codex_lamps_1_12: -5572328849186354328
+      codex_lamps_1_13: -5928903875403653050
+      codex_lamps_1_14: 4337582974874239740
+      codex_lamps_1_15: -8951217077820338743
+      codex_lamps_1_16: 8254252123063736212
+      codex_lamps_1_17: 4317985518973136997
+      codex_lamps_1_18: 4645815158738131376
+      codex_lamps_1_19: -1011886118604995692
+      codex_lamps_1_2: 8016322929688038803
+      codex_lamps_1_20: -5305396438810591976
+      codex_lamps_1_21: 4631586599062025169
+      codex_lamps_1_22: -7344698413257881989
+      codex_lamps_1_23: 5505808869622748545
+      codex_lamps_1_24: 621820945502972405
+      codex_lamps_1_25: 1723485458107948865
+      codex_lamps_1_26: 7679009067228533268
+      codex_lamps_1_27: 269401285855032084
+      codex_lamps_1_3: 4526126011615631492
+      codex_lamps_1_4: -3337864887163181
+      codex_lamps_1_5: 2361382442343152398
+      codex_lamps_1_6: -6477124724510012266
+      codex_lamps_1_7: -6740012284217924640
+      codex_lamps_1_8: 8622363389619454436
+      codex_lamps_1_9: -2087291330815958980
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

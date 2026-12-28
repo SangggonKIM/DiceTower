@@ -7,8 +7,7 @@ namespace Game.Effects
     public sealed class BannerFireworkCelebration : MonoBehaviour, ICelebration
     {
         private const float FireworkStartViewportY = 0.05f;
-        private const float FireworkApexViewportY = 0.65f;
-        private const int FireworkBurstCount = 2;
+        private const float FireworkApexViewportY = 0.84f;
 
         private static readonly float[] FireworkViewportXs = { 0.3f, 0.5f, 0.7f };
 
@@ -33,7 +32,7 @@ namespace Game.Effects
                 float viewportX = FireworkViewportXs[fireworkIndex];
                 Vector2 from = _worldCamera.ViewportToWorldPoint(new Vector3(viewportX, FireworkStartViewportY, 0f));
                 Vector2 apex = _worldCamera.ViewportToWorldPoint(new Vector3(viewportX, FireworkApexViewportY, 0f));
-                _fireworkLauncher.LaunchInTurn(from, apex, _fireworkColors[fireworkIndex % _fireworkColors.Length], FireworkBurstCount);
+                _fireworkLauncher.LaunchInTurn(from, apex, _fireworkColors[fireworkIndex % _fireworkColors.Length], FireworkSize.Big);
             }
         }
     }

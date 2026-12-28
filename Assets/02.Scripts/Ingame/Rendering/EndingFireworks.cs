@@ -6,13 +6,10 @@ using UnityEngine;
 
 namespace Game.Ingame
 {
-    // 기획서 14절 엔딩: 통 안 주사위가 맨 위 칸부터 아래 칸까지 층별로 터져 사라지며 그 자리에서 폭죽이 솟아 희귀도 색으로 터지고(Epic 이상은 두 배),
-    // 다 쏘면 GAME CLEAR! 배너와 함께 화면 곳곳에 대형 폭죽이 터진다. 값은 프로토타입 startEnding을 월드 유닛으로 옮긴 것.
+    // 기획서 14절 엔딩: 통 안 주사위가 맨 위 칸부터 아래 칸까지 층별로 터져 사라지며 그 자리에서 폭죽이 솟아 희귀도 색으로 터진다.
+    // 다 쏘면 EndingFinale이 절정을 잇는다.
     public sealed class EndingFireworks : ViewBase, IEndingFireworks
     {
-        private const string ClearBannerText = "GAME CLEAR!";
-        private const float BigRarityBurstFactor = 2f;
-
         [SerializeField] private int _maxRocketCount = 150;
         [SerializeField] private float _launchStartSeconds = 0.3f;
         [SerializeField] private float _maxLaunchGapSeconds = 0.09f;
@@ -25,30 +22,11 @@ namespace Game.Ingame
         [SerializeField] private float _apexRiseMin = 2.5f;
         [SerializeField] private float _apexRiseMax = 5.5f;
         [SerializeField] private float _apexMaxY = 4.6f;
-        [SerializeField] private float _rocketBurstBudget = 3500f;
-        [SerializeField] private int _rocketBurstMin = 14;
-        [SerializeField] private int _rocketBurstMax = 60;
-        [SerializeField] private float _finaleDelaySeconds = 0.4f;
-        [SerializeField] private int _finaleBurstCount = 10;
-        [SerializeField] private float _finaleBurstGapSeconds = 0.18f;
-        [SerializeField] private int _finaleParticleCount = 90;
-        [SerializeField] private float _finaleParticleMaxSpeed = 2.76f;
-        [SerializeField] private Rect _finaleArea = new Rect(-7.68f, -0.84f, 15.36f, 5.04f);
-        [SerializeField] private float _finaleScreenShake = 0.12f;
-        [SerializeField] private Color _clearBannerColor = new Color(0.55f, 0.15f, 0.17f);
-        [SerializeField] private float _finaleFlashAlpha = 0.6f;
-        [SerializeField] private float _panelDelayAfterFinaleSeconds = 0.6f;
-
-        [SerializeField]
-        private Color[] _fireworkColors =
-        {
-            new Color(0f, 0.94f, 1f),
-            new Color(1f, 0.17f, 0.84f),
-            new Color(1f, 0.9f, 0f),
-            new Color(0.22f, 1f, 0.08f),
-            Color.white,
-            new Color(1f, 0.54f, 0.17f),
-        };
+        [Tooltip("Epic 이상의 큰 폭죽 사이 간격. 후반에는 거의 모든 주사위가 Epic 이상이라 이보다 자주 터뜨리지 않는다.")]
+        [SerializeField] private float _bigBurstGapSeconds = 0.28f;
+        [SerializeField] private float _finaleDelaySeconds = 0.9f;
+        [SerializeField] private FireworkPalette _palette;
+        [SerializeField] private EndingFinale _finale;
 
         private readonly List<int> _launchOrder = new List<int>();
         private readonly List<int> _launchedDice = new List<int>();
@@ -57,37 +35,31 @@ namespace Game.Ingame
         private IDieVisibility _dieVisibility;
         private IFireworkLauncher _fireworkLauncher;
         private IParticleBurstSpawner _particleBurstSpawner;
-        private IGameFeel _gameFeel;
-        private IScreenBanner _screenBanner;
         private IReadOnlyList<DiceRow> _lineup = new List<DiceRow>();
         private Sequence _showSequence;
         private Sequence _restoreSequence;
+        private float _nextBigBurstTime;
 
         public void Construct(
             IRollFlowEvents rollEvents,
             IDiceTubPoses poses,
             IDieVisibility dieVisibility,
             IFireworkLauncher fireworkLauncher,
-            IParticleBurstSpawner particleBurstSpawner,
-            IGameFeel gameFeel,
-            IScreenBanner screenBanner)
+            IParticleBurstSpawner particleBurstSpawner)
         {
             _rollEvents = rollEvents;
             _poses = poses;
             _dieVisibility = dieVisibility;
             _fireworkLauncher = fireworkLauncher;
             _particleBurstSpawner = particleBurstSpawner;
-            _gameFeel = gameFeel;
-            _screenBanner = screenBanner;
             CompleteBinding();
         }
 
-        public float PlayEndingFireworks()
+        public EndingFireworkTimes PlayEndingFireworks()
         {
             SortDiceTopToBottom();
             int dieCount = _launchOrder.Count;
             int rocketCount = Mathf.Min(dieCount, _maxRocketCount);
-            int burstCount = Mathf.Clamp(Mathf.RoundToInt(_rocketBurstBudget / Mathf.Max(1, rocketCount)), _rocketBurstMin, _rocketBurstMax);
             float launchSpanSeconds = Mathf.Min(_totalLaunchSeconds, dieCount * _maxLaunchGapSeconds);
 
             _restoreSequence?.Kill();
@@ -99,23 +71,18 @@ namespace Game.Ingame
                 int dieIndex = _launchOrder[order];
                 bool hasRocket = IsRocketTurn(order, dieCount, rocketCount);
                 float launchSeconds = _launchStartSeconds + (MeasureDepthFromTop(dieIndex) * launchSpanSeconds) + Random.Range(0f, _launchJitterSeconds);
-                _showSequence.InsertCallback(launchSeconds, () => BurstDie(dieIndex, hasRocket, burstCount));
+                _showSequence.InsertCallback(launchSeconds, () => BurstDie(dieIndex, hasRocket));
             }
 
             float finaleStartSeconds = _launchStartSeconds + launchSpanSeconds + _launchJitterSeconds + _finaleDelaySeconds;
-            _showSequence.InsertCallback(finaleStartSeconds, StartFinale);
-            for (int burstIndex = 0; burstIndex < _finaleBurstCount; burstIndex++)
-            {
-                Color color = _fireworkColors[burstIndex % _fireworkColors.Length];
-                _showSequence.InsertCallback(finaleStartSeconds + (burstIndex * _finaleBurstGapSeconds), () => BurstOnScreen(color));
-            }
-
-            return finaleStartSeconds + (_finaleBurstCount * _finaleBurstGapSeconds) + _panelDelayAfterFinaleSeconds;
+            float finaleSeconds = _finale.Play(finaleStartSeconds);
+            return new EndingFireworkTimes(finaleStartSeconds, finaleStartSeconds + finaleSeconds);
         }
 
         // 터진 주사위는 아래 칸부터 다시 채운다(터진 순서의 반대).
         public void RestoreLaunchedDice()
         {
+            _finale.Stop();
             _showSequence?.Kill();
             _restoreSequence?.Kill();
             _restoreSequence = DOTween.Sequence();
@@ -176,7 +143,7 @@ namespace Game.Ingame
             return height <= Mathf.Epsilon ? 0f : (topY - _poses.GetDiePose(dieIndex).Position.y) / height;
         }
 
-        private void BurstDie(int dieIndex, bool hasRocket, int burstCount)
+        private void BurstDie(int dieIndex, bool hasRocket)
         {
             if (dieIndex >= _lineup.Count || dieIndex >= _poses.DieCount)
             {
@@ -197,8 +164,18 @@ namespace Game.Ingame
             var apex = new Vector2(
                 from.x + Random.Range(-_apexSideSpread, _apexSideSpread),
                 Mathf.Min(from.y + Random.Range(_apexRiseMin, _apexRiseMax), _apexMaxY));
-            int rocketBurstCount = IsBigRarity(dice) ? Mathf.RoundToInt(burstCount * BigRarityBurstFactor) : burstCount;
-            _fireworkLauncher.Launch(from, apex, color, rocketBurstCount);
+            _fireworkLauncher.Launch(from, apex, color, PickSize(dice));
+        }
+
+        private FireworkSize PickSize(DiceRow dice)
+        {
+            if (!IsBigRarity(dice) || Time.time < _nextBigBurstTime)
+            {
+                return FireworkSize.Small;
+            }
+
+            _nextBigBurstTime = Time.time + _bigBurstGapSeconds;
+            return FireworkSize.Big;
         }
 
         // Common 주사위는 흰색이라 폭죽 색을 무작위로 섞는다.
@@ -214,22 +191,7 @@ namespace Game.Ingame
                 return diceColor;
             }
 
-            return _fireworkColors[Random.Range(0, _fireworkColors.Length)];
-        }
-
-        private void StartFinale()
-        {
-            _screenBanner.ShowBanner(ClearBannerText, _clearBannerColor);
-            _gameFeel.FlashScreen(Color.white, _finaleFlashAlpha);
-            _gameFeel.AddScreenShake(_finaleScreenShake);
-        }
-
-        private void BurstOnScreen(Color color)
-        {
-            var position = new Vector2(
-                Random.Range(_finaleArea.xMin, _finaleArea.xMax),
-                Random.Range(_finaleArea.yMin, _finaleArea.yMax));
-            _fireworkLauncher.Explode(position, color, _finaleParticleCount, _finaleParticleMaxSpeed);
+            return _palette.PickRandom();
         }
 
         private void OnDestroy()

@@ -9,16 +9,17 @@ namespace Game.Effects
     public sealed class FireworkRocket : MonoBehaviour, IPoolable
     {
         [SerializeField] private SpriteRenderer _rocketRenderer;
-        [SerializeField] private float _riseSecondsMin = 0.6f;
-        [SerializeField] private float _riseSecondsMax = 0.95f;
+        [SerializeField] private Sprite[] _trailFrames;
+        [SerializeField, Min(1f)] private float _framesPerSecond = 18f;
 
         private Tween _riseTween;
 
-        public void Play(Vector2 from, Vector2 apex, Color color, Action<FireworkRocket, Vector2> onApex)
+        public void Play(Vector2 from, Vector2 apex, Color color, float riseSeconds, float scale, Action<FireworkRocket, Vector2> onApex)
         {
             transform.position = from;
+            transform.localScale = Vector3.one * scale;
+            transform.up = apex - from;
             _rocketRenderer.color = color;
-            float riseSeconds = UnityEngine.Random.Range(_riseSecondsMin, _riseSecondsMax);
             _riseTween = transform.DOMove(apex, riseSeconds)
                 .SetEase(Ease.OutQuad)
                 .OnComplete(() => onApex(this, apex));
@@ -29,6 +30,16 @@ namespace Game.Effects
         }
 
         public void OnReturnToPool()
+        {
+            _riseTween?.Kill();
+        }
+
+        private void Update()
+        {
+            _rocketRenderer.sprite = _trailFrames[(int)(Time.time * _framesPerSecond) % _trailFrames.Length];
+        }
+
+        private void OnDestroy()
         {
             _riseTween?.Kill();
         }

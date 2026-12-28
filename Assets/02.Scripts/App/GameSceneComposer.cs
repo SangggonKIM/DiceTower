@@ -43,6 +43,8 @@ namespace Game.App
         [SerializeField] private CoinBuyButtonView _rankUpCoinButton;
         [SerializeField] private QuantityRaiseEffects _purchaseQuantityRaiseEffects;
         [SerializeField] private QuantityRaiseEffects _rankUpQuantityRaiseEffects;
+        [SerializeField] private SelectedQuantityTooltipPresenter _purchaseQuantityTooltipPresenter;
+        [SerializeField] private SelectedQuantityTooltipPresenter _rankUpQuantityTooltipPresenter;
         [SerializeField] private ShopPanelSwitchView _shopPanelSwitchView;
         [SerializeField] private UpgradePanelView _upgradePanelView;
         [SerializeField] private AutoRollToggleView _autoRollToggleView;
@@ -64,6 +66,7 @@ namespace Game.App
         [SerializeField] private AugmentGoldTooltipPresenter _augmentGoldTooltipPresenter;
         [SerializeField] private DiceEffectTextRenderer _diceEffectTextRenderer;
         [SerializeField] private ClearView _clearView;
+        [SerializeField] private ClearStatsView _clearStatsView;
         [SerializeField] private DiceScoreboardView _diceScoreboardView;
         [SerializeField] private DiceShowcaseView _diceShowcaseView;
         [SerializeField] private MilestoneBeltView _milestoneBeltView;
@@ -83,7 +86,10 @@ namespace Game.App
         [SerializeField] private RankUpEffects _rankUpEffects;
         [SerializeField] private BeamSpawner _beamSpawner;
         [SerializeField] private GameSpeedToggleView _gameSpeedToggleView;
+        [SerializeField] private CameraKickView _cameraKickView;
+        [SerializeField] private FireworkBurstSpawner _fireworkBurstSpawner;
         [SerializeField] private FireworkLauncher _fireworkLauncher;
+        [SerializeField] private EndingFinale _endingFinale;
         [SerializeField] private EndingFireworks _endingFireworks;
         [SerializeField] private EndingHudHider _endingHudHider;
         [SerializeField] private EndingTubHider _endingTubHider;
@@ -94,7 +100,9 @@ namespace Game.App
         [SerializeField] private GiftBoxOpenEffects _giftBoxOpenEffects;
         [SerializeField] private ItemDieMarkRenderer _itemDieMarkRenderer;
         [SerializeField] private ItemCodexView _itemCodexView;
+        [SerializeField] private CodexDealView _codexDealView;
         [SerializeField] private SettingsView _settingsView;
+        [SerializeField] private PopupMotionView[] _popupMotions;
         [SerializeField] private GameSceneBgmPresenter _gameSceneBgmPresenter;
         [SerializeField] private BannerFireworkCelebration _celebration;
         [SerializeField] private RecordGoalCelebrationView _recordGoalCelebrationView;
@@ -219,6 +227,8 @@ namespace Game.App
             // 증강 선택창은 열릴 때 획득 카드가 열려 있는지 묻는다. 저장 기록에 남은 증강 선택이 있으면 연결 즉시 열리므로 획득 카드를 먼저 연결한다.
             _purchaseQuantityRaiseEffects.Construct(session.SfxPlayer);
             _rankUpQuantityRaiseEffects.Construct(session.SfxPlayer);
+            _purchaseQuantityTooltipPresenter.Construct(_diceShopManager);
+            _rankUpQuantityTooltipPresenter.Construct(_diceRankUpManager);
             _itemSwapEffects.Construct(session.SfxPlayer);
             _itemNewStampEffects.Construct(session.SfxPlayer);
             _lootShowView.Construct(session.SfxPlayer, session.BgmDucker);
@@ -230,6 +240,12 @@ namespace Game.App
             _itemTriggerEffects.Construct(rollService, potOfGoldTimer, _itemInventoryView, _screenBannerView, _gameFeelService, _flyingIconSpawner);
             _giftBoxOpenEffects.Construct(_giftBoxService, diceTub, _gameFeelService, _beamSpawner, _particleBurstSpawner, _floatingTextSpawner);
             _itemDieMarkRenderer.Construct(rollFlow, rollService, diceTub, _floatingTextSpawner);
+            foreach (PopupMotionView popupMotion in _popupMotions)
+            {
+                popupMotion.Construct(session.SfxPlayer);
+            }
+
+            _codexDealView.Construct(session.SfxPlayer);
             _itemCodexView.Construct(
                 _itemManager,
                 new EquipCodexItemUseCase(_itemManager, saveAfterPurchaseUseCase),
@@ -242,10 +258,13 @@ namespace Game.App
             _augmentGoldTooltipPresenter.Construct(_augmentManager);
             _augmentGlassSfxPresenter.Construct(session.SfxPlayer, _augmentGlassView, _augmentIceBoxView);
             _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);
-            _fireworkLauncher.Construct(_particleBurstSpawner, session.SfxPlayer);
+            _fireworkBurstSpawner.Construct(_gameFeelService, _cameraKickView);
+            _fireworkLauncher.Construct(session.SfxPlayer);
+            _endingFinale.Construct(_fireworkLauncher, _gameFeelService, _cameraKickView, _screenBannerView, session.SfxPlayer);
             _celebration.Construct(_screenBannerView, _fireworkLauncher, _worldCamera);
-            _endingFireworks.Construct(rollFlow, diceTub, _diceTubRenderer, _fireworkLauncher, _particleBurstSpawner, _gameFeelService, _screenBannerView);
-            _clearView.Construct(rollService, rollFlow, _gameFeelService, _endingFireworks);
+            _endingFireworks.Construct(rollFlow, diceTub, _diceTubRenderer, _fireworkLauncher, _particleBurstSpawner);
+            _clearStatsView.Construct(session.SfxPlayer);
+            _clearView.Construct(rollService, rollFlow, _gameFeelService, _endingFireworks, _fireworkLauncher);
             _endingHudHider.Construct(_clearView);
             _endingTubHider.Construct(_clearView);
             _gameSceneBgmPresenter.Construct(session.BgmPlayer, _clearView);
@@ -263,7 +282,7 @@ namespace Game.App
             _payoutArrowView.Construct(_payoutPresenter);
             _panelHatchView.Construct(hatchEntry, _diceTubSettings.Hatch.HatchSeconds);
             _rankUpEffects.Construct(rollFlow, diceTub, _diceTubRenderer, _diceTubRenderer, _beamSpawner, _particleBurstSpawner, _floatingTextSpawner, session.SfxPlayer);
-            _gameSpeedToggleView.Construct(new GameSpeedCycle(balance.SpeedOptions, _gameFeelService));
+            _gameSpeedToggleView.Construct(new GameSpeedCycle(balance.SpeedOptions, _gameFeelService), session.SfxPlayer);
             _rollSfxPresenter.Construct(session.SfxPlayer, session.SfxLoopPlayer, rollFlow, rollFlow, impactSensor, hatchEntry, balance.Gauge.MaxValue);
             _explosiveSfxPresenter.Construct(session.SfxPlayer, rollFlow);
             _hatchSfxPresenter.Construct(session.SfxPlayer, hatchEntry);

@@ -6,9 +6,11 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     // 버튼·단축키로 여닫는 팝업 공용 부품. 화면 View가 붙여 쓰고 열림·닫힘 이벤트만 받는다.
+    // 닫힘은 누른 순간 바로 알리고, 창 그림만 퇴장 연출이 끝난 뒤 꺼진다.
     public sealed class PopupToggle : MonoBehaviour
     {
         [SerializeField] private GameObject _popupRoot;
+        [SerializeField] private PopupMotionView _motion;
         [SerializeField] private Button _openButton;
         [SerializeField] private Button _closeButton;
         [SerializeField] private Key _toggleKey = Key.None;
@@ -17,19 +19,32 @@ namespace Game.UI
 
         public event Action OnClosed;
 
-        public bool IsOpen
+        public bool IsOpen { get; private set; }
+
+        private bool IsLocked { get; set; }
+
+        // 잠긴 동안에는 버튼과 단축키로 열리지 않는다.
+        public void Lock()
         {
-            get { return _popupRoot.activeSelf; }
+            IsLocked = true;
+            Close();
+        }
+
+        public void Unlock()
+        {
+            IsLocked = false;
         }
 
         public void Open()
         {
-            if (IsOpen)
+            if (IsOpen || IsLocked)
             {
                 return;
             }
 
+            IsOpen = true;
             _popupRoot.SetActive(true);
+            _motion.PlayEnter();
             OnOpened?.Invoke();
         }
 
@@ -40,7 +55,8 @@ namespace Game.UI
                 return;
             }
 
-            _popupRoot.SetActive(false);
+            IsOpen = false;
+            _motion.PlayExit(HidePopup);
             OnClosed?.Invoke();
         }
 
@@ -55,9 +71,14 @@ namespace Game.UI
             Open();
         }
 
-        private void Awake()
+        private void HidePopup()
         {
             _popupRoot.SetActive(false);
+        }
+
+        private void Awake()
+        {
+            HidePopup();
             _openButton.onClick.AddListener(Toggle);
             _closeButton.onClick.AddListener(Close);
         }

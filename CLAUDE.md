@@ -74,7 +74,7 @@ Assets/02.Scripts/
 
 ## AUTO·SPEED 버튼
 - `UI/Hud/AutoRoll`: 칩(`AutoRollChipView`)에 남은 시간, 옆에 7칸 게이지(`AutoRollGaugeView`), 해금 전에는 자물쇠(`AutoRollLockView`). 남은 시간은 `IAutoRollToggle.RemainingSeconds`만 읽고 화면에서 따로 세지 않는다. 그림은 `Tools/Art/auto-button.mjs`로 다시 만든다.
-- SPEED 버튼(`GameSpeedToggleView`)은 같은 판에 배속 글자와 계기판(`UI/Hud/Speed/SpeedDialView`)을 얹는다. 눈금 등과 바늘 각도는 배속 단계 수에 맞춰 정해지고, 단계 색은 `GameSpeedToggleView`, 바늘 움직임은 `SpeedDialView` 인스펙터에서 조절한다. 바늘은 각도마다 그린 55장짜리 시트이고 `Tools/Art/speed-button.mjs`로 다시 만든다.
+- SPEED 버튼(`GameSpeedToggleView`)은 같은 판에 배속 글자와 계기판(`UI/Hud/Speed/SpeedDialView`)을 얹는다. 눈금 등과 바늘 각도는 배속 단계 수에 맞춰 정해지고, 단계 색은 `GameSpeedToggleView`, 바늘 움직임은 `SpeedDialView` 인스펙터에서 조절한다. 배속이 바뀔 때 `sfx_speed_dial`이 나고 빠를수록 음이 높다. 바늘은 각도마다 그린 55장짜리 시트이고 `Tools/Art/speed-button.mjs`로 다시 만든다.
 
 ## 오디오
 - 구조: `Effects/Audio/AudioManager`가 모든 재생과 사용자 볼륨의 입구다. LoginScene 루트에 하나 있고(`SingletonBehaviour`, `DontDestroyOnLoad`) 씬이 바뀌어도 남는다.
@@ -137,7 +137,7 @@ Assets/02.Scripts/
 ## 말풍선
 - 강화·마일스톤·술잔 말풍선의 글자 재질과 움직임은 `07.Datas/TooltipLooks/tooltip_look_panel.asset`에서 정한다. 자리가 정해진 말풍선은 `PointedTooltipView`, 마우스 감지는 투명한 Image에 붙인 `HoverArea`를 쓴다.
 - 마일스톤 상자 둘은 배달마다 역할을 바꾸므로, 벨트의 왼쪽(현재 배수)·오른쪽(다음 배수) 자리에서 마우스를 받는다(`MilestoneTooltipPresenter`). 술잔은 얼음 뒤에서 받아 번 골드와 다음 증강 기준을 보인다(`AugmentGoldTooltipPresenter`).
-- 주사위 패널 점수판에 마우스를 올리면 보유 수, 다음 마일스톤까지 남은 수, 최대 수를 한 번에 보인다(`DiceCountTooltipPresenter`). 수량 버튼(줄이기, 늘리기, RESET, +10, MAX)은 얼마씩 바뀌는지 보이고, 구매·승급 패널이 말풍선 하나를 같이 쓴다(`QuantityTooltipPresenter`).
+- 주사위 패널 점수판에 마우스를 올리면 보유 수, 다음 마일스톤까지 남은 수, 최대 수를 한 번에 보인다(`DiceCountTooltipPresenter`). 수량 버튼(줄이기, 늘리기, RESET, +10, MAX)은 얼마씩 바뀌는지 보이고, 구매·승급 패널이 말풍선 하나를 같이 쓴다(`QuantityTooltipPresenter`). 수량 숫자(도미노)에 올리면 지금 고른 주사위 수를 보이고, 수량이 바뀌면 따라 바뀐다(`SelectedQuantityTooltipPresenter`).
 
 ## 점수판 숫자
 - 숫자 카드 그림(`Tools/Art/dice-board.mjs`)의 숫자는 흰색·회색이고, 색·빛·CRT는 `BoardCard` 셰이더가 자리별 머티리얼(`BoardOwned`, `BoardRemaining`, `BoardCapacity`)로 입힌다. 가운데 숫자는 어두운 보라라서 밝은 보랏빛을 뒤에 깔아 읽히게 한다.
@@ -162,6 +162,15 @@ Assets/02.Scripts/
 - 시각과 틱 음 상승은 `sfx_sync_timings`의 Item Draw, 코인 수·번쩍임·흔들림은 `LootShowView` 인스펙터, 빛줄기의 줄무늬와 CRT 세기는 `09.Materials/LootBeam.mat`에서 조절한다. 그림은 `Tools/Art/loot-show.mjs`로 다시 만든다.
 - 소리: 낙하 `sfx_gift_enter`, 덜컹 `sfx_milestone_charge`, 터짐 `sfx_chest_open`, 코인 `sfx_coin`, 릴 틱 `sfx_slot_tick`, 둘 중 먼저 멈춘 릴 `sfx_slot_stop`, 당첨 `sfx_slot_jackpot` 뒤에 기존 `sfx_item_get`과 NEW 도장.
 
+## 카지노 창(도감·설정·GAME CLEAR)과 아이템 칸
+- 세 창은 전구를 두른 같은 틀을 쓴다. 틀은 `Tools/Art/casino-cabinet.mjs`(획득 창과 공용), 나머지 그림은 `Tools/Art/casino-popups.mjs`로 다시 만들어 `04.Sprites/UI/CasinoPopup`에 둔다.
+- 열고 닫는 움직임은 `PopupMotionView`(`UI/Common/Motion`)가 낸다. `PopupToggle.IsOpen`은 닫는 순간 바로 false가 되고, 화면은 퇴장이 끝난 뒤 꺼진다.
+- 도감(`UI/Item/Codex`): 열 때마다 `CodexDealView`가 카드를 나눠 주고, 찾은 아이템만 앞면으로 뒤집힌다. 못 찾은 아이템은 뒷면으로 남는다. 찾은 수는 `CodexBulbRowView`의 전구가 보인다.
+- 설정: 볼륨은 칩이 구르는 LED 줄(`VolumeChipView`)이고 한 칸을 넘을 때마다 틱이 난다(음 높이는 `SettingsView` 인스펙터). 음소거는 `MuteSwitchView`.
+- GAME CLEAR: `ClearStatsView`가 통계를 한 줄씩 올리고, 마지막 줄 뒤에 코인과 KEEP ROLLING 버튼을 낸다.
+- 아이템 칸의 후광과 훑는 빛은 `ItemSlotDecorView`, 도감 버튼의 책장은 `CodexBookView`가 낸다.
+- 소리: 창이 열리고 닫힘 `sfx_popup_open`·`sfx_popup_close`(`PopupMotionView`가 직접 낸다. 새 창은 `GameSceneComposer`의 `_popupMotions`에 넣는다), 도감 카드 깔기 `sfx_card_spread`, 음소거 `sfx_mute_switch`(`ButtonSfxPresenter`의 `_silentToggles`로 클릭음을 뺀다). 나머지는 기존 효과음을 다시 쓴다(`sfx_card_flip`, `sfx_slot_tick`, `sfx_score_rise`, `sfx_slot_jackpot`).
+
 ## 화면 CRT
 - 게임 화면 전체의 약한 가로줄·가장자리 색 번짐·번지는 빛은 `09.Materials/ScreenCrt.mat`에서 조절한다(휘어짐 기본 0). `Settings/Renderer2D_Crt.asset`의 Full Screen Pass가 그리고, GameScene의 Main Camera만 이 렌더러(1번)를 쓴다. 로그인·로딩 화면에는 걸리지 않는다.
 
@@ -169,6 +178,14 @@ Assets/02.Scripts/
 - 통 안 주사위와 전시대 주사위는 `PixelDice` 셰이더(CRT 주사선, RGB 번짐, 네온 가장자리)로 그린다. 희귀도별 재질과 후광 세기는 `07.Datas/DiceLooks/dice_glows.asset`, 전시대 재질은 `dice_stand_looks.asset`에서 고른다. 효과 세기는 `DiceCrt`·`DicePrism` 머티리얼에서 조절한다.
 - Legendary(GENESIS)는 `DicePrism` 재질이라 테이블의 `Color` 대신 무지갯빛으로 칠한다. 셰이더를 못 쓰는 폭죽은 `PrismPalette`에서 색을 뽑는다.
 - 통 안 주사위의 움직임은 `DiceTubRenderer`가 그릴 때만 얹는다(물리와 눈은 그대로다). 부딪히면 젤리처럼 눌렸다 출렁이고(`DiceJellyMotion`), 굴리지 않을 때는 왼쪽에서 오른쪽으로 물결이 지나간다(`DiceIdleWave`). 세기와 간격은 `DiceTubRenderer` 인스펙터에서 조절한다.
+
+## 폭죽과 클리어 마무리
+- 폭죽은 미리 그린 그림(`Tools/Art/fireworks.mjs` → `04.Sprites/Effects/Fireworks`)을 넘겨 그린다. 그림에는 밝기와 둘째 색의 섞임만 들어 있고 색은 `PixelFirework` 셰이더가 입힌다. 모양별 장 수·속도는 `07.Datas/Fireworks/firework_style_*`, 색은 `firework_palette`에서 정한다.
+- 크기(`FireworkSize`: Small, Big, Giant)마다 쓰는 모양, 흔들림, 번쩍임, 줌, 기울임, 히트스톱, 볼륨은 `FireworkBurstSpawner` 인스펙터의 `_tiers`에서 정한다. 도감 완성과 NEW RECORD 축하(`BannerFireworkCelebration`)도 같은 폭죽을 쓴다.
+- 엔딩 순서: 주사위가 층별로 터짐(`EndingFireworks`) → 암전, 거대 폭죽, 16연발, 거대 폭죽 3발(`EndingFinale`) → 다 사그라든 뒤 통계 패널. 패널 뒤와 KEEP ROLLING 뒤에는 폭죽을 쏘지 않는다. `EndingFinale`의 `_giantRiseSeconds`는 Giant 단계의 로켓 상승 시간과 같아야 배너와 폭발이 맞는다.
+- 엔딩 동안 숨길 HUD와 열리지 않게 잠글 창(설정, 도감)은 `EndingHudHider` 인스펙터에 넣는다.
+- 소리: 암전 `sfx_lights_out`, 거대 로켓 `sfx_finale_rise`(끊기는 때가 폭발 순간에 오게 `EndingFinale`이 예약하고, 길이는 `_giantRisePitch`로 맞춘다), 거대 폭죽 `sfx_firework_giant`(Giant 단계의 `_ownBurstSfx`. 비운 단계는 공통 `sfx_firework_burst`).
+- 카메라 줌과 기울임은 `CameraKickView`(`ICameraKick`) 한 곳에서만 바꾼다. 흔들려도 화면 끝이 드러나지 않게 GameScene Main Camera의 배경색을 배경 그림 가장자리 색에 맞춰 두었다.
 
 ## 연출 글자
 - 배너, 게이지 등급, 떠오르는 글자, 보너스 줄, GIFT!, NEW!, JACKPOT, GAME CLEAR 같은 연출 글자는 글자 면은 본 화이트(`#F0E6CB`), 빛은 글자 색(vertex color)으로 그린다. 색은 팔레트(와인 `#65021E`, 마젠타 `#6E0752`, 빨강 `#8C272B`, 골드 `#BC9549`, 브론즈 `#A38052`, 틸 `#0A4C51`, 카키 `#C1BD8F`)에서 고른다. 골드 간판의 숫자는 따로 정한다.

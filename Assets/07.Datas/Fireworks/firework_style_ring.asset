@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca3a1a43b03a1e447843d3d81f9342a3, type: 3}
+  m_Name: firework_style_ring
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Effects.FireworkStyleData
+  _frames:
+  - {fileID: -1970480822, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: -775554834, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: 1358475867, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: -243113141, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: -1908419056, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: -445078859, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: 1818497636, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: 131458880, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: -168112456, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: -1535229361, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: 7137515369076905588, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: -14344814522248446, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: 1332144952127143953, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: -503402492984876741, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: 1941637728943351032, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: -4143087434384427667, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: -3986219155156496270, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  - {fileID: -5706271530869727866, guid: c24830d4560a1f442985cfb4c7bc072d, type: 3}
+  _framesPerSecond: 14.999999
