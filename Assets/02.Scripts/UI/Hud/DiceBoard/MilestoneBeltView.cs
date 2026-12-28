@@ -44,6 +44,7 @@ namespace Game.UI
         private IMilestoneCountdown _countdown;
         private GameState _state;
         private MilestoneSettings _milestone;
+        private IItemModifierSource _itemModifierSource;
         private IGameFeel _gameFeel;
         private int _maxDiceCount;
         private int _waitingChestIndex;
@@ -82,12 +83,19 @@ namespace Game.UI
             get { return _chests[(_waitingChestIndex + 1) % _chests.Length]; }
         }
 
-        public void Construct(IMilestoneCountdown countdown, GameState state, MilestoneSettings milestone, int maxDiceCount, IGameFeel gameFeel)
+        public void Construct(
+            IMilestoneCountdown countdown,
+            GameState state,
+            MilestoneSettings milestone,
+            int maxDiceCount,
+            IItemModifierSource itemModifierSource,
+            IGameFeel gameFeel)
         {
             _countdown = countdown;
             _state = state;
             _milestone = milestone;
             _maxDiceCount = maxDiceCount;
+            _itemModifierSource = itemModifierSource;
             _gameFeel = gameFeel;
             CompleteBinding();
         }
@@ -95,6 +103,7 @@ namespace Game.UI
         protected override void Subscribe()
         {
             _countdown.OnCountedDown += DeliverReachedMilestone;
+            _state.OnItemsChanged += RefreshCoin;
             _reachedDiceCount = _state.TotalDiceCount;
             ShowReached(_reachedDiceCount);
         }
@@ -102,6 +111,7 @@ namespace Game.UI
         protected override void Unsubscribe()
         {
             _countdown.OnCountedDown -= DeliverReachedMilestone;
+            _state.OnItemsChanged -= RefreshCoin;
             _delivering?.Kill();
         }
 
@@ -127,7 +137,7 @@ namespace Game.UI
 
             AppendCharge();
             float arriveTime = AppendRide();
-            InsertOpen(arriveTime - OpenLeadSeconds, EconomyCalculator.CalculateMilestoneMultiplier(_shownDiceCount, _milestone));
+            InsertOpen(arriveTime - OpenLeadSeconds, CalculateShownMultiplier());
         }
 
         private void AppendVanish()
@@ -198,6 +208,8 @@ namespace Game.UI
 
         private void FinishDelivery()
         {
+            // 배달하는 동안 아이템이 바뀌었으면 코인에는 출발할 때의 배수가 적혀 있다.
+            RefreshCoin();
             MilestoneChestView nextChest = OtherChest;
             _waitingChestIndex = (_waitingChestIndex + 1) % _chests.Length;
             if (HasNextMilestone(_shownDiceCount))
@@ -222,7 +234,7 @@ namespace Game.UI
             if (totalDiceCount >= _milestone.Interval)
             {
                 OtherChest.ShowOpen(_openChestX);
-                _coin.Show(EconomyCalculator.CalculateMilestoneMultiplier(totalDiceCount, _milestone), _coinPosition);
+                _coin.Show(CalculateShownMultiplier(), _coinPosition);
             }
             else
             {
@@ -238,6 +250,16 @@ namespace Game.UI
             {
                 WaitingChest.Hide();
             }
+        }
+
+        private void RefreshCoin()
+        {
+            _coin.ChangeMultiplier(CalculateShownMultiplier());
+        }
+
+        private double CalculateShownMultiplier()
+        {
+            return EconomyCalculator.CalculateMilestoneMultiplier(_shownDiceCount, _milestone, _itemModifierSource.CalculateModifiers().MilestoneBonus);
         }
 
         private bool HasNextMilestone(int totalDiceCount)

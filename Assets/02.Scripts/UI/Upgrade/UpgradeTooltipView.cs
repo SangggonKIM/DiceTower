@@ -7,13 +7,15 @@ namespace Game.UI
     {
         [Tooltip("말풍선 가운데가 올라갈 수 있는 가장 높은 곳(부모 기준 y).")]
         [SerializeField] private float _highestY = 300f;
+        [SerializeField] private TooltipLookData _look;
+        [SerializeField] private Color _lightColor = Color.white;
 
         public void Show(string upgradeName, string description, Transform row)
         {
-            ShowText(upgradeName, description);
             Vector3 localPosition = Root.localPosition;
             localPosition.y = Mathf.Round(Mathf.Min(_highestY, Root.parent.InverseTransformPoint(row.position).y));
             Root.localPosition = localPosition;
+            PopUp(upgradeName, description, _lightColor, _look.Look);
         }
     }
 }

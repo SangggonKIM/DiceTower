@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70df2f05fc6bfef45b66760691c3133a, type: 3}
+  m_Name: tooltip_look_panel
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TooltipLookData
+  _look:
+    _nameMaterial: {fileID: 2100000, guid: a7cef364c99c4aa48840392b71ecdd88, type: 2}
+    _descriptionMaterial: {fileID: 2100000, guid: 9041570fdeb717241ab9fe5b4153ece7, type: 2}
+    _popScale: 1.05
+    _tiltDegrees: 1.2
+    _popSeconds: 0.45
+    _hopHeight: 7
+    _nameWaveHeight: 1.3
+    _descriptionWaveHeight: 0.5
+    _waveSeconds: 2.2

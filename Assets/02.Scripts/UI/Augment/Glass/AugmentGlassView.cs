@@ -1,9 +1,7 @@
 using System;
 using DG.Tweening;
 using Game.Common;
-using Game.Core;
 using Game.Outgame.Augment;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,11 +10,8 @@ namespace Game.UI
     // 기획서 11절: 다음 증강까지의 게이지(로그 스케일)를 술잔에 찬 술로 보인다. 가득 차면 넘칠 듯 번쩍이고 바닥으로 빠진 뒤 다시 찬다.
     public sealed class AugmentGlassView : ViewBase, ILiquorSurface, ILiquorEvents
     {
-        private const string NextThresholdPrefix = "다음 ";
         private const float SameFillTolerance = 0.0005f;
 
-        [SerializeField] private TMP_Text _nextThresholdText;
-        [SerializeField] private TextPopMotion _nextThresholdPop;
         [SerializeField] private RectTransform _glass;
         [SerializeField] private Image _glassFront;
         [SerializeField] private LivingIconView _livingGlass;
@@ -127,19 +122,12 @@ namespace Game.UI
         private void RenderProgress()
         {
             AugmentProgress progress = _augmentManager.CalculateProgress();
-            _nextThresholdText.text = NextThresholdPrefix + NumberFormatter.Format(progress.NextThreshold);
-
             float fill = (float)progress.ProgressRatio;
             int reachedCount = CountReachedThresholds(progress);
             bool isFilledUp = reachedCount > _shownReachedCount;
             bool isSameFill = Mathf.Abs(fill - _targetFill) < SameFillTolerance;
             _shownReachedCount = reachedCount;
             _targetFill = fill;
-            if (isFilledUp)
-            {
-                _nextThresholdPop.Play();
-            }
-
             if (_isDraining)
             {
                 return;

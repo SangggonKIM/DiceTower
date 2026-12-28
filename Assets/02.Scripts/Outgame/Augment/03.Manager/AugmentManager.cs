@@ -57,7 +57,7 @@ namespace Game.Outgame.Augment
             int ownedCount = _state.AugmentIds.Count;
             double nextThreshold = CalculateThreshold(reachedCount);
             double ratio = CalculateProgressRatio(reachedCount, nextThreshold);
-            return new AugmentProgress(ownedCount, Math.Max(0, reachedCount - ownedCount), nextThreshold, ratio);
+            return new AugmentProgress(ownedCount, Math.Max(0, reachedCount - ownedCount), _state.TotalEarnedGold, nextThreshold, ratio);
         }
 
         public AugmentRow FindAugment(string augmentId)

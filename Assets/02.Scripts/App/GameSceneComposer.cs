@@ -61,11 +61,13 @@ namespace Game.App
         [SerializeField] private AugmentGlassView _augmentGlassView;
         [SerializeField] private AugmentIconLibrary _augmentIconLibrary;
         [SerializeField] private AugmentIceBoxView _augmentIceBoxView;
+        [SerializeField] private AugmentGoldTooltipPresenter _augmentGoldTooltipPresenter;
         [SerializeField] private DiceEffectTextRenderer _diceEffectTextRenderer;
         [SerializeField] private ClearView _clearView;
         [SerializeField] private DiceScoreboardView _diceScoreboardView;
         [SerializeField] private DiceShowcaseView _diceShowcaseView;
         [SerializeField] private MilestoneBeltView _milestoneBeltView;
+        [SerializeField] private MilestoneTooltipPresenter _milestoneTooltipPresenter;
         [SerializeField] private RollStatsView _rollStatsView;
         [SerializeField] private JackpotBoardView _jackpotBoardView;
         [SerializeField] private GameFeelService _gameFeelService;
@@ -234,6 +236,7 @@ namespace Game.App
             _settingsView.Construct(session.SettingsManager, session.ChangeVolumeUseCase, session.SfxPlayer, session.BgmMuffler);
             _augmentGlassView.Construct(_augmentManager);
             _augmentIceBoxView.Construct(_augmentManager, _augmentIconLibrary, session.State, _augmentGlassView);
+            _augmentGoldTooltipPresenter.Construct(_augmentManager);
             _augmentGlassSfxPresenter.Construct(session.SfxPlayer, _augmentGlassView, _augmentIceBoxView);
             _diceEffectTextRenderer.Construct(rollFlow, diceTub, _floatingTextSpawner);
             _fireworkLauncher.Construct(_particleBurstSpawner, session.SfxPlayer);
@@ -245,7 +248,8 @@ namespace Game.App
             _gameSceneBgmPresenter.Construct(session.BgmPlayer, _clearView);
             _diceScoreboardView.Construct(session.State, balance.Milestone, balance.MaxDiceCount, session.SfxPlayer, _gameFeelService);
             _diceShowcaseView.Construct(session.State, diceKindRoller, session.SfxPlayer);
-            _milestoneBeltView.Construct(_diceScoreboardView, session.State, balance.Milestone, balance.MaxDiceCount, _gameFeelService);
+            _milestoneBeltView.Construct(_diceScoreboardView, session.State, balance.Milestone, balance.MaxDiceCount, itemModifiers, _gameFeelService);
+            _milestoneTooltipPresenter.Construct(session.State, balance.Milestone, balance.MaxDiceCount, itemModifiers);
             _rollStatsView.Construct(session.State, rollService);
             _jackpotBoardView.Construct(_recordGoalManager, rollFlow, session.SfxPlayer);
             _recordGoalCelebrationView.Construct(_recordGoalManager, rollFlow, _celebration);

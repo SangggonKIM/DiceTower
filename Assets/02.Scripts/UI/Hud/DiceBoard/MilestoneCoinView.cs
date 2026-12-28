@@ -33,6 +33,11 @@ namespace Game.UI
             StartIdle();
         }
 
+        public void ChangeMultiplier(double multiplier)
+        {
+            _multiplierText.text = MultiplierPrefix + NumberFormatter.FormatMultiplier(multiplier);
+        }
+
         public void Hide()
         {
             _idle?.Kill();
@@ -64,7 +69,7 @@ namespace Game.UI
             _root.anchoredPosition = position;
             _root.localScale = Vector3.one;
             _body.localScale = Vector3.one;
-            _multiplierText.text = MultiplierPrefix + NumberFormatter.FormatMultiplier(multiplier);
+            ChangeMultiplier(multiplier);
             ShowTurn(0f);
         }
 
