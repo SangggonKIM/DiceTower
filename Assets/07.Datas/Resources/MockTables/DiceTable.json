@@ -1,9 +1,9 @@
 {
   "Dice": [
-    { "Id": "normal",    "Name": "Normal",    "Rarity": "Common",    "Weight": 70,  "GoldMult": 1, "FaceWeights": [1, 1, 1, 1, 1, 1], "Effect": "None",      "EffectTargetCount": 0, "EffectValue": 0, "RankUpTo": "lucky",     "Color": "#FFFFFF" },
-    { "Id": "lucky",     "Name": "Lucky",     "Rarity": "Uncommon",  "Weight": 20,  "GoldMult": 1, "FaceWeights": [1, 1, 1, 2, 2, 3], "Effect": "None",      "EffectTargetCount": 0, "EffectValue": 0, "RankUpTo": "golden",    "Color": "#39FF14" },
-    { "Id": "golden",    "Name": "Golden",    "Rarity": "Rare",      "Weight": 8,   "GoldMult": 2, "FaceWeights": [1, 1, 1, 1, 1, 1], "Effect": "None",      "EffectTargetCount": 0, "EffectValue": 0, "RankUpTo": "explosive", "Color": "#FFD700" },
-    { "Id": "explosive", "Name": "Explosive", "Rarity": "Epic",      "Weight": 1.8, "GoldMult": 1, "FaceWeights": [1, 1, 1, 1, 1, 1], "Effect": "Explosive", "EffectTargetCount": 2, "EffectValue": 1, "RankUpTo": "",          "Color": "#FF2BD6" },
-    { "Id": "genesis",   "Name": "Genesis",   "Rarity": "Legendary", "Weight": 0.2, "GoldMult": 1, "FaceWeights": [1, 1, 1, 1, 1, 1], "Effect": "Genesis",   "EffectTargetCount": 0, "EffectValue": 0, "RankUpTo": "",          "Color": "#C8A8FF" }
+    { "Id": "normal",    "Name": "Normal",    "Description": "특별한 능력이 없는 기본 주사위",             "Rarity": "Common",    "Weight": 70,  "GoldMult": 1, "FaceWeights": [1, 1, 1, 1, 1, 1], "Effect": "None",      "EffectTargetCount": 0, "EffectValue": 0, "RankUpTo": "lucky",     "Color": "#FFFFFF" },
+    { "Id": "lucky",     "Name": "Lucky",     "Description": "높은 눈이 잘 나온다\n(4, 5는 2배, 6은 3배)", "Rarity": "Uncommon",  "Weight": 20,  "GoldMult": 1, "FaceWeights": [1, 1, 1, 2, 2, 3], "Effect": "None",      "EffectTargetCount": 0, "EffectValue": 0, "RankUpTo": "golden",    "Color": "#39FF14" },
+    { "Id": "golden",    "Name": "Golden",    "Description": "이 주사위의 골드 x2",                  "Rarity": "Rare",      "Weight": 8,   "GoldMult": 2, "FaceWeights": [1, 1, 1, 1, 1, 1], "Effect": "None",      "EffectTargetCount": 0, "EffectValue": 0, "RankUpTo": "explosive", "Color": "#FFD700" },
+    { "Id": "explosive", "Name": "Explosive", "Description": "멈추면 가까운 주사위 2개의 눈 +1\n(최대 6)",   "Rarity": "Epic",      "Weight": 1.8, "GoldMult": 1, "FaceWeights": [1, 1, 1, 1, 1, 1], "Effect": "Explosive", "EffectTargetCount": 2, "EffectValue": 1, "RankUpTo": "",          "Color": "#FF2BD6" },
+    { "Id": "genesis",   "Name": "Genesis",   "Description": "나온 눈만큼 공짜 주사위를 얻는다"       ,     "Rarity": "Legendary", "Weight": 0.2, "GoldMult": 1, "FaceWeights": [1, 1, 1, 1, 1, 1], "Effect": "Genesis",   "EffectTargetCount": 0, "EffectValue": 0, "RankUpTo": "",          "Color": "#C8A8FF" }
   ]
 }

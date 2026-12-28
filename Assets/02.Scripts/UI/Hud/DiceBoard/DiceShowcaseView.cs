@@ -17,6 +17,7 @@ namespace Game.UI
         [SerializeField] private DiceStandView[] _stands;
         [SerializeField] private DiceStandLookTable _looks;
         [SerializeField] private DiceArrivalTierTable _arrivalTiers;
+        [SerializeField] private DiceTooltipView _tooltip;
 
         [Header("유리가 울리는 소리")]
         [SerializeField] private SfxData _arrivalSfx;
@@ -49,8 +50,11 @@ namespace Game.UI
             RenderProbabilities(null, 0);
             foreach (KeyValuePair<string, DiceStandView> stand in _standByDiceId)
             {
+                stand.Value.OnHoverChanged += ShowTooltip;
                 ShowCount(stand.Key, stand.Value);
             }
+
+            _tooltip.Hide();
         }
 
         protected override void Unsubscribe()
@@ -58,6 +62,12 @@ namespace Game.UI
             _state.OnUpgradeLevelChanged -= RenderProbabilities;
             _state.OnDiceCountChanged -= RenderArrivedDice;
             _ringing?.Kill();
+            foreach (DiceStandView stand in _standByDiceId.Values)
+            {
+                stand.OnHoverChanged -= ShowTooltip;
+            }
+
+            _tooltip.Hide();
         }
 
         // LUCK 강화로 확률이 바뀌어도 자리가 바뀌지 않게 강화가 없는 가중치로 줄을 세운다.
@@ -121,6 +131,18 @@ namespace Game.UI
             {
                 SfxShape shape = _arrivalIntensity.ShapeAtIntensity(_arrivalStrengths[_arrivalStrengths.Count - 1 - order]);
                 _ringing.InsertCallback(order * _arrivalGapSeconds, () => _sfxPlayer.PlaySfx(_arrivalSfx, shape));
+            }
+        }
+
+        private void ShowTooltip(DiceStandView stand, bool isHovered)
+        {
+            if (isHovered)
+            {
+                _tooltip.Show(stand.Dice, stand.DiceColor, (RectTransform)stand.transform);
+            }
+            else
+            {
+                _tooltip.Hide();
             }
         }
 

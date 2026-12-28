@@ -20,6 +20,13 @@ Shader "DiceTower/Text/NeonGlow"
         _ScanlineSpacing ("Scanline Spacing (canvas units)", Float) = 6
         _ColorSplit ("Color Split (screen pixels)", Range(0, 4)) = 0
         _Flicker ("Flicker", Range(0, 0.5)) = 0
+        [Header(Prism and Sheen)]
+        _Prism ("Prism (replaces the text color)", Range(0, 1)) = 0
+        _PrismSpeed ("Prism Speed", Float) = 0.25
+        _PrismLength ("Prism Length (canvas units)", Float) = 160
+        _SheenStrength ("Sheen Strength", Range(0, 1)) = 0
+        _SheenSeconds ("Sheen Seconds", Float) = 2.5
+        _SheenLength ("Sheen Gap (canvas units)", Float) = 420
 
         // TextMeshPro가 이름으로 찾는 값. 아틀라스 여백을 끝까지 써야 글로우가 잘리지 않아서 _OutlineWidth를 1로 둔다.
         [HideInInspector] _FaceDilate ("Face Dilate", Range(-1, 1)) = 0
@@ -77,6 +84,10 @@ Shader "DiceTower/Text/NeonGlow"
             #pragma fragment frag
             #include "UnityCG.cginc"
             #include "UnityUI.cginc"
+            #include "PrismColor.hlsl"
+
+            static const float PrismSteps = 14;
+            static const float SheenWidth = 14;
 
             // 아틀라스 글자 여백의 끝에서도 거리값이 0이 아니라서, 이 값 밑은 버려야 글자 칸의 네모가 비치지 않는다.
             static const half AtlasPaddingValue = 0.1;
@@ -97,6 +108,12 @@ Shader "DiceTower/Text/NeonGlow"
             float _ScanlineSpacing;
             half _ColorSplit;
             half _Flicker;
+            half _Prism;
+            float _PrismSpeed;
+            float _PrismLength;
+            half _SheenStrength;
+            float _SheenSeconds;
+            float _SheenLength;
             int _UIVertexColorAlwaysGammaSpace;
 
             struct Varyings
@@ -104,7 +121,7 @@ Shader "DiceTower/Text/NeonGlow"
                 float4 position : SV_POSITION;
                 half4 color : COLOR;
                 float2 uv : TEXCOORD0;
-                float height : TEXCOORD1;
+                float2 place : TEXCOORD1;
             };
 
             Varyings vert(float4 vertex : POSITION, float4 color : COLOR, float4 uv : TEXCOORD0)
@@ -118,7 +135,7 @@ Shader "DiceTower/Text/NeonGlow"
                 output.position = UnityObjectToClipPos(vertex);
                 output.color = color * _FaceColor;
                 output.uv = uv.xy;
-                output.height = vertex.y;
+                output.place = vertex.xy;
                 return output;
             }
 
@@ -140,14 +157,23 @@ Shader "DiceTower/Text/NeonGlow"
                 half3 face = saturate((splitDistances - edge) / max(fwidth(distanceValue), 0.0001) + 0.5);
                 half nearness = saturate((distanceValue - AtlasPaddingValue) / (edge - AtlasPaddingValue));
 
+                float slant = input.place.x + input.place.y * 0.6;
+                half3 prismColor = PrismColor(floor(slant / _PrismLength * PrismSteps) / PrismSteps - _Time.y * _PrismSpeed);
+                half3 textColor = lerp(input.color.rgb, prismColor, _Prism);
+                half sheen = step(frac(slant / _SheenLength - _Time.y / _SheenSeconds) * _SheenLength, SheenWidth) * _SheenStrength;
+
                 half breath = 1 - _HaloBreath * (0.5 + 0.5 * sin(_Time.y / _HaloBreathSeconds * 6.2832));
                 half halo = pow(nearness, _HaloFalloff) * _HaloStrength * breath;
-                half3 haloColor = lerp(input.color.rgb, _HaloColor.rgb, _HaloColor.a) * _HaloGain;
+                // 글자 면과 똑같이 밝으면 글자가 묻혀서, 무지개 빛은 제곱해 짙게 깐다.
+                half3 haloSource = lerp(input.color.rgb, prismColor * prismColor, _Prism);
+                half3 haloColor = lerp(haloSource, _HaloColor.rgb, _HaloColor.a) * _HaloGain;
                 // 글자 바로 옆만 어둡게 눌러 밝은 주사위 위에서도 글자가 읽힌다.
                 haloColor *= lerp(1, _RimBrightness, smoothstep(0.45, 1, nearness));
-                half3 faceColor = lerp(lerp(input.color.rgb, 1, _FaceWhiten), _FaceTint.rgb, _FaceTint.a);
+                half3 faceColor = lerp(lerp(textColor, 1, _FaceWhiten), _FaceTint.rgb, _FaceTint.a);
+                faceColor = lerp(faceColor, 1, sheen);
+                haloColor *= 1 + sheen;
 
-                half3 lit = lerp(haloColor * halo, faceColor, face) * crtBrightness(input.height);
+                half3 lit = lerp(haloColor * halo, faceColor, face) * crtBrightness(input.place.y);
                 return half4(lit, lerp(halo, 1, max(face.r, max(face.g, face.b)))) * input.color.a;
             }
             ENDHLSL

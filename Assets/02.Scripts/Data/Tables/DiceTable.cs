@@ -128,6 +128,7 @@ namespace Game.Data
     {
         public string Id;
         public string Name;
+        public string Description;
         public string Rarity;
 
         // 상대 가중치라 합이 100일 필요는 없다.

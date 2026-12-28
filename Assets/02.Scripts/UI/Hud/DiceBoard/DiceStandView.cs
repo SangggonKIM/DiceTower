@@ -1,13 +1,15 @@
+using System;
 using DG.Tweening;
 using Game.Core;
 using Game.Data;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Game.UI
 {
     // 유리 전시대 하나. 유리 안에 주사위가 떠다니고, 받침 전광판에 등장 확률과 보유 개수를 보인다.
-    public sealed class DiceStandView : MonoBehaviour
+    public sealed class DiceStandView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         private const string CountPrefix = "x";
         private const float DimmestLight = 0.55f;
@@ -45,8 +47,18 @@ namespace Game.UI
         private float _pulse;
         private int _shownCount;
 
+        public event Action<DiceStandView, bool> OnHoverChanged;
+
+        public DiceRow Dice { get; private set; }
+
+        public Color DiceColor
+        {
+            get { return _diceColor; }
+        }
+
         public void Exhibit(DiceRow dice, DiceStandLook look, float firstDelay)
         {
+            Dice = dice;
             _look = look;
             _diceColor = ColorUtility.TryParseHtmlString(dice.Color, out Color parsedColor) ? parsedColor : Color.white;
             _diceImage.color = _diceColor;
@@ -91,6 +103,16 @@ namespace Game.UI
                 .OnComplete(StandStill);
             int pieceCount = Mathf.RoundToInt(_pieces.PieceCapacity * strength);
             _pieces.Burst(pieceCount, Mathf.Lerp(_maxPieceDistance * 0.5f, _maxPieceDistance, strength));
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            OnHoverChanged?.Invoke(this, true);
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            OnHoverChanged?.Invoke(this, false);
         }
 
         private void OnEnable()
