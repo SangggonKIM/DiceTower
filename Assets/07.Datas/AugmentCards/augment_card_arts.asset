@@ -1,0 +1,194 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d98c662e06e57fc468674de822552691, type: 3}
+  m_Name: augment_card_arts
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.AugmentCardArtData
+  _arts:
+  - _augmentId: odd_rush
+    _cardSprite: {fileID: 21300000, guid: 9de4af79ef103d04fa1ddbb512432054, type: 3}
+    _loopFrames:
+    - {fileID: 2043280890, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: -1919202127, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: 1144587436, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: -1618170458, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: 223000019, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: 1042470443, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: 608170753, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: -616902821, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: -277301329, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: 249831642, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: 1511274233, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: 845606398, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: 1604751539, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: -1437214659, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: -1544074687, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    - {fileID: 24210694, guid: 0ccf7dd7954eedd4fa5bccd72d9e8d40, type: 3}
+    _highlightWords:
+    - "\uD640\uC218"
+    _nameColor: {r: 1, g: 0.49803922, b: 0.4392157, a: 1}
+  - _augmentId: even_flow
+    _cardSprite: {fileID: 21300000, guid: fedf0227a43774a4a90291bffa45dd55, type: 3}
+    _loopFrames:
+    - {fileID: 411634135, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: 1399140666, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: 1934773568, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: 487101605, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: 1180968388, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: -549750487, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: 273006695, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: -1122702701, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: 631187836, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: 2045639128, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: -1011131572, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: -1890380252, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: 2142267436, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: 220198078, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: -1141687462, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    - {fileID: 1248654824, guid: dfc6daf3f41ce1740ac5587244a48166, type: 3}
+    _highlightWords:
+    - "\uC9DD\uC218"
+    _nameColor: {r: 0.4862745, g: 0.76862746, b: 1, a: 1}
+  - _augmentId: yacht_club
+    _cardSprite: {fileID: 21300000, guid: 0047f1d56e4ee6644afd666f6642c38d, type: 3}
+    _loopFrames:
+    - {fileID: 1218983616, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: 861581014, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: 969713916, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: 314728426, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: 1502241510, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: -884395299, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: -142861140, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: 1418522870, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: 881694170, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: 60771358, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: 581022929, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: -809055853, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: 1042954863, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: -1026851105, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: -1921055101, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    - {fileID: 15067613, guid: a600ce2f3c9957848bcce88a7bd96be7, type: 3}
+    _highlightWords:
+    - Yacht
+    _nameColor: {r: 1, g: 0.6901961, b: 0.36078432, a: 1}
+  - _augmentId: full_house_plus
+    _cardSprite: {fileID: 21300000, guid: 29bf2dc3abcf99b4c9d022a7d8dc9336, type: 3}
+    _loopFrames:
+    - {fileID: -1851924323, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: -1403415008, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: -2058537054, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: -92600219, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: 2035082349, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: -29202009, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: -1292310753, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: 1386405883, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: 1974517209, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: 1912181185, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: -1143526849, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: 418479951, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: 897840004, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: -184708757, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: -1315966327, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    - {fileID: 1662048405, guid: d7ce82b9e07555d4c8fe93e80e86c134, type: 3}
+    _highlightWords:
+    - Full House
+    _nameColor: {r: 0.78039217, g: 0.60784316, b: 1, a: 1}
+  - _augmentId: straight_plus
+    _cardSprite: {fileID: 21300000, guid: dd1135ff503c9b94eb08b09f4d839581, type: 3}
+    _loopFrames:
+    - {fileID: -824919832, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: 1311110391, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: 372119877, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: -941406217, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: -978016604, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: 819702486, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: 1454375409, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: 901160602, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: 1514963131, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: 994545636, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: 1078609607, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: -150725207, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: -823708029, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: 158289327, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: 922330724, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    - {fileID: -2052304944, guid: f3c17cbe248f71c4fa98a164c20329d2, type: 3}
+    _highlightWords:
+    - Straight
+    _nameColor: {r: 0.49803922, g: 0.8784314, b: 0.5411765, a: 1}
+  - _augmentId: group_up
+    _cardSprite: {fileID: 21300000, guid: 276c0a04c575a694a8ba79a4f12cb3fa, type: 3}
+    _loopFrames:
+    - {fileID: 563313082, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: -983935735, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: -767523312, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: 1383556416, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: -714323634, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: 1480193891, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: 965495953, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: -997131209, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: -481836706, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: 470004256, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: -2899473, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: 656135893, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: -1890631624, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: -790391762, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: 18472241, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    - {fileID: -440658778, guid: 5f1c99834ab7bf94eac7e3e1bf25707e, type: 3}
+    _highlightWords:
+    - Pair
+    - Triple
+    - Four
+    _nameColor: {r: 0.70980394, g: 0.54901963, b: 1, a: 1}
+  - _augmentId: midas
+    _cardSprite: {fileID: 21300000, guid: c09b6f67406b77e438b9b67cfa85e53a, type: 3}
+    _loopFrames:
+    - {fileID: 1244477827, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: -237989681, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: -1554553402, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: -200525381, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: -1051109547, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: 393563730, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: 763306711, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: -257346532, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: 1221303206, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: 125252164, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: -159405722, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: 1709135452, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: 1115557622, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: -122181319, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: 1606585122, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    - {fileID: -1024945796, guid: a02ba34a896c3ad42b19e0c1e072285f, type: 3}
+    _highlightWords:
+    - Golden
+    _nameColor: {r: 1, g: 0.8156863, b: 0.3529412, a: 1}
+  - _augmentId: lucky_six
+    _cardSprite: {fileID: 21300000, guid: 64ecd684a54e9264eb000776d85720f9, type: 3}
+    _loopFrames:
+    - {fileID: -11739125, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: -1278289782, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: -97903133, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: -411262203, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: 1735370400, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: -1864693956, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: -1194466634, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: -2101168719, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: -783146258, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: -268011159, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: -1381693370, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: -2038487342, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: -2085532867, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: 1725440189, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: -196740987, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    - {fileID: -412028065, guid: ca33c13096dbaf84289e0b5a21fc61e0, type: 3}
+    _highlightWords:
+    - "\uC801\uB9BD"
+    - "\uC7AC\uAD74\uB9BC"
+    _nameColor: {r: 0.49803922, g: 0.8784314, b: 0.3529412, a: 1}

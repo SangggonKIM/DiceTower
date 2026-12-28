@@ -223,7 +223,7 @@ namespace Game.App
             _itemRewardView.Construct(_itemManager, claimItemUseCase, saveAfterPurchaseUseCase, _itemIconLibrary, rollFlow, _clearView);
             // 연결 즉시 열리는 선택창의 소리도 나도록 소리를 먼저 연결한다.
             _augmentSfxPresenter.Construct(session.SfxPlayer, _augmentChoiceView, session.State);
-            _augmentChoiceView.Construct(_augmentManager, _augmentIconLibrary, pickAugmentUseCase, saveAfterPurchaseUseCase, rollFlow, new IModalScreen[] { _clearView, _itemRewardView });
+            _augmentChoiceView.Construct(_augmentManager, _augmentIconLibrary, pickAugmentUseCase, saveAfterPurchaseUseCase, rollFlow, new IModalScreen[] { _clearView, _itemRewardView }, session.SfxPlayer);
             _itemInventoryView.Construct(_itemManager, _itemIconLibrary, rollService, session.State, potOfGoldTimer);
             _itemTriggerEffects.Construct(rollService, potOfGoldTimer, _itemInventoryView, _screenBannerView, _gameFeelService, _flyingIconSpawner);
             _giftBoxOpenEffects.Construct(_giftBoxService, diceTub, _gameFeelService, _beamSpawner, _particleBurstSpawner, _floatingTextSpawner);

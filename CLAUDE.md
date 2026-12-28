@@ -148,6 +148,16 @@ Assets/02.Scripts/
 - 잔 안쪽 모양은 `09.Materials/WhiskyLiquor.mat` 값 하나로 셰이더와 `GlassShape`가 같이 쓴다. 잔 그림(`Tools/Art/augment-glass.mjs`)을 바꾸면 이 값도 맞춘다. 수면 식은 셰이더의 `surface`와 `LiquorPose.SurfaceAt`이 같아야 한다.
 - 술잔 아래 좌표와 크기는 모두 술잔 그림의 픽셀 단위다(`Glass` 오브젝트가 3배 확대). 출렁임·시간·물방울은 `AugmentGlassView`, 떠 있는 느낌은 `AugmentIce` 프리팹 인스펙터에서 조절한다.
 
+## 증강 카드(선택창)
+- 선택창은 `AugmentHandView`(`UI/Augment`)가 나눠 주기 → 고르기 → 받기 순서로 움직인다. 고르는 단계가 아니면 입력을 받지 않고, 받는 연출이 끝난 뒤에 `AugmentChoiceView`가 증강을 더한다. 연출은 모두 배속·일시정지와 무관한 실제 시간이다.
+- 카드 한 장은 역할별로 나뉜다(`UI/Augment/Card`): 제자리 자세 `CardPoseMotion`, 자리를 오가는 움직임 `CardTravelMotion`, 빛 `CardFaceLight`(머티리얼 복사본은 여기서만 만든다), 원근 기울임 `CardTiltMesh`, 앞뒷면과 그림 속 움직임 `AugmentCardFaceView`. 시간·각도·크기는 `07.Datas/AugmentCards/augment_card_feel.asset`에서 조절한다.
+- 증강 Id와 카드 그림·강조 단어·이름 색은 `augment_card_arts.asset`에서 잇는다. 여기에 없는 증강은 예전 아이콘 카드로 보인다.
+- 그림(카드 8장, 16장짜리 동작 시트, 뒷면, NEW! 딱지, 받기 버튼)은 `Tools/Art/augment-cards.mjs`로 다시 만든다. 시트는 96×136 격자로 자른다.
+- 소리: 내려앉을 때 `sfx_card_deal`, 뒤집힐 때 `sfx_card_flip`(점수판 넘김과 같은 녹음), 열림과 받기는 기존 `AugmentSfxPresenter`.
+
+## 화면 CRT
+- 게임 화면 전체의 약한 가로줄·가장자리 색 번짐·번지는 빛은 `09.Materials/ScreenCrt.mat`에서 조절한다(휘어짐 기본 0). `Settings/Renderer2D_Crt.asset`의 Full Screen Pass가 그리고, GameScene의 Main Camera만 이 렌더러(1번)를 쓴다. 로그인·로딩 화면에는 걸리지 않는다.
+
 ## 주사위 셰이더
 - 통 안 주사위와 전시대 주사위는 `PixelDice` 셰이더(CRT 주사선, RGB 번짐, 네온 가장자리)로 그린다. 희귀도별 재질과 후광 세기는 `07.Datas/DiceLooks/dice_glows.asset`, 전시대 재질은 `dice_stand_looks.asset`에서 고른다. 효과 세기는 `DiceCrt`·`DicePrism` 머티리얼에서 조절한다.
 - Legendary(GENESIS)는 `DicePrism` 재질이라 테이블의 `Color` 대신 무지갯빛으로 칠한다. 셰이더를 못 쓰는 폭죽은 `PrismPalette`에서 색을 뽑는다.

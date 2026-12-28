@@ -21,18 +21,16 @@ namespace Game.UI
 
         [SerializeField] private GameObject _popupRoot;
         [SerializeField] private TMP_Text _titleText;
-        [SerializeField] private AugmentCardView _cardPrefab;
-        [SerializeField] private Transform _cardParent;
+        [SerializeField] private AugmentHandView _hand;
         [SerializeField] private TimedStatusText _statusText;
 
-        private readonly List<AugmentCardView> _cards = new List<AugmentCardView>();
         private AugmentManager _augmentManager;
         private IAugmentIconLookup _iconLookup;
         private PickAugmentUseCase _pickAugmentUseCase;
         private SaveAfterPurchaseUseCase _saveAfterPurchaseUseCase;
         private IRollFlowEvents _rollEvents;
         private IReadOnlyList<IModalScreen> _screensAbove;
-        private bool _isPicking;
+        private AugmentOffer _dealtOffer;
 
         public event Action OnOpened;
 
@@ -44,7 +42,8 @@ namespace Game.UI
             PickAugmentUseCase pickAugmentUseCase,
             SaveAfterPurchaseUseCase saveAfterPurchaseUseCase,
             IRollFlowEvents rollEvents,
-            IReadOnlyList<IModalScreen> screensAbove)
+            IReadOnlyList<IModalScreen> screensAbove,
+            ISfxPlayer sfxPlayer)
         {
             _screensAbove = screensAbove;
             _augmentManager = augmentManager;
@@ -52,12 +51,13 @@ namespace Game.UI
             _pickAugmentUseCase = pickAugmentUseCase;
             _saveAfterPurchaseUseCase = saveAfterPurchaseUseCase;
             _rollEvents = rollEvents;
-            EnsureCardCount(_augmentManager.ChoiceCount);
+            _hand.Construct(sfxPlayer, _augmentManager.ChoiceCount);
             CompleteBinding();
         }
 
         protected override void Subscribe()
         {
+            _hand.OnClaimed += PickAugment;
             _augmentManager.OnOfferChanged += RenderPopup;
             _rollEvents.OnPhaseChanged += RenderPopupByPhase;
             _saveAfterPurchaseUseCase.OnSavingChanged += RenderPopupBySaving;
@@ -71,6 +71,7 @@ namespace Game.UI
 
         protected override void Unsubscribe()
         {
+            _hand.OnClaimed -= PickAugment;
             _augmentManager.OnOfferChanged -= RenderPopup;
             _rollEvents.OnPhaseChanged -= RenderPopupByPhase;
             _saveAfterPurchaseUseCase.OnSavingChanged -= RenderPopupBySaving;
@@ -92,12 +93,20 @@ namespace Game.UI
 
         private void RenderPopup()
         {
+            // 받는 연출 중에는 창을 그대로 두고, 연출이 끝나 증강이 더해질 때 다시 그린다.
+            if (_hand.IsClaiming)
+            {
+                return;
+            }
+
             bool wasOpen = IsRollBlocked;
             AugmentOffer offer = _augmentManager.CurrentOffer;
             IsRollBlocked = offer != null && _rollEvents.Phase == RollPhase.Idle && !IsAnyScreenAboveOpen();
             _popupRoot.SetActive(IsRollBlocked);
             if (!IsRollBlocked)
             {
+                _dealtOffer = null;
+                _hand.Clear();
                 return;
             }
 
@@ -107,18 +116,23 @@ namespace Game.UI
             }
 
             _titleText.text = TitleLabel + PendingCountPrefix + _augmentManager.CalculateProgress().PendingPickCount;
-            EnsureCardCount(offer.Choices.Count);
-            bool isPickable = !_saveAfterPurchaseUseCase.IsSaving;
-            for (int cardIndex = 0; cardIndex < _cards.Count; cardIndex++)
+            _hand.SetClaimable(!_saveAfterPurchaseUseCase.IsSaving);
+            if (_dealtOffer != offer)
             {
-                bool hasChoice = cardIndex < offer.Choices.Count;
-                _cards[cardIndex].gameObject.SetActive(hasChoice);
-                if (hasChoice)
-                {
-                    AugmentRow augment = offer.Choices[cardIndex];
-                    _cards[cardIndex].Render(augment, _iconLookup.FindIcon(augment), _augmentManager.CountStacks(augment.Id), isPickable);
-                }
+                _dealtOffer = offer;
+                _hand.Deal(ListOfferedAugments(offer));
             }
+        }
+
+        private List<OfferedAugment> ListOfferedAugments(AugmentOffer offer)
+        {
+            var offeredAugments = new List<OfferedAugment>(offer.Choices.Count);
+            foreach (AugmentRow augment in offer.Choices)
+            {
+                offeredAugments.Add(new OfferedAugment(augment, _iconLookup.FindIcon(augment), _augmentManager.CountStacks(augment.Id)));
+            }
+
+            return offeredAugments;
         }
 
         private bool IsAnyScreenAboveOpen()
@@ -134,33 +148,21 @@ namespace Game.UI
             return false;
         }
 
-        private void EnsureCardCount(int choiceCount)
-        {
-            while (_cards.Count < choiceCount)
-            {
-                AugmentCardView card = Instantiate(_cardPrefab, _cardParent); // allow-instantiate: 선택지 수(테이블 ChoiceCount)만큼 한 번만 만든다
-                card.Bind(_cards.Count, PickAugment);
-                _cards.Add(card);
-            }
-        }
-
         private void PickAugment(int choiceIndex)
         {
             PickAndReportAsync(choiceIndex).Forget();
         }
 
-        // 고르면 창이 바로 닫히므로, 고른 카드가 커졌다 돌아올 시간을 준 뒤에 처리한다.
+        // 받는 연출 중에 다른 저장이 시작됐으면 끝난 뒤에 더한다. 카드는 이미 사라져서 다시 고를 수 없다.
         private async Task PickAndReportAsync(int choiceIndex)
         {
-            if (_isPicking)
+            AugmentPickResult result = await _pickAugmentUseCase.PickAugmentAsync(choiceIndex, destroyCancellationToken);
+            while (result.Status == AugmentPickStatus.AlreadySaving)
             {
-                return;
+                await Awaitable.NextFrameAsync(destroyCancellationToken);
+                result = await _pickAugmentUseCase.PickAugmentAsync(choiceIndex, destroyCancellationToken);
             }
 
-            _isPicking = true;
-            await Awaitable.WaitForSecondsAsync(ConfirmButton.PulseSeconds, destroyCancellationToken);
-            _isPicking = false;
-            AugmentPickResult result = await _pickAugmentUseCase.PickAugmentAsync(choiceIndex, destroyCancellationToken);
             if (result.Status == AugmentPickStatus.PickedButSaveFailed)
             {
                 _statusText.Show(StatusMessages.PurchaseSaveFailed);
