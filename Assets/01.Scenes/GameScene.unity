@@ -12607,7 +12607,7 @@ MonoBehaviour:
   _glowPulseSeconds: 1.6
   _lockedLetterColor: {r: 0.55, g: 0.16, b: 0.17, a: 1}
   _lockedPaperColor: {r: 0.62, g: 0.58, b: 0.6, a: 1}
-  _gradePaperColor: {r: 0.16470589, g: 0.11372549, b: 0.24705882, a: 1}
+  _gradePaperBrightness: 0.85
 --- !u!1 &289582328
 GameObject:
   m_ObjectHideFlags: 0

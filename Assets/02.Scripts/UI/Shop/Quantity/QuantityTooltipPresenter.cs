@@ -24,9 +24,9 @@ namespace Game.UI
         {
             AddReaction(_decreaseArea, $"-{DiceShopView.QuantityStep}개", $"{_purchaseWord} 수량을 {DiceShopView.QuantityStep}개씩 줄인다");
             AddReaction(_increaseArea, $"+{DiceShopView.QuantityStep}개", $"{_purchaseWord} 수량을 {DiceShopView.QuantityStep}개씩 늘린다");
-            AddReaction(_resetArea, "처음으로", $"{_purchaseWord} 수량을 {DiceShopView.InitialQuantity}개로 되돌린다");
+            AddReaction(_resetArea, "RESET", $"{_purchaseWord} 수량을 {DiceShopView.InitialQuantity}개로 되돌린다");
             AddReaction(_addTenArea, $"+{DiceShopView.LargeQuantityStep}개", $"{_purchaseWord} 수량을 {DiceShopView.LargeQuantityStep}개씩 늘린다");
-            AddReaction(_maxArea, "최대로", $"지금 골드로 가능한 만큼 고른다\n한 번에 {ShopQuantitySelection.MaxQuantity}개까지");
+            AddReaction(_maxArea, "MAX", $"지금 골드로 가능한 만큼 고른다\n한 번에 {ShopQuantitySelection.MaxQuantity}개까지");
         }
 
         private void OnEnable()

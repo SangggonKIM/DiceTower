@@ -37,8 +37,8 @@ namespace Game.UI
         [Header("굴릴 수 없을 때, 등급을 보여 줄 때")]
         [SerializeField] private Color _lockedLetterColor = new Color(0.55f, 0.16f, 0.17f);
         [SerializeField] private Color _lockedPaperColor = new Color(0.62f, 0.58f, 0.6f);
-        [Tooltip("등급 색 글자가 돋보이도록 릴 종이를 어둡게 한다.")]
-        [SerializeField] private Color _gradePaperColor = new Color(0.27f, 0.19f, 0.35f);
+        [Tooltip("릴 종이도 등급 색으로 물들인다. 1이면 글자 뒤 불빛과 같은 밝기다.")]
+        [SerializeField, Range(0f, 1f)] private float _gradePaperBrightness = 0.85f;
 
         private LetterLight _light = LetterLight.Rest;
         private Color _gradeColor;
@@ -60,7 +60,7 @@ namespace Game.UI
                     LightReels(_lockedLetterColor, 0f, _lockedPaperColor);
                     break;
                 case LetterLight.Grade:
-                    LightReels(_gradeColor, 1f, _gradePaperColor);
+                    LightReels(_gradeColor, 1f, DimColor(_gradeColor, _gradePaperBrightness));
                     break;
             }
         }
@@ -126,6 +126,11 @@ namespace Game.UI
             {
                 reel.ShowLoadingWord(isLoading);
             }
+        }
+
+        private static Color DimColor(Color color, float brightness)
+        {
+            return new Color(color.r * brightness, color.g * brightness, color.b * brightness, color.a);
         }
 
         private void LightReels(Color letterColor, float brightness, Color paperColor)
