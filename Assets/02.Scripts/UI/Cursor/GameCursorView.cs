@@ -12,6 +12,7 @@ namespace Game.UI
         [SerializeField] private CursorSkinView _pointer;
         [SerializeField] private CursorSkinView _roulette;
         [SerializeField] private BrowserCursorView _browserPointer;
+        [SerializeField] private BrowserCursorView _browserRoulette;
 
         private CursorSkinView _shownSkin;
         private bool _isPressed;
@@ -73,10 +74,8 @@ namespace Game.UI
             _canvas.enabled = position != Vector2.zero && PointerPresence.IsOverGame(position);
             _tip.position = new Vector3(Mathf.Round(position.x), Mathf.Round(position.y), 0f);
             FollowButton(mouse.leftButton.isPressed);
-            if (_shownSkin == _pointer)
-            {
-                _browserPointer.Follow(position);
-            }
+            BrowserCursorView browserCursor = _shownSkin == _pointer ? _browserPointer : _browserRoulette;
+            browserCursor.Follow(position);
         }
 
         private void FollowButton(bool isPressed)

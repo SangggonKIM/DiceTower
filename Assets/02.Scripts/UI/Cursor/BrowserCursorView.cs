@@ -10,12 +10,14 @@ namespace Game.UI
     {
         [SerializeField] private Canvas _canvas;
         [SerializeField] private CursorSkinView _skin;
-        [SerializeField] private Image _image;
+        [Tooltip("아래부터 위로 겹치는 그림. 맨 아래 그림이 그림자를 드리운다.")]
+        [SerializeField] private Image[] _layers;
         [SerializeField] private Shadow _shadow;
 
         private readonly Dictionary<(Sprite, CursorPose), CursorPicture> _pictures = new Dictionary<(Sprite, CursorPose), CursorPicture>();
+        private CursorPictureBaker _baker;
         private float _bakedScale;
-        private int _nextId;
+        private float _bakedDensity;
 
         public void Follow(Vector2 position)
         {
@@ -31,40 +33,70 @@ namespace Game.UI
                 BrowserCursor.Hide();
             }
 
-            _image.enabled = !isShownByBrowser;
+            DrawOnCanvas(!isShownByBrowser);
+            _skin.transform.localScale = new Vector3(picture.Shrink, picture.Shrink, 1f);
         }
 
         private void OnDisable()
         {
             BrowserCursor.Hide();
-            _image.enabled = true;
+            DrawOnCanvas(true);
+        }
+
+        private void DrawOnCanvas(bool isDrawn)
+        {
+            foreach (Image layer in _layers)
+            {
+                layer.enabled = isDrawn;
+            }
         }
 
         private CursorPicture FindOrBakePicture()
         {
-            if (!Mathf.Approximately(_bakedScale, _canvas.scaleFactor))
+            float density = BrowserCursor.PixelDensity;
+            if (!Mathf.Approximately(_bakedScale, _canvas.scaleFactor) || !Mathf.Approximately(_bakedDensity, density))
             {
                 _bakedScale = _canvas.scaleFactor;
-                _pictures.Clear();
-                _nextId = 0;
+                _bakedDensity = density;
+                ForgetPictures();
             }
 
-            var key = (_image.sprite, _skin.SteppedPose);
+            var key = (_layers[0].sprite, _skin.SteppedPose);
             if (!_pictures.TryGetValue(key, out CursorPicture picture))
             {
-                picture = BakePicture(key.Item1, key.Item2);
+                picture = BakePicture(key.Item2);
                 _pictures.Add(key, picture);
             }
 
             return picture;
         }
 
-        private CursorPicture BakePicture(Sprite sprite, CursorPose pose)
+        private void ForgetPictures()
         {
-            RectTransform body = _image.rectTransform;
-            Texture2D texture = CursorPictureBaker.Bake(sprite, body.rect.size, body.pivot, pose, _shadow.effectColor, _bakedScale, out Vector2Int tip);
-            var picture = new CursorPicture(_nextId++, new Vector2Int(texture.width, texture.height), tip);
-            BrowserCursor.Register(picture.Id, texture.EncodeToPNG(), tip.x, texture.height - tip.y);
+            foreach (CursorPicture picture in _pictures.Values)
+            {
+                BrowserCursor.Forget(picture.Id);
+            }
+
+            _pictures.Clear();
+        }
+
+        private CursorPicture BakePicture(CursorPose pose)
+        {
+            _baker ??= new CursorPictureBaker(_layers, _shadow.effectColor);
+            float shrink = 1f;
+            Texture2D texture = _baker.Bake(pose, _bakedScale, out Vector2Int tip);
+            float largestSize = Mathf.Floor(BrowserCursor.LargestSize * _bakedDensity);
+            int longerSide = Mathf.Max(texture.width, texture.height);
+            if (longerSide > largestSize)
+            {
+                Destroy(texture); // allow-instantiate: 크기를 재고 버리는 텍스처
+                shrink = (largestSize - 1f) / longerSide;
+                texture = _baker.Bake(pose, _bakedScale * shrink, out tip);
+            }
+
+            int id = BrowserCursor.Register(texture.EncodeToPNG(), tip.x, texture.height - tip.y);
+            var picture = new CursorPicture(id, new Vector2Int(texture.width, texture.height), tip, shrink);
             Destroy(texture); // allow-instantiate: 자세마다 한 번 굽고 버리는 텍스처
             return picture;
         }
