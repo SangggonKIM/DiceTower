@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: 427a449b6043fbc489ec344d1ad56db2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1117812230691453803
+    second: loot_lamps_1_0
+  - first:
+      213: 7418914878727431516
+    second: loot_lamps_1_1
+  - first:
+      213: 3990045005569082041
+    second: loot_lamps_1_2
+  - first:
+      213: -820251790146083717
+    second: loot_lamps_1_3
+  - first:
+      213: 2417053385710703245
+    second: loot_lamps_1_4
+  - first:
+      213: -4989032073784796697
+    second: loot_lamps_1_5
+  - first:
+      213: -6682801955041110495
+    second: loot_lamps_1_6
+  - first:
+      213: -919904411206150552
+    second: loot_lamps_1_7
+  - first:
+      213: 7703591797856410419
+    second: loot_lamps_1_8
+  - first:
+      213: -7861562959675477266
+    second: loot_lamps_1_9
+  - first:
+      213: 496526932654470648
+    second: loot_lamps_1_10
+  - first:
+      213: -6889899542452402054
+    second: loot_lamps_1_11
+  - first:
+      213: -2027420932036059770
+    second: loot_lamps_1_12
+  - first:
+      213: 2785133814550041140
+    second: loot_lamps_1_13
+  - first:
+      213: -561827519559459577
+    second: loot_lamps_1_14
+  - first:
+      213: -3471283802350753139
+    second: loot_lamps_1_15
+  - first:
+      213: -4863300102439185464
+    second: loot_lamps_1_16
+  - first:
+      213: -2037531741101359758
+    second: loot_lamps_1_17
+  - first:
+      213: 2147113077177898767
+    second: loot_lamps_1_18
+  - first:
+      213: -3798361644094884945
+    second: loot_lamps_1_19
+  - first:
+      213: -8191736517452335737
+    second: loot_lamps_1_20
+  - first:
+      213: 6945287672026605070
+    second: loot_lamps_1_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: loot_lamps_1_0
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 172
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6b73f72d44438f00800000000000000
+      internalID: 1117812230691453803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_1
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 172
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c55a86d66c745f660800000000000000
+      internalID: 7418914878727431516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_2
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 172
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b244cadacc7f5730800000000000000
+      internalID: 3990045005569082041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_3
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 172
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74e6fdb751ed94f0800000000000000
+      internalID: -820251790146083717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_4
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 172
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d82117a8f391b8120800000000000000
+      internalID: 2417053385710703245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_5
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 172
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e9d60d03c563cab0800000000000000
+      internalID: -4989032073784796697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_6
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 172
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1261d75670be143a0800000000000000
+      internalID: -6682801955041110495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_7
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 148
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8661eb6dfc7db33f0800000000000000
+      internalID: -919904411206150552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_8
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 136
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b18ddbce7a8ea60800000000000000
+      internalID: 7703591797856410419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_9
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 112
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee2bc29f32e16e290800000000000000
+      internalID: -7861562959675477266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_10
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 100
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f5b8425d9404e600800000000000000
+      internalID: 496526932654470648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_11
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 77
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a788ff1ded82260a0800000000000000
+      internalID: -6889899542452402054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_12
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 65
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68d9ccf67672dd3e0800000000000000
+      internalID: -2027420932036059770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_13
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 41
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4321f24b278c6a620800000000000000
+      internalID: 2785133814550041140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_14
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 29
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d9e9ff8dcf338f0800000000000000
+      internalID: -561827519559459577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_15
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ae05ef5c583dfc0800000000000000
+      internalID: -3471283802350753139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_16
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c3ddfdd256128cb0800000000000000
+      internalID: -4863300102439185464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_17
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27df1114dab39b3e0800000000000000
+      internalID: -2037531741101359758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_18
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f07d8c1c7f31ccd10800000000000000
+      internalID: 2147113077177898767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_19
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa371439532894bc0800000000000000
+      internalID: -3798361644094884945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_20
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78578aff90b115e80800000000000000
+      internalID: -8191736517452335737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: loot_lamps_1_21
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 5
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e06ab0a075e926060800000000000000
+      internalID: 6945287672026605070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      loot_lamps_1_0: 1117812230691453803
+      loot_lamps_1_1: 7418914878727431516
+      loot_lamps_1_10: 496526932654470648
+      loot_lamps_1_11: -6889899542452402054
+      loot_lamps_1_12: -2027420932036059770
+      loot_lamps_1_13: 2785133814550041140
+      loot_lamps_1_14: -561827519559459577
+      loot_lamps_1_15: -3471283802350753139
+      loot_lamps_1_16: -4863300102439185464
+      loot_lamps_1_17: -2037531741101359758
+      loot_lamps_1_18: 2147113077177898767
+      loot_lamps_1_19: -3798361644094884945
+      loot_lamps_1_2: 3990045005569082041
+      loot_lamps_1_20: -8191736517452335737
+      loot_lamps_1_21: 6945287672026605070
+      loot_lamps_1_3: -820251790146083717
+      loot_lamps_1_4: 2417053385710703245
+      loot_lamps_1_5: -4989032073784796697
+      loot_lamps_1_6: -6682801955041110495
+      loot_lamps_1_7: -919904411206150552
+      loot_lamps_1_8: 7703591797856410419
+      loot_lamps_1_9: -7861562959675477266
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

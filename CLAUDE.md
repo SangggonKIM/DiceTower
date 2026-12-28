@@ -156,6 +156,12 @@ Assets/02.Scripts/
 - 그림(카드 8장, 16장짜리 동작 시트, 뒷면, NEW! 딱지, 받기 버튼)은 `Tools/Art/augment-cards.mjs`로 다시 만든다. 시트는 96×136 격자로 자른다.
 - 소리: 내려앉을 때 `sfx_card_deal`, 뒤집힐 때 `sfx_card_flip`(점수판 넘김과 같은 녹음), 열림과 받기는 기존 `AugmentSfxPresenter`.
 
+## 아이템 뽑기 연출(획득 카드)
+- 선물 상자를 연 굴림이 끝나면 `LootShowView`(`UI/Item/Loot`)가 상자 낙하 → 덜컹 → 뚜껑 터짐(빛줄기·코인) → 아이템 릴 정지 → 카드 순서로 약 1.3초 보여 준다. 화면을 누르면 바로 카드로 넘어가고, 배속·일시정지와 무관한 실제 시간이다.
+- 역할: 상자 `LootChestView`, 빛줄기와 릴 `LootReelView`(하나면 가운데, 둘이면 양쪽이 당첨), 코인 `LootCoinFountain`(미리 놓은 72개를 돌려 쓴다), 테두리 전구 `LootLampsView`. 릴은 카드 아이콘 자리에서 멈추고 카드가 이어받으므로 카드 배치를 바꿔도 따로 맞출 것이 없다. 카드 선택은 그대로 `ItemRewardView`가 맡는다.
+- 시각과 틱 음 상승은 `sfx_sync_timings`의 Item Draw, 코인 수·번쩍임·흔들림은 `LootShowView` 인스펙터, 빛줄기의 줄무늬와 CRT 세기는 `09.Materials/LootBeam.mat`에서 조절한다. 그림은 `Tools/Art/loot-show.mjs`로 다시 만든다.
+- 소리: 낙하 `sfx_gift_enter`, 덜컹 `sfx_milestone_charge`, 터짐 `sfx_chest_open`, 코인 `sfx_coin`, 릴 틱 `sfx_slot_tick`, 둘 중 먼저 멈춘 릴 `sfx_slot_stop`, 당첨 `sfx_slot_jackpot` 뒤에 기존 `sfx_item_get`과 NEW 도장.
+
 ## 화면 CRT
 - 게임 화면 전체의 약한 가로줄·가장자리 색 번짐·번지는 빛은 `09.Materials/ScreenCrt.mat`에서 조절한다(휘어짐 기본 0). `Settings/Renderer2D_Crt.asset`의 Full Screen Pass가 그리고, GameScene의 Main Camera만 이 렌더러(1번)를 쓴다. 로그인·로딩 화면에는 걸리지 않는다.
 

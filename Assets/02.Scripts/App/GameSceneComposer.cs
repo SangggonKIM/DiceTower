@@ -113,6 +113,7 @@ namespace Game.App
         [SerializeField] private LightSweepSpawner _lightSweepSpawner;
         [SerializeField] private ItemSwapEffects _itemSwapEffects;
         [SerializeField] private ItemNewStampEffects _itemNewStampEffects;
+        [SerializeField] private LootShowView _lootShowView;
         [SerializeField] private SfxSyncTimings _sfxSyncTimings;
         [SerializeField] private SfxData _genesisRainSfx;
 
@@ -220,6 +221,7 @@ namespace Game.App
             _rankUpQuantityRaiseEffects.Construct(session.SfxPlayer);
             _itemSwapEffects.Construct(session.SfxPlayer);
             _itemNewStampEffects.Construct(session.SfxPlayer);
+            _lootShowView.Construct(session.SfxPlayer, session.BgmDucker);
             _itemRewardView.Construct(_itemManager, claimItemUseCase, saveAfterPurchaseUseCase, _itemIconLibrary, rollFlow, _clearView);
             // 연결 즉시 열리는 선택창의 소리도 나도록 소리를 먼저 연결한다.
             _augmentSfxPresenter.Construct(session.SfxPlayer, _augmentChoiceView, session.State);

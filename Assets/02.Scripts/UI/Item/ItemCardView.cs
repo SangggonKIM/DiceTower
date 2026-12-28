@@ -10,14 +10,16 @@ namespace Game.UI
     // 아이템 획득 카드 한 장. 구독은 ItemRewardView가 맡고, 카드는 받은 아이템을 그리기만 한다.
     public sealed class ItemCardView : MonoBehaviour
     {
-        private const float PopStartScale = 0.3f;
-        private const float PopSeconds = 0.4f;
-        private const float IconSpinSeconds = 0.5f;
+        private const float RevealStartScale = 1.3f;
+        private const float RevealSeconds = 0.4f;
+        private const float StarPeakScale = 1.5f;
+        private const float StarSeconds = 0.45f;
         private const float StampStartScale = 1.8f;
         private const float StampSeconds = 0.14f;
 
         [SerializeField] private Image _iconImage;
         [SerializeField] private LivingIconView _livingIcon;
+        [SerializeField] private Transform _star;
         [SerializeField] private TMP_Text _nameText;
         [SerializeField] private TMP_Text _descriptionText;
         [SerializeField] private GameObject _newStamp;
@@ -50,16 +52,15 @@ namespace Game.UI
             _pickButton.interactable = isPickable;
         }
 
-        public void PlayPop(float delaySeconds)
+        // 릴에서 멈춘 아이콘을 이어받아 큰 카드가 제 크기로 내려앉는다.
+        public void PlayReveal()
         {
             transform.DOKill(true);
-            _iconImage.transform.DOKill(true);
-            transform.localScale = Vector3.one * PopStartScale;
-            transform.DOScale(Vector3.one, PopSeconds).SetDelay(delaySeconds).SetEase(Ease.OutBack);
-            _iconImage.transform
-                .DORotate(new Vector3(0f, 360f, 0f), IconSpinSeconds, RotateMode.FastBeyond360)
-                .SetDelay(delaySeconds)
-                .SetEase(Ease.OutCubic);
+            _star.DOKill(true);
+            transform.localScale = Vector3.one * RevealStartScale;
+            transform.DOScale(Vector3.one, RevealSeconds).SetEase(Ease.OutBack).SetUpdate(true);
+            ScalePulse.PlayBounce(_star, 1f, StarPeakScale, StarSeconds).SetTarget(_star).SetUpdate(true);
+            _livingIcon.Flare();
         }
 
         // 도장이 찍히는 프레임에 가장 크게 보였다가 제 크기로 내려앉는다.
@@ -84,7 +85,7 @@ namespace Game.UI
         private void OnDestroy()
         {
             transform.DOKill();
-            _iconImage.transform.DOKill();
+            _star.DOKill();
             _newStamp.transform.DOKill();
             _pickButton.onClick.RemoveListener(PickItem);
         }

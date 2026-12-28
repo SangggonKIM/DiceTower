@@ -14,6 +14,7 @@ namespace Game.Common
         [SerializeField] private FireworkTimings _firework = new FireworkTimings();
         [SerializeField] private GenesisRainTimings _genesisRain = new GenesisRainTimings();
         [SerializeField] private ItemSwapTimings _itemSwap = new ItemSwapTimings();
+        [SerializeField] private ItemDrawTimings _itemDraw = new ItemDrawTimings();
         [SerializeField] private CodexNewTimings _codexNew = new CodexNewTimings();
         [SerializeField] private ScoreBonusTimings _scoreBonus = new ScoreBonusTimings();
         [Header("선물 상자")]
@@ -53,6 +54,11 @@ namespace Game.Common
         public ItemSwapTimings ItemSwap
         {
             get { return _itemSwap; }
+        }
+
+        public ItemDrawTimings ItemDraw
+        {
+            get { return _itemDraw; }
         }
 
         public CodexNewTimings CodexNew

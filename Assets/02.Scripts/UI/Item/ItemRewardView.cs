@@ -18,12 +18,15 @@ namespace Game.UI
     public sealed class ItemRewardView : ViewBase, IModalScreen, IItemRewardEvents
     {
         private const int NoChoice = -1;
-        private const float CardPopIntervalSeconds = 0.12f;
         private const string PickHint = "아이템을 고르세요";
         private const string FullPickHint = "인벤토리가 가득 찼습니다. 바꿀 아이템을 고르세요";
         private const string ReplaceHint = "버릴 아이템을 고르세요";
 
         [SerializeField] private GameObject _popupRoot;
+        [Tooltip("뽑기 연출이 끝나야 보이는 것(안내, 카드, 바꿀 칸, 포기).")]
+        [SerializeField] private CanvasGroup _choiceGroup;
+        [SerializeField] private RectTransform _cardRow;
+        [SerializeField] private LootShowView _lootShow;
         [SerializeField] private TMP_Text _hintText;
         [SerializeField] private ItemCardView[] _cards;
         [SerializeField] private ItemReplaceRowView _replaceRow;
@@ -120,6 +123,7 @@ namespace Game.UI
             if (!isOpen)
             {
                 _shownReward = null;
+                _lootShow.Stop();
                 _newStampEffects.CancelStamp();
                 if (wasOpen)
                 {
@@ -136,17 +140,59 @@ namespace Game.UI
                 _shownReward = reward;
                 _selectedChoice = NoChoice;
                 _isNewStamped = false;
-                OnRewardShown?.Invoke();
-                ScheduleNewStamp(reward);
             }
 
-            RenderCards(reward, isNewReward);
+            RenderCards(reward);
             RenderReplaceSlots();
+            if (isNewReward)
+            {
+                DrawReward(reward);
+            }
+        }
+
+        private void DrawReward(ItemReward reward)
+        {
+            _newStampEffects.CancelStamp();
+            _choiceGroup.alpha = 0f;
+            _choiceGroup.blocksRaycasts = false;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(_cardRow);
+
+            var stopIcons = new List<Sprite>(reward.Choices.Count);
+            var stopPlaces = new List<RectTransform>(reward.Choices.Count);
+            for (int cardIndex = 0; cardIndex < reward.Choices.Count; cardIndex++)
+            {
+                stopIcons.Add(_iconLookup.FindIcon(reward.Choices[cardIndex]));
+                stopPlaces.Add(_cards[cardIndex].IconRect);
+            }
+
+            var draw = new LootDraw(stopIcons, stopPlaces, ListAllIcons(), !_itemManager.IsInventoryFull);
+            _lootShow.Play(draw, () => RevealCards(reward), () => _choiceGroup.blocksRaycasts = true);
+        }
+
+        private List<Sprite> ListAllIcons()
+        {
+            var icons = new List<Sprite>(_itemManager.AllItems.Count);
+            foreach (ItemRow item in _itemManager.AllItems)
+            {
+                icons.Add(_iconLookup.FindIcon(item));
+            }
+
+            return icons;
+        }
+
+        private void RevealCards(ItemReward reward)
+        {
+            _choiceGroup.alpha = 1f;
+            OnRewardShown?.Invoke();
+            ScheduleNewStamp(reward);
+            foreach (ItemCardView card in ListShownCards())
+            {
+                card.PlayReveal();
+            }
         }
 
         private void ScheduleNewStamp(ItemReward reward)
         {
-            _newStampEffects.CancelStamp();
             if (HasNewChoice(reward))
             {
                 _newStampEffects.ScheduleStamp(() => StampNewCards(reward));
@@ -178,7 +224,7 @@ namespace Game.UI
             }
         }
 
-        private void RenderCards(ItemReward reward, bool isNewReward)
+        private void RenderCards(ItemReward reward)
         {
             bool isPickable = !_saveAfterPurchaseUseCase.IsSaving;
             for (int cardIndex = 0; cardIndex < _cards.Length; cardIndex++)
@@ -192,10 +238,6 @@ namespace Game.UI
 
                 ItemRow item = reward.Choices[cardIndex];
                 _cards[cardIndex].Render(item, _iconLookup.FindIcon(item), _isNewStamped && reward.IsNewByChoice[cardIndex], cardIndex == _selectedChoice, isPickable);
-                if (isNewReward)
-                {
-                    _cards[cardIndex].PlayPop(CardPopIntervalSeconds * cardIndex);
-                }
             }
         }
 
