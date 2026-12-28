@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Game.UI
 {
-    // 주사위가 쌓일 때는 틱이, 보너스 줄이 붙을 때는 드르릉 소리가 한 음씩 올라가고, 짧은 정적 뒤 확인음으로 끝난다. 다음 굴림은 처음 음부터 다시 오른다.
+    // 주사위가 쌓일 때는 틱이 첫 주사위에서 마지막 주사위까지 점점 크고 높아지고, 보너스 줄이 붙을 때는 드르릉 소리가 한 음씩 올라가고, 짧은 정적 뒤 확인음으로 끝난다. 다음 굴림은 처음 음부터 다시 오른다.
     // 목표를 넘긴 굴림의 마지막 소리는 IPerfectHit이 낸다.
     public sealed class RollScoreSfxPresenter : ViewBase
     {
@@ -21,7 +21,8 @@ namespace Game.UI
         [Tooltip("목표를 넘기지 못한 최종 점수에서 확인음 밑에 깔린다.")]
         [SerializeField] private SfxData _finalJumpSfx;
         [SerializeField] private SfxData _coinSfx;
-        [SerializeField] private PitchLadderData _scoreLadder;
+        [Tooltip("첫 주사위(0)에서 마지막 주사위(1)까지 틱의 볼륨과 음높이.")]
+        [SerializeField] private SfxIntensityData _tickIntensity;
         [Tooltip("ComboTable의 연출 단계(시안 → 초록 → 마젠타 → 노랑)마다 화음을 올린다.")]
         [SerializeField] private PitchLadderData _comboTierLadder;
         [SerializeField] private PitchLadderData _coinLadder;
@@ -61,7 +62,8 @@ namespace Game.UI
 
         private void PlayTick(int diceStepIndex, int diceStepCount)
         {
-            _sfxPlayer.PlaySfx(_tickSfx, _scoreLadder.ShapeAtStep(diceStepIndex, diceStepCount));
+            float climbRatio = (float)diceStepIndex / Mathf.Max(1, diceStepCount - 1);
+            _sfxPlayer.PlaySfx(_tickSfx, _tickIntensity.ShapeAtIntensity(climbRatio));
         }
 
         private void PlayBonus(int bonusIndex, ScoreBonus bonus, float secondsUntilNext)

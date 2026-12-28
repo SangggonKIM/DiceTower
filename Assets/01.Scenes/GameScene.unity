@@ -90964,7 +90964,7 @@ MonoBehaviour:
   _finalSfx: {fileID: 11400000, guid: a4ed1fff1e5a9054da0a6044ef349511, type: 2}
   _finalJumpSfx: {fileID: 11400000, guid: 052c0683f4f04d4c980d1745660c80fe, type: 2}
   _coinSfx: {fileID: 11400000, guid: 966acac71f7d4313a0947936290a0e5d, type: 2}
-  _scoreLadder: {fileID: 11400000, guid: e706a80e179949c497d89c15b35b47e1, type: 2}
+  _tickIntensity: {fileID: 11400000, guid: 93bfcea229b58f78bff40a0c40d16d98, type: 2}
   _comboTierLadder: {fileID: 11400000, guid: 1ed4119871e105f4fa55f011ced5fcfa, type: 2}
   _coinLadder: {fileID: 11400000, guid: ee64a3779d974431b86bbac22b2df255, type: 2}
   _syncTimings: {fileID: 11400000, guid: acf9d574b9cf3b946a9014bcb25ce3ce, type: 2}
