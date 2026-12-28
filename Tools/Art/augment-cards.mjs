@@ -39,6 +39,67 @@ class A{constructor(){this.p=mk();this.L=this.p}
 }
 const G={A:'0e11111f111111',B:'1e11111e11111e',C:'0e11101010110e',D:'1e11111111111e',E:'1f10101e10101f',F:'1f10101e101010',G:'0e11101713110f',H:'1111111f111111',I:'0e04040404040e',K:'11121418141211',L:'1010101010101f',M:'111b1515111111',N:'11191513111111',O:'0e11111111110e',P:'1e11111e101010',R:'1e11111e141211',S:'0f10100e01011e',T:'1f040404040404',U:'1111111111110e',V:'11111111110a04',W:'11111115151b11',X:'11110a040a1111',Y:'11110a04040404','+':'0004041f040400',' ':'00000000000000'};
 function name(a,s,ramp){const w=s.length*7-1,x0=Math.round((W-w)/2),y0=117;a.layer(ramp[0],()=>a.area(5,113,90,128,(x,y)=>pick(ramp,y<114?.7:y>126?.18:.3,x,y)));a.layer(ramp[0],()=>[...s].forEach((c,i)=>{const g=G[c];for(let y=0;y<7;y++)for(let x=0;x<5;x++)if(parseInt(g.substr(y*2,2),16)>>(4-x)&1){a.set(x0+i*7+x,y0+y,y<3?[255,255,255]:ramp[5]);a.set(x0+i*7+x+1,y0+y,y<3?[255,255,255]:ramp[5])}}))}
+// MIDAS의 손. a~e 살, p~s 금으로 변한 손톱, U~W 소매 끝, x~z 소매.
+const goldLit=[gold[1],gold[3],gold[4],gold[5],gold[5],[255,255,255]],skin=R('#b8522c','#ea8850','#f6b87a','#fcdfa8','#fff6dc');
+const handInk={a:skin[0],b:skin[1],c:skin[2],d:skin[3],e:skin[4],p:gold[2],q:gold[3],r:gold[4],s:gold[5],U:wht[3],V:wht[4],W:wht[5],x:red[1],y:red[2],z:red[3]};
+const midasHand=[
+'.........................WWWWWWWWWWWW.zzzzzzzyzyyx',
+'..........................WWWWWWWWWWVW.zzyyzzyyyyy',
+'...........................WWWWWWWWWWWW.zzzzzzyyyy',
+'............................WWWWWWWWWWVW.zzyyzzyyy',
+'.............................WWWWWWWWWWWV.zzzzzyyy',
+'...........................ee.WWWWWWVWVWVV.yyyyzyy',
+'..........................eeee.VWWWWWWWWWVV.zzyyzy',
+'.........................eeeeed.WWWWWWVWVWVU.yyyyz',
+'....................aaaaeeeeeeed.WWWWWWWWWWVV.zzyy',
+'...................aeeeeeeeeeeddd.VWVWVWVWVWVU.yyy',
+'..................aeeeeeeeeeeddddc.VWWWVWVWVWVU.yy',
+'.................aeeeeeeeeeeedddddd.VWWWWWWVWVVU.y',
+'................aeeeeeeeeeeedddddcdc.WWWWVWVWVWVU',
+'...............aeeeeeeeeeeeedddddcccc.VWWWWWWVVVVU',
+'..............aeeeeeeeeeeeeddddcdccbcb.UWVWVWVVVVU',
+'.............aeeeedeeeeeeeeddddcccbcbbb.UVVVVVVVVU',
+'............aeeeddeeeeeeeedddddccccccbbb.UVWWVWVVU',
+'...........aeeddddeeeedddddddcccccccbbbba.UWVVVVVU',
+'..........beeeddeeeeeedddddcdccccccbbbbaba.UWVVVVU',
+'.........aeeeddbbeeedddcccdcccccccbbbbaaaa...VVVVU',
+'.........aeedcaeeeeedddccbdccccccbcbbaaaa....UVVVU',
+'........aeeddaeeeeeddcccbbccccbcbbbaaaaaa.....UUUU',
+'........aeeddaeeeedddccbbacccccbcbbaaaaaa......UU',
+'.......aeeddcbeeeeddcccbaaccccbbbbabaaacca',
+'.......aeedcaeeeeddccccbbccccbcbbbbabaaccba',
+'.......aeddcaeeeeddcbcbbacbcbbbbabaaaaccbba',
+'......aeedcaeeeedddccbbabbcbcbbabaaaacbccba',
+'......aeddcaeeeddcccbbbbbbbbbbabaaaabbccbba',
+'.....aeddccbeedddccbbbbacbcbbababaabaccccba',
+'......adccaeeeddccbbaaabbbbbababaabbacccbba',
+'......accbaeeddccbbabacbbbbabbbaabbbaccbcba',
+'.......aaaeeeddcbbaaadccabaaaaacbcbbaccccba',
+'.........aeeeddccbbaadddcccbbadccccbaccccba',
+'........aeeeeedcbbaaddddcccbaaccccbbacccbba',
+'........aeeeeddcbbbaedddcccbbadcccbbaccbcba',
+'........aeeeddccabaeeedcccbbadccbcbbacbbaba',
+'.......aeeeddccccaaeeedccbcbaddccbcbabcbba',
+'.......aeeddccbbaaaeeedcccbbaddcccbbaaaaa',
+'.......aeedcbbbabaaeeddcccbbaddccbbaaaaa',
+'......aeeddccbbaa.aeeddcccbbadccbbaa',
+'......aeeddccbba..addddccbbbaccbbaaa',
+'.....aeeedccbbaa...dccccbbabacbbaaa',
+'.....aeedccbbaaa...adccbbaaa.aaaa',
+'.....aeddccbaaa.....acbbaaa....a',
+'....aeeddccbba.......abaaa',
+'....psssccbbpp',
+'....psssrqqpp',
+'...rqsrrqqppp',
+'...rrrrqrqqp',
+'..rrssqqqqpp',
+'..rrssqqqpp',
+'..rrssqqqqp',
+'.rrrrqrqqq',
+'..rrqqqqq',
+'..rrrqqqq',
+'...rqqqq',
+'.....q'];
 const D=Math.hypot,cards={
 'ODD RUSH':[red,a=>{const vx=76,vy=16;a.bg((x,y)=>{const an=Math.atan2(y-vy,x-vx),d=D(x-vx,y-vy),k=Math.sin(an*23+turn())+Math.sin(an*41+1-turn())*.7;return pick(red,.92-d/125+(k>.7?.2:k<-.6?-.14:0),x,y)});a.disc(vx,vy,11+sway(1.2),(x,y)=>pick(sun,1.1+sway(.12)-D(x-vx,y-vy)/22,x,y));
  const tr=(x,y,s,q)=>{for(let i=0;i<9;i++){const o=(i-4)/4*s*1.05,L=.35+((i*37)%11)/20+sway(.13,i*.31,2),ax=x+o*.75,ay=y+o*.62-Math.abs(o)*.1;a.poly([[ax-1.8,ay-1.8],[ax+1.8,ay+1.8],[ax+(vx-ax)*L,ay+(vy-ay)*L]],(X,Y)=>pick(sun,1-D(X-x,Y-y)/q,X,Y))}};
@@ -79,14 +140,15 @@ const D=Math.hypot,cards={
  a.disc(48,97,44,(x,y)=>pick(vio,.7-D(x-48,(y-97)*3)/110,x,y),14);for(let i=0;i<46;i++){const x=r()*94,y=r()*56,c=[red,gold,blue,grn][i%4][3+(i%2)];a.rect(x+sway(2,i*.11),(y+t*56)%56,2,1+(i%2),c)}
  const hop=4*bump(.3,.16)+2.4*bump(.68,.12);a.die(27,82,16.5,[.42,.42,-.05+sway(.035)],[1,1,6],wht);a.die(69,82,16.5,[-.42,.42,.05+sway(.035)],[1,1,1],wht);a.die(48,46-hop,18,[.45+sway(.06),.45,sway(.05,0,2)],[1,1,6],wht);
  a.lift(-Math.round(hop+3*bump(.36,.14)),()=>{a.layer(gold[0],()=>a.poly([[36,20],[36,6],[42,13],[48,3],[54,13],[60,6],[60,20]],(x,y)=>pick(gold,y>16?.5:.95-(x-36)/60,x,y)));for(const[x,c]of[[41,red],[48,blue],[55,grn]])a.rect(x-1,17,2,2,c[3])});a.spark(16,57,Math.round(3-2*bump(.4,.2)));a.spark(82,54,Math.round(3-2*bump(.7,.2)))}],
-'MIDAS':[gold,a=>{const fx=47,fy=54;a.bg((x,y)=>{const an=Math.atan2(y-fy,x-fx);return pick(gold,.5-D(x-fx,y-fy)/160+(Math.sin(an*14+turn())>0?.1:-.1),x,y)});const r=rnd(9);
- const coin=(x,y,s)=>a.layer(gold[0],()=>{a.disc(x,y+2,s,gold[1],s*.5);const lit=.4*bump(.15+((x*7+y*3)%70+70)%70/100,.1);a.disc(x,y,s,(X,Y)=>pick(gold,D((X-x)/s,(Y-y)/(s*.5))>.72?1:.68+lit-(X-x)/40,X,Y),s*.5)});for(let k=0;k<5;k++)for(let i=0;i<9;i++)coin(i*12+(k%2)*6-1+r()*2,88+k*6-Math.abs(i-4)*-1.6+r()*2,7);
- // the touched half of the die has already turned to gold
- a.die(47,78,20,[.5,.5,-.08],[2,1,3],wht,[60,26,20],gold[0],(x,y)=>y<82+sway(5,0)+Math.sin(x/3+turn())*3+(x-47)*.25?gold:wht);
- const skin=R('#38180c','#8a4210','#d08a20','#f6b83a','#ffe070','#fff8cc');
- a.lift(Math.round(-3*bump(.3,.22)),()=>{ a.layer(gold[0],()=>a.poly([[62,0],[96,0],[96,30],[78,33]],(x,y)=>pick(red,.62-(x-60)/90+((x-y)%8<1?.12:0),x,y)));a.layer(gold[0],()=>a.poly([[60,9],[74,-2],[84,28],[74,36]],(x,y)=>pick(wht,.95-(x-60)/60,x,y)));
- a.layer(gold[0],()=>a.cap(64,24,56,28,10,9,skin));for(const[x1,y1,x2,y2,q]of[[66,32,60,39,4.4],[59,34,53,40,4.4],[52,34,47,38,4.2]])a.layer(gold[0],()=>a.cap(x1,y1,x2,y2,q,q-.6,skin));a.layer(gold[0],()=>a.cap(54,20,36,24,4.6,4,skin));a.layer(gold[0],()=>a.cap(37,25,41,49,4.2,3.2,skin));a.rect(40,48,3,2,skin[5]);});
- a.disc(42,55,5,(x,y)=>D(x-42,y-55)<3||(x+y)%2?[255,255,235]:null);a.spark(42,55,Math.round(10-6*bump(.3,.22)+3*bump(.62,.14)));[[18,32,4],[80,58,4],[14,66,2],[66,100,3],[26,12,2]].forEach(([x,y,s],i)=>a.spark(x,y,Math.round(s-(s-1)*bump(.2+i*.14,.16))))}]};
+'MIDAS':[gold,a=>{const fx=47,fy=54,touch=bump(.5,.16);a.bg((x,y)=>{const an=Math.atan2(y-fy,x-fx);return pick(gold,.5+touch*.16-D(x-fx,y-fy)/160+(Math.sin(an*14+turn())>0?.1:-.1),x,y)});const r=rnd(9);
+ const coin=(x,y,s)=>a.layer(gold[0],()=>{const hop=Math.round(2*bump(.52+D(x-fx,y-90)/420,.09));y-=hop;a.disc(x,y+2,s,gold[1],s*.5);const lit=.4*bump(.15+((x*7+(y+hop)*3)%70+70)%70/100,.1);a.disc(x,y,s,(X,Y)=>pick(gold,D((X-x)/s,(Y-y)/(s*.5))>.72?1:.68+lit-(X-x)/40,X,Y),s*.5)});for(let k=0;k<5;k++)for(let i=0;i<9;i++)coin(i*12+(k%2)*6-1+r()*2,88+k*6-Math.abs(i-4)*-1.6+r()*2,7);
+ // 손을 떼면 금이 위로 걷히고, 다시 닿으면 끝까지 흘러내렸다가 처음 자리로 돌아온다.
+ const ease=q=>q*q*(3-2*q),step=(q,p)=>ease(Math.max(0,Math.min(1,(t-q)/(p-q)))),flow=-17*step(.06,.34)+47*step(.45,.68)-30*step(.8,1),sheen=52+(t-.6)*230;
+ a.die(47,78+Math.round(1.4*bump(.47,.06)),20,[.5,.5,-.08],[2,4,1],wht,[60,26,20],gold[0],(x,y)=>y>=82+flow+Math.sin(x/3+turn(2))*3+(x-47)*.25?wht:t>.58&&t<.84&&Math.abs(x*.5+y-sheen-18)<4?goldLit:gold);
+ a.lift(Math.round(-8*bump(.28,.2)),()=>a.layer(gold[0],()=>midasHand.forEach((row,j)=>[...row].forEach((c,i)=>a.set(42+i,4+j,handInk[c])))));
+ // 닿는 순간 손끝에서 퍼지는 불꽃
+ if(t>.42&&t<.75)for(let i=0;i<9;i++){const q=(t-.42)/.33,an=-2.9+i*.37,far=8+q*(26+(i*5)%11);a.spark(46+Math.cos(an)*far,58+Math.sin(an)*far*.9,q<.35?2:q<.75?1:0)}
+ [[18,32,4],[80,58,4],[14,66,2],[66,100,3],[26,12,2]].forEach(([x,y,s],i)=>a.spark(x,y,Math.round(s-(s-1)*bump(.2+i*.14,.16))))}]};
 const LABEL={'FULL HOUSE':'FULL HOUSE+','STRAIGHT':'STRAIGHT+'},corner=(x,y,q)=>{const a=Math.min(x,W-1-x),b=Math.min(y,H-1-y);return a+b<q||(a+b===q&&!1)};
 const paint=(c,p,k,w,ox=0,oy=0)=>p.forEach((v,i)=>{if(v){const q=((oy+(i/k|0))*w+ox+i%k)*4;c[q]=v[0];c[q+1]=v[1];c[q+2]=v[2];c[q+3]=255}});
 const frame=(src,ramp)=>src.map((c,i)=>{const x=i%W,y=i/W|0,e=Math.min(x,y,W-1-x,H-1-y);if(corner(x,y,4))return null;if(e<1||corner(x,y,5))return ramp[0];if(e<3||corner(x,y,8))return y>H-4||x>W-4?[214,196,180]:[255,248,232];if(e<4||corner(x,y,9))return ramp[0];return c});
