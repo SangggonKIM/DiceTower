@@ -10,7 +10,6 @@ YourUnityProject/
   Tools/Lint/Lint.csproj        ← 수업 제공본이 있으면 그것을 쓰고, 없으면 이 묶음의 것을 쓴다
   .editorconfig                 ← 수업 제공 코딩 컨벤션 (Assets/02.Scripts/**.cs 에만 적용)
   CLAUDE.md
-  DEVLOG.md
   .husky/
     pre-commit
     commit-msg
@@ -65,4 +64,4 @@ dotnet format Tools/Lint/Lint.csproj --verify-no-changes --severity warn
   > CLAUDE.md와 .claude/rules/outgame.md를 읽고, 폴더 구조와 asmdef, IApiClient/MockApiClient/PlayFabAsync 뼈대부터 만들어 줘. 먼저 계획을 3~5줄로 설명해.
 
 ## 5. 기술 목표 확정
-`DEVLOG.md` 상단의 "기술 목표"를 개발 전에 한 번 확정한다.
+노션 [DEVLOG](https://app.notion.com/p/568fd17a6b318358b13b8199d92098ee) 상단의 "기술 목표"를 개발 전에 한 번 확정한다.
