@@ -136,11 +136,12 @@ Assets/02.Scripts/
 ## 말풍선
 - 강화·마일스톤·술잔 말풍선의 글자 재질과 움직임은 `07.Datas/TooltipLooks/tooltip_look_panel.asset`에서 정한다. 자리가 정해진 말풍선은 `PointedTooltipView`, 마우스 감지는 투명한 Image에 붙인 `HoverArea`를 쓴다.
 - 마일스톤 상자 둘은 배달마다 역할을 바꾸므로, 벨트의 왼쪽(현재 배수)·오른쪽(다음 배수) 자리에서 마우스를 받는다(`MilestoneTooltipPresenter`). 술잔은 얼음 뒤에서 받아 번 골드와 다음 증강 기준을 보인다(`AugmentGoldTooltipPresenter`).
-- 주사위 패널 점수판에 마우스를 올리면 보유 수, 다음 마일스톤까지 남은 수, 최대 수를 한 번에 보인다(`DiceCountTooltipPresenter`).
+- 주사위 패널 점수판에 마우스를 올리면 보유 수, 다음 마일스톤까지 남은 수, 최대 수를 한 번에 보인다(`DiceCountTooltipPresenter`). 수량 버튼(줄이기, 늘리기, RESET, +10, MAX)은 얼마씩 바뀌는지 보이고, 구매·승급 패널이 말풍선 하나를 같이 쓴다(`QuantityTooltipPresenter`).
 
 ## 점수판 숫자
 - 숫자 카드 그림(`Tools/Art/dice-board.mjs`)의 숫자는 흰색·회색이고, 색·빛·CRT는 `BoardCard` 셰이더가 자리별 머티리얼(`BoardOwned`, `BoardRemaining`, `BoardCapacity`)로 입힌다. 가운데 숫자는 어두운 보라라서 밝은 보랏빛을 뒤에 깔아 읽히게 한다.
 - 평소의 물결은 `CardWaveView`가 카드 높이만 움직인다. 크기와 기울기는 넘김·튕김(`FlipCardView`)이 쓴다.
+- 카드 면은 반투명한 어두운 갈색(`#1C0B0B`)이다. 카드를 매단 스프링(`CardSpringView`, `BoardSpring` 셰이더)은 카드의 높이·크기·기울기를 따라 늘고 흔들린다. 숫자를 가리지 않게 카드보다 뒤에 그리고, 카드 위쪽을 옅게 해서 비치게 한다.
 
 ## 증강 술잔(게이지)
 - 왼쪽 패널의 증강 게이지는 위스키 잔이다(`UI/Augment/Glass`). `AugmentGlassView`가 게이지를 술의 높이로 바꾸고(차오름, 가득 참 → 바닥으로 빠짐), `AugmentIceBoxView`가 보유 증강을 `AugmentIceView`로 띄운다. 얼음은 `ILiquorSurface`로만 수면을 읽고 출렁임을 일으킨다.

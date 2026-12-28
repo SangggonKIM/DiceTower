@@ -4,6 +4,11 @@ Shader "DiceTower/UI/BoardCard"
     {
         [PerRendererData] _MainTex ("Card Sheet", 2D) = "white" {}
         _SheetColumns ("Sheet Columns", Float) = 11
+        [Header(Card)]
+        _CardColor ("Card Color (alpha is opacity)", Color) = (0.11, 0.043, 0.043, 0.7)
+        _EdgeColor ("Edge Color", Color) = (0.45, 0.24, 0.16, 1)
+        _TopFadeRows ("Top Fade (sheet pixels)", Range(0, 12)) = 5
+        _TopOpacity ("Top Opacity", Range(0, 1)) = 0.35
         [Header(Digit)]
         _InkColor ("Ink Color", Color) = (1, 1, 1, 1)
         _InkGain ("Ink Gain", Range(0.5, 2)) = 1
@@ -38,10 +43,16 @@ Shader "DiceTower/UI/BoardCard"
 
             // 시트에서 숫자는 흰색·회색, 카드는 어두운 초록이라 빨강 값만으로 숫자를 가려낸다.
             static const half InkThreshold = 0.4;
+            // 카드 위아래 가장자리 줄은 카드 면보다 밝은 초록이다.
+            static const half EdgeThreshold = 0.1;
 
             sampler2D _MainTex;
             float4 _MainTex_TexelSize;
             float _SheetColumns;
+            half4 _CardColor;
+            half4 _EdgeColor;
+            float _TopFadeRows;
+            half _TopOpacity;
             half4 _InkColor;
             half _InkGain;
             half4 _HaloColor;
@@ -111,11 +122,16 @@ Shader "DiceTower/UI/BoardCard"
                 half breath = 1 - _HaloBreath * (0.5 + 0.5 * sin(_Time.y / _HaloBreathSeconds * 6.2832));
                 half halo = HaloAt(texel, column) * _HaloStrength * breath;
                 half isInk = step(InkThreshold, card.r);
-                half3 felt = lerp(card.rgb, 0, isInk);
-                half3 lit = lerp(felt, _HaloColor.rgb, halo);
+                half isEdge = step(EdgeThreshold, card.g) * (1 - isInk);
+                half4 panel = lerp(_CardColor, _EdgeColor, isEdge);
+                // 뒤에 걸린 스프링이 비치도록 고리 쪽으로 갈수록 옅어진다.
+                float rowFromTop = _MainTex_TexelSize.w - 1 - floor(texel.y);
+                panel.a *= lerp(_TopOpacity, 1, saturate(rowFromTop / max(_TopFadeRows, 0.001)));
+                half opacity = max(lerp(panel.a, 1, halo), max(ink.r, max(ink.g, ink.b)));
+                half3 lit = lerp(panel.rgb * panel.a, _HaloColor.rgb, halo);
                 half3 inkColor = _InkColor.rgb * _InkGain * lerp(1, card.g, isInk);
                 lit = lerp(lit, inkColor, ink) * CrtBrightness(floor(texel.y));
-                return half4(lit * input.color.rgb * card.a, card.a) * input.color.a;
+                return half4(lit * input.color.rgb, opacity) * card.a * input.color.a;
             }
             ENDHLSL
         }

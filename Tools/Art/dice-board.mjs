@@ -75,8 +75,10 @@ cards('board_card_small', 12, 20, 8, 12, 2, '#ffffff', '#d2d2d2');
   s.save();
 }
 {
-  const s = new Sheet('board_clip', 4, 10);
-  s.rect(1, 0, 2, 9, (i, j) => (i === 0 ? (j < 6 ? BRASS[1] : BRASS[2]) : j < 6 ? BRASS[2] : BRASS[3])); s.rect(1, 1, 1, 2, BRASS[0]); s.rect(1, 9, 2, 1, '#04120f', .3);
+  // 카드를 매단 스프링. 둘레 2칸은 BoardSpring 셰이더가 빛을 번지게 할 자리다.
+  const s = new Sheet('board_clip', 8, 14);
+  s.rect(3, 2, 2, 2, (i) => BRASS[i + 1]);
+  for (let y = 4; y < 12; y += 2) { s.rect(2, y, 4, 1, (i) => BRASS[[1, 0, 1, 2][i]]); s.px(y % 4 ? 2 : 5, y + 1, BRASS[3]); s.px(y % 4 ? 3 : 4, y + 1, BRASS[2]); }
   s.save();
 }
 

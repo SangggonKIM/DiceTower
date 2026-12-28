@@ -13,9 +13,10 @@ namespace Game.UI
     // 수량을 골라 사는 상점 화면. 주사위 구매 패널과 승급 패널이 같은 화면을 쓰고, 다 산 뒤 문구만 다르다(FULL / MAX RANK).
     public sealed class DiceShopView : ViewBase
     {
-        private const int InitialQuantity = 1;
-        private const int QuantityStep = 1;
-        private const int LargeQuantityStep = 10;
+        public const int InitialQuantity = 1;
+        public const int QuantityStep = 1;
+        public const int LargeQuantityStep = 10;
+
         private const string SoldOutPrice = "-";
 
         [SerializeField] private Button _decreaseButton;
