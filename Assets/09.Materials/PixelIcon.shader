@@ -10,6 +10,14 @@ Shader "DiceTower/UI/PixelIcon"
         _SheenWidth ("Sheen Width", Range(0.01, 0.4)) = 0.1
         _GlowStrength ("Glow Strength", Range(0, 2)) = 1
         _GlowOpacity ("Glow Opacity", Range(0, 1)) = 0.4
+        _LightEvenness ("Light Evenness (dark colors shine as bright as light ones)", Range(0, 1)) = 0
+
+        [Header(CRT)]
+        _ScanStrength ("Scanline Strength", Range(0, 0.6)) = 0
+        _FringeStrength ("RGB Fringe", Range(0, 1)) = 0
+        _FringeTexels ("RGB Fringe Width (texels)", Range(0, 1)) = 0.34
+        _RollStrength ("Rolling Band Strength", Range(0, 0.5)) = 0
+        _RollSeconds ("Rolling Band Seconds", Range(0.5, 10)) = 3
     }
 
     SubShader
@@ -30,6 +38,9 @@ Shader "DiceTower/UI/PixelIcon"
             static const float LightSteps = 4;
             static const int GlowDirections = 8;
             static const int GlowReach = 4;
+            static const float EvenLightLevel = 0.8;
+            static const float ScanlineShare = 0.34;
+            static const float RollWidth = 0.22;
 
             sampler2D _MainTex;
             float4 _MainTex_TexelSize;
@@ -40,6 +51,12 @@ Shader "DiceTower/UI/PixelIcon"
             float _SheenWidth;
             float _GlowStrength;
             float _GlowOpacity;
+            float _LightEvenness;
+            float _ScanStrength;
+            float _FringeStrength;
+            float _FringeTexels;
+            float _RollStrength;
+            float _RollSeconds;
 
             struct Attributes
             {
@@ -104,9 +121,35 @@ Shader "DiceTower/UI/PixelIcon"
                 return glow;
             }
 
+            float3 EvenOutLight(float3 light)
+            {
+                float brightest = max(max(light.r, light.g), max(light.b, 0.001));
+                return lerp(light, light / brightest * EvenLightLevel, _LightEvenness);
+            }
+
+            // 빨강과 파랑이 좌우로 살짝 어긋난 만큼. 그림 밖으로 번진 색은 알파 없이 더해져 빛처럼 보인다.
+            half3 FringeOf(float2 position, half4 icon)
+            {
+                half4 redShifted = SampleTexel(floor(position + float2(_FringeTexels, 0)));
+                half4 blueShifted = SampleTexel(floor(position - float2(_FringeTexels, 0)));
+                half3 shifted = half3(redShifted.r * redShifted.a, icon.g * icon.a, blueShifted.b * blueShifted.a);
+                return (shifted - icon.rgb * icon.a) * _FringeStrength;
+            }
+
+            float CrtBrightness(float2 position)
+            {
+                float scan = step(frac(position.y), ScanlineShare) * _ScanStrength;
+                float height = position.y * _MainTex_TexelSize.y;
+                float band = lerp(1 + RollWidth, -RollWidth, frac(_Time.y / _RollSeconds));
+                float roll = saturate(1 - abs(height - band) / RollWidth) * _RollStrength;
+                return (1 - scan) * (1 + roll);
+            }
+
             half4 frag(Varyings input) : SV_Target
             {
-                float2 texel = floor(input.uv.xy * _MainTex_TexelSize.zw);
+                float2 position = input.uv.xy * _MainTex_TexelSize.zw;
+                float2 texel = floor(position);
+                float3 lightColor = EvenOutLight(input.light.rgb);
                 half4 icon = SampleTexel(texel);
                 half3 color = icon.rgb;
                 float isLit = step(0.001, input.light.a);
@@ -119,12 +162,12 @@ Shader "DiceTower/UI/PixelIcon"
 
                 float2 slope = float2(HeightOf(left) - HeightOf(right), HeightOf(down) - HeightOf(up));
                 float relief = QuantizeLight(dot(slope, lightDirection) * 1.5) * isLit;
-                color += input.light.rgb * max(0, relief) * _ReliefStrength;
+                color += lightColor * max(0, relief) * _ReliefStrength;
                 color *= 1 + min(0, relief) * _ShadeStrength;
 
                 float2 edge = float2(left.a - right.a, down.a - up.a);
                 float rim = QuantizeLight(saturate(dot(edge, lightDirection))) * isLit;
-                color = lerp(color, input.light.rgb, rim * _RimStrength);
+                color = lerp(color, lightColor, rim * _RimStrength);
 
                 float diagonal = (texel.x + texel.y + 1) * 0.5 * _MainTex_TexelSize.x;
                 float sheen = step(abs(diagonal - lerp(-0.2, 1.2, input.uv.z)), _SheenWidth) * step(0, input.uv.z) * isLit;
@@ -136,8 +179,9 @@ Shader "DiceTower/UI/PixelIcon"
                     glow = SampleGlow(texel, lightDirection) * input.light.a * _GlowStrength;
                 }
 
-                half3 light = input.light.rgb * glow;
-                half4 output = half4(color * input.color.rgb * icon.a + light, saturate(icon.a + glow * _GlowOpacity));
+                half3 light = lightColor * glow;
+                half3 body = max(0, color * icon.a + FringeOf(position, icon)) * input.color.rgb;
+                half4 output = half4((body + light) * CrtBrightness(position), saturate(icon.a + glow * _GlowOpacity));
                 return output * input.color.a;
             }
             ENDHLSL

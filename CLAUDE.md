@@ -118,6 +118,7 @@ Assets/02.Scripts/
 - 아이콘 그림은 16×16 PNG 한 장이다. 아이템은 `04.Sprites/Items`(이름 = ItemTable의 `Icon`), 증강은 `04.Sprites/Augments`(이름 = 증강 Id, `Tools/Art/augment-icons.mjs`로 생성). 이름으로 찾는 일은 `IconLibrary`를 상속한 `ItemIconLibrary`·`AugmentIconLibrary`가 맡는다.
 - 움직임과 빛은 아이콘 Image에 붙은 `LivingIconView`(`UI/Common/Icon`)와 `PixelIcon` 셰이더가 낸다. 가진 것은 `Wake`, 없는 것은 `Sleep`, 발동·획득·마우스 올림은 `Flare`. Transform은 칸 튐·카드 뒤집기가 쓰므로 메시만 움직인다.
 - 아이콘별 움직임·빛 색·반짝임 간격은 `07.Datas/IconLooks/icon_looks.asset`, 움직임 자체는 `icon_motion_*.asset`(곡선)에서 조절한다. 새 아이콘은 라이브러리와 `icon_looks`에 한 줄씩 더한다. `icon_looks`에 없으면 멈춘 그림으로 보인다.
+- 증강 아이콘의 빛 색은 연출 글자 팔레트 8색을 하나씩 쓰고, 재질은 `AugmentIconCrt.mat`(가로줄, 색 번짐, 훑는 띠)이다. 와인·틸처럼 어두운 색도 밝게 빛나게 하는 정도는 이 재질의 Light Evenness에서 정한다. 아이템 아이콘은 CRT가 없는 `PixelIcon.mat`을 쓴다.
 
 ## 골드 간판(TOTAL GOLD / THIS ROLL)
 - 두 패널은 전구를 두른 카지노 간판이다. 그림은 `Tools/Art/marquee-sign.mjs`로 만들어 `04.Sprites/UI/Marquee`에 둔다(네온이 아니라 나무 틀과 백열전구 색). 테두리를 도는 불빛은 `MarqueeLight.mat`(`PixelButtonLight` 셰이더), 글자의 은은한 빛은 `ANISFontPack12 SDF - Marquee Glow.mat`에서 조절한다.
@@ -136,7 +137,7 @@ Assets/02.Scripts/
 
 ## 말풍선
 - 강화·마일스톤·술잔 말풍선의 글자 재질과 움직임은 `07.Datas/TooltipLooks/tooltip_look_panel.asset`에서 정한다. 자리가 정해진 말풍선은 `PointedTooltipView`, 마우스 감지는 투명한 Image에 붙인 `HoverArea`를 쓴다.
-- 마일스톤 상자 둘은 배달마다 역할을 바꾸므로, 벨트의 왼쪽(현재 배수)·오른쪽(다음 배수) 자리에서 마우스를 받는다(`MilestoneTooltipPresenter`). 술잔은 얼음 뒤에서 받아 번 골드와 다음 증강 기준을 보인다(`AugmentGoldTooltipPresenter`).
+- 마일스톤 상자 둘은 배달마다 역할을 바꾸므로, 벨트의 왼쪽(현재 배수)·오른쪽(다음 배수) 자리에서 마우스를 받는다(`MilestoneTooltipPresenter`). 술잔은 얼음 뒤에서 받아 번 골드와 다음 증강 기준을 보인다(`AugmentGoldTooltipPresenter`). 떠 있는 증강에 올리면 효과, 고른 횟수, 쌓인 지금 효과를 보인다(`AugmentTooltipPresenter`. 설명 줄 수에 맞춰 위로 늘어난다).
 - 주사위 패널 점수판에 마우스를 올리면 보유 수, 다음 마일스톤까지 남은 수, 최대 수를 한 번에 보인다(`DiceCountTooltipPresenter`). 수량 버튼(줄이기, 늘리기, RESET, +10, MAX)은 얼마씩 바뀌는지 보이고, 구매·승급 패널이 말풍선 하나를 같이 쓴다(`QuantityTooltipPresenter`). 수량 숫자(도미노)에 올리면 지금 고른 주사위 수를 보이고, 수량이 바뀌면 따라 바뀐다(`SelectedQuantityTooltipPresenter`).
 
 ## 점수판 숫자

@@ -87,35 +87,35 @@ MonoBehaviour:
     _sheenIntervalSeconds: 2.4
   - _icon: {fileID: 21300000, guid: 5da229e0e78c5de4dba8c5d91fc6bf65, type: 3}
     _motion: {fileID: 11400000, guid: d50c397c962183349bb189bad86f04ba, type: 2}
-    _lightColor: {r: 1, g: 0.3, b: 0.3, a: 1}
+    _lightColor: {r: 0.549, g: 0.1529, b: 0.1686, a: 1}
     _sheenIntervalSeconds: 4
   - _icon: {fileID: 21300000, guid: 326c3042fa6d219408249be21a2cd4ea, type: 3}
     _motion: {fileID: 11400000, guid: 929c14ac90bb88e448eac1f224c6752f, type: 2}
-    _lightColor: {r: 0.3, g: 0.65, b: 1, a: 1}
+    _lightColor: {r: 0.0392, g: 0.298, b: 0.3176, a: 1}
     _sheenIntervalSeconds: 4
   - _icon: {fileID: 21300000, guid: 8093a52383f819644b75479167ee0a39, type: 3}
     _motion: {fileID: 11400000, guid: e0f4ea9968847f344ac35299f8c85e55, type: 2}
-    _lightColor: {r: 0.45, g: 0.8, b: 1, a: 1}
+    _lightColor: {r: 0.9412, g: 0.902, b: 0.7961, a: 1}
     _sheenIntervalSeconds: 4
   - _icon: {fileID: 21300000, guid: 9c185f06ec7b9e54883def089716141b, type: 3}
     _motion: {fileID: 11400000, guid: a6dcf1f767a8ed344bb4881414cef811, type: 2}
-    _lightColor: {r: 1, g: 0.4, b: 0.3, a: 1}
+    _lightColor: {r: 0.3961, g: 0.0078, b: 0.1176, a: 1}
     _sheenIntervalSeconds: 4
   - _icon: {fileID: 21300000, guid: e2dfcbdb74b37354dae236bc4b900922, type: 3}
     _motion: {fileID: 11400000, guid: a0b035475269749409c02caf8b257782, type: 2}
-    _lightColor: {r: 0.6, g: 0.85, b: 1, a: 1}
+    _lightColor: {r: 0.6392, g: 0.502, b: 0.3216, a: 1}
     _sheenIntervalSeconds: 3.6
   - _icon: {fileID: 21300000, guid: 50b103028982811449f8a6d5e48c20e9, type: 3}
     _motion: {fileID: 11400000, guid: 6ac00c9454d3d604dbd559c448266a4e, type: 2}
-    _lightColor: {r: 0.75, g: 0.55, b: 1, a: 1}
+    _lightColor: {r: 0.4314, g: 0.0275, b: 0.3216, a: 1}
     _sheenIntervalSeconds: 4
   - _icon: {fileID: 21300000, guid: 9821771fadcecd94eb13df6cb4dd420b, type: 3}
     _motion: {fileID: 11400000, guid: 5f856ca5468e9684b96b7386195f94a7, type: 2}
-    _lightColor: {r: 1, g: 0.78, b: 0.15, a: 1}
+    _lightColor: {r: 0.7373, g: 0.5843, b: 0.2863, a: 1}
     _sheenIntervalSeconds: 2
   - _icon: {fileID: 21300000, guid: 3c24645cf8bdae64bbc9b5248f300974, type: 3}
     _motion: {fileID: 11400000, guid: fde79e663ff901641a7942937fcc2d4c, type: 2}
-    _lightColor: {r: 0.45, g: 1, b: 0.4, a: 1}
+    _lightColor: {r: 0.7569, g: 0.7412, b: 0.5608, a: 1}
     _sheenIntervalSeconds: 3.6
   - _icon: {fileID: 21300000, guid: 21e5236620dea3949bcdecdce1629386, type: 3}
     _motion: {fileID: 11400000, guid: 2bde22e8f18ef8640a0725c2c42dadf8, type: 2}

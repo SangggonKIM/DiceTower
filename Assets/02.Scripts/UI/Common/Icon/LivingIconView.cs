@@ -21,6 +21,11 @@ namespace Game.UI
         private float _flareTime = float.NegativeInfinity;
         private int _shownFrame;
 
+        public Color LightColor
+        {
+            get { return _look == null ? Color.white : _look.LightColor; }
+        }
+
         public void Wake(Sprite icon)
         {
             IconLook look = _looks.FindLook(icon);

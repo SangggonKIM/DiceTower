@@ -1,7 +1,6 @@
 using System;
 using DG.Tweening;
 using Game.Data;
-using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -13,14 +12,9 @@ namespace Game.UI
     {
         private const float LongestStepSeconds = 1f / 30f;
         private const float LongestBobPhase = 6f;
-        private const int FirstShownStackCount = 2;
-        private const string StackPrefix = "+";
 
         [SerializeField] private Image _iconImage;
         [SerializeField] private LivingIconView _livingIcon;
-        [SerializeField] private TMP_Text _stackText;
-        [Tooltip("아이콘 중심에서 개수 글자까지의 거리.")]
-        [SerializeField] private Vector2 _stackOffset = new Vector2(8f, -5f);
 
         [Header("떠 있기")]
         [Tooltip("앞쪽 수면 테두리에서 아이콘 중심까지의 높이. 작을수록 깊이 잠긴다.")]
@@ -43,10 +37,10 @@ namespace Game.UI
         [SerializeField, Min(0f)] private float _dropHeight = 46f;
         [SerializeField, Min(0.05f)] private float _dropSeconds = 0.42f;
         [SerializeField, Min(0f)] private float _plungeSpeed = 95f;
-        [SerializeField, Min(1f)] private float _stackPopScale = 1.7f;
+        [SerializeField, Min(1f)] private float _stackPopScale = 1.45f;
         [SerializeField, Min(0.05f)] private float _stackPopSeconds = 0.7f;
 
-        private Action<AugmentRow, bool> _hovered;
+        private Action<AugmentIceView, bool> _hovered;
         private Action _hitFloor;
         private Tween _dropping;
         private Vector2 _spot;
@@ -62,10 +56,13 @@ namespace Game.UI
 
         public bool IsOnFloor { get; private set; }
 
-        // 개수 글자는 술과 유리에 가리지 않도록 맨 앞 층(stackParent)으로 옮긴다.
-        public void Bind(AugmentRow augment, Sprite icon, Vector2 spot, RectTransform stackParent, Action<AugmentRow, bool> hovered, Action hitFloor)
+        public Color LightColor
         {
-            _stackText.rectTransform.SetParent(stackParent, false);
+            get { return _livingIcon.LightColor; }
+        }
+
+        public void Bind(AugmentRow augment, Sprite icon, Vector2 spot, Action<AugmentIceView, bool> hovered, Action hitFloor)
+        {
             Augment = augment;
             _iconImage.sprite = icon;
             _livingIcon.Wake(icon);
@@ -76,16 +73,11 @@ namespace Game.UI
             _landingTurn = UnityEngine.Random.Range(-_landingTurnDegrees, _landingTurnDegrees);
         }
 
-        public void RenderStack(int stackCount)
-        {
-            _stackText.text = stackCount >= FirstShownStackCount ? StackPrefix + stackCount : string.Empty;
-        }
-
         public void PopStack()
         {
             _livingIcon.Flare();
-            _stackText.transform.DOKill();
-            ScalePulse.PlayBounce(_stackText.transform, 1f, _stackPopScale, _stackPopSeconds).SetTarget(_stackText.transform).SetUpdate(true);
+            transform.DOKill();
+            ScalePulse.PlayBounce(transform, 1f, _stackPopScale, _stackPopSeconds).SetTarget(transform).SetUpdate(true);
         }
 
         public void DropIn(Action landed)
@@ -129,18 +121,17 @@ namespace Game.UI
             var iceTransform = (RectTransform)transform;
             iceTransform.anchoredPosition = new Vector2(surface.Shape.CenterX + _spot.x, _height + _dropOffset);
             iceTransform.localRotation = Quaternion.Euler(0f, 0f, _turn);
-            _stackText.rectTransform.anchoredPosition = iceTransform.anchoredPosition + _stackOffset;
         }
 
         public void OnPointerEnter(PointerEventData eventData)
         {
             _livingIcon.Flare();
-            _hovered(Augment, true);
+            _hovered(this, true);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
-            _hovered(Augment, false);
+            _hovered(this, false);
         }
 
         private void MoveToward(float target, float resting, float step)
@@ -181,8 +172,8 @@ namespace Game.UI
         {
             _dropping?.Kill();
             _dropOffset = 0f;
-            _stackText.transform.DOKill();
-            _stackText.transform.localScale = Vector3.one;
+            transform.DOKill();
+            transform.localScale = Vector3.one;
         }
     }
 }
