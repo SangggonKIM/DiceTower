@@ -470,6 +470,7 @@ GameObject:
   - component: {fileID: 1787732539077716596}
   - component: {fileID: 382577298242018026}
   - component: {fileID: 8799974097074023724}
+  - component: {fileID: 1376456965988526323}
   m_Layer: 5
   m_Name: Pointer
   m_TagString: Untagged
@@ -538,6 +539,22 @@ MonoBehaviour:
   _restSprite: {fileID: 21300000, guid: d2513355d1032be4a83c60696ee3faff, type: 3}
   _pressedSprite: {fileID: 21300000, guid: 879dba10245833b4aa8ff991db5174ac, type: 3}
   _clickSpark: {fileID: 1493138058875192206}
+--- !u!114 &1376456965988526323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7256429013462747237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b7a6bc736312b641a1873f8beb9a771, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.BrowserCursorView
+  _canvas: {fileID: 8046004052040379392}
+  _skin: {fileID: 382577298242018026}
+  _image: {fileID: 5894123681446989647}
+  _shadow: {fileID: 5131225367424331156}
 --- !u!1 &7608076443889292805
 GameObject:
   m_ObjectHideFlags: 0
@@ -639,6 +656,7 @@ MonoBehaviour:
   _tip: {fileID: 3652415576069230648}
   _pointer: {fileID: 382577298242018026}
   _roulette: {fileID: 8308287053506737017}
+  _browserPointer: {fileID: 1376456965988526323}
 --- !u!1 &7669401175243121413
 GameObject:
   m_ObjectHideFlags: 0

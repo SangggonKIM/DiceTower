@@ -66,6 +66,10 @@ Assets/02.Scripts/
 - 주사위 구매 버튼은 `UI/Shop/CoinButton`(프리팹 `CoinBuyButton`, 그림 `Tools/Art/coin-button.mjs`)이고, 연출은 구매를 기다리게 하지 않는다. 다시 누르면 연출만 처음부터 돈다.
 - 버튼 자신의 크기를 바꾸는 다른 연출은 `DOPunchScale`처럼 지금 크기에서 시작하지 말고 목표 크기를 정해서 쓴다(`ScalePulse`). 마우스가 올라가 커진 크기가 원래 크기로 굳는다.
 
+## 마우스 커서
+- 커서는 `GameCursorView`(`UI/Cursor`, 프리팹 `GameCursor`)가 그린다. 웹에서는 게임이 그리면 프레임만큼 늦게 따라오므로, 스페이드 커서는 `BrowserCursorView`가 자세별로 구운 그림을 브라우저 커서로 넘긴다(`BrowserCursor.jslib`, 웹 템플릿의 `--game-cursor`). 화면 끝에 걸칠 때, ROLL 위의 룰렛 커서, 에디터에서는 게임이 직접 그린다.
+- 브라우저 커서는 128px까지만 된다. 스페이드 그림을 바꾸면 Read/Write를 켜 둔다(굽는 데 필요).
+
 ## 강화 패널
 - 줄 전체가 버튼이다(`UpgradeRowView`, 프리팹 `UpgradeRow`). 가격 칩 `UpgradeChipView`, 레벨 숫자판 `LevelBoardView`, MAX 도장 `MaxStampView`, 날아가는 칩 `ChipFlightView`(미리 만든 3개를 돌려 쓴다)로 나뉜다. 저장 중에 누른 구매는 `UpgradePanelView`가 기억했다가 저장이 끝나면 처리한다.
 - 강화마다 다른 소품·짧은 설명·반응 소리는 `07.Datas/UpgradeLooks/upgrade_looks.asset`에서 정한다. 새 강화는 `UpgradePropView`를 상속한 소품 프리팹(`03.Prefabs/UI/UpgradeProps`)과 여기에 한 줄을 더한다. 짧은 설명의 숫자는 `UpgradeTable`과 맞춘다.
