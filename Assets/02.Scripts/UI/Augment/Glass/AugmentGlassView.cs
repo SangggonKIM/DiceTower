@@ -16,6 +16,7 @@ namespace Game.UI
         private const float SameFillTolerance = 0.0005f;
 
         [SerializeField] private TMP_Text _nextThresholdText;
+        [SerializeField] private TextPopMotion _nextThresholdPop;
         [SerializeField] private RectTransform _glass;
         [SerializeField] private Image _glassFront;
         [SerializeField] private LivingIconView _livingGlass;
@@ -134,6 +135,11 @@ namespace Game.UI
             bool isSameFill = Mathf.Abs(fill - _targetFill) < SameFillTolerance;
             _shownReachedCount = reachedCount;
             _targetFill = fill;
+            if (isFilledUp)
+            {
+                _nextThresholdPop.Play();
+            }
+
             if (_isDraining)
             {
                 return;

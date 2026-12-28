@@ -4,7 +4,9 @@ import path from 'node:path';
 import { C, writeRgba } from './pixel-canvas.mjs';
 
 const OUT = process.argv[2];
-const CHIP = 38, SPADE_W = 30, SPADE_H = 32, GLOW = 9, GLOW_STEPS = 5;
+const CHIP = 38, SPADE_W = 30, SPADE_H = 32, GLOW_STEPS = 5;
+// 빛이 옆 패널 테두리를 넘지 않는 폭.
+const CHIP_GLOW = 5, SPADE_GLOW = 4;
 const PURPLE = { light: '#5a3f8c', base: '#3d2963', shade: '#2b1d41' };
 const CREAM = { light: '#fffdf2', base: '#eaebe3', shade: '#c4bfd0' };
 const NAVY = { light: '#4b4f86', base: '#19182a', mid: '#2a2a4a' };
@@ -53,12 +55,12 @@ function spade(isUp) {
 }
 
 // 그림 둘레로 번지는 빛. 색은 Image가 입힌다.
-function halo(s) {
-  const w = s.w + GLOW * 2, h = s.h + GLOW * 2;
+function halo(s, glow) {
+  const w = s.w + glow * 2, h = s.h + glow * 2;
   return draw(w, h, (x, y) => {
     let near = 1e9;
-    for (let j = -GLOW; j <= GLOW; j++) for (let i = -GLOW; i <= GLOW; i++) if (solid(s, x - GLOW + i, y - GLOW + j)) near = Math.min(near, Math.hypot(i, j));
-    const a = Math.ceil(Math.max(0, 1 - near / GLOW) ** 1.4 * GLOW_STEPS) / GLOW_STEPS;
+    for (let j = -glow; j <= glow; j++) for (let i = -glow; i <= glow; i++) if (solid(s, x - glow + i, y - glow + j)) near = Math.min(near, Math.hypot(i, j));
+    const a = Math.ceil(Math.max(0, 1 - near / glow) ** 1.4 * GLOW_STEPS) / GLOW_STEPS;
     return a > 0 ? ['#ffffff', a] : null;
   });
 }
@@ -80,7 +82,7 @@ function word(text) {
 }
 
 const up = spade(true), down = spade(false);
-save('shop_chip', chip); save('shop_chip_halo', halo(chip)); save('shop_chip_flash', flash(chip));
-save('shop_spade_up', up); save('shop_spade_up_halo', halo(up)); save('shop_spade_up_flash', flash(up));
-save('shop_spade_down', down); save('shop_spade_down_halo', halo(down)); save('shop_spade_down_flash', flash(down));
+save('shop_chip', chip); save('shop_chip_halo', halo(chip, CHIP_GLOW)); save('shop_chip_flash', flash(chip));
+save('shop_spade_up', up); save('shop_spade_up_halo', halo(up, SPADE_GLOW)); save('shop_spade_up_flash', flash(up));
+save('shop_spade_down', down); save('shop_spade_down_halo', halo(down, SPADE_GLOW)); save('shop_spade_down_flash', flash(down));
 save('shop_word_reset', word('RESET')); save('shop_word_ten', word('+10')); save('shop_word_max', word('MAX'));
