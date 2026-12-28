@@ -25,6 +25,16 @@ namespace Game.Ingame
             get { return _speedOptions[_speedIndex]; }
         }
 
+        public int SpeedIndex
+        {
+            get { return _speedIndex; }
+        }
+
+        public int SpeedCount
+        {
+            get { return _speedOptions.Count; }
+        }
+
         public void SelectNextSpeed()
         {
             _speedIndex = (_speedIndex + 1) % _speedOptions.Count;

@@ -1,0 +1,1583 @@
+fileFormatVersion: 2
+guid: eb0b4b702801c914dac9dfd68c16c23f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4391567138586018599
+    second: speed_needle_0
+  - first:
+      213: -2593054864487887485
+    second: speed_needle_1
+  - first:
+      213: 8194644961372985821
+    second: speed_needle_2
+  - first:
+      213: 2977040596355070671
+    second: speed_needle_3
+  - first:
+      213: 7566293206588589611
+    second: speed_needle_4
+  - first:
+      213: 6661352392528515660
+    second: speed_needle_5
+  - first:
+      213: -1392082149848474860
+    second: speed_needle_6
+  - first:
+      213: 1373861035500469885
+    second: speed_needle_7
+  - first:
+      213: -9100255665104767211
+    second: speed_needle_8
+  - first:
+      213: -4000138514392258015
+    second: speed_needle_9
+  - first:
+      213: -5829208058633239918
+    second: speed_needle_10
+  - first:
+      213: 4541152672634980078
+    second: speed_needle_11
+  - first:
+      213: 7586048112031926865
+    second: speed_needle_12
+  - first:
+      213: -8561424712238866412
+    second: speed_needle_13
+  - first:
+      213: 5862272941733810801
+    second: speed_needle_14
+  - first:
+      213: 2585950312159449734
+    second: speed_needle_15
+  - first:
+      213: -1225415205421399939
+    second: speed_needle_16
+  - first:
+      213: 6271955946483696512
+    second: speed_needle_17
+  - first:
+      213: -3671689446310824142
+    second: speed_needle_18
+  - first:
+      213: 2311515036675607175
+    second: speed_needle_19
+  - first:
+      213: -8331276934902410953
+    second: speed_needle_20
+  - first:
+      213: -36419564468486795
+    second: speed_needle_21
+  - first:
+      213: 642783603880547450
+    second: speed_needle_22
+  - first:
+      213: 8170646112208239037
+    second: speed_needle_23
+  - first:
+      213: -2258665570760383889
+    second: speed_needle_24
+  - first:
+      213: -9068694929544302598
+    second: speed_needle_25
+  - first:
+      213: -5004761159897664575
+    second: speed_needle_26
+  - first:
+      213: 1077630415132477737
+    second: speed_needle_27
+  - first:
+      213: 665139983674886061
+    second: speed_needle_28
+  - first:
+      213: 2861383961660320275
+    second: speed_needle_29
+  - first:
+      213: -6412555847978545669
+    second: speed_needle_30
+  - first:
+      213: -4341237783188251430
+    second: speed_needle_31
+  - first:
+      213: -5958413505426447247
+    second: speed_needle_32
+  - first:
+      213: -4389990743729429711
+    second: speed_needle_33
+  - first:
+      213: 8453636321080430296
+    second: speed_needle_34
+  - first:
+      213: 4424001371679133245
+    second: speed_needle_35
+  - first:
+      213: 5344687854725682476
+    second: speed_needle_36
+  - first:
+      213: 1490255276482173274
+    second: speed_needle_37
+  - first:
+      213: -490214041444771468
+    second: speed_needle_38
+  - first:
+      213: 7345094440851167040
+    second: speed_needle_39
+  - first:
+      213: -4088823358154391096
+    second: speed_needle_40
+  - first:
+      213: -4463164313560074357
+    second: speed_needle_41
+  - first:
+      213: -7467297994319280259
+    second: speed_needle_42
+  - first:
+      213: 3970955710018808357
+    second: speed_needle_43
+  - first:
+      213: -4967937551281916621
+    second: speed_needle_44
+  - first:
+      213: -7968391936076133942
+    second: speed_needle_45
+  - first:
+      213: 2210741644933628082
+    second: speed_needle_46
+  - first:
+      213: -5670005138406525338
+    second: speed_needle_47
+  - first:
+      213: -360810301632800431
+    second: speed_needle_48
+  - first:
+      213: 5843585021753220890
+    second: speed_needle_49
+  - first:
+      213: -4844342263350339484
+    second: speed_needle_50
+  - first:
+      213: 8738786702121447503
+    second: speed_needle_51
+  - first:
+      213: -5779127068105278096
+    second: speed_needle_52
+  - first:
+      213: 7906145724774297169
+    second: speed_needle_53
+  - first:
+      213: 639377887780746145
+    second: speed_needle_54
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 50
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: speed_needle_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 116
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b932094eaf772324d9ce0ae92bb7ed97
+      internalID: 2015792382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_01
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 116
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 837c2c750e66e8f459263dee61c1a772
+      internalID: -935370113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_02
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 116
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dbfe51fe4dc26b4283702762d606f62
+      internalID: 484239273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_03
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 116
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb559cbecef77fc46818b4507774f2de
+      internalID: 560060362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_04
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 116
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f31fae51416ad44caf34decd331b1b8
+      internalID: 489056468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_05
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 116
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c271f0328bbaa294f9ea3bef658347ad
+      internalID: -1978244871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_06
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 116
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5495d5c6c3b229840af81a826b1ae88f
+      internalID: 327680979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_07
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 116
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a671574424e555d4794e62770bbe2b60
+      internalID: 1338137851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_08
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 116
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8715aed7caa3c4b4cb550d9267f1ef1c
+      internalID: -343260210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_09
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 116
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1024f4867b15ad045824859323dd8e83
+      internalID: 1824202937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_10
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 116
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 526d4e023f272714095a27f24eaad4a7
+      internalID: -5829208058633239918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 87
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58e5e6bc8517ef740be4bd2352c134b1
+      internalID: 4541152672634980078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_12
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 87
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1586ac4dc7eb2844c8cd9b06de7cb75d
+      internalID: 7586048112031926865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_13
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 87
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 292b91b7d70de5245b668a0d31f9da35
+      internalID: -8561424712238866412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_14
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 87
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 093c4b09264534645a47a0e5b15522a1
+      internalID: 5862272941733810801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_15
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 87
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be71477ad78bf3046aad5182999ee137
+      internalID: 2585950312159449734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_16
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 87
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2148ab02a46ea5a4b889f7150bf4e2da
+      internalID: -1225415205421399939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_17
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 87
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c57b8fa430801ab46b5386b9ea7a7a8e
+      internalID: 6271955946483696512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_18
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 87
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dac6fc99e9a418448bce77ee416d99eb
+      internalID: -3671689446310824142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_19
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 87
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f942b295216dd74aa96ccc3c36fa00c
+      internalID: 2311515036675607175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_20
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 87
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96f35611339d32d4bb38775dc447c1ea
+      internalID: -8331276934902410953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_21
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 87
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51d2f6aeffd7a41469bba113160ee8f3
+      internalID: -36419564468486795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 58
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df5785a984bd5a345951ed76b60ccaa9
+      internalID: 642783603880547450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_23
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 58
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22c56e3c05e78d74eb585b0c62c3766f
+      internalID: 8170646112208239037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_24
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 58
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d69708ca5c056a54fb4531f0bed52a3a
+      internalID: -2258665570760383889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_25
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 58
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6491b7324f965b4b803c7a8658ffeb0
+      internalID: -9068694929544302598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_26
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 58
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1aeeffb5b2879e242886bb0fcd36ba22
+      internalID: -5004761159897664575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_27
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 58
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c147771211667dc40a75ae0d1389a987
+      internalID: 1077630415132477737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_28
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 58
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da452041b543ac7489d10988507f8eee
+      internalID: 665139983674886061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_29
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 58
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84e1ad911cb751b489d9f70f24ca3eab
+      internalID: 2861383961660320275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_30
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 58
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91d4aeac71536fd4793930ce9ae0176e
+      internalID: -6412555847978545669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_31
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 58
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 475c8a56c05548145be20448e3bbcbbb
+      internalID: -4341237783188251430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_32
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 58
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec0941ab2c55a9140a442230ca5111d6
+      internalID: -5958413505426447247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 29
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 764e5d462688bcb4a9c98b7c0a8f297d
+      internalID: -4389990743729429711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_34
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 29
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d83d5031ed58804ead41443979f1d78
+      internalID: 8453636321080430296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_35
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 29
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c19efc847d377e64daf0ea885c53a4f6
+      internalID: 4424001371679133245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_36
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 29
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b9eae2b969bfff48be48e30d41b43a9
+      internalID: 5344687854725682476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_37
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 29
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baacf198a17d88a489bbe488f678fe2e
+      internalID: 1490255276482173274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_38
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 29
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abc005fabc87f3742a3e89794ad1f47d
+      internalID: -490214041444771468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_39
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 29
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb91837d42e7f464f8bd9e1962786459
+      internalID: 7345094440851167040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_40
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 29
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34d463f640af3d147a91cd1964df8c4b
+      internalID: -4088823358154391096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_41
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 29
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e2d1ac5c4f48784994878f51bee8f4d
+      internalID: -4463164313560074357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_42
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 29
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 073f7382944ef7a4c9eb81df231d0839
+      internalID: -7467297994319280259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_43
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 29
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc8b277c4b4b4564bb51d551cd3fdebc
+      internalID: 3970955710018808357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_44
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55a0c9c4299cc8c48b432fa593fdfc6b
+      internalID: -4967937551281916621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_45
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 0
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40a4d923a7879e0428c0e7ac31e0ce82
+      internalID: -7968391936076133942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_46
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 0
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35b6bfb0b3728d144b35432ff1bec817
+      internalID: 2210741644933628082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_47
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 0
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bda1f97caa73d448b003339e6a4591d
+      internalID: -5670005138406525338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_48
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 0
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9596e03228163cf4e91a6c558308d510
+      internalID: -360810301632800431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_49
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 0
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a331534cc6a4aa4882a9d8f7cc26a02
+      internalID: 5843585021753220890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_50
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 0
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf163db56da3b69448da83391092d971
+      internalID: -4844342263350339484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_51
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 0
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76be24da833392b4b952e2d55fddccd4
+      internalID: 8738786702121447503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_52
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 0
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97094b6f319733948b926c3efcc8a27c
+      internalID: -5779127068105278096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_53
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 0
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbd6e516c3e02f449bf7d469934f649e
+      internalID: 7906145724774297169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: speed_needle_54
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 0
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f90891bbb2cdf7d42b38765c74e4d4f2
+      internalID: 639377887780746145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 19b0888499d0e6348b8afd7ba119d1b1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      speed_needle_0: 4391567138586018599
+      speed_needle_00: 2015792382
+      speed_needle_01: -935370113
+      speed_needle_02: 484239273
+      speed_needle_03: 560060362
+      speed_needle_04: 489056468
+      speed_needle_05: -1978244871
+      speed_needle_06: 327680979
+      speed_needle_07: 1338137851
+      speed_needle_08: -343260210
+      speed_needle_09: 1824202937
+      speed_needle_1: -2593054864487887485
+      speed_needle_10: -5829208058633239918
+      speed_needle_11: 4541152672634980078
+      speed_needle_12: 7586048112031926865
+      speed_needle_13: -8561424712238866412
+      speed_needle_14: 5862272941733810801
+      speed_needle_15: 2585950312159449734
+      speed_needle_16: -1225415205421399939
+      speed_needle_17: 6271955946483696512
+      speed_needle_18: -3671689446310824142
+      speed_needle_19: 2311515036675607175
+      speed_needle_2: 8194644961372985821
+      speed_needle_20: -8331276934902410953
+      speed_needle_21: -36419564468486795
+      speed_needle_22: 642783603880547450
+      speed_needle_23: 8170646112208239037
+      speed_needle_24: -2258665570760383889
+      speed_needle_25: -9068694929544302598
+      speed_needle_26: -5004761159897664575
+      speed_needle_27: 1077630415132477737
+      speed_needle_28: 665139983674886061
+      speed_needle_29: 2861383961660320275
+      speed_needle_3: 2977040596355070671
+      speed_needle_30: -6412555847978545669
+      speed_needle_31: -4341237783188251430
+      speed_needle_32: -5958413505426447247
+      speed_needle_33: -4389990743729429711
+      speed_needle_34: 8453636321080430296
+      speed_needle_35: 4424001371679133245
+      speed_needle_36: 5344687854725682476
+      speed_needle_37: 1490255276482173274
+      speed_needle_38: -490214041444771468
+      speed_needle_39: 7345094440851167040
+      speed_needle_4: 7566293206588589611
+      speed_needle_40: -4088823358154391096
+      speed_needle_41: -4463164313560074357
+      speed_needle_42: -7467297994319280259
+      speed_needle_43: 3970955710018808357
+      speed_needle_44: -4967937551281916621
+      speed_needle_45: -7968391936076133942
+      speed_needle_46: 2210741644933628082
+      speed_needle_47: -5670005138406525338
+      speed_needle_48: -360810301632800431
+      speed_needle_49: 5843585021753220890
+      speed_needle_5: 6661352392528515660
+      speed_needle_50: -4844342263350339484
+      speed_needle_51: 8738786702121447503
+      speed_needle_52: -5779127068105278096
+      speed_needle_53: 7906145724774297169
+      speed_needle_54: 639377887780746145
+      speed_needle_6: -1392082149848474860
+      speed_needle_7: 1373861035500469885
+      speed_needle_8: -9100255665104767211
+      speed_needle_9: -4000138514392258015
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

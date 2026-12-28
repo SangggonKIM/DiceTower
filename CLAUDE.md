@@ -72,8 +72,9 @@ Assets/02.Scripts/
 - MAX 명패(`MaxUpgradeButtonView`)는 지금 골드로 살 수 있는 만큼 한 번에 올리고 저장은 한 번만 한다(`UpgradeManager.CreateMaxQuote`). 마우스를 올리면 최대 레벨 자리에 오를 레벨 수, 칩에 총비용을 보인다.
 - 불러온 레벨과 MAX는 연출 없이 끝난 모습으로 보인다. 그림은 `Tools/Art/upgrade-board.mjs`로 다시 만든다.
 
-## AUTO 버튼
-- `UI/Hud/AutoRoll`: 칩(`AutoRollChipView`)에 남은 시간, 옆에 7칸 게이지(`AutoRollGaugeView`), 해금 전에는 자물쇠(`AutoRollLockView`). 남은 시간은 `IAutoRollToggle.RemainingSeconds`만 읽고 화면에서 따로 세지 않는다. 그림은 `Tools/Art/auto-button.mjs`로 다시 만들고, SPEED 버튼도 같은 판을 쓴다.
+## AUTO·SPEED 버튼
+- `UI/Hud/AutoRoll`: 칩(`AutoRollChipView`)에 남은 시간, 옆에 7칸 게이지(`AutoRollGaugeView`), 해금 전에는 자물쇠(`AutoRollLockView`). 남은 시간은 `IAutoRollToggle.RemainingSeconds`만 읽고 화면에서 따로 세지 않는다. 그림은 `Tools/Art/auto-button.mjs`로 다시 만든다.
+- SPEED 버튼(`GameSpeedToggleView`)은 같은 판에 배속 글자와 계기판(`UI/Hud/Speed/SpeedDialView`)을 얹는다. 눈금 등과 바늘 각도는 배속 단계 수에 맞춰 정해지고, 단계 색은 `GameSpeedToggleView`, 바늘 움직임은 `SpeedDialView` 인스펙터에서 조절한다. 바늘은 각도마다 그린 55장짜리 시트이고 `Tools/Art/speed-button.mjs`로 다시 만든다.
 
 ## 오디오
 - 구조: `Effects/Audio/AudioManager`가 모든 재생과 사용자 볼륨의 입구다. LoginScene 루트에 하나 있고(`SingletonBehaviour`, `DontDestroyOnLoad`) 씬이 바뀌어도 남는다.

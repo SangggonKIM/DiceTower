@@ -1,4 +1,5 @@
 using System.Globalization;
+using DG.Tweening;
 using Game.Common;
 using Game.Ingame;
 using TMPro;
@@ -8,19 +9,22 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    // 기획서 12절 SPEED 토글. 버튼 또는 S키.
+    // 기획서 12절 SPEED 토글. 버튼 또는 S키. 배속은 큰 글자와 계기판 바늘로 보인다.
     public sealed class GameSpeedToggleView : ViewBase
     {
-        private const string LabelPrefix = "SPEED x";
+        private const string SpeedPrefix = "x";
         private const string SpeedPattern = "0.##";
-        private const double NormalSpeed = 1;
 
         [SerializeField] private Button _toggleButton;
-        [SerializeField] private TMP_Text _labelText;
-        [SerializeField] private Color _normalSpeedColor = new Color(0.6f, 0.6f, 0.6f);
-        [SerializeField] private Color _fastSpeedColor = new Color(0f, 0.94f, 1f);
+        [SerializeField] private TMP_Text _speedText;
+        [SerializeField] private SpeedDialView _dial;
+        [Tooltip("느린 배속부터 차례로. 배속 글자와 계기판 눈금 등에 쓴다.")]
+        [SerializeField] private Color[] _stepColors;
+        [SerializeField, Min(1f)] private float _popScale = 1.35f;
+        [SerializeField, Min(0.05f)] private float _popSeconds = 0.4f;
 
         private GameSpeedCycle _gameSpeedCycle;
+        private Tween _popping;
 
         public void Construct(GameSpeedCycle gameSpeedCycle)
         {
@@ -31,14 +35,16 @@ namespace Game.UI
         protected override void Subscribe()
         {
             _toggleButton.onClick.AddListener(SelectNextSpeed);
-            _gameSpeedCycle.OnSpeedChanged += RenderSpeed;
-            RenderSpeed();
+            _gameSpeedCycle.OnSpeedChanged += AnimateSpeed;
+            RenderSpeed(false);
         }
 
         protected override void Unsubscribe()
         {
             _toggleButton.onClick.RemoveListener(SelectNextSpeed);
-            _gameSpeedCycle.OnSpeedChanged -= RenderSpeed;
+            _gameSpeedCycle.OnSpeedChanged -= AnimateSpeed;
+            _popping?.Kill();
+            _speedText.transform.localScale = Vector3.one;
         }
 
         private void Update()
@@ -55,11 +61,19 @@ namespace Game.UI
             _gameSpeedCycle.SelectNextSpeed();
         }
 
-        private void RenderSpeed()
+        private void AnimateSpeed()
         {
-            double speed = _gameSpeedCycle.CurrentSpeed;
-            _labelText.text = LabelPrefix + speed.ToString(SpeedPattern, CultureInfo.InvariantCulture);
-            _labelText.color = speed > NormalSpeed ? _fastSpeedColor : _normalSpeedColor;
+            RenderSpeed(true);
+            _popping?.Kill();
+            _popping = ScalePulse.PlayBounce(_speedText.transform, 1f, _popScale, _popSeconds).SetUpdate(true);
+        }
+
+        private void RenderSpeed(bool isAnimated)
+        {
+            int stepIndex = _gameSpeedCycle.SpeedIndex;
+            _speedText.text = SpeedPrefix + _gameSpeedCycle.CurrentSpeed.ToString(SpeedPattern, CultureInfo.InvariantCulture);
+            _speedText.color = _stepColors[Mathf.Min(stepIndex, _stepColors.Length - 1)];
+            _dial.Render(stepIndex, _gameSpeedCycle.SpeedCount, _stepColors, isAnimated);
         }
     }
 }
