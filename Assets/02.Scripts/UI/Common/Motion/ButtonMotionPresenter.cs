@@ -11,7 +11,7 @@ namespace Game.UI
     public sealed class ButtonMotionPresenter : ViewBase
     {
         [SerializeField] private ButtonFeelData _feelData;
-        [Tooltip("자기 연출이 따로 있는 버튼(ROLL 슬롯머신, LOGIN).")]
+        [Tooltip("자기 연출이 따로 있는 버튼(ROLL 슬롯머신, LOGIN, 게스트 플레이).")]
         [SerializeField] private Button[] _selfMovingButtons = Array.Empty<Button>();
 
         private readonly List<Action> _unsubscribes = new List<Action>();

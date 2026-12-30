@@ -74,6 +74,34 @@ namespace Game.Network
             return ApiResult<AuthSession>.Ok(new AuthSession(result.Value.PlayFabId, email));
         }
 
+        // 타이틀 설정에서 LoginWithCustomID의 계정 생성을 막아 두면 처음 온 게스트는 PlayerCreationDisabled로 실패한다.
+        public async Task<ApiResult<AuthSession>> LoginAsGuestAsync(string guestId, CancellationToken cancellationToken = default)
+        {
+            if (string.IsNullOrEmpty(guestId))
+            {
+                return ApiResult<AuthSession>.Fail(ApiErrorCode.InvalidInput, "게스트 번호가 비어 있습니다.");
+            }
+
+            var request = new LoginWithCustomIDRequest
+            {
+                CustomId = guestId,
+                CreateAccount = true,
+            };
+
+            ApiResult<LoginResult> result = await PlayFabAsync.CallAsync<LoginWithCustomIDRequest, LoginResult>(
+                (req, ok, fail) => PlayFabClientAPI.LoginWithCustomID(req, ok, fail),
+                request,
+                NoRetry,
+                cancellationToken);
+
+            if (!result.IsSuccess)
+            {
+                return result.ToFailureOf<AuthSession>();
+            }
+
+            return ApiResult<AuthSession>.Ok(new AuthSession(result.Value.PlayFabId, string.Empty));
+        }
+
         public async Task<ApiResult<IReadOnlyDictionary<string, string>>> GetTablesAsync(IReadOnlyList<string> keys, CancellationToken cancellationToken = default)
         {
             if (keys == null || keys.Count == 0)

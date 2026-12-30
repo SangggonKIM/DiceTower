@@ -16,11 +16,17 @@ const FELT = { shade: '#4a1228', shine: '#9c3a54' };
 const FIELD = { fill: '#2a0a18', shadow: '#12040a', groove: '#5a2c28' };
 const STRIPE = { shine: '#fff6e8', base: '#e8dcd8', side: '#a890a0' };
 const OUTLINE = '#2c0c1c';
+const LOGIN_FACE = 22, GUEST_FACE = 18;
+const TEAL = { shade: '#07363a', side: '#0c4e54', base: '#146a70', shine: '#3a9a9c' };
 const CHIPS = {
   login_button: { red: RED, stripe: STRIPE, stitch: GOLD.base },
   login_button_hover: { red: { shade: '#9c2c40', side: '#b63a4c', base: '#d44c58', shine: '#f07c78' }, stripe: { ...STRIPE, base: '#fff6e8' }, stitch: GOLD.shine },
   login_button_pressed: { red: { ...RED, base: '#b43444', shine: '#c23a4a' }, stripe: { ...STRIPE, shine: '#e8dcd8', base: '#d4c4c4' }, stitch: GOLD.shade, isPressed: true },
   login_button_disabled: { red: { shade: '#523640', side: '#62424c', base: '#745058', shine: '#8a646a' }, stripe: { shine: '#c0b0b0', base: '#aa9a9c', side: '#786a74' }, stitch: '#a08a70' },
+  login_guest_button: { red: TEAL, stripe: STRIPE, stitch: GOLD.base, faceHeight: GUEST_FACE },
+  login_guest_button_hover: { red: { shade: '#0a4c51', side: '#12666c', base: '#1c868c', shine: '#5cbcba' }, stripe: { ...STRIPE, base: '#fff6e8' }, stitch: GOLD.shine, faceHeight: GUEST_FACE },
+  login_guest_button_pressed: { red: { ...TEAL, base: '#105a60', shine: '#146a70' }, stripe: { ...STRIPE, shine: '#e8dcd8', base: '#d4c4c4' }, stitch: GOLD.shade, faceHeight: GUEST_FACE, isPressed: true },
+  login_guest_button_disabled: { red: { shade: '#34484c', side: '#40565a', base: '#4e666a', shine: '#688084' }, stripe: { shine: '#c0b0b0', base: '#aa9a9c', side: '#786a74' }, stitch: '#a08a70', faceHeight: GUEST_FACE },
 };
 
 function draw(name, w, h, paint, note = '') {
@@ -57,8 +63,8 @@ function field(name, gold) {
 
 // 옆으로 늘인 카지노 칩. 가운데 4px은 금색 점선 한 마디라서 늘리지 않고 타일로 반복한다.
 // 눌리면 윗면이 두께만큼 내려앉아 옆면이 사라진다.
-function button(name, { red, stripe, stitch, isPressed = false }) {
-  const end = 30, w = end * 2 + 4, faceHeight = 22, thickness = 2, h = faceHeight + thickness + 2, radius = faceHeight / 2;
+function button(name, { red, stripe, stitch, faceHeight = LOGIN_FACE, isPressed = false }) {
+  const end = 30, w = end * 2 + 4, thickness = 2, h = faceHeight + thickness + 2, radius = faceHeight / 2;
   const faceTop = isPressed ? 1 + thickness : 1;
   const onFace = (x, y, inset = 0) => {
     const r = radius - inset, cy = faceTop + radius, px = x + .5, py = y + .5;
@@ -138,8 +144,8 @@ function glint(suit) {
 }
 
 // PixelButtonLight.shader가 읽는 지도(색이 아니라 숫자). RG: 테두리를 한 바퀴 도는 위치(0~65535), B: 금빛 세기, A: 흰 빛이 지나는 자리.
-function buttonLight() {
-  const w = 144, h = 26, radius = 11, faceTop = 1, end = 30, cy = faceTop + radius, left = 1 + radius, right = w - 1 - radius;
+function buttonLight(name, w, faceHeight) {
+  const h = faceHeight + 4, radius = faceHeight / 2, faceTop = 1, end = 30, cy = faceTop + radius, left = 1 + radius, right = w - 1 - radius;
   const straight = right - left, arc = Math.PI * (radius - 1.5), around = 2 * (straight + arc);
   const insetOf = (x, y) => radius + .1 - Math.hypot(x + .5 - Math.max(left, Math.min(right, x + .5)), y + .5 - cy);
   const ringOf = (x, y) => Math.floor(insetOf(x, y));
@@ -162,9 +168,10 @@ function buttonLight() {
     const gold = isDash(x, y) ? 255 : NEAR.some(([i, j]) => isDash(x + i, y + j)) ? 120 : FAR.some(([i, j]) => isDash(x + i, y + j)) ? 56 : 0;
     data.set([travel >> 8, travel & 255, gold, ring === 1 ? 255 : ring === 0 || ring === 2 ? 128 : 0], (y * w + x) * 4);
   }
-  writeRgba(path.join(OUT, 'login_button_light.png'), w, h, data);
-  console.log('login_button_light.png', `${w}x${h}`, '색 공간 변환 없이(sRGB 끔) 가져온다');
+  writeRgba(path.join(OUT, `${name}.png`), w, h, data);
+  console.log(`${name}.png`, `${w}x${h}`, '색 공간 변환 없이(sRGB 끔) 가져온다');
 }
 
 for (const suit of Object.keys(ICONS)) glint(suit);
-buttonLight();
+buttonLight('login_button_light', 144, LOGIN_FACE);
+buttonLight('login_guest_button_light', 112, GUEST_FACE);

@@ -10,6 +10,7 @@ namespace Game.Network
 
         public string PlayerId { get; }
 
+        // 게스트는 빈 문자열.
         public string Email { get; }
     }
 }

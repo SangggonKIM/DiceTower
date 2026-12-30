@@ -22,5 +22,10 @@ namespace Game.Outgame.Auth
         {
             return _apiClient.RegisterAsync(account.Email, account.Password, cancellationToken);
         }
+
+        public Task<ApiResult<AuthSession>> LoginAsGuestAsync(string guestId, CancellationToken cancellationToken)
+        {
+            return _apiClient.LoginAsGuestAsync(guestId, cancellationToken);
+        }
     }
 }

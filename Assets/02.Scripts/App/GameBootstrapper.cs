@@ -78,7 +78,7 @@ namespace Game.App
         private void ComposeBoot()
         {
             IApiClient apiClient = ApiClientFactory.Create();
-            var authManager = new AuthManager(new ServerAuthRepository(apiClient));
+            var authManager = new AuthManager(new ServerAuthRepository(apiClient), new BrowserGuestIdRepository());
             TableManager = new TableManager(new ServerTableRepository(apiClient));
             UserDataManager = new UserDataManager(new ServerUserDataRepository(apiClient, new SaveMigrator(new ISaveMigrationStep[] { new SaveMigrationV1ToV2() })));
 
@@ -97,7 +97,7 @@ namespace Game.App
             _loginCinematicView.Construct(_audioManager, _audioManager);
             _loginCinematicView.OnFinished += OpenLoadingScene;
             var accountRules = new AccountRules(new EmailSpecification(), new PasswordSpecification());
-            _loginView.Construct(new LoginOrRegisterUseCase(authManager, accountRules), _loginCinematicView);
+            _loginView.Construct(new LoginOrRegisterUseCase(authManager, accountRules), new LoginAsGuestUseCase(authManager), _loginCinematicView);
             _bootScreenView.Construct(_bootFlow, _runBootUseCase, _errorPopupView, _loginCinematicView);
             _buttonSfxPresenter.Construct(_audioManager);
             _buttonMotionPresenter.Construct();

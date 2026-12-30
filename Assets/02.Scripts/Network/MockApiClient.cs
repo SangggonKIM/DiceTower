@@ -61,6 +61,19 @@ namespace Game.Network
             return ApiResult<AuthSession>.Ok(_session);
         }
 
+        public async Task<ApiResult<AuthSession>> LoginAsGuestAsync(string guestId, CancellationToken cancellationToken = default)
+        {
+            await SimulateLatencyAsync(cancellationToken);
+
+            if (string.IsNullOrEmpty(guestId))
+            {
+                return ApiResult<AuthSession>.Fail(ApiErrorCode.InvalidInput, "게스트 번호가 비어 있습니다.");
+            }
+
+            _session = new AuthSession("mock-guest-" + guestId, string.Empty);
+            return ApiResult<AuthSession>.Ok(_session);
+        }
+
         public async Task<ApiResult<IReadOnlyDictionary<string, string>>> GetTablesAsync(IReadOnlyList<string> keys, CancellationToken cancellationToken = default)
         {
             await SimulateLatencyAsync(cancellationToken);

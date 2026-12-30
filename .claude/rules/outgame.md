@@ -32,7 +32,7 @@ Boot → Login(또는 Register) → LoadTables → LoadUserData → Main
 - LoadTables가 성공하기 전에는 Ingame에 진입할 수 없다.
 
 ## 2. 서버 호출
-- 모든 호출은 `IApiClient`를 통한다. (Register, Login, GetTables, LoadUserData, SaveUserData)
+- 모든 호출은 `IApiClient`를 통한다. (Register, Login, LoginAsGuest, GetTables, LoadUserData, SaveUserData)
 - 구현체는 `PlayFabApiClient`와 `MockApiClient`. 전환은 한 곳(설정/스크립팅 심볼 `USE_MOCK_API`)에서만.
 - PlayFab 콜백은 `PlayFabAsync` 래퍼에서 async로 변환한다. 래퍼가 에러를 `ApiResult<T>`(성공 여부, 에러 코드, 메시지)로 바꿔서 반환하고, 호출부는 반드시 성공 여부를 확인한다.
 - 타임아웃 약 10초. 재시도는 **읽기 호출(Get/Load)** 에만 최대 2회. 저장은 재시도 시 그 시점의 최신 상태로 다시 직렬화한다.
@@ -68,8 +68,9 @@ Boot → Login(또는 Register) → LoadTables → LoadUserData → Main
 - 버튼 연타 방지: 서버 호출 중에는 해당 버튼을 비활성화한다.
 
 ## 6. 인증과 보안
-- 계정은 **이메일 + 비밀번호**만 쓴다(사용자명 없음). 로그인 버튼 하나로 로그인을 먼저 시도하고, 가입되지 않은 계정이면 자동 가입한다(`LoginOrRegisterUseCase`). 가입이 "이미 있는 이메일"로 실패하면 비밀번호 오류로 안내한다.
+- 계정은 **이메일 + 비밀번호** 또는 **게스트**다(사용자명 없음). 로그인 버튼 하나로 로그인을 먼저 시도하고, 가입되지 않은 계정이면 자동 가입한다(`LoginOrRegisterUseCase`). 가입이 "이미 있는 이메일"로 실패하면 비밀번호 오류로 안내한다.
 - 입력 규칙은 `ISpecification<string>` 명세로 두고 `AccountRules` 한 곳에서 쓴다(화면의 입력 즉시 검사와 로그인 직전 검사가 같은 규칙). 이메일 `이름@도메인.끝`(앞뒤 공백 제거·소문자), 비밀번호 8~30자 + 영문·숫자 각 1개 이상.
+- 게스트(`LoginAsGuestUseCase`)는 기기에 저장한 임의 번호로 `LoginWithCustomID`를 호출하고, 저장은 이메일 계정과 똑같이 서버에 한다. 번호는 `BrowserGuestIdRepository`가 웹에서 `localStorage`에 둔다(`PlayerPrefs`는 itch.io에 빌드를 올릴 때마다 주소가 바뀌어 사라진다). 브라우저 기록을 지우면 그 게스트로 돌아갈 수 없다. PlayFab 타이틀 설정에서 LoginWithCustomID의 계정 생성을 허용해야 한다.
 - 로그인/가입은 자동 재시도하지 않는다(2절). 실패하면 화면에 이유를 보이고 버튼을 다시 연다.
 - 비밀번호를 로그에 찍거나 `PlayerPrefs`에 저장하지 않는다.
 - 서버 시크릿(`DeveloperSecretKey`)은 어디에도 커밋하지 않는다. (Husky.Net pre-commit 훅이 검사한다)

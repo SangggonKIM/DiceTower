@@ -19,7 +19,7 @@
 
 - Unity 6.3 (2D), C#, DOTween, TextMeshPro
 - 주사위 물리: `UnityEngine.LowLevelPhysics2D` (Box2D v3). 주사위마다 GameObject를 만들지 않고, 풀링한 스프라이트를 바디 위치에 맞춘다. 최대 694개.
-- 서버: PlayFab Unity SDK 직접 연동 (이메일 로그인, Player Data `SaveData`, Title Data 기획 테이블 6종)
+- 서버: PlayFab Unity SDK 직접 연동 (이메일·게스트 로그인, Player Data `SaveData`, Title Data 기획 테이블 6종)
 
 ## 구조
 

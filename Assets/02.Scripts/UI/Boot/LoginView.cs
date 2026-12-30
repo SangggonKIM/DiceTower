@@ -1,3 +1,5 @@
+using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Game.Common;
 using Game.Network;
@@ -12,6 +14,7 @@ namespace Game.UI
     public sealed class LoginView : ViewBase
     {
         private const string RequestingMessage = "로그인 중...";
+        private const string EnteringAsGuestMessage = "게스트로 입장 중...";
 
         [SerializeField] private TMP_InputField _emailInput;
         [SerializeField] private TMP_InputField _passwordInput;
@@ -19,15 +22,18 @@ namespace Game.UI
         [SerializeField] private InputFieldFrameView _passwordFrame;
         [SerializeField] private LoginFormMotionView _formMotion;
         [SerializeField] private Button _loginButton;
+        [SerializeField] private Button _guestButton;
         [SerializeField] private TMP_Text _statusText;
 
         private LoginOrRegisterUseCase _loginOrRegisterUseCase;
+        private LoginAsGuestUseCase _loginAsGuestUseCase;
         private ILoginCinematic _loginCinematic;
         private bool _isRequesting;
 
-        public void Construct(LoginOrRegisterUseCase loginOrRegisterUseCase, ILoginCinematic loginCinematic)
+        public void Construct(LoginOrRegisterUseCase loginOrRegisterUseCase, LoginAsGuestUseCase loginAsGuestUseCase, ILoginCinematic loginCinematic)
         {
             _loginOrRegisterUseCase = loginOrRegisterUseCase;
+            _loginAsGuestUseCase = loginAsGuestUseCase;
             _loginCinematic = loginCinematic;
             CompleteBinding();
         }
@@ -39,6 +45,7 @@ namespace Game.UI
             _emailInput.onSubmit.AddListener(PressLoginButton);
             _passwordInput.onSubmit.AddListener(PressLoginButton);
             _loginButton.onClick.AddListener(RequestLogin);
+            _guestButton.onClick.AddListener(RequestGuestLogin);
             _statusText.text = string.Empty;
             _loginButton.interactable = false;
         }
@@ -50,6 +57,7 @@ namespace Game.UI
             _emailInput.onSubmit.RemoveListener(PressLoginButton);
             _passwordInput.onSubmit.RemoveListener(PressLoginButton);
             _loginButton.onClick.RemoveListener(RequestLogin);
+            _guestButton.onClick.RemoveListener(RequestGuestLogin);
         }
 
         private void ValidateInput(string changedText)
@@ -79,16 +87,29 @@ namespace Game.UI
                 return;
             }
 
-            LoginOrRegisterAsync().Forget();
+            EnterAsync(
+                RequestingMessage,
+                cancellationToken => _loginOrRegisterUseCase.LoginOrRegisterAsync(_emailInput.text, _passwordInput.text, cancellationToken),
+                MarkInputsAsRejected).Forget();
         }
 
-        private async Task LoginOrRegisterAsync()
+        private void RequestGuestLogin()
+        {
+            if (_isRequesting)
+            {
+                return;
+            }
+
+            EnterAsync(EnteringAsGuestMessage, _loginAsGuestUseCase.LoginAsGuestAsync, null).Forget();
+        }
+
+        private async Task EnterAsync(string requestingMessage, Func<CancellationToken, Task<ApiResult>> requestEntry, Action beforeFormReturns)
         {
             SetRequesting(true);
-            _statusText.text = RequestingMessage;
+            _statusText.text = requestingMessage;
             _formMotion.PlaySubmitWave();
 
-            ApiResult result = await _loginOrRegisterUseCase.LoginOrRegisterAsync(_emailInput.text, _passwordInput.text, destroyCancellationToken);
+            ApiResult result = await requestEntry(destroyCancellationToken);
             if (result.IsSuccess)
             {
                 _statusText.text = string.Empty;
@@ -97,14 +118,17 @@ namespace Game.UI
 
             Debug.LogWarning($"로그인 실패 {result.ErrorCode}: {result.Message}");
             _loginCinematic.BeginShaking();
-            _loginCinematic.RevealFailure(result.ErrorCode, () => ReturnToForm(result.ErrorCode));
+            _loginCinematic.RevealFailure(result.ErrorCode, () =>
+            {
+                beforeFormReturns?.Invoke();
+                _loginCinematic.ReturnToForm(() => ShowFailure(result.ErrorCode));
+            });
         }
 
-        private void ReturnToForm(ApiErrorCode errorCode)
+        private void MarkInputsAsRejected()
         {
             _emailFrame.ShowError();
             _passwordFrame.ShowError();
-            _loginCinematic.ReturnToForm(() => ShowFailure(errorCode));
         }
 
         private void ShowFailure(ApiErrorCode errorCode)
@@ -119,7 +143,8 @@ namespace Game.UI
             _isRequesting = isRequesting;
             _emailInput.interactable = !isRequesting;
             _passwordInput.interactable = !isRequesting;
-            _loginButton.interactable = !isRequesting;
+            _guestButton.interactable = !isRequesting;
+            _loginButton.interactable = !isRequesting && _loginOrRegisterUseCase.FindInputViolation(_emailInput.text, _passwordInput.text).Length == 0;
         }
     }
 }

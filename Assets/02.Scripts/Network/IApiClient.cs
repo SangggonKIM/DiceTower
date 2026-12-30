@@ -15,6 +15,9 @@ namespace Game.Network
         // 가입되지 않은 이메일은 AccountNotFound, 비밀번호가 틀리면 InvalidCredentials.
         Task<ApiResult<AuthSession>> LoginAsync(string email, string password, CancellationToken cancellationToken = default);
 
+        // 처음 보는 게스트 번호면 계정을 만들고, 이미 있으면 그 계정으로 들어간다.
+        Task<ApiResult<AuthSession>> LoginAsGuestAsync(string guestId, CancellationToken cancellationToken = default);
+
         // 키별 JSON 원문. 요청한 키가 하나라도 없으면 실패로 돌려준다(기본값으로 대체하지 않는다).
         Task<ApiResult<IReadOnlyDictionary<string, string>>> GetTablesAsync(IReadOnlyList<string> keys, CancellationToken cancellationToken = default);
 
