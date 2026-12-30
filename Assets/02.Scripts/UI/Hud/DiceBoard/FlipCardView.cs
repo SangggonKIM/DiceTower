@@ -23,11 +23,6 @@ namespace Game.UI
 
         private int _shownCardIndex = BlankCardIndex;
 
-        public static int CardIndexOfBlank
-        {
-            get { return BlankCardIndex; }
-        }
-
         public void ShowCard(int cardIndex)
         {
             _shownCardIndex = cardIndex;

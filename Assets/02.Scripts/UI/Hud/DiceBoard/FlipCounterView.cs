@@ -83,7 +83,6 @@ namespace Game.UI
             return Mathf.RoundToInt(Mathf.Lerp(startNumber, targetNumber, (float)flipOrder / flipCount));
         }
 
-        // 쓰지 않는 큰 자리는 0 대신 빈 카드로 둔다.
         private int CardIndexAt(int number, int cardOrder)
         {
             int placeFromRight = _cards.Length - 1 - cardOrder;
@@ -93,7 +92,7 @@ namespace Game.UI
                 remainingDigits /= DigitBase;
             }
 
-            return remainingDigits == 0 && placeFromRight > 0 ? FlipCardView.CardIndexOfBlank : remainingDigits % DigitBase;
+            return remainingDigits % DigitBase;
         }
     }
 }
