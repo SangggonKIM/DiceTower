@@ -8,7 +8,7 @@
 
 ## 플레이 영상
 
-![DICE TOWER 플레이 영상](docs/media/gameplay-preview.webp)
+https://github.com/user-attachments/assets/4b48d693-5842-47e8-968c-e11712178b20
 
 ## 조작
 
