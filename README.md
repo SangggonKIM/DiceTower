@@ -8,9 +8,9 @@
 
 ## 플레이 영상
 
-[![DICE TOWER 플레이 영상](docs/media/gameplay-preview.webp)](docs/media/gameplay.mp4)
+![DICE TOWER 플레이 영상](docs/media/gameplay-preview.webp)
 
-이미지를 누르면 소리가 있는 영상(54초)으로 볼 수 있다. 초반, 아이템 뽑기, 중반, 클리어 순서다.
+초반, 아이템 뽑기, 중반, 클리어 순서다. 소리가 있는 원본은 [영상 내려받기(mp4, 54초)](docs/media/gameplay.mp4?raw=true)로 볼 수 있다.
 
 ## 조작
 
