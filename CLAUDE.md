@@ -196,6 +196,7 @@ Assets/02.Scripts/
 - 배너, 게이지 등급, 떠오르는 글자, 보너스 줄, GIFT!, NEW!, JACKPOT, GAME CLEAR 같은 연출 글자는 글자 면은 본 화이트(`#F0E6CB`), 빛은 글자 색(vertex color)으로 그린다. 색은 팔레트(와인 `#65021E`, 마젠타 `#6E0752`, 빨강 `#8C272B`, 골드 `#BC9549`, 브론즈 `#A38052`, 틸 `#0A4C51`, 카키 `#C1BD8F`)에서 고른다. 골드 간판의 숫자는 따로 정한다.
 - 재질은 `PressStart2P SDF - Effect Glow`, `ANISFontPack12 SDF - Effect Glow`, 통 안에서 떠오르는 글자는 `PressStart2P SDF - Glow`이고, 빛과 CRT 세기도 여기서 조절한다(`NeonGlowText` 셰이더).
 - 희귀도별 글자 색은 `07.Datas/DiceLooks/rarity_text_colors.asset`, 족보 단계 색은 `ComboTable`에서 정한다. 튀고 출렁이는 움직임은 `TextPopMotion`(`UI/Common/Motion`)을 붙인다.
+- 가운데 큰 배너(`HudCanvas/ScreenBanner`)는 중첩 캔버스(`FX` 20)로 떠오르는 점수 글자(`FX` 10)와 폭죽보다 앞에 그린다. 팝업(`Popup`)보다는 뒤다.
 
 ## 작업 방식
 - 큰 변경 전에는 접근 방식을 3~5줄로 먼저 설명하고 시작한다.
