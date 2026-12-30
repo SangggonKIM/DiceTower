@@ -79,6 +79,7 @@ Assets/02.Scripts/
 ## AUTO·SPEED 버튼
 - `UI/Hud/AutoRoll`: 칩(`AutoRollChipView`)에 남은 시간, 옆에 7칸 게이지(`AutoRollGaugeView`), 해금 전에는 자물쇠(`AutoRollLockView`). 남은 시간은 `IAutoRollToggle.RemainingSeconds`만 읽고 화면에서 따로 세지 않는다. 그림은 `Tools/Art/auto-button.mjs`로 다시 만든다.
 - SPEED 버튼(`GameSpeedToggleView`)은 같은 판에 배속 글자와 계기판(`UI/Hud/Speed/SpeedDialView`)을 얹는다. 눈금 등과 바늘 각도는 배속 단계 수에 맞춰 정해지고, 단계 색은 `GameSpeedToggleView`, 바늘 움직임은 `SpeedDialView` 인스펙터에서 조절한다. 배속이 바뀔 때 `sfx_speed_dial`이 나고 빠를수록 음이 높다. 바늘은 각도마다 그린 55장짜리 시트이고 `Tools/Art/speed-button.mjs`로 다시 만든다.
+- 두 버튼에 마우스를 올리면 하는 일과 지금 상태를 말풍선 하나로 보인다(`RollOptionTooltipPresenter`). 누르거나 단축키로 바꾸면 글도 따라 바뀐다.
 
 ## 오디오
 - 구조: `Effects/Audio/AudioManager`가 모든 재생과 사용자 볼륨의 입구다. LoginScene 루트에 하나 있고(`SingletonBehaviour`, `DontDestroyOnLoad`) 씬이 바뀌어도 남는다.
@@ -197,6 +198,7 @@ Assets/02.Scripts/
 - 재질은 `PressStart2P SDF - Effect Glow`, `ANISFontPack12 SDF - Effect Glow`, 통 안에서 떠오르는 글자는 `PressStart2P SDF - Glow`이고, 빛과 CRT 세기도 여기서 조절한다(`NeonGlowText` 셰이더).
 - 희귀도별 글자 색은 `07.Datas/DiceLooks/rarity_text_colors.asset`, 족보 단계 색은 `ComboTable`에서 정한다. 튀고 출렁이는 움직임은 `TextPopMotion`(`UI/Common/Motion`)을 붙인다.
 - 가운데 큰 배너(`HudCanvas/ScreenBanner`)는 중첩 캔버스(`FX` 20)로 떠오르는 점수 글자(`FX` 10)와 폭죽보다 앞에 그린다. 팝업(`Popup`)보다는 뒤다.
+- 버튼에 적힌 글자(구매·승급, 설정, 도감, AUTO, SPEED, 배속)는 `ANISFontPack12 SDF - Button Glow`·`NeoDunggeunmo SDF - Button Glow`(약한 골드 빛과 CRT)를 쓰고, `TextSwayView`로 약하게 일렁인다. 화면 CRT가 한 번 더 겹치므로 작은 글자의 색 번짐은 낮게 둔다. 켜진 글자는 본 화이트, 꺼진 글자는 밝은 브론즈(`#B8935C`)다.
 
 ## 작업 방식
 - 큰 변경 전에는 접근 방식을 3~5줄로 먼저 설명하고 시작한다.

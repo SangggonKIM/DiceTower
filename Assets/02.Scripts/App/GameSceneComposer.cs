@@ -86,6 +86,7 @@ namespace Game.App
         [SerializeField] private RankUpEffects _rankUpEffects;
         [SerializeField] private BeamSpawner _beamSpawner;
         [SerializeField] private GameSpeedToggleView _gameSpeedToggleView;
+        [SerializeField] private RollOptionTooltipPresenter _rollOptionTooltipPresenter;
         [SerializeField] private CameraKickView _cameraKickView;
         [SerializeField] private FireworkBurstSpawner _fireworkBurstSpawner;
         [SerializeField] private FireworkLauncher _fireworkLauncher;
@@ -282,7 +283,9 @@ namespace Game.App
             _payoutArrowView.Construct(_payoutPresenter);
             _panelHatchView.Construct(hatchEntry, _diceTubSettings.Hatch.HatchSeconds);
             _rankUpEffects.Construct(rollFlow, diceTub, _diceTubRenderer, _diceTubRenderer, _beamSpawner, _particleBurstSpawner, _floatingTextSpawner, session.SfxPlayer);
-            _gameSpeedToggleView.Construct(new GameSpeedCycle(balance.SpeedOptions, _gameFeelService), session.SfxPlayer);
+            var gameSpeedCycle = new GameSpeedCycle(balance.SpeedOptions, _gameFeelService);
+            _gameSpeedToggleView.Construct(gameSpeedCycle, session.SfxPlayer);
+            _rollOptionTooltipPresenter.Construct(autoRollTimer, gameSpeedCycle);
             _rollSfxPresenter.Construct(session.SfxPlayer, session.SfxLoopPlayer, rollFlow, rollFlow, impactSensor, hatchEntry, balance.Gauge.MaxValue);
             _explosiveSfxPresenter.Construct(session.SfxPlayer, rollFlow);
             _hatchSfxPresenter.Construct(session.SfxPlayer, hatchEntry);

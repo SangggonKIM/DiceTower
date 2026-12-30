@@ -645,9 +645,9 @@ MonoBehaviour:
   _offFaceSprite: {fileID: 21300000, guid: b5ae228a69e0d764f804e74b2bd34eec, type: 3}
   _onLipSprite: {fileID: 21300000, guid: d9fbbe57062e2a94fb2e21ed29c12a1e, type: 3}
   _offLipSprite: {fileID: 21300000, guid: 34bfdfe2eaebedf43bcd8cd17dc47265, type: 3}
-  _onLabelColor: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
+  _onLabelColor: {r: 0.9411765, g: 0.9019608, b: 0.79607844, a: 1}
   _onShadowColor: {r: 0.05490196, g: 0.2901961, b: 0.15686275, a: 1}
-  _offLabelColor: {r: 0.46666667, g: 0.44705883, b: 0.5411765, a: 1}
+  _offLabelColor: {r: 0.72156864, g: 0.5764706, b: 0.36078432, a: 1}
   _offShadowColor: {r: 0.10980392, g: 0.09803922, b: 0.14901961, a: 1}
   _cellSize: 2
   _hoverCells: 1
@@ -1363,6 +1363,8 @@ GameObject:
   - component: {fileID: 6245648117609362867}
   - component: {fileID: 5538291892588212261}
   - component: {fileID: 2974107458572866191}
+  - component: {fileID: 8212872081481427127}
+  - component: {fileID: 4907052503465322902}
   m_Layer: 5
   m_Name: LabelShadow
   m_TagString: Untagged
@@ -1489,6 +1491,38 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8212872081481427127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2834213569095791656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca5d126d62b6b7a4185315f42f0ce4eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TextCharacterMover
+  _text: {fileID: 2974107458572866191}
+--- !u!114 &4907052503465322902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2834213569095791656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dce1f9114e795124f89bfb436c759253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TextSwayView
+  _text: {fileID: 2974107458572866191}
+  _characterMover: {fileID: 8212872081481427127}
+  _height: 1.4
+  _width: 0.5
+  _swaySeconds: 2.2
+  _waveLength: 200
+  _ignoresTimeScale: 1
 --- !u!1 &3460587341139468452
 GameObject:
   m_ObjectHideFlags: 0
@@ -3167,6 +3201,8 @@ GameObject:
   - component: {fileID: 6385170033049409766}
   - component: {fileID: 5169216930785716518}
   - component: {fileID: 1421216178989539372}
+  - component: {fileID: 7865269080206862413}
+  - component: {fileID: 8814239109886201920}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -3224,14 +3260,14 @@ MonoBehaviour:
   m_text: "\uAD6C\uB9E4"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f98ac998ac222fd4699417293528e557, type: 2}
-  m_sharedMaterial: {fileID: -3106164319013054399, guid: f98ac998ac222fd4699417293528e557, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 1517e5f305e78704ca0a2f01b3afade8, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
+  m_fontColor: {r: 0.9411765, g: 0.9019608, b: 0.79607844, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3293,6 +3329,38 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7865269080206862413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8314431375414733145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca5d126d62b6b7a4185315f42f0ce4eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TextCharacterMover
+  _text: {fileID: 1421216178989539372}
+--- !u!114 &8814239109886201920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8314431375414733145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dce1f9114e795124f89bfb436c759253, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.TextSwayView
+  _text: {fileID: 1421216178989539372}
+  _characterMover: {fileID: 7865269080206862413}
+  _height: 1.4
+  _width: 0.5
+  _swaySeconds: 2.2
+  _waveLength: 200
+  _ignoresTimeScale: 1
 --- !u!1 &8993770857762098651
 GameObject:
   m_ObjectHideFlags: 0

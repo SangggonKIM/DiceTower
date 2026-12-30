@@ -17,6 +17,8 @@ namespace Game.UI
         [SerializeField] private float _swaySeconds = 1.8f;
         [Tooltip("물결 하나의 가로 길이(기준 해상도 px).")]
         [SerializeField] private float _waveLength = 340f;
+        [Tooltip("켜면 배속과 히트스톱에 상관없이 같은 빠르기로 일렁인다.")]
+        [SerializeField] private bool _ignoresTimeScale;
 
         private Tween _swaying;
         private float _passedWaves;
@@ -27,7 +29,7 @@ namespace Game.UI
         private void OnEnable()
         {
             _passedWaves = 0f;
-            _swaying = _characterMover.MoveRepeatedly(_swaySeconds, SwayAt);
+            _swaying = _characterMover.MoveRepeatedly(_swaySeconds, SwayAt).SetUpdate(_ignoresTimeScale);
         }
 
         private void OnDisable()

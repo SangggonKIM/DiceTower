@@ -25,6 +25,11 @@ namespace Game.Ingame
             get { return _speedOptions[_speedIndex]; }
         }
 
+        public double NextSpeed
+        {
+            get { return _speedOptions[NextSpeedIndex]; }
+        }
+
         public int SpeedIndex
         {
             get { return _speedIndex; }
@@ -35,9 +40,14 @@ namespace Game.Ingame
             get { return _speedOptions.Count; }
         }
 
+        private int NextSpeedIndex
+        {
+            get { return (_speedIndex + 1) % _speedOptions.Count; }
+        }
+
         public void SelectNextSpeed()
         {
-            _speedIndex = (_speedIndex + 1) % _speedOptions.Count;
+            _speedIndex = NextSpeedIndex;
             _gameSpeed.SetGameTimeScale((float)CurrentSpeed);
             OnSpeedChanged?.Invoke();
         }

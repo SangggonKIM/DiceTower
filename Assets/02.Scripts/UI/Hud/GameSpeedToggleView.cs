@@ -39,6 +39,11 @@ namespace Game.UI
             CompleteBinding();
         }
 
+        public static string FormatSpeed(double speed)
+        {
+            return SpeedPrefix + speed.ToString(SpeedPattern, CultureInfo.InvariantCulture);
+        }
+
         protected override void Subscribe()
         {
             _toggleButton.onClick.AddListener(SelectNextSpeed);
@@ -80,7 +85,7 @@ namespace Game.UI
         private void RenderSpeed(bool isAnimated)
         {
             int stepIndex = _gameSpeedCycle.SpeedIndex;
-            _speedText.text = SpeedPrefix + _gameSpeedCycle.CurrentSpeed.ToString(SpeedPattern, CultureInfo.InvariantCulture);
+            _speedText.text = FormatSpeed(_gameSpeedCycle.CurrentSpeed);
             _speedText.color = _stepColors[Mathf.Min(stepIndex, _stepColors.Length - 1)];
             _dial.Render(stepIndex, _gameSpeedCycle.SpeedCount, _stepColors, isAnimated);
         }
