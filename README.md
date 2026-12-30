@@ -6,6 +6,12 @@
 - 3일 게임잼 출품작 (Unity 6.3, WebGL → itch.io)
 - 기획 원본: 노션 「DiceTower 기획서」
 
+## 플레이 영상
+
+[![DICE TOWER 플레이 영상](docs/media/gameplay-preview.webp)](docs/media/gameplay.mp4)
+
+이미지를 누르면 소리가 있는 영상(54초)으로 볼 수 있다. 초반, 아이템 뽑기, 중반, 클리어 순서다.
+
 ## 조작
 
 | 입력 | 동작 |
